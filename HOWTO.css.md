@@ -517,8 +517,8 @@ p.light {color: yellow; font: smaller Times, serif !important;}
     * ID attribute in selector                                                :add 0, 1, 0, 0  
     * Class attribute value, attribute selection or pseudo-class in selector  :add 0, 0, 1, 0  
     * Element or pseudo-element in selector	                              :add 0, 0, 0, 1  
-    * Combinator, universal selector in selector	                      :add 0, 0, 0, 0 (don't add anything)  
-
+    * Universal selector in selector	                                      :add 0, 0, 0, 0 (don't add anything)  
+    * Combinator selector (add individual selector weight)
     * Inherited values have no specificity, universal selector (with zero specificity) can override them
 
 ```css
