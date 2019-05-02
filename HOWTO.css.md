@@ -448,7 +448,7 @@ p, div, .box {
 }
 ```
 
-### Properties & Values
+### Selector Properties & Values
 #### Properties
 * Examples
 ```color, background-color, margin, display, width, font-size, height```
