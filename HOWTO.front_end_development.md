@@ -55,14 +55,15 @@
 ### Text Fonts
 ***
 #### Google Fonts
-[Google Fonts](https://fonts.google.com/)
-* Navigate to [Google Fonts](https://fonts.google.com/)
-* Search for or select font
-* Click on red ```+``` sign to select the font
-* "Family Selected" window will appear at bottom of page
-* Open window to see instructions for adding font
-* Instructions will show HTML and CSS to add
-* See below example
+* [Google Fonts](https://fonts.google.com/)
+* Add to Google Fonts to site/page
+  * Navigate to [Google Fonts](https://fonts.google.com/)
+  * Search for or select font
+  * Click on red ```+``` sign to select the font
+  * "Family Selected" window will appear at bottom of page
+  * Open window to see instructions for adding font
+  * Instructions will show HTML and CSS to add
+  * See below example
 
 ```html
 ...
