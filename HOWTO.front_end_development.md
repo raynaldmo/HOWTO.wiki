@@ -54,7 +54,7 @@
 
 ### Text Fonts
 ***
-#### Google Fonts ([Google Fonts](https://fonts.google.com/))
+#### Google Fonts
 * Add to Google Fonts to site/page
   * Navigate to [Google Fonts](https://fonts.google.com/)
   * Search for or select font
