@@ -448,6 +448,49 @@ p, div, .box {
 }
 ```
 
+### Properties & Values
+#### Properties
+* Examples
+```color, background-color, margin, display, width, font-size, height```
+* See [CSS Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference)
+
+#### Values
+* Four Value Types
+  * Pre-defined Options
+  ```css
+  selector {
+    display: block;
+  }
+  selector {
+    overflow: auto;
+  }
+  ```
+  * Colors
+  ```css
+  selector {
+   background: red:
+   ...
+   color: #fa923f;
+   ...
+   color: #ccc;
+  }
+  ```
+  * Length, Sizes & Numbers
+  ```css
+  selector {
+   height: 100px;
+   width: 20%;
+   order: 1;
+  }
+  ```
+  * Functions
+  ```css
+  selector {
+   background: url(...);
+   transform: scale(...);
+  }
+  ```
+
 ### Inheritance, Cascade, Selector Specificity
 ***
 #### Inheritance
