@@ -1,0 +1,1544 @@
+### Table of Contents
+[Cascading Style Sheets (CSS)](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.css#cascading-style-sheets-css)  
+[References](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.css#references)  
+
+## Cascading Style Sheets (CSS)
+* CSS stands for Cascading Style Sheets and is a separate, but complementary, language to HTML. 
+* CSS is used to apply styles to web page content.
+    * Describes how elements should be rendered on screen, on paper, in speech, or on other media
+* CSS 1 - Released in 1996
+* CSS 2 - Released in 1998
+* CSS 3 - In active development
+    * Split into different modules
+* (Use [Code Pen](https://codepen.io) for CSS testing/experimentation)
+
+#### References
+* [CSS in Depth](https://www.safaribooksonline.com/library/view/css-in-depth/9781617293450/) 
+* [Cascading Style Sheet](https://developer.mozilla.org/en-US/docs/Web/CSS)  
+* [What's difference between author, user, user-agent styles ?](https://stackoverflow.com/questions/7022344/whats-difference-between-authors-style-readers-style-agents-style-or-aut)  
+* [Can I use - browser capabilities](https://caniuse.com)   
+* [Autoprefixer](https://github.com/postcss/autoprefixer)  
+* [CSS-Tricks](https://css-tricks.com/)  
+* [w3schools - HOWTO](https://www.w3schools.com/howto/default.asp)  
+* [The Media Object, A Bunch of Ways](https://css-tricks.com/media-object-bunch-ways/)  
+* [CSS Resets](https://cssreset.com/)  
+* [Normalize.css](https://necolas.github.io/normalize.css/)  
+* [6 Methods For Vertical Centering With CSS](https://vanseodesign.com/css/vertical-centering/)  
+* [Understanding CSS Layout And The Block Formatting Context](https://www.smashingmagazine.com/2017/12/understanding-css-layout-block-formatting-context/)  
+
+### CSS Topics
+* HTML Elements
+* Including CSS in Page
+* Selectors
+* Cascade, Specificity and Inheritance
+* Units
+* Box Model
+    * Margin collapsing
+* Layout
+    * Floats
+    * Positioning
+    * Stacking context
+    * Flexbox
+    * Grid
+* Responsive Layout
+* Modular CSS
+* Pattern Libraries
+* SASS
+
+### HTML Elements 
+***
+* Elements are the basis of HTML document structure (p, div, img, span, h1)
+* _Every element generates a box that contains the element's content_
+* Replaced elements also generate boxes in their display
+
+```html
+<!-- Replaced elements -->
+<img src="image.jpg">
+<input type="radio">
+
+<!-- Non-replaced elements -->
+<p> <div> <span>
+```
+* _**Margins**_ create extra space around an element
+* _**Padding**_ creates extra space within an element
+
+#### Display Roles
+* Block level element 
+    * Expand vertically to hold their contents
+    * Generate breaks before and after element box (h1, div, p, li)
+    * Unless given a specific width always expand horizontally to fit inside parent container
+    * Note that ```<div>``` has no default styling by browser (user agent)		
+* Inline level elements
+    * Generate an element box within a line of text and do not break up that flow  
+      (a, span, img, strong, em, input)
+    * Appear within content of another element
+    * Ignore margin, width, height properties (unless _display:inline-block_)
+    * Accept padding property
+
+### Including CSS in Page
+***
+#### Inline Style
+
+```html
+<!-- style is an HTML attribute -->
+<h1 style="color:white;background-color:#333;">Recipe Finder</h1>
+```
+#### HTML Style Element ```<style> ```
+* styles apply to all ```<header>``` elements on page
+
+```html
+<style>
+header {
+   color: white;
+   background-color: #333;
+   font-size: 1.5em;
+}
+</style>
+```
+
+#### ```@ import```
+* Multiple CSS files loaded via ```@import``` will often take longer to download
+    * So in general don't use this method
+
+```html
+<style>
+  @import url (css/style.css);
+</style>
+```
+
+#### Link Element ```<link>```
+* Recommended/Best way to include CSS in a web page
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>My Web Site</title>
+    <link href="css/style.css" rel="stylesheet">
+  </head>
+  <body>
+  <!-- Content -->
+  </body>
+</html>
+```	
+
+### Selectors
+***
+* CSS _selector_ defines which portion of HTML document CSS _Rule_ targets
+* _selector_ along with property-value declaration is called a CSS _Rule_
+
+```css  
+/* CSS Rule */         
+selector {           
+ property: value; /* declaration */      
+ property: value; /* declaration */
+ ...    
+}
+
+/* CSS Rule */
+h1 {                    
+  color: white; 
+  background-color: #333;
+  font-size: 1.5em;
+} 
+```
+
+#### Basic Selectors
+
+##### Universal Selector
+* Selects all elements on a page
+
+```css
+* {color: green; font-size: 1 em;}
+```
+
+##### Element Type Selector
+* Selects all HTML elements of the given type
+
+```css
+ul {list-style: none; border: solid 1px #ccc;}
+```
+
+##### ID Selector
+* Selects HTML elements with given ```id``` attribute
+* Only one element on a page should have a given id
+
+```css
+#container {
+  width: 960px;
+  margin: 0 auto;
+}
+```
+
+```html
+<div id="container"> </div>
+```
+
+##### Class Selector
+* Select HTML elements with given ```class``` attribute
+* Multiple elements on a page can have the same ```class``` attribute
+* Elements can have multiple classes
+
+```css
+.box {
+  margin: 10px;		
+  width: 100px;
+  height: 100px
+  background-color: gray;
+}
+
+.box1 {
+  background-color: red;
+}
+
+.box2 {
+  background-color: green;
+}
+
+.box3 {
+  background-color: blue;
+}
+```
+
+```html
+<div class="box">box</div>
+<!-- <divs> element with multiple classes -->
+<div class="box box1">box1</div>
+<div class="box box2">box2</div>
+<div class="box box3">box3</div>
+```
+
+#### Combinators
+* Lets you combine two or more selectors so you can be more specific in selection
+
+##### Descendant Combinator
+
+```css
+/* note space between #container and .box selectors */	
+#container .box {  		
+  float: left;			
+  padding-bottom: 15px;		
+}
+
+/* note space between p and class selector */
+p .blue {color: blue;}
+
+/* Target all elements with type attribute "text" that are 
+ * inside element with id = "form1" 
+*/
+#form1 [type="text"] {
+  border: solid 1px #ccc;
+}
+```
+
+```html
+<div id="container">
+  <div class="box"> </div>
+</div>
+
+<p>This line is <span class="blue">blue</span></p>
+```
+				
+##### Child Combinator (>)
+* Similar to _Descendant Selector_ but targets immediate child elements
+
+```css
+#container >  .box {		
+  color: red;
+}
+```
+
+```html
+<div id="container">
+  Content
+  <div class="box">
+    Box 1 <!-- Box 1 is child and will be red -->
+  </div>
+  <div>
+    <div class="box">
+      Box 2 <!-- Box is not child -->
+    </div>
+  </div>
+</div>							
+```
+
+##### General Sibling Combinator (~)
+* Selected elements are _next_ to each other
+
+```css
+h2 ~ p {		
+ color: red;
+}
+```
+
+```html
+<!-- Above style applies to Line 1 and Line 2 but not Line 3 -->
+<h2>Title</h2>
+<p>Line 1</p>		
+<p>Line 2</p>
+<div class="box">
+ <p>Line 3</p>  <!-- Not sibling of <h2> -->
+</div>
+```
+		
+##### Adjacent Sibling Selector (+)
+* Almost same as _General Sibling Combinator_ (~) but must be a immediate sibling
+
+```css				
+p + p {		    
+  text-indent: 1.5em;
+  margin-bottom: 0;
+}
+```
+
+```html
+<h2>Title</h2>
+<p>Line 1</p>
+<p>Line 2</p>    <!-- style applies here -->
+<p>Line 3</p>	 <!-- style applies here -->
+<div class="box">
+  <p> Line 4 </p>
+  <p> Line 5 </p>  <!-- style applies here -->
+</div>
+```
+#### Compound Selector
+* Multiple _Basic Selectors_ can be combined with one or more other selectors
+
+```css
+/* compound selectors */
+/* note no space between selectors */
+p.blue {color: blue;}
+div.is-active.dropdown {display: block;}
+```
+
+```html
+<p class="blue"> Line 1 </p>
+<div class="dropdown is-active">
+```
+
+#### Attribute Selector
+* Targets elements based on presence and/or value of HTML attributes and is declared using square brackets
+
+```css
+/* input is HTML element */
+/* type is a HTML element attribute */
+/* text is the attribute value and can use single/double or no quotes */
+input[type="text"] {  
+  background-color: #444;
+  width: 200px
+}
+```
+
+```html
+<input type="text" id="id" name="name">
+```
+
+```css
+/* Matches all input elements with attribute of type regardless of value */
+input[type] {
+  margin: 2%  
+  width: 100px;
+}  
+			
+/* Also attributes may be specified by itself w/o element */
+[attribute] {
+  ....
+}
+```
+
+#### Pseudo-Class Selector 
+* A pseudo-class uses a colon character to identify a pseudo-state that an element might be in
+    * Ex: the state of being hovered, or the state of being activated
+
+```css
+a:hover {
+  color: white
+}
+
+/* pseudo-states */
+:active, :checked, :enabled
+:first, :first-child, :first-of-type
+:focus, :hover, :last-child
+:last-of-type, :link
+:nth-child()
+:nth-last-child()
+:nth-last-of-type()
+:nth-of-type()
+:only-child, :only-of-type
+```
+* Example using pseudo-class selector
+
+```css
+tbody tr:nth-child(2n + 1) {
+  background-color: lightblue;
+}
+```
+
+```html
+<table>
+  <thead>
+   <tr>
+     <th>
+       Name
+     </th>
+     <th>
+       Email
+     </th>
+   <tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+       Row 1 Col 1
+      </td>
+      <td>
+       Row 1 Col 2
+      </td>
+    </tr>
+    <tr>
+      <td>
+       Row 2 Col 1
+      </td>
+      <td>
+       Row 2 Col 2
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+```		
+* [Basic HTML Table](https://codepen.io/raynaldmo/pen/ppdaQK)
+
+#### Pseudo-Element Selector (single colon ok too)
+* Pseudo-elements are similar to pseudo-classes 
+  but instead of selecting elements with a special state, 
+  they target a certain part of the document that doesn’t directly
+  correspond to a particular element in the HTML
+* They may target only portions of an element or even inject
+  content into the page where the markup defines none
+
+```css
+/* Note double colon after selector - single colon works too */
+selector::pseudo-element {	
+  property: value;
+}
+
+/* pseudo-elements */
+::after
+::before
+::first-letter
+::first-line
+::selection	
+			
+p::first-letter {
+  color: red;
+ fontsize: 125%
+}
+```
+
+#### Multiple Selectors
+* Combine multiple selectors in a single rule set
+* Use commas to separate selectors
+
+```css
+/* All p, div elements and elements with box class will have black text color */
+p, div, .box {
+  color: black;
+}
+```
+
+### Inheritance, Cascade, Selector Specificity
+***
+#### Inheritance
+* _Inheritance_ is mechanism by which some property values are passed on from an element to its descendants
+* Styles are applied to element and descendants
+
+```
+/* Example */
+/* Child node element (<em>) inherits color property value
+ * (Color is an inheritable property)  
+ * Otherwise <em> text would be black and would need to be styled separately
+ */
+h1 { color:red; }
+<h1> This is a <em> heading </em> </h1>
+```			
+		
+* Most of the box-model properties including margins, padding, backgrounds, and borders 
+are **not** inherited
+* Inherited values have no specificity, universal selector (with zero specificity) can override them
+				
+#### Cascade
+* In CSS, multiple rules/styles may apply to the same element and all the rules are taken into account in determining the element's final styling
+    * This is what is meant by Cascade/Cascading - this may lead to conflicts though
+* _Cascade_ rules is how CSS resolves element styling conflicts
+
+
+#### Selector Specificity
+* Each selector is assigned a weight
+* In general (along with overall **_Cascade Rules_**), the style specified by the selector with the highest weight gets applied to the element
+
+#### Element Style Determination
+
+* Element style is determined by:
+    * Weight (normal and !important)
+    * Specificity
+    * Declaration source and order
+
+```css
+/* Example */
+/* Cascade rules will determine text color of h1 element */
+/* In the below case h1 content will be red since the selector (h1) specificity 
+ * is the same but color:red is the last declaration.
+*/
+h1 {
+  color: blue;
+}
+
+h1 {
+  color: red;
+}
+```
+
+##### Weight
+* Weight can be normal or !important
+
+```css
+/* Examples */
+p.dark {color: #333 !important; background: white;}
+p.dark {color: #333 !important; background: white !important;}
+p.light {color: yellow; font: smaller Times, serif !important;}
+```
+
+##### Selector Specificity
+* For conflicting property values, _Selector Specificity_ determines which value takes effect
+* Specificity is expressed in four parts 0, 0, 0, 0 
+    * Inline style				                              :add 1, 0, 0, 0     
+    * ID attribute in selector                                                :add 0, 1, 0, 0  
+    * Class attribute value, attribute selection or pseudo-class in selector  :add 0, 0, 1, 0  
+    * Element or pseudo-element in selector	                              :add 0, 0, 0, 1  
+    * Combinator, universal selector in selector	                      :add 0, 0, 0, 0 (don't add anything)  
+
+    * Inherited values have no specificity, universal selector (with zero specificity) can override them
+
+```css
+/* Conflicting color values */
+/* Example 1 */
+h1 {color: red;}	   /*  0, 0, 0, 1 */
+body h1 {color: green;}	   /*  0, 0, 0, 2 (winner) */
+
+/* Example 2 */
+/* In this example even though the silver color declaration is after
+ * the purple color declaration, h2 will be purple because that selector has
+ * has higher specificity. Selector ordering (within same stylesheet) only
+ * comes into play when selectors have the same specificity. In these cases
+ * the last selector wins.
+ */
+h2.grape {color: purple;}  /* 0, 0, 1, 1 (winner) */
+h2 {color: silver;}	   /* 0, 0, 0, 1 */
+
+/* Example 3 */
+html > body table tr[id="totals"] td ul > li {  /* 0, 0, 1, 7 */
+  color: maroon;
+}
+li#answer {color : navy;}	 /*  0, 1, 0, 1 (winner) */
+```
+
+```css
+/* Example 4 - Inline style */
+h1#meadow {color: red;}	    /* 0, 1, 0, 1 */
+```
+
+```html
+<!-- Meadow color will be green -->
+<h1 id="meadow" style="color: green;">Meadow</h1>   <!-- 1, 0, 0, 0 -->
+```
+
+```css
+/* Example 5 */
+/* Using !important to force a style */
+p.dark {
+  color: #333 !important; 
+  background: white;
+}
+
+p.light {
+  color: yellow; 
+  font: smaller Times, serif !important;
+}
+```		
+
+##### Declaration Source
+* Inline style overrides
+    * Embedded style sheet overrides
+      * External style sheet
+
+
+#### Link Styles
+* Use _LVHA_ rule for link ```<a>``` styles
+
+```css
+/* Order rules using the following order */
+a:link {
+  color: xxx;
+}
+a:visited {
+  // ...
+}
+a:hover {
+  // ...
+}
+a:active {
+  // ...
+}
+
+/* Each rule has same specificity (0, 0, 1, 0) */
+/* When unvisited link is being clicked :active is matched */
+/* Afterward :visited is matched */
+/* When hovering :hover is matched */
+```
+
+#### Cascade Algorithm
+* Find all rules that contain a selector that matches a given element
+* Sort by explicit weight all declarations applying to the element
+  * Rules marked ```!important``` are given higher weight
+* Sort by origin all declarations applying to a given element
+  * _Origins are: author, reader, and user agent_
+  * Normally author's styles win out over reader's styles 
+  * _**but**_ ```!important``` reader styles win out over any other styles
+    * including ```!important``` author styles
+  * Both author and reader styles override the user agent's default styles
+
+* Sort by specificity all declarations applying to a given element
+  * Elements with a higher specificity have more weight than those with lower specificity
+
+* Sort by order all declarations applying to a given element
+  * The later a declaration appears in the style sheet or document, the more weight it is given
+  * Declarations that appear in an imported style sheet are considered to come before all declarations within the style sheet that imports them.
+
+
+### Units
+***
+#### Absolute units
+* pixels, inches, cm, mm, pt, pica
+* pixel size was originally based on pixel size of early computer monitors
+* pixel size is now a CSS standard measurement and is _**not**_ related to pixels on your screen
+* Using pixels for measurement (margin, padding, font-size) isn't good practice though:
+    * If user changes font size via his/her browser settings, content font size won't change 
+    since the size is fixed (in pixels)
+    * Use ```rem``` or ```em``` for font size 
+
+#### Relative units
+* ```ems``` and ```rems```
+* 1 ```em``` is defined as the font size of the current element
+    * Current element font size is typically inherited from the parent element (container)
+* 1 ```rem``` (root em) is relative to the font size of the root element (:root/html element)
+    * Most browsers set the root/default font size to 16px
+* Using ```rem``` for font size sets the font size relative to the browsers base font-size
+    * This allows font size to scale when user changes font size via browser settings
+```css
+/* Set default font size to 1em/16px */
+:root {
+  font-size: 1em;
+}
+
+/* Set default font size to 14px */
+:root {
+  font-size: 0.875em;
+}
+```
+
+* Use ```rems``` or ```ems``` for padding, margin, height, border radius 
+  * These settings will scale evenly with the element font size
+  * (Percentages can be used for container widths (when necessary))
+* Use ```rems``` for font sizes
+* Use ```pixels``` for borders
+* The _**exception**_ to the above rules is when a specific desired layout requires
+  that a particular property (width etc.) be specified as a fixed size (i.e in ``pixels```)
+
+* viewport-relative units define lengths relative to the browser’s viewport
+  * vh   1/100th of the viewport height
+  * vw   1/100th of the viewport width
+  * vmin 1/100th of the smaller dimension, height or width (IE9 supports vm instead of vmin)
+  * vmax 1/100th of the larger dimension, height or width (not supported in IE or, at the time of writing, Edge)
+
+* viewport-relative lengths are great for things like making a large hero image fill the screen
+  * Your image can be inside a long container, but setting the image height to 100 vh, makes it exactly the height of the viewport
+* viewport-relative units are a newer feature for most browsers - so there maybe some quirks/bugs
+
+##### calc()
+* Use ```calc()``` function to calculate CSS property values
+```css
+/* property: calc(expression) */
+width: calc(100% - 80px);
+```
+#### Percentages
+* Percentages are also considered relative units
+
+#### Unit-less Measurements
+
+```css
+/* Example using line-height */
+...
+line-height: 1.7;
+...
+```
+
+### Box Model 
+***
+* The _Box Model_ refers to the (usually) invisible rectangular area that is created for each HTML element
+* Box Model has four basic components
+    * Content
+    * Padding
+    * Border
+    * Margin
+* Every web page element has Box Model components
+    * Different elements may have different default characteristics (browser dependent)
+
+![Box Model](https://mdn.mozillademos.org/files/13647/box-model-standard-small.png)
+
+1. Content
+* Holds content (text, images, video)
+    * Content width, height, padding and borders will increase "content box"
+2. Padding
+* Padding is space around content
+    * Creates space between content and border
+* Defined using _padding_ property
+* _**Use padding to give room for all elements inside a container**_
+
+```css
+/* Padding property */
+selector {
+  padding-top: 20x;
+  padding-right: 10px;
+  padding-botton: 10px;
+  padding-left: 30px:
+}
+
+/* shorthand property */
+padding: 20px 10px 10px 30px;
+```
+
+3. Border
+* Border of an element is defined using the _border_ property
+```css
+/* shorthand property that defines the element's border-width
+ * border-style, and border-color
+ */
+border: 4px dashed orange
+```
+
+4. Margin 
+* Margin portion of an element exists outside the element
+* _**Use margin to create space between an element and surrounding elements**_ 
+* Most block elements have default margin settings set by the browser.
+  * Think of this margin as being "part" of the element and independent of the element's
+    container
+
+```css
+/* Margin property */
+selector {
+  margin-top: 20x;
+  margin-right: 10px;
+  margin-botton: 10px;
+  margin-left: 30px:
+}
+
+/* shorthand property */
+margin: 20px 10px 10px 30px;
+```
+#### References
+* [Margin vs Padding](https://medium.com/frontendshortcut/margin-vs-padding-c1fc8ea8bfaf)  
+
+#### Overflow
+* When a content block no longer fits its container we get overflow	
+
+_(OVERFLOW MODEL ILLUSTRATION)_
+
+* Overflow property applies to container element to control how content is displayed 
+
+```css
+selector {
+ ...
+ overflow: scroll /* also hidden and auto */
+}
+
+
+```
+#### box-sizing property
+```css
+/* Set box-sizing property to include border and padding in setting
+ * element width and height
+ */
+selector {
+  ...
+  box-sizing: border-box;
+}
+
+/* Use this code to set all elements to border-box */
+:root {
+  box-sizing: border-box;
+}
+
+*, ::before, ::after {
+  box-sizing: inherit;
+}
+```
+
+#### "Lobotomized owl selector"
+* Use to automatically add top margins to elements throughout a page. This is to ensure
+consistent spacing between stacked elements.
+  * This selector targets any element that immediately follows any other element
+```css
+body * + * {
+  margin-top: 1.5em;
+}
+```
+
+#### Resources
+* [How to Center in CSS](http://howtocenterincss.com/)  
+* [How to center things with style in CSS](https://medium.freecodecamp.org/how-to-center-things-with-style-in-css-dc87b7542689)
+
+### Floats
+***
+* Allows texts/inline elements to flow around floated block elements
+* Pushes elements to left/right as far as it can go
+
+```
+/* Example 1 
+ * image is "pushed" left and other element flow around image 
+ */
+/* HTML */
+<img src="image.png">
+<p>Text.......</p>
+
+/* CSS */
+img {
+  float: left;
+  margin-right: 1em;
+}
+```
+* [Float image left](https://codepen.io/raynaldmo/pen/JMvere)
+
+```
+/* Example 2 
+ * image is "pushed" right and other element "flow" around image 
+ */
+/* HTML */
+<img src="image.png">
+<p>Text.......</p>
+
+/* CSS */
+img {
+  float: right;
+  margin-left: 1em;
+}
+```
+* [Float image right](https://codepen.io/raynaldmo/pen/mpKZbQ)
+
+#### Resources
+* [When To Use Inline-Blocks and When To Use Floats?](https://vanseodesign.com/css/inline-blocks/) 
+
+### Layout
+***
+#### Float Based Layouts		 
+##### Centered - Fixed
+
+```
+/* HTML */
+<div class="wrapper">
+  <div class="header">
+    Branding
+  </div					
+  <div class="content">
+    <p> Content </p>
+  </div>
+</div>
+
+/* CSS */	
+.wrapper {
+  max-width: 920px; /* use max-width to prevent horizontal scrolling for smaller viewport sizes */
+  margin: 0 auto; /* centers all page contents */
+}
+```
+
+##### Two Column
+```
+/* HTML */
+<div class="wrapper">
+  <div class="header">
+    <h2> Branding </h2>
+  </div>
+
+  <div class="content">
+    <div class="main"> 	
+      <p> Main Content...</p>
+    </div>
+   
+   <div class="nav">
+      <li><a href="#"> Home </a></li>
+      <li><a href="#"> About </a></li>
+   </div>
+  </div>
+
+  <div class="footer">
+   Footer
+  </div>
+
+</div>
+
+/* CSS */		
+.wrapper {
+  max-width: 920px; 
+  margin: 0 auto /* liquid 920p.x/1250px, 76% */
+}	
+
+.content .main {
+  width: 650px;
+  float:right;
+  padding-right: 20px;
+  display: inline;
+}
+
+.content .nav {
+  width: 220px;
+  float: left;
+  padding: 10px;
+  display: inline;
+}
+```
+
+##### Three Column
+```		
+		<div class = "wrapper">
+			<div class = "header">
+			<h2> Branding </h2>
+			</div>
+		<div class ="content">
+			<div class = "main">
+				<div class = "col-1">
+				<h3> Main Column 1 </h3>
+				</div>
+				<div class = "col-2">
+				<h3> <Main Colummn 2 </h3>
+				</div>
+			</div>   <!--Main-->
+				<div class = "nav">
+				<h3> Links </h3>
+				</div>
+			<div class = "footer"> Footer </div>
+		</div> <!--Content-->
+		</div> <!--Wrapper-->
+			
+			.wrapper {width:920px; margin 0:auto}
+			.main {width: 650px; float right; padding-right:20px}
+			.col-1 {width: 370px; float left;}
+			.col-2 {width: 230px; float right;}
+			.nav {width: 2120px; float left; padding:10px}
+```
+
+##### Three Column Liquid
+```
+		- Same HTML
+		- Use percentages (width) instead of fixed px
+
+			.wrapper {width: 76%	/* 920px/1250px	76% */	(1250px is the max viewport width?)
+				margin:auto;
+				}
+			.main {width: 72%;	/* 650px/920px	*/
+				.....}
+			.col-1 {width: 57%;	/* 370px/650px	*/
+				.....}
+			.col-2 {width: 33%;	/* 230px/650px	*/
+				float:right;
+				padding-right: 26% }
+			.nav {width: 23%	/* 220px/920px	*/
+				padding: 1%
+				float:left}
+```
+	
+##### Clearfix 
+* Apply .cf class to parent container of floated elements
+```
+/* HTML */	
+<div class="main cf">
+<div class="left"> Content </div>
+<div class = "right"> Content </div>
+</div>
+
+/* CSS */
+.cf:before, .cf:after {
+  Content:   "   "
+  display:table
+}
+
+.cf:after {
+  clear: both;
+}
+```
+
+##### Grid System
+_TBD_
+
+##### Summary
+* Floats originally existed to allow text to wrap around an element
+  * Over time though it was used to do layout
+* Use a _clearfix_ to contain floated elements.
+* Understand the three tricks of a _block formatting context (BFC)_
+  * Containing floats
+  * Preventing margin collapse 
+  * Preventing text from wrapping around a floated element
+  * Add ```overflow: auto``` to a container to create a _**BFC**_
+* Use the _double container_ pattern to center page contents
+
+```css
+.container {
+  max-width: 1080px;
+  margin: 0 auto; 
+}
+```
+
+* Use the _media object pattern_ to position descriptive text alongside an image
+
+```html
+<div class="media">
+  <img class="media-image" src="image.png">
+  <div class="media-body">
+    <h4>This is an image </h4>
+    <p>More information about the image</p>
+  </div>
+</div>
+```
+
+* Use a _**Grid system**_ to create flexible float based page layouts
+
+#### Flexbox 
+* Flexbox (Flexible Box Layout) is a new method for _laying out elements_ on a page
+* More predictable and offers far more specific control than floats
+* Supports vertical centering and equal height columns
+* Supported by all major browsers (partial support in IE10)
+
+##### Flexbox Principles
+* Use ```display: flex;``` to turn an element to a _flex container_
+  * Container children are called _flex items_
+
+![Flexbox model](https://mdn.mozillademos.org/files/3739/flex_terms.png)
+
+* [Flexbox Example](https://codepen.io/raynaldmo/pen/dggRBX)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Basic Flexbox Example </title>
+  <style>
+    .row {
+      display: flex;
+      flex-flow: row nowrap;
+      background-color: #eee;
+    }
+    .child1 {
+      flex: 1;
+      background-color: yellowgreen;
+    }
+
+    .child2 {
+      flex: 3.5;
+      background-color: powderblue;
+    }
+
+    .child3 {
+      flex: 1;
+      background-color: olivedrab;
+    }
+
+    .child {;
+      min-height: 100px;
+    }
+  </style>
+</head>
+<body>
+    <header>Header</header>
+    <section class="row">
+      <div class="child child1">Child1</div>
+      <div class="child child2">Child2</div>
+      <div class="child child3">Child3</div>
+    </section>
+    <footer>Footer</footer>
+</body>
+</html>
+```
+
+
+  
+* Flex containers have 6 defined properties
+  * flex-direction
+  * flex-wrap
+  * flex-flow
+  * justify-content
+  * align-items
+  * align-content
+
+```css
+.container {
+  display: flex;
+  flex-direction:  /* row, row-reverse, column, column-reverse */
+  flex-wrap:       /* nowrap, wrap, wrap-reverse */
+  flex-flow:       /* shorthand for <flex-direction> <flex-wrap> */
+  justify-content: /* flex-start, flex-end, center, space-between, space-around */
+  align-items:     /* flex-start, flex-end, center, stretch, baseline */
+  align-content:   /* flex-start, flex-end, center, stretch, space-between, space-around */
+}
+```
+* Flex items also have six defined properties
+  * flex-grow
+  * flex-shrink
+  * flex-basis
+  * flex
+  * align-self
+  * order
+
+```css
+.flex-item {
+  flex-grow:    /* integer */
+  flex-shrink:  /* integer */
+  flex-basis:   /* <length> or <percent> */
+  flex:         /* shorthand for <flex-grow> <flex-shrink> <flex-basis> */
+  align-self:   /* auto, flex-start, flex-end, center, stretch, baseline */
+  order:        /* integer */
+}
+```
+
+* In general, to implement a flexbox
+  * Identify a container and its items 
+    * Use ```display: flex;``` on the container
+  * Set desired flex property values on the container
+  * Set margins and/or flex values for the flex items where necessary to control their size
+
+##### Summary
+* Use flexbox for versatile, easy-to-control layout of page content
+* Autoprefixer can simplify flexbox support for older browsers
+* Use ```flex``` property to specify combination of flex item sizes
+* Use nested flexboxes to piece together more complicated layouts
+* Flexbox automatically creates columns of equal height
+* Use ```align-items``` or ```align-self``` to vertically center a flex item 
+  inside its flex container
+
+##### Resources
+* [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)  
+* [Don't use flexbox for overall page layout](https://jakearchibald.com/2014/dont-use-flexbox-for-page-layout/)  
+* [Flexbugs](https://github.com/philipwalton/flexbugs)  
+* [Flexbox Example 2](https://codepen.io/raynaldmo/pen/XyXorg)  
+* [Flexbox Example 3](https://codepen.io/raynaldmo/pen/MzeBoR)  
+
+### Positioning
+***
+* _Allows you to place elements exactly where you want_
+* Elements can be made to overlap each other
+
+##### Position Fixed
+* Element is completely removed from normal document flow
+* Positions element relative to the _viewport_ 
+  * viewport is _**containing block**_
+* Element stays in same position even after scrolling
+
+```css
+.box1 { 
+  position: fixed; 
+  top: 2em; 
+  left: 2em;
+}
+```
+
+##### Position Absolute
+* Element is completely removed from normal document flow
+* _**containing block**_ is closest _positioned_ ancestor element
+* If no ancestor element is _positioned_ then initial containing block (viewport) becomes
+  containing block
+
+```
+/* HTML */
+<div class=container>
+  <div class="box1">Box 1 </div>
+</div>
+
+/* CSS */
+/* containing block */
+.container { 
+  position: fixed;  /* positioned */
+  top: 3em;
+  bottom: 3em;
+  left: 20%;
+  right: 20%;
+}
+
+/* absolute positioned element */
+.box1 {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 50px;
+  height: 50px;
+}
+```
+
+##### Position Relative
+* Can be used to make elements overlap
+* Typically used though to establish _**containing block**_ for absolute positioned element(s)		
+```
+/* HTML */
+<div class="wrapper">
+  <div class="box">
+  </div>
+</div>
+
+/* CSS */			
+.wrapper {
+  ...
+  position: relative; /* set wrapper div as new containing block */
+}
+
+.box {
+ position: absolute:
+ left: 3em;
+ width: 6.25em;
+ height: 6.25em;
+}
+```
+##### z-index
+* z-index property controls the vertical stacking order of elements that overlap
+* Only works on positioned elements those with a ```position``` value other than ```static```
+* Adding z-index property to an element establishes a _stacking context_
+
+### CSS Navigation
+```
+/* Vertical orientation */
+/* HTML */
+<div class="content">
+  <ul class="nav">
+    <li><a href="#">Home</a></li>
+    <li><a href="#"> About </a></li>
+    <li class="last"><a href="#"> Content </a></li>
+  </ul>
+</div>
+
+/* CSS */
+.nav { list-style: none; margin: 0; padding: 0; width: 200px; }
+.nav li { border-bottom: 1px solid black; }
+.nav li a {
+  display: block; 
+  padding: 0.5em;
+  text-decoration: none; 
+  color: black;
+  background-color: lightblue;
+  text-align: center;
+}
+
+.nav li a:hover { color: white; }
+
+/* Vertical orientation */
+/* Same HTML as above */
+
+/* CSS */
+.nav {
+  list-style: none;
+  margin:0; padding: 0;
+}
+
+.nav li { 
+  float: left;
+  border-right: 1px solid black;
+}
+
+/* Add class to resolve specificity problems */
+.nav li.last { 
+  border-right: none
+}
+
+```
+
+* [Vertical orientation](https://codepen.io/raynaldmo/pen/jYKjGr)				
+* [Horizontal orientation](https://codepen.io/raynaldmo/pen/ypEdjb)	
+
+### Table Styling
+* HTML
+
+```html
+<div class = "wrapper">
+<table class = "tbl">
+  <caption> My Table </caption>
+  <thead>
+    <tr>
+     <th> Header 1 </th>
+     <th> Header 2 </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td> Row 1, Cell 1 </td>
+      <td> Row 1, Cell 2 </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+```
+
+* CSS 
+
+```css
+.tbl {
+  border: 1px solid #000; 
+  border-collapse:collapse;
+}
+	
+.tbl td {			
+  border: 1px solid black;		  
+  text-align: left;
+  padding: 0.3em;			   
+  background-color: #f7f7f7;	  
+}
+
+.tbl th {			
+  border: 1px solid black;		  
+  text-align: left;
+  padding: 0.3em		   
+  background-color: #f7f7f7l
+}
+```
+Table Styling w/o CSS
+_____________________
+
+	<table border="1" align="center" bgcolor="lightblue" cellspacing="3" cellpadding="3" width="75%>
+
+		<tr>
+			<th> header 1 </th>
+			<th> Header 2 </th>
+		</tr>
+		<tr>
+			<td> Row ,1 Cell 1 </td>
+			<td> Row 1, Cell 2 </td>
+		</tr>
+	</table>
+
+		.table align-centers, left justifies, right justifies table wrt containing element
+		.cellspacing - creates space between individual cells
+		.cellpadding - creates space between conent and cell boarder
+		.bgcolor - background color for entire table contents
+
+### Responsive Design
+***
+* A web page is _**responsive by default**_
+  * Before any CSS is applied:
+    * Block-level elements are no wider than the viewport
+    * Inline elements line wrap to avoid horizontal overflow
+* As styles and elements are added the default responsive nature of
+  the page may break and/or the page may less visually appealing at 
+  certain viewport sizes
+
+* Use the following _**three**_ principles to implement responsive designs
+  * A _mobile-first_ approach to design
+    * Build the mobile version before you construct the desktop layout
+  * Use media queries - ```@media```
+    * This tailors your styles for viewports of different sizes
+  * Use fluid (liquid) layouts
+    * Allows containers to scale to different sizes based on the width of the viewport
+    * Contrast with a _fixed_ layout where columns are defined using ```pixels``` or ```ems```
+    * Never fix the width of any container
+      * Allow containers to grow naturally to 100% (minus padding and/or margin)
+      * Use _**flexbox**_ for multi-column sections
+* Use the viewport meta tag to instruct mobile devices to _**not**_ emulate desktop browser
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+```
+
+##### Responsive Images
+* Best practice is to create multiple images for different viewport sizes
+* Important to reduce image size for mobile devices
+  * Example: phone: 560x373 35K, tablet: 800x533 62k, desktop: 1280x853 272K
+
+* For background images using CSS use ```media queries``` to load images
+
+```css
+/* Mobile style */
+.hero {
+  ...
+  background-image: url(coffee-beans-small.jpg);
+  ...
+}
+
+/* Tablet style */
+/* viewport width has to be at least 35em (560px) for the style(s) to apply
+ * If less than this, style(s) won't apply and mobile style(s) will apply. 
+ */                                      
+@media (min-width: 35em) {                               
+  .hero {                                                
+    ...                                                                   
+    background-image: url(coffee-beans-medium.jpg);
+    ...                                                    
+  }                                                      
+}                                                        
+                                                         
+/* Desktop style */
+/* viewport width has to be at least 50em (800px) for the style(s) to apply
+ * If less than this, style(s) won't apply and either mobile or tablet style(s) will
+ * apply.
+ */                                         
+@media (min-width: 50em) {                               
+  .hero {                                                
+    ...                                                                   
+    background-image: url(coffee-beans.jpg);
+    ...                                                    
+  }                                                      
+}                                                               
+```
+
+* For images added with ```<img>``` tag use the ```srcset``` HTML attribute
+
+```html
+<img alt="A white coffee mug on a bed of coffee beans"
+     src="coffee-beans-small.jpg"             
+     srcset="coffee-beans-small.jpg 560w,       
+             coffee-beans-medium.jpg 800w,
+             coffee-beans.jpg 1280w"
+/>
+```
+* Always specify ```img { max-width: 100%; }``` to ensure images don't overflow
+  their container.
+
+##### References
+* [TinyPNG (Image compression)](https://tinypng.com/)  
+* [The anatomy of responsive images](https://jakearchibald.com/2015/anatomy-of-responsive-images/)  
+
+#### Methodology
+* Define content/HTML
+* Design wireframes
+  * Mobile
+  * Tablet
+  * Desktop
+* Add styles for mobile display - without media queries
+* Add styles for tablet and desktop display using media queries
+* _mobile-first approach_ means the type of media query used most will be ```min-width```
+
+```css
+/* styles for mobile display - outside of any media queries */
+...
+
+@media (min-width: 35em) {      
+  /* styles for tablet display */
+}
+
+@media (min-width: 50em) { 
+  /* styles for desktop display */
+}
+```
+
+### Modular CSS
+***
+* Use [SMACSS](https://smacss.com/)  
+
+### Sass
+***
+* Sass - _Syntactically Awesome Stylesheets_
+* Scss - _Sassy CSS_
+
+#### Install node-sass
+* ```node-sass``` is a node package distributed through npm
+* Provides both a command-line interface and a JavaScript API
+
+```bash
+# Install node-sass globally
+npm install node-sass -g
+```
+
+#### Using Sass
+```bash
+# Compile a single file to CSS 
+node-sass input.scss output.css
+
+# Add the --watch flag to tell Sass to automatically recompile the file on change
+node-sass --watch input.scss output.css
+
+# Tell Sass to watch a folder
+node-sass --watch sass/ --output css/
+
+# Tell Sass to watch multiple folders
+node-sass --watch sass/ sass/components/ --output css/ --source-map true --source-map-contents sass
+```
+#### Sass Features
+* Variables
+* Selector Nesting (Nested Rules)
+* Partials and Import
+* Mixins
+  * A Mixin is a fragment of Sass that can easily be applied to another selector
+  * It's a portable set of css properties/values
+* Functions
+* Extend/Inheritance
+
+#### References
+* [Sass](http://sass-lang.com/)
+* [SassMeister](https://www.sassmeister.com/)
+
+### CSS Review Questions
+***
+Q1  What are different ways to apply styles to a Web Page?
+A1  
+```Inline CSS:  <p style="color;red; font-size:1em"> Line 1 </p>```
+```Embedded CSS: (In HTML document)  with <style> tag```
+```External style sheet: 
+<link rel="stylesheet" herf="css/style.css"> 
+@import url('css/style.css')
+```
+	Q2.  How does CSS precedence/cascading work?
+	A2.  - Cascade is how CSS resolves conflicts between styles precedence inline, embedded, global.
+	       (most specific rule wins!)
+	     - Specificity is a numberical value assign4ed to a selector
+
+	Q3.  What is a selector, class selector, ID selector?
+	A3.  - Selector is the part of a CSS rule that identifies which element to sytle
+	     - Class is an HTML element attribute that can be used as a CSS selector or for Dom scripting.
+	       Multiple HTML elements can have the same class attribute.
+	     - ID is an HTML attribute like class but id must be unique, no two elements can have same id.
+
+	Q4.  What is doctype?
+	A4.  Basically tells browser how to interpret a document <doctype html>
+
+	Q5.  What does CSS reset file do?
+	A5.  Resets all margins, padding etc to 0, normalize sets up reasonable defaults.
+
+	Q6.  Describe Floats?
+	A6.  - Floats are used to position elements horizontally, Allows text to float around floated element.
+	     - Also used for columnar layout
+	     - Used to clear on subsequent element to position it in normal flow
+
+	Q7.  Z-index is used to control stacking of overlapping elements.
+
+	Q8.  Hide Content 
+		display:none:inline:block <-- element & space dissapears
+		visibility:hidden:visible <-- leaves space where element would have been
+
+	Q9.  Box Model explanation, box-sizing property
+
+	Q10. Difference between inline and inline-block?
+	     - inline-block can have margin, height/weight applied to it.
+
+	Q11. Responsive Design
+	     - Design site such that it adapts to device screen size.
+	     - Change all widths, margins and padding to (Fluid Grids) percentages.  Change font-sizes to ems.
+	     - Use media quieries to change layout/styling at appropriate widths.
+	     - Scalable images
+
+	Q12. Difference between position: relative, absolute, fixed
+
+	Q13. Selectors: 
+	     - Universal, element, id, class, descendant, grouped, pseudo-class, pseudo-element, 
+	       child, general sibling, attribute
+
+	Q14. Conditional Inclusion
+		<!-- [if IE 6]>
+			<link href=".....">
+		<! [endif]-->
+
+	Q15. How do you achieve a two/three column layout?
+	A15. Float based design
