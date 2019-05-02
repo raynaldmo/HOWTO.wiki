@@ -493,6 +493,12 @@ p, div, .box {
 
 ### Inheritance, Cascade, Selector Specificity
 ***
+* Key Concepts
+  * Parent styles are generally inherited
+  * Multiple rules can apply to one element
+  * _**Specificity**_ resolves "multiple rules" conflict
+  * Inheritance defaults can be changed - use ```inherit``` keyword for value
+
 #### Inheritance
 * _Inheritance_ is mechanism by which some property values are passed on from an element to its descendants
 * Styles are applied to element and descendants
