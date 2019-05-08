@@ -43,6 +43,7 @@
 ### Modular CSS
 ***
 #### BEM ([Block, Element, Modifier](https://en.bem.info/methodology/))
+* [BEM For Beginners: Why You Need BEM](https://www.smashingmagazine.com/2018/06/bem-for-beginners/)
 
 #### SMACSS
 * Class Naming (TBD)
