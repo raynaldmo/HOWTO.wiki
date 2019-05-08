@@ -42,6 +42,8 @@
 
 ### Modular CSS
 ***
+#### BEM ([Block, Element, Modifier](https://en.bem.info/methodology/)
+
 #### SMACSS
 * Class Naming (TBD)
 
