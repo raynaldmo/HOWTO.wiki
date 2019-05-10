@@ -348,7 +348,7 @@ input[type] {
 ```
 
 #### Pseudo-Class Selector 
-* A pseudo-class uses a colon character to identify a pseudo-state that an element might be in
+* A _**pseudo-class**_ uses a colon character to _**identify a state**_ that an element might be in
     * Ex: the state of being hovered, or the state of being activated
 
 ```css
@@ -411,11 +411,10 @@ tbody tr:nth-child(2n + 1) {
 * [Basic HTML Table](https://codepen.io/raynaldmo/pen/ppdaQK)
 
 #### Pseudo-Element Selector (single colon ok too)
-* Pseudo-elements are similar to pseudo-classes 
+* _**Pseudo-elements**_ are similar to pseudo-classes 
   but instead of selecting elements with a special state, 
-  they target a certain part of the document that doesn’t directly
-  correspond to a particular element in the HTML
-* They may target only portions of an element or even inject
+  they _**target a certain part of an element**_
+* They target only portions of an element or even inject
   content into the page where the markup defines none
 
 ```css
@@ -433,7 +432,7 @@ selector::pseudo-element {
 			
 p::first-letter {
   color: red;
- fontsize: 125%
+  fontsize: 125%
 }
 ```
 
