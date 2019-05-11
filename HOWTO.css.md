@@ -176,6 +176,7 @@ ul {list-style: none; border: solid 1px #ccc;}
 ```
 ##### Page Linking
 * ID selector can be used for internal page linking
+* In the below example, clicking on the "Intro" link will navigate you to the indicated ```section```
 
 ```html
 <a href="#intro">Intro</a>
