@@ -174,6 +174,16 @@ ul {list-style: none; border: solid 1px #ccc;}
 ```html
 <div id="container"> </div>
 ```
+##### Page Linking
+* ID selector can be used for internal page linking
+
+```html
+<a href="#intro">Intro</a>
+....
+<section id="#intro">
+  <p>This is the intro section.</p>
+</section>
+```
 
 ##### Class Selector
 * Select HTML elements with given ```class``` attribute
