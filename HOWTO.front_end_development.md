@@ -103,7 +103,7 @@ font-family: 'Roboto Mono', monospace;
 * Refer to ```front-end-development project``` for example usage  
 
 ### Favicon
-```html
+```
 <!-- Sample code -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon">
 <!-- Apple iOS icons -->
