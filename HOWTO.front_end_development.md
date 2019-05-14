@@ -102,6 +102,21 @@ font-family: 'Roboto Mono', monospace;
   * Click Or Install Manually -> Download - This will download zip file
 * Refer to ```front-end-development project``` for example usage  
 
+### Favicon
+```html
+<!-- Sample code -->
+<link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon">
+<!-- Apple iOS icons -->
+<!—- iPhone 57x57 -->
+<link rel="apple-touch-icon" href="img/touch-icon-iphone.png"/>
+<!—- iPad 72x72 -->
+<link rel="apple-touch-icon" href="img/touch-icon-ipad.png" sizes="72x72"/>
+<!—- iPhone Retina Display 114x114 -->
+<link rel="apple-touch-icon" href="img/touch-icon-iphone-rd.png" sizes="114x114"/>
+<!—- iPad Retina Display 144x144 -->
+<link rel="apple-touch-icon" href="img/touch-icon-ipad-rd.png" sizes="144x144"/>
+<link href="css/styles.css" rel="stylesheet"/>
+```
 ### Responsive Media 
 ***
 #### Images
