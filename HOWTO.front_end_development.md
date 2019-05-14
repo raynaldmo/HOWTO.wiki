@@ -104,6 +104,7 @@ font-family: 'Roboto Mono', monospace;
 
 ### Favicon
 ```
+...
 <!-- Sample code -->
 <link href="img/favicon.ico" rel="shortcut icon" type="image/x-icon">
 <!-- Apple iOS icons -->
@@ -116,6 +117,7 @@ font-family: 'Roboto Mono', monospace;
 <!—- iPad Retina Display 144x144 -->
 <link rel="apple-touch-icon" href="img/touch-icon-ipad-rd.png" sizes="144x144"/>
 <link href="css/styles.css" rel="stylesheet"/>
+...
 ```
 ### Responsive Media 
 ***
