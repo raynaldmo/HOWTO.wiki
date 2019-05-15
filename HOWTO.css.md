@@ -59,21 +59,24 @@
 <!-- Non-replaced elements -->
 <p> <div> <span>
 ```
-* _**Margins**_ create extra space around an element
-* _**Padding**_ creates extra space within an element
+* _**Margins**_ create extra space _**around**_ an element
+* _**Padding**_ creates extra space _**within**_ an element
 
 #### Display Roles
 * Block level element 
-    * Expand vertically to hold their contents
-    * Generate breaks before and after element box (h1, div, p, li)
-    * Unless given a specific width always expand horizontally to fit inside parent container
-    * Note that ```<div>``` has no default styling by browser (user agent)		
+  * Expand vertically to hold their contents
+  * Generate breaks before and after element box
+  * Example elements: ```h1, div, p, li```
+  * Unless given a specific width, always expand horizontally to fit inside parent container
+  * Note that ```<div>``` has no default styling by browser (user agent)		
 * Inline level elements
-    * Generate an element box within a line of text and do not break up that flow  
-      (a, span, img, strong, em, input)
-    * Appear within content of another element
-    * Ignore margin, width, height properties (unless _display:inline-block_)
+  * Generate an element box within a line of text and do not break up that flow  
+  * Example elements: ```a, span, img, strong, em, input``` elements
+  * Appear within content of another element
+    * Ignore margin, width, height properties
     * Accept padding property
+* Inline level elements
+   * Same behavior as Inline level elements but accepts margin, width, height properties
 
 ### Including CSS in Page
 ***
