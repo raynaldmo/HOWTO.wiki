@@ -1196,10 +1196,18 @@ _TBD_
 * _Allows you to place elements exactly where you want_
 * Elements can be made to overlap each other
 
+##### Position Static
+* Element follows normal document flow - this is the default for all elements
+```css
+div {
+  position: static;
+}
+```
+
 ##### Position Fixed
 * Element is completely removed from normal document flow
 * Positions element relative to the _viewport_ 
-  * viewport is _**containing block**_
+  * viewport is _**containing block**_ or (_**positioning context**_)
 * Element stays in same position even after scrolling
 
 ```css
@@ -1214,7 +1222,7 @@ _TBD_
 * Element is completely removed from normal document flow
 * _**containing block**_ is closest _positioned_ ancestor element
 * If no ancestor element is _positioned_ then initial containing block (viewport) becomes
-  containing block
+  containing block (or positioning context)
 
 ```
 /* HTML */
@@ -1244,7 +1252,7 @@ _TBD_
 
 ##### Position Relative
 * Can be used to make elements overlap
-* Typically used though to establish _**containing block**_ for absolute positioned element(s)		
+* _Typically used though to establish containing block/positioning context for absolute positioned element(s)_		
 ```
 /* HTML */
 <div class="wrapper">
