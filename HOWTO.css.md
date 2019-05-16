@@ -1211,7 +1211,7 @@ div {
 * Element is completely removed from normal document flow
 * Works the same for block and inline elements
   * Element will behave as an inline-block element
-* Positions element relative to the _viewport_ 
+* Positions element relative to the _viewport_ (always!)
   * Viewport is _**containing block**_ or (_**positioning context**_)
 * Element stays in same position even after scrolling
 
@@ -1228,7 +1228,7 @@ div {
 ##### Position Absolute
 * Element is completely removed from normal document flow
 * _**containing block**_ is closest _positioned_ ancestor element
-* If no ancestor element is _positioned_ then initial containing block (viewport) becomes
+* If no ancestor element is _positioned_ then ```html``` element becomes
   containing block (or positioning context)
 
 ```
@@ -1258,6 +1258,8 @@ div {
 ```
 
 ##### Position Relative
+* _**Positioning context is the element itself**_
+* Element is moved from its current position using ```top, left, bottom, right properties```
 * Can be used to make elements overlap
 * _Typically used though to establish containing block/positioning context for absolute positioned element(s)_		
 ```
@@ -1271,6 +1273,8 @@ div {
 .wrapper {
   ...
   position: relative; /* set wrapper div as new containing block */
+  overflow: hidden;   /* hide element if positioning falls outside parent container - auto works too */
+  ...
 }
 
 .box {
@@ -1279,11 +1283,15 @@ div {
  width: 6.25em;
  height: 6.25em;
 }
+
 ```
 ##### z-index
 * z-index property controls the vertical stacking order of elements that overlap
+  * Default value is ```auto``` (0)
 * Only works on positioned elements those with a ```position``` value other than ```static```
 * Adding z-index property to an element establishes a _stacking context_
+* For elements with the same z-index, the stacking order is determined by their order in the HTML
+  * Elements appearing later will be rendered on top
 
 ### CSS Navigation
 ```
@@ -1334,6 +1342,11 @@ div {
 
 * [Vertical orientation](https://codepen.io/raynaldmo/pen/jYKjGr)				
 * [Horizontal orientation](https://codepen.io/raynaldmo/pen/ypEdjb)	
+
+### Images
+#### Background Images
+
+
 
 ### Table Styling
 * HTML
