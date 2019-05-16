@@ -63,19 +63,19 @@
 * _**Padding**_ creates extra space _**within**_ an element
 
 #### Display Roles
-* Block level element 
+* Block level element ```display: block```
   * Expand vertically to hold their contents
   * Generate breaks before and after element box
   * Example elements: ```h1, div, p, li```
   * Unless given a specific width, always expand horizontally to fit inside parent container
   * Note that ```<div>``` has no default styling by browser (user agent)		
-* Inline level elements
+* Inline level element ```display: inline```
   * Generate an element box within a line of text and do not break up that flow  
   * Example elements: ```a, span, img, strong, em, input``` elements
   * Appear within content of another element
     * Ignore margin, width, height properties
     * Accept padding property
-* Inline level elements
+* Inline level block element ```display: inline-block```
    * Same behavior as Inline level elements but accepts margin, width, height properties
 
 ### Including CSS in Page
@@ -84,7 +84,7 @@
 
 ```html
 <!-- style is an HTML attribute -->
-<h1 style="color:white;background-color:#333;">Recipe Finder</h1>
+<h1 style="color:white; background-color:#333;">Recipe Finder</h1>
 ```
 #### HTML Style Element ```<style> ```
 * styles apply to all ```<header>``` elements on page
@@ -1209,15 +1209,19 @@ div {
 
 ##### Position Fixed
 * Element is completely removed from normal document flow
+* Works the same for block and inline elements
+  * Element will behave as an inline-block element
 * Positions element relative to the _viewport_ 
-  * viewport is _**containing block**_ or (_**positioning context**_)
+  * Viewport is _**containing block**_ or (_**positioning context**_)
 * Element stays in same position even after scrolling
 
 ```css
-.box1 { 
+/* Fix navigation bar to top of viewport */
+.main-nav { 
   position: fixed; 
-  top: 2em; 
-  left: 2em;
+  top: 0; 
+  left: 0;
+  width: 100%
 }
 ```
 
