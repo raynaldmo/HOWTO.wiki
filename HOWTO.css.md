@@ -1375,9 +1375,19 @@ div {
 
 ### Images
 #### Background Property
-* ```background`` is a shorthand property that sets all background style properties at once
+* ```background``` is a shorthand property that sets all background style properties at once
 * ```color, image, origin, size, repeat method```
-* For image to fill container use ```background-size: cover```
+* Use the following individual properties to control background images
+```
+background-color
+background-image
+background-position
+background-size
+background-repeat
+background-origin
+background-clip
+background-attachment
+```
 
 
 #### Images & Background Images
