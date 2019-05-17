@@ -1374,8 +1374,18 @@ div {
 * [Horizontal orientation](https://codepen.io/raynaldmo/pen/ypEdjb)	
 
 ### Images
-#### Background Images
+#### Background Property
+* ```background`` is a shorthand property that sets all background style properties at once
+* ```color, image, origin, size, repeat method```
+* For image to fill container use ```background-size: cover```
 
+
+#### Images & Background Images
+
+#### Gradients
+
+
+#### Filters
 
 
 ### Table Styling
