@@ -759,17 +759,8 @@ line-height: 1.7;
 * Every web page element has Box Model components
     * Different elements may have different default characteristics (browser dependent)
 
+* Box Model - Content Box
 ![Box Model - Content Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig01.jpg)
-
-```css
-/* Set box-sizing property to include border and padding in setting
- * element width and height
- */
-selector {
-  ...
-  box-sizing: content-box; /* default setting */
-}
-```
 
 1. Content
 * Holds content (text, images, video)
@@ -821,14 +812,21 @@ selector {
 /* shorthand property */
 margin: 20px 10px 10px 30px;
 ```
-
-
 #### box-sizing property
-* Applying box-sizing: border-box to an element changes the box model
-* Setting height or width will control the size of the entire element, 
-  including its padding and border
-
-![Box Model - Border Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig02.jpg)
+* ```box-sizing``` property controls element width and height calculation
+```css
+ * Set to content-box to not include border and padding in setting
+ * element width and height
+ */
+selector {
+  ...
+  box-sizing: content-box; /* default setting */
+}
+```
+* Setting ```box-sizing: border-box``` to an element changes the box model
+* Setting element height or width will control the size of the entire element, 
+  _**including its padding and border**_
+* This makes the space an element takes more predictable
 
 ```css
 /* Set box-sizing property to include border and padding in setting
@@ -848,6 +846,9 @@ selector {
   box-sizing: inherit;
 }
 ```
+
+* Box Model - Border Box
+![Box Model - Border Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig02.jpg)
 
 #### Overflow
 * When a content block no longer fits its container we get overflow	
