@@ -1198,6 +1198,7 @@ _TBD_
 ***
 * _Allows you to place elements exactly where you want_
 * Elements can be made to overlap each other
+* Element position is controlled using ``position``` property
 
 ##### Position Static
 * Element follows normal document flow - this is the default for all elements
@@ -1233,13 +1234,13 @@ div {
 
 ```
 /* HTML */
-<div class=container>
-  <div class="box1">Box 1 </div>
+<div class=parent>
+  <div class="child-1">Box 1 </div>
 </div>
 
 /* CSS */
 /* containing block */
-.container { 
+.parent { 
   position: fixed;  /* positioned */
   top: 3em;
   bottom: 3em;
@@ -1248,7 +1249,7 @@ div {
 }
 
 /* absolute positioned element */
-.box1 {
+.parent .child-1 {
   position: absolute;
   top: 10px;
   left: 10px;
@@ -1262,36 +1263,65 @@ div {
 * Element is moved from its current position using ```top, left, bottom, right properties```
 * Can be used to make elements overlap
 * _Typically used though to establish containing block/positioning context for absolute positioned element(s)_		
+
 ```
 /* HTML */
-<div class="wrapper">
-  <div class="box">
+<div class="parent">
+  <div class="child-1">
   </div>
 </div>
 
 /* CSS */			
-.wrapper {
+.parent {
   ...
   position: relative; /* set wrapper div as new containing block */
   overflow: hidden;   /* hide element if positioning falls outside parent container - auto works too */
   ...
 }
 
-.box {
+.child-1 {
  position: absolute:
  left: 3em;
  width: 6.25em;
  height: 6.25em;
 }
+```
+##### Position Sticky
+* Hybrid of ```relative``` and ```fixed``` positioning
+* _**Positioning context is viewport**_
+* When scrolling, element will remain in fixed position (relative to viewport) until
+  parent container is scrolled out of view
+* _**Not well supported by older browsers**_
 
+```
+/* HTML */
+<div class="parent">
+  <div class="child-1">
+  </div>
+</div>
+
+/* CSS */			
+.parent {
+  ...
+}
+
+.child-1 {
+ width: 100px;
+ height: 100px;
+ background-color: yellow;
+ position: sticky:
+ top: 0;
+}
 ```
 ##### z-index
 * z-index property controls the vertical stacking order of elements that overlap
   * Default value is ```auto``` (0)
 * Only works on positioned elements those with a ```position``` value other than ```static```
 * Adding z-index property to an element establishes a _stacking context_
-* For elements with the same z-index, the stacking order is determined by their order in the HTML
+* For elements with the same z-index, the stacking order is determined by their order in the HTML page
   * Elements appearing later will be rendered on top
+* Stacking contexts determines which elements are in front of other elements
+  * Stacking context affects the behavior of an element's z-index value
 
 ### CSS Navigation
 ```
