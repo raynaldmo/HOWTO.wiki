@@ -758,6 +758,7 @@ line-height: 1.7;
     * Different elements may have different default characteristics (browser dependent)
 
 ![Box Model](https://mdn.mozillademos.org/files/13647/box-model-standard-small.png)
+![](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig01.jpg)
 
 1. Content
 * Holds content (text, images, video)
