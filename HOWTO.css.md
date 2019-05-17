@@ -759,8 +759,8 @@ line-height: 1.7;
 * Every web page element has Box Model components
     * Different elements may have different default characteristics (browser dependent)
 
-* Box Model - Content Box
-![Box Model - Content Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig01.jpg)
+* Box Model - Content Box  
+![Box Model - Content Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig01.jpg)  
 
 1. Content
 * Holds content (text, images, video)
@@ -847,8 +847,8 @@ selector {
 }
 ```
 
-* Box Model - Border Box
-![Box Model - Border Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig02.jpg)
+* Box Model - Border Box  
+![Box Model - Border Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig02.jpg)  
 
 #### Overflow
 * When a content block no longer fits its container we get overflow	
