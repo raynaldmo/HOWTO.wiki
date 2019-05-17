@@ -760,6 +760,7 @@ line-height: 1.7;
     * Different elements may have different default characteristics (browser dependent)
 
 * Box Model - Content Box  
+
 ![Box Model - Content Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig01.jpg)  
 
 1. Content
@@ -848,6 +849,7 @@ selector {
 ```
 
 * Box Model - Border Box  
+
 ![Box Model - Border Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig02.jpg)  
 
 #### Overflow
