@@ -749,6 +749,8 @@ line-height: 1.7;
 ### Box Model 
 ***
 * The _Box Model_ refers to the (usually) invisible rectangular area that is created for each HTML element
+* When you specify the height or width of an element, you’re setting the content size
+  * Any padding, border, and margin will be added to that.
 * Box Model has four basic components
     * Content
     * Padding
@@ -757,8 +759,17 @@ line-height: 1.7;
 * Every web page element has Box Model components
     * Different elements may have different default characteristics (browser dependent)
 
-![Box Model](https://mdn.mozillademos.org/files/13647/box-model-standard-small.png)
-![](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig01.jpg)
+![Box Model - Content Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig01.jpg)
+
+```css
+/* Set box-sizing property to include border and padding in setting
+ * element width and height
+ */
+selector {
+  ...
+  box-sizing: content-box; /* default setting */
+}
+```
 
 1. Content
 * Holds content (text, images, video)
@@ -810,25 +821,15 @@ selector {
 /* shorthand property */
 margin: 20px 10px 10px 30px;
 ```
-#### References
-* [Margin vs Padding](https://medium.com/frontendshortcut/margin-vs-padding-c1fc8ea8bfaf)  
-
-#### Overflow
-* When a content block no longer fits its container we get overflow	
-
-_(OVERFLOW MODEL ILLUSTRATION)_
-
-* Overflow property applies to container element to control how content is displayed 
-
-```css
-selector {
- ...
- overflow: scroll /* also hidden and auto */
-}
 
 
-```
 #### box-sizing property
+* Applying box-sizing: border-box to an element changes the box model
+* Setting height or width will control the size of the entire element, 
+  including its padding and border
+
+![Box Model - Border Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig02.jpg)
+
 ```css
 /* Set box-sizing property to include border and padding in setting
  * element width and height
@@ -848,6 +849,20 @@ selector {
 }
 ```
 
+#### Overflow
+* When a content block no longer fits its container we get overflow	
+
+_(OVERFLOW MODEL ILLUSTRATION)_
+
+* Overflow property applies to container element to control how content is displayed 
+
+```css
+selector {
+ ...
+ overflow: scroll /* also hidden and auto */
+}
+
+```
 #### "Lobotomized owl selector"
 * Use to automatically add top margins to elements throughout a page. This is to ensure
 consistent spacing between stacked elements.
@@ -859,6 +874,7 @@ body * + * {
 ```
 
 #### Resources
+* [Margin vs Padding](https://medium.com/frontendshortcut/margin-vs-padding-c1fc8ea8bfaf)  
 * [How to Center in CSS](http://howtocenterincss.com/)  
 * [How to center things with style in CSS](https://medium.freecodecamp.org/how-to-center-things-with-style-in-css-dc87b7542689)
 
