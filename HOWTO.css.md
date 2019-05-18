@@ -1454,6 +1454,24 @@ background-attachment   /* Sets the scrolling behavior of the background image *
 * Use ```background-attachment: fixed``` to implement parallax scrolling effect with image
 
 #### Images
+##### Image styling
+* Image container must be block or inline-block for image to respect width or height setting
+```css
+.image-container {
+ ...
+ display: block; /* or inline-block *;
+ height: 50px;
+ ...
+}
+
+/* Image will be constrained to height of 50px irrespective of actual height */
+/* Image width will automatically scale to keep aspect ratio */
+.image {
+  height: 100%;  
+  width: auto; /* optional */
+}
+```
+
 
 #### Gradients
 
@@ -1608,6 +1626,7 @@ _____________________
   their container.
 
 ##### References
+* [How to Build Responsive Images with srcset](https://www.sitepoint.com/how-to-build-responsive-images-with-srcset/)
 * [TinyPNG (Image compression)](https://tinypng.com/)  
 * [The anatomy of responsive images](https://jakearchibald.com/2015/anatomy-of-responsive-images/)  
 
