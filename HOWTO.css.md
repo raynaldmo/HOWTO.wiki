@@ -1449,6 +1449,7 @@ background-attachment   /* Sets the scrolling behavior of the background image *
   background-clip: border-box;
   ...
 }
+```
 
 * Use ```background-attachment: fixed``` to implement parallax scrolling effect with image
 
