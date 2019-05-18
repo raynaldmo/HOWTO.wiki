@@ -1394,7 +1394,7 @@ div {
 * [Horizontal orientation](https://codepen.io/raynaldmo/pen/ypEdjb)	
 
 ### Images
-#### Background & Background Images
+#### Background Property & Background Images
 * ```background``` is a shorthand property that sets all background style properties at once
 * ```color, image, origin, size, repeat method```
 
@@ -1440,7 +1440,7 @@ background-attachment   /* Sets the scrolling behavior of the background image *
 }
 ```
 * Use ```background-origin and background-clip``` to control how image renders when it has a border
-* Similar effect as ```box-sizing`` property
+* Similar effect as ```box-sizing``` property
 
 ```css
 .container {
