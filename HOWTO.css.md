@@ -1397,18 +1397,50 @@ div {
 #### Background Property
 * ```background``` is a shorthand property that sets all background style properties at once
 * ```color, image, origin, size, repeat method```
-* Use the following individual properties to control background images
-```
-background-color
-background-image
-background-position
-background-size
-background-repeat
-background-origin
-background-clip
-background-attachment
+
+```css
+selector {
+...
+  background: red; /* Set element background color */
+}
 ```
 
+* Use the following individual properties to control background images
+```
+background-color        /* Set a background color */
+background-image        /* Set one or more background images */
+background-position     /* Set initial image position relative to background position layer */
+background-size         /* Set size of background image */
+background-repeat       /* Defines how background image is repeated */
+background-origin       /* Set background positioning area for background image */
+background-clip         /* Defines whether background extends underneath border */
+background-attachment   /* Sets the scrolling behavior of the background image */
+```
+* Use ```background-size and background-position``` to control position and cropping within image container
+
+```css
+/* Make image fill container and center image */
+.container {
+  ...
+  background-image: url(../images/freedom.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  ...
+}
+```
+* Use ```background-origin and background-clip``` to control how image renders when it has a border
+* Similar effect as ```box-sizing`` property
+
+```css
+.container {
+  ...
+  background-origin: border-box;
+  background-clip: border-box;
+  ...
+}
+
+* Use ```background-attachment: fixed``` to implement parallax scrolling effect with image
 
 #### Images & Background Images
 
