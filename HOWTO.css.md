@@ -1394,9 +1394,10 @@ div {
 * [Horizontal orientation](https://codepen.io/raynaldmo/pen/ypEdjb)	
 
 ### Images
-#### Background Property
+#### Background & Background Images
 * ```background``` is a shorthand property that sets all background style properties at once
 * ```color, image, origin, size, repeat method```
+* ```background-image``` property sets a background image for an element
 
 ```css
 selector {
@@ -1442,7 +1443,7 @@ background-attachment   /* Sets the scrolling behavior of the background image *
 
 * Use ```background-attachment: fixed``` to implement parallax scrolling effect with image
 
-#### Images & Background Images
+#### Images
 
 #### Gradients
 
