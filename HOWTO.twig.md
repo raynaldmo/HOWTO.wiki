@@ -1,0 +1,211 @@
+## Twig Templating
+
+Twig is a templating language for PHP 
+ * It is a "tool" used to output variables inside HTML
+
+[Twig](https://twig.symfony.com/)  
+[Twig for Template Designers](https://twig.symfony.com/doc/2.x/templates.html)  
+[Twig Reference](https://twig.symfony.com/doc/2.x/)  
+Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing  
+[Twig in Drupal 8](https://www.drupal.org/docs/8/theming/twig)  
+[Twig coding standards (drupal.org)](https://www.drupal.org/docs/develop/coding-standards/twig-coding-standards)    
+[Drupal Code Standards: Twig](https://drupalize.me/tutorial/drupal-code-standards-twig?p=2902)  
+### Twig Delimiters
+
+```twig
+# Put space after opening delimiter and before closing delimiter
+{# comment #}
+{{ print variable }} 
+{% do something %}
+```
+#### Comments
+* Use ```{# #}``` delimiter
+```twig
+{# This is a comment #}
+
+{# note: disabled template because we no longer use this
+  {% for user in users %}
+        ...
+  {% endfor %}
+#}
+```
+
+#### Printing Variables
+#### Print variables or results of an expression
+* Use ```{{ }}``` delimiter
+
+```twig
+# Print out variable
+{{ name_of_variable }}
+
+{{ title_prefix }}
+
+# Print out the results of an expression
+{{ name_of_variable|name_of_filter }}
+
+<title>{{ head_title|safe_join(' | ') }}</title>
+
+# Print out a variable appended with a function
+<div{{ attributes.addClass('banner') }}></div>
+```
+
+#### Arrays and Objects
+* Twig has a special syntax for accessing array and object values
+* array keys, object properties and object methods are called _variable attributes_
+* dot ```(.)``` operator is used to access variable attributes (variable can be array or object)
+* Using PHP object operator ```->``` isn't allowed
+* Use dot operator to access object properties and methods (or _attribute()_ function)
+
+```twig
+# Print associative array value
+# page = [ sidebar_right => '<div>content</div>' ]
+{{ page.sidebar_right }}
+
+# Print indexed array value
+{{ array_var.1 }}
+
+# This also works
+{{ array_var[1] }}
+
+# Use square bracket syntax for arrays if array key has hyphen (-) or pound (#) 
+{{ array_var['#key'] }}
+{{ array_var['data-one'] }}
+{{ content.field_image.0['#item'].alt }}
+{{ array_var[random(4)] }}
+
+# Alternately can user attribute() function
+{{ attribute(array_var, 'data-one') }}
+
+# Print multi-level/multi-dimensional array value
+{{ array_variable.key1.key2 }}
+{{ array_variable.0.key1.0 }}
+
+# Combining dot and square bracket syntax is valid
+{{ variable.0['#hash'].key }}
+
+{{ content.field_image.0['#item'].alt }} {# Alt attribute #}
+{{ content.field_image.0['#item'].width }} {# Width attribute #}
+{{ content.field_image.0['#item'].height }} {# Height attribute #}
+
+```
+### Control Structures
+* Use ```{% %}``` delimiter
+
+#### Setting variables
+* Use ```set``` tag
+
+```twig
+{% set string_var = 'string1' %}
+{% set array_var = [1, 2] %}
+{% set array_var = ['zero' => 0, 'one' => 1] %}
+```
+#### Conditional Statements
+* Use ```if else elseif endif``` tags
+
+```twig
+# Test scalar variable
+{% if online == false %}
+  <p>The website is in maintenance mode</p>
+{% endif %}
+
+# Test if array is empty
+{% if users %}
+  ...
+{% endif %}
+
+{% if page_footer %}
+  <footer role="contentinfo">
+    {{ page_footer }}
+  </footer>
+{% endif %}
+
+# Multiple branches
+{% if user.status == 'active' %}
+...
+{% elseif %}
+...
+{% else %}
+...
+{% endif %}
+
+```
+#### Loops
+* Use ```for endfor``` tags
+
+```twig
+<ul class='blog-post__tags field__items'>
+  {% for item in items %}
+    <li>{{ item.content }}</li>
+  {% endfor %}
+</ul>
+
+<h1>Members</h1>
+<ul>
+  {% for user in users %}
+    <li>{{ user.username|e }}</li>
+  {% endfor %}
+</ul>
+
+# Use .. operator to iterate over a sequence of numbers or strings
+{% for i in 0..10 %}
+  * {{ i }}
+{% endfor %}
+
+{% for letter in 'a'..'z' %}
+  * {{ letter }}
+{% endfor %}
+
+# Iterate over array keys - use key filter
+<h1>Members</h1>
+<ul>
+  {% for key in users|keys %}
+    <li>{{ key }}</li>
+  {% endfor %}
+</ul>
+
+# Iterate over key and value
+<h1>Members</h1>
+<ul>
+  {% for key, user in users %}
+    <li>{{ key }}: {{ user.username|e }}</li>
+  {% endfor %}
+</ul>
+
+# Limit items returned in iteration (use if clause)
+<ul>
+  {% for user in users if user.active %}
+    <li>{{ user.username|e }}</li>
+  {% endfor %}
+</ul>
+
+# Use else clause to handle empty values
+<ul>
+  {% for user in users %}
+    <li>{{ user.username|e }}</li>
+  {% else %}
+    <li><em>no user found</em></li>
+  {% endfor %}
+</ul>
+
+```
+
+#### Filters
+[Filters - Modifying Variables In Twig Templates](https://www.drupal.org/docs/8/theming/twig/filters-modifying-variables-in-twig-templates)  
+
+#### Functions
+[Functions - In Twig Templates](https://www.drupal.org/docs/8/theming/twig/functions-in-twig-templates)  
+
+#### Including other Templates
+
+#### Template Inheritance
+* Template inheritance allows you to build a base "skeleton" template that contains all the common elements of your site and defines blocks that child templates can override.
+
+[Template Inheritance](https://twig.symfony.com/doc/2.x/templates.html#template-inheritance)  
+
+#### Resources
+[Twig – the Most Popular Stand-Alone PHP Template Engine](https://www.sitepoint.com/twig-popular-stand-alone-php-template-engine/)  
+[Drupalize.me: Twig Templating](https://drupalize.me/videos/twig-basics?p=1899)  
+[Drupalize.me: Twig in Drupal](https://drupalize.me/tutorial/twig-drupal?p=2512)  
+[Twig in Drupal 8](https://www.drupal.org/docs/8/theming/twig)  
+[Twig coding standards](https://www.drupal.org/node/1823416)  
+[OSTraining "How to Use the Twig Template video course"](https://bitbucket.org/raynaldmo/twig-tutorial)  
