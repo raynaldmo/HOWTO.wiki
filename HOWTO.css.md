@@ -1397,12 +1397,21 @@ div {
 #### Background & Background Images
 * ```background``` is a shorthand property that sets all background style properties at once
 * ```color, image, origin, size, repeat method```
-* ```background-image``` property sets a background image for an element
 
 ```css
 selector {
 ...
   background: red; /* Set element background color */
+}
+```
+
+* ```background-image``` property sets a background image for an element
+
+```
+.hero-image {
+  ...
+  background-image: url(../images/freedom.jpg);
+  ...
 }
 ```
 
