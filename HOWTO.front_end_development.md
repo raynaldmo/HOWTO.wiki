@@ -119,12 +119,6 @@ font-family: 'Roboto Mono', monospace;
 <link href="css/styles.css" rel="stylesheet"/>
 ...
 ```
-### Responsive Media 
-***
-#### Images
-* [How to Build Responsive Images with srcset](https://www.sitepoint.com/how-to-build-responsive-images-with-srcset/)  
-
-#### Videos
 
 ### Accessibility
 ***
