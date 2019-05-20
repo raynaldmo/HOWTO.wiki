@@ -1455,6 +1455,7 @@ background-attachment   /* Sets the scrolling behavior of the background image *
 
 #### Images
 ##### Image styling
+* Best practice is to use container ```div etc``` for image(s)
 * Image container must be block or inline-block for image to respect width or height setting
 ```css
 .image-container {
