@@ -1411,17 +1411,7 @@ _____________________
 }
 ```
 
-* Use the _media object pattern_ to position descriptive text alongside an image
 
-```html
-<div class="media">
-  <img class="media-image" src="image.png">
-  <div class="media-body">
-    <h4>This is an image </h4>
-    <p>More information about the image</p>
-  </div>
-</div>
-```
 
 * Use a _**Grid system**_ to create flexible float based page layouts
 
@@ -1661,7 +1651,19 @@ TBD
 
 ### Modular CSS
 ***
-* Use [SMACSS](https://smacss.com/)  
+#### Media object pattern
+* Use to position descriptive text alongside an image
+
+```html
+<div class="media">
+  <img class="media-image" src="image.png">
+  <div class="media-body">
+    <h4>This is an image </h4>
+    <p>More information about the image</p>
+  </div>
+</div>
+```
+* [SMACSS](https://smacss.com/)  
 
 ### Sass
 ***
