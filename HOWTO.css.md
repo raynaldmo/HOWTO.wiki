@@ -921,298 +921,6 @@ img {
 #### Resources
 * [When To Use Inline-Blocks and When To Use Floats?](https://vanseodesign.com/css/inline-blocks/) 
 
-### Layout
-***
-#### Float Based Layouts		 
-##### Centered - Fixed
-
-```
-/* HTML */
-<div class="wrapper">
-  <div class="header">
-    Branding
-  </div					
-  <div class="content">
-    <p> Content </p>
-  </div>
-</div>
-
-/* CSS */	
-.wrapper {
-  max-width: 920px; /* use max-width to prevent horizontal scrolling for smaller viewport sizes */
-  margin: 0 auto; /* centers all page contents */
-}
-```
-
-##### Two Column
-```
-/* HTML */
-<div class="wrapper">
-  <div class="header">
-    <h2> Branding </h2>
-  </div>
-
-  <div class="content">
-    <div class="main"> 	
-      <p> Main Content...</p>
-    </div>
-   
-   <div class="nav">
-      <li><a href="#"> Home </a></li>
-      <li><a href="#"> About </a></li>
-   </div>
-  </div>
-
-  <div class="footer">
-   Footer
-  </div>
-
-</div>
-
-/* CSS */		
-.wrapper {
-  max-width: 920px; 
-  margin: 0 auto /* liquid 920p.x/1250px, 76% */
-}	
-
-.content .main {
-  width: 650px;
-  float:right;
-  padding-right: 20px;
-  display: inline;
-}
-
-.content .nav {
-  width: 220px;
-  float: left;
-  padding: 10px;
-  display: inline;
-}
-```
-
-##### Three Column
-```		
-		<div class = "wrapper">
-			<div class = "header">
-			<h2> Branding </h2>
-			</div>
-		<div class ="content">
-			<div class = "main">
-				<div class = "col-1">
-				<h3> Main Column 1 </h3>
-				</div>
-				<div class = "col-2">
-				<h3> <Main Colummn 2 </h3>
-				</div>
-			</div>   <!--Main-->
-				<div class = "nav">
-				<h3> Links </h3>
-				</div>
-			<div class = "footer"> Footer </div>
-		</div> <!--Content-->
-		</div> <!--Wrapper-->
-			
-			.wrapper {width:920px; margin 0:auto}
-			.main {width: 650px; float right; padding-right:20px}
-			.col-1 {width: 370px; float left;}
-			.col-2 {width: 230px; float right;}
-			.nav {width: 2120px; float left; padding:10px}
-```
-
-##### Three Column Liquid
-```
-		- Same HTML
-		- Use percentages (width) instead of fixed px
-
-			.wrapper {width: 76%	/* 920px/1250px	76% */	(1250px is the max viewport width?)
-				margin:auto;
-				}
-			.main {width: 72%;	/* 650px/920px	*/
-				.....}
-			.col-1 {width: 57%;	/* 370px/650px	*/
-				.....}
-			.col-2 {width: 33%;	/* 230px/650px	*/
-				float:right;
-				padding-right: 26% }
-			.nav {width: 23%	/* 220px/920px	*/
-				padding: 1%
-				float:left}
-```
-	
-##### Clearfix 
-* Apply .cf class to parent container of floated elements
-```
-/* HTML */	
-<div class="main cf">
-<div class="left"> Content </div>
-<div class = "right"> Content </div>
-</div>
-
-/* CSS */
-.cf:before, .cf:after {
-  Content:   "   "
-  display:table
-}
-
-.cf:after {
-  clear: both;
-}
-```
-
-##### Grid System
-_TBD_
-
-##### Summary
-* Floats originally existed to allow text to wrap around an element
-  * Over time though it was used to do layout
-* Use a _clearfix_ to contain floated elements.
-* Understand the three tricks of a _block formatting context (BFC)_
-  * Containing floats
-  * Preventing margin collapse 
-  * Preventing text from wrapping around a floated element
-  * Add ```overflow: auto``` to a container to create a _**BFC**_
-* Use the _double container_ pattern to center page contents
-
-```css
-.container {
-  max-width: 1080px;
-  margin: 0 auto; 
-}
-```
-
-* Use the _media object pattern_ to position descriptive text alongside an image
-
-```html
-<div class="media">
-  <img class="media-image" src="image.png">
-  <div class="media-body">
-    <h4>This is an image </h4>
-    <p>More information about the image</p>
-  </div>
-</div>
-```
-
-* Use a _**Grid system**_ to create flexible float based page layouts
-
-#### Flexbox 
-* Flexbox (Flexible Box Layout) is a new method for _laying out elements_ on a page
-* More predictable and offers far more specific control than floats
-* Supports vertical centering and equal height columns
-* Supported by all major browsers (partial support in IE10)
-
-##### Flexbox Principles
-* Use ```display: flex;``` to turn an element to a _flex container_
-  * Container children are called _flex items_
-
-![Flexbox model](https://mdn.mozillademos.org/files/3739/flex_terms.png)
-
-* [Flexbox Example](https://codepen.io/raynaldmo/pen/dggRBX)
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Basic Flexbox Example </title>
-  <style>
-    .row {
-      display: flex;
-      flex-flow: row nowrap;
-      background-color: #eee;
-    }
-    .child1 {
-      flex: 1;
-      background-color: yellowgreen;
-    }
-
-    .child2 {
-      flex: 3.5;
-      background-color: powderblue;
-    }
-
-    .child3 {
-      flex: 1;
-      background-color: olivedrab;
-    }
-
-    .child {;
-      min-height: 100px;
-    }
-  </style>
-</head>
-<body>
-    <header>Header</header>
-    <section class="row">
-      <div class="child child1">Child1</div>
-      <div class="child child2">Child2</div>
-      <div class="child child3">Child3</div>
-    </section>
-    <footer>Footer</footer>
-</body>
-</html>
-```
-
-
-  
-* Flex containers have 6 defined properties
-  * flex-direction
-  * flex-wrap
-  * flex-flow
-  * justify-content
-  * align-items
-  * align-content
-
-```css
-.container {
-  display: flex;
-  flex-direction:  /* row, row-reverse, column, column-reverse */
-  flex-wrap:       /* nowrap, wrap, wrap-reverse */
-  flex-flow:       /* shorthand for <flex-direction> <flex-wrap> */
-  justify-content: /* flex-start, flex-end, center, space-between, space-around */
-  align-items:     /* flex-start, flex-end, center, stretch, baseline */
-  align-content:   /* flex-start, flex-end, center, stretch, space-between, space-around */
-}
-```
-* Flex items also have six defined properties
-  * flex-grow
-  * flex-shrink
-  * flex-basis
-  * flex
-  * align-self
-  * order
-
-```css
-.flex-item {
-  flex-grow:    /* integer */
-  flex-shrink:  /* integer */
-  flex-basis:   /* <length> or <percent> */
-  flex:         /* shorthand for <flex-grow> <flex-shrink> <flex-basis> */
-  align-self:   /* auto, flex-start, flex-end, center, stretch, baseline */
-  order:        /* integer */
-}
-```
-
-* In general, to implement a flexbox
-  * Identify a container and its items 
-    * Use ```display: flex;``` on the container
-  * Set desired flex property values on the container
-  * Set margins and/or flex values for the flex items where necessary to control their size
-
-##### Summary
-* Use flexbox for versatile, easy-to-control layout of page content
-* Autoprefixer can simplify flexbox support for older browsers
-* Use ```flex``` property to specify combination of flex item sizes
-* Use nested flexboxes to piece together more complicated layouts
-* Flexbox automatically creates columns of equal height
-* Use ```align-items``` or ```align-self``` to vertically center a flex item 
-  inside its flex container
-
-##### Resources
-* [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)  
-* [Don't use flexbox for overall page layout](https://jakearchibald.com/2014/dont-use-flexbox-for-page-layout/)  
-* [Flexbugs](https://github.com/philipwalton/flexbugs)  
-* [Flexbox Example 2](https://codepen.io/raynaldmo/pen/XyXorg)  
-* [Flexbox Example 3](https://codepen.io/raynaldmo/pen/MzeBoR)  
 
 ### Positioning
 ***
@@ -1544,6 +1252,303 @@ _____________________
 		.cellspacing - creates space between individual cells
 		.cellpadding - creates space between conent and cell boarder
 		.bgcolor - background color for entire table contents
+
+
+### Float Based Layouts
+***	 
+#### Centered - Fixed
+
+```
+/* HTML */
+<div class="wrapper">
+  <div class="header">
+    Branding
+  </div					
+  <div class="content">
+    <p> Content </p>
+  </div>
+</div>
+
+/* CSS */	
+.wrapper {
+  max-width: 920px; /* use max-width to prevent horizontal scrolling for smaller viewport sizes */
+  margin: 0 auto; /* centers all page contents */
+}
+```
+
+#### Two Column
+```
+/* HTML */
+<div class="wrapper">
+  <div class="header">
+    <h2> Branding </h2>
+  </div>
+
+  <div class="content">
+    <div class="main"> 	
+      <p> Main Content...</p>
+    </div>
+   
+   <div class="nav">
+      <li><a href="#"> Home </a></li>
+      <li><a href="#"> About </a></li>
+   </div>
+  </div>
+
+  <div class="footer">
+   Footer
+  </div>
+
+</div>
+
+/* CSS */		
+.wrapper {
+  max-width: 920px; 
+  margin: 0 auto /* liquid 920p.x/1250px, 76% */
+}	
+
+.content .main {
+  width: 650px;
+  float:right;
+  padding-right: 20px;
+  display: inline;
+}
+
+.content .nav {
+  width: 220px;
+  float: left;
+  padding: 10px;
+  display: inline;
+}
+```
+
+#### Three Column
+```		
+		<div class = "wrapper">
+			<div class = "header">
+			<h2> Branding </h2>
+			</div>
+		<div class ="content">
+			<div class = "main">
+				<div class = "col-1">
+				<h3> Main Column 1 </h3>
+				</div>
+				<div class = "col-2">
+				<h3> <Main Colummn 2 </h3>
+				</div>
+			</div>   <!--Main-->
+				<div class = "nav">
+				<h3> Links </h3>
+				</div>
+			<div class = "footer"> Footer </div>
+		</div> <!--Content-->
+		</div> <!--Wrapper-->
+			
+			.wrapper {width:920px; margin 0:auto}
+			.main {width: 650px; float right; padding-right:20px}
+			.col-1 {width: 370px; float left;}
+			.col-2 {width: 230px; float right;}
+			.nav {width: 2120px; float left; padding:10px}
+```
+
+#### Three Column Liquid
+```
+		- Same HTML
+		- Use percentages (width) instead of fixed px
+
+			.wrapper {width: 76%	/* 920px/1250px	76% */	(1250px is the max viewport width?)
+				margin:auto;
+				}
+			.main {width: 72%;	/* 650px/920px	*/
+				.....}
+			.col-1 {width: 57%;	/* 370px/650px	*/
+				.....}
+			.col-2 {width: 33%;	/* 230px/650px	*/
+				float:right;
+				padding-right: 26% }
+			.nav {width: 23%	/* 220px/920px	*/
+				padding: 1%
+				float:left}
+```
+	
+##### Clearfix 
+* Apply .cf class to parent container of floated elements
+```
+/* HTML */	
+<div class="main cf">
+<div class="left"> Content </div>
+<div class = "right"> Content </div>
+</div>
+
+/* CSS */
+.cf:before, .cf:after {
+  Content:   "   "
+  display:table
+}
+
+.cf:after {
+  clear: both;
+}
+```
+
+
+
+##### Summary
+* Floats originally existed to allow text to wrap around an element
+  * Over time though it was used to do layout
+* Use a _clearfix_ to contain floated elements.
+* Understand the three tricks of a _block formatting context (BFC)_
+  * Containing floats
+  * Preventing margin collapse 
+  * Preventing text from wrapping around a floated element
+  * Add ```overflow: auto``` to a container to create a _**BFC**_
+* Use the _double container_ pattern to center page contents
+
+```css
+.container {
+  max-width: 1080px;
+  margin: 0 auto; 
+}
+```
+
+* Use the _media object pattern_ to position descriptive text alongside an image
+
+```html
+<div class="media">
+  <img class="media-image" src="image.png">
+  <div class="media-body">
+    <h4>This is an image </h4>
+    <p>More information about the image</p>
+  </div>
+</div>
+```
+
+* Use a _**Grid system**_ to create flexible float based page layouts
+
+### Flexbox
+***
+* Flexbox (Flexible Box Layout) is a new method for _laying out elements_ on a page
+* More predictable and offers far more specific control than floats
+* Supports vertical centering and equal height columns
+* Supported by all major browsers (partial support in IE10)
+
+#### Flexbox Principles
+* Use ```display: flex;``` to turn an element to a _flex container_
+  * Container children are called _flex items_
+
+![Flexbox model](https://mdn.mozillademos.org/files/3739/flex_terms.png)
+
+* [Flexbox Example](https://codepen.io/raynaldmo/pen/dggRBX)
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Basic Flexbox Example </title>
+  <style>
+    .row {
+      display: flex;
+      flex-flow: row nowrap;
+      background-color: #eee;
+    }
+    .child1 {
+      flex: 1;
+      background-color: yellowgreen;
+    }
+
+    .child2 {
+      flex: 3.5;
+      background-color: powderblue;
+    }
+
+    .child3 {
+      flex: 1;
+      background-color: olivedrab;
+    }
+
+    .child {;
+      min-height: 100px;
+    }
+  </style>
+</head>
+<body>
+    <header>Header</header>
+    <section class="row">
+      <div class="child child1">Child1</div>
+      <div class="child child2">Child2</div>
+      <div class="child child3">Child3</div>
+    </section>
+    <footer>Footer</footer>
+</body>
+</html>
+```
+
+* Flex containers have 6 defined properties
+  * flex-direction
+  * flex-wrap
+  * flex-flow
+  * justify-content
+  * align-items
+  * align-content
+
+```css
+.container {
+  display: flex;
+  flex-direction:  /* row, row-reverse, column, column-reverse */
+  flex-wrap:       /* nowrap, wrap, wrap-reverse */
+  flex-flow:       /* shorthand for <flex-direction> <flex-wrap> */
+  justify-content: /* flex-start, flex-end, center, space-between, space-around */
+  align-items:     /* flex-start, flex-end, center, stretch, baseline */
+  align-content:   /* flex-start, flex-end, center, stretch, space-between, space-around */
+}
+```
+* Flex items also have six defined properties
+  * flex-grow
+  * flex-shrink
+  * flex-basis
+  * flex
+  * align-self
+  * order
+
+```css
+.flex-item {
+  flex-grow:    /* integer */
+  flex-shrink:  /* integer */
+  flex-basis:   /* <length> or <percent> */
+  flex:         /* shorthand for <flex-grow> <flex-shrink> <flex-basis> */
+  align-self:   /* auto, flex-start, flex-end, center, stretch, baseline */
+  order:        /* integer */
+}
+```
+
+* In general, to implement a flexbox
+  * Identify a container and its items 
+    * Use ```display: flex;``` on the container
+  * Set desired flex property values on the container
+  * Set margins and/or flex values for the flex items where necessary to control their size
+
+#### Summary
+* Use flexbox for versatile, easy-to-control layout of page content
+* Autoprefixer can simplify flexbox support for older browsers
+* Use ```flex``` property to specify combination of flex item sizes
+* Use nested flexboxes to piece together more complicated layouts
+* Flexbox automatically creates columns of equal height
+* Use ```align-items``` or ```align-self``` to vertically center a flex item 
+  inside its flex container
+
+#### Resources
+* [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)  
+* [Don't use flexbox for overall page layout](https://jakearchibald.com/2014/dont-use-flexbox-for-page-layout/)  
+* [Flexbugs](https://github.com/philipwalton/flexbugs)  
+* [Flexbox Example 2](https://codepen.io/raynaldmo/pen/XyXorg)  
+* [Flexbox Example 3](https://codepen.io/raynaldmo/pen/MzeBoR)  
+
+### Grid System
+***
+TBD
+
+
 
 ### Responsive Design
 ***
