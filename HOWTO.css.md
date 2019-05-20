@@ -1162,25 +1162,38 @@ background-attachment   /* Sets the scrolling behavior of the background image *
 * Use ```background-attachment: fixed``` to implement parallax scrolling effect with image
 
 #### Images
-##### Image styling
-* Best practice is to use container ```div etc``` for image(s)
-* Image container must be block or inline-block for image to respect width or height setting
+##### Image Styling
+* Best practice is to use container a ```div etc``` to wrap image
+* Image container must be block or inline-block element for image to respect width or height setting
 ```css
+/* Constrain image to a certain height */
 .image-container {
  ...
- display: block; /* or inline-block *;
+ display: block; /* or inline-block */
  height: 50px;
  ...
 }
 
 /* Image will be constrained to height of 50px irrespective of actual height */
-/* Image width will automatically scale to keep aspect ratio */
+/* Image width will automatically scale to maintain original aspect ratio */
 .image {
-  height: 100%;  
-  width: auto; /* optional */
+  height: 100%;
 }
-```
 
+/* Constrain image to a certain width */
+.image-container {
+ ...
+ display: block; /* or inline-block *;
+ width: 80%;
+ ...
+}
+
+/* Image height will automatically scale to maintain original aspect ratio */
+.image {
+  width: 100%;
+}
+
+```
 
 #### Gradients
 
