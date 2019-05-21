@@ -928,7 +928,7 @@ img {
 * Elements can be made to overlap each other
 * Element position is controlled using ``position``` property
 
-##### Position Static
+#### Position Static
 * Element follows normal document flow - this is the default for all elements
 ```css
 div {
@@ -936,7 +936,7 @@ div {
 }
 ```
 
-##### Position Fixed
+#### Position Fixed
 * Element is completely removed from normal document flow
 * Works the same for block and inline elements
   * Element will behave as an inline-block element
@@ -954,7 +954,7 @@ div {
 }
 ```
 
-##### Position Absolute
+#### Position Absolute
 * Element is completely removed from normal document flow
 * _**containing block**_ is closest _positioned_ ancestor element
 * If no ancestor element is _positioned_ then ```html``` element becomes
@@ -986,7 +986,7 @@ div {
 }
 ```
 
-##### Position Relative
+#### Position Relative
 * _**Positioning context is the element itself**_
 * Element is moved from its current position using ```top, left, bottom, right properties```
 * Can be used to make elements overlap
@@ -1014,7 +1014,7 @@ div {
  height: 6.25em;
 }
 ```
-##### Position Sticky
+#### Position Sticky
 * Hybrid of ```relative``` and ```fixed``` positioning
 * _**Positioning context is viewport**_
 * When scrolling, element will remain in fixed position (relative to viewport) until
@@ -1041,7 +1041,7 @@ div {
  top: 0;
 }
 ```
-##### z-index
+#### z-index
 * z-index property controls the vertical stacking order of elements that overlap
   * Default value is ```auto``` (0)
 * Only works on positioned elements those with a ```position``` value other than ```static```
@@ -1052,6 +1052,7 @@ div {
   * Stacking context affects the behavior of an element's z-index value
 
 ### CSS Navigation
+***
 ```
 /* Vertical orientation */
 /* HTML */
@@ -1102,8 +1103,41 @@ div {
 * [Horizontal orientation](https://codepen.io/raynaldmo/pen/ypEdjb)	
 
 ### Images
-#### Background Property & Background Images
-* ```background``` is a shorthand property that sets all background style properties at once
+***
+#### Image ```<img>``` Styling
+* Best practice is to use container a ```div etc``` to wrap image
+* Image container must be block or inline-block element for image to respect width or height setting
+```css
+/* Constrain image to a certain height */
+.image-container {
+ ...
+ display: block; /* or inline-block */
+ height: 50px;
+ ...
+}
+
+/* Image will be constrained to height of 50px irrespective of actual height */
+/* Image width will automatically scale to maintain original aspect ratio */
+.image {
+  height: 100%;
+}
+
+/* Constrain image to a certain width */
+.image-container {
+ ...
+ display: block; /* or inline-block *;
+ width: 80%;
+ ...
+}
+
+/* Image height will automatically scale to maintain original aspect ratio */
+.image {
+  width: 100%;
+}
+
+```
+#### Background Images
+* ```background``` is a shorthand property that sets all background image style properties at once
 * ```color, image, origin, size, repeat method```
 
 ```css
@@ -1161,42 +1195,30 @@ background-attachment   /* Sets the scrolling behavior of the background image *
 
 * Use ```background-attachment: fixed``` to implement parallax scrolling effect with image
 
-#### Images
-##### Image Styling
-* Best practice is to use container a ```div etc``` to wrap image
-* Image container must be block or inline-block element for image to respect width or height setting
+#### Gradients
+* Gradients let you display smooth transitions between two or more specified colors
+* CSS defines two types of gradients
+  * Linear Gradients (goes down/up/left/right/diagonally)
+  * Radial Gradients (defined by their center)
+* Gradient setting is specified using ```background-image``` property and either  
+the ```linear-gradient()``` or ```radial-gradient()``` function
+
 ```css
-/* Constrain image to a certain height */
-.image-container {
- ...
- display: block; /* or inline-block */
- height: 50px;
- ...
-}
-
-/* Image will be constrained to height of 50px irrespective of actual height */
-/* Image width will automatically scale to maintain original aspect ratio */
-.image {
-  height: 100%;
-}
-
-/* Constrain image to a certain width */
-.image-container {
- ...
- display: block; /* or inline-block *;
- width: 80%;
- ...
-}
-
-/* Image height will automatically scale to maintain original aspect ratio */
-.image {
-  width: 100%;
+/* Simple linear gradient red on top, blue on bottom */
+.container {
+  background-image: linear-gradient(to bottom, red,blue);
 }
 
 ```
-
-#### Gradients
-
+#### Stacking Multiple Background Images
+```css
+/* Example of stacked gradient, image and background color */
+.hero-image {
+  ...
+  background-image: linear-gradient(to top, rgba(80, 68, 18, 0.5) 10%, transparent), url("../images/freedom.jpg");
+  background-color: red;
+ ...
+}
 
 #### Filters
 
