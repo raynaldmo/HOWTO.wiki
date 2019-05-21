@@ -1601,7 +1601,6 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 TBD
 
 
-
 ### Responsive Design
 ***
 * A web page is _**responsive by default**_
@@ -1620,7 +1619,7 @@ TBD
   * Use fluid (liquid) layouts
     * Allows containers to scale to different sizes based on the width of the viewport
     * Contrast with a _fixed_ layout where columns are defined using ```pixels``` or ```ems```
-    * Never fix the width of any container
+    * _**Never fix the width of any container**_
       * Allow containers to grow naturally to 100% (minus padding and/or margin)
       * Use _**flexbox**_ for multi-column sections
 * Use the viewport meta tag to instruct mobile devices to _**not**_ emulate desktop browser
@@ -1628,8 +1627,33 @@ TBD
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ```
+#### Methodology
+* Define content/HTML
+* Design wireframes
+  * Mobile
+  * Tablet
+  * Desktop
+* Add styles for mobile display - without media queries
+* Add styles for tablet and desktop display using media queries
+* _mobile-first approach_ means the type of media query used most will be ```min-width```
 
-##### Responsive Images
+```css
+/* styles for mobile display - outside of any media queries */
+...
+
+@media (min-width: 35em) {      
+  /* styles for tablet display */
+}
+
+@media (min-width: 50em) { 
+  /* styles for desktop display */
+}
+```
+
+#### Responsive Layout
+
+
+#### Responsive Images
 * Best practice is to create multiple images for different viewport sizes
 * Important to reduce image size for mobile devices
   * Example: phone: 560x373 35K, tablet: 800x533 62k, desktop: 1280x853 272K
@@ -1688,28 +1712,11 @@ TBD
 * [TinyPNG (Image compression)](https://tinypng.com/)  
 * [The anatomy of responsive images](https://jakearchibald.com/2015/anatomy-of-responsive-images/)  
 
-#### Methodology
-* Define content/HTML
-* Design wireframes
-  * Mobile
-  * Tablet
-  * Desktop
-* Add styles for mobile display - without media queries
-* Add styles for tablet and desktop display using media queries
-* _mobile-first approach_ means the type of media query used most will be ```min-width```
+#### Responsive Video
 
-```css
-/* styles for mobile display - outside of any media queries */
-...
 
-@media (min-width: 35em) {      
-  /* styles for tablet display */
-}
+#### Responsive Tables
 
-@media (min-width: 50em) { 
-  /* styles for desktop display */
-}
-```
 
 ### Modular CSS
 ***
