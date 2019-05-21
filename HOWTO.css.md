@@ -1222,12 +1222,39 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 ```
 
 #### Filters
+* ```filter``` property applies graphical effects like blur or color shift to an element
+* Filters are commonly used to adjust the rendering of images, backgrounds, and borders
 
+```
+/* Example grayscale filter */
+.background-image {
+ ...
+ background-image: url("image.jpg")
+ filter: grayscale(50%);
+ ...
+}
+```
+##### Reference
+[MDN CSS Filter](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)  
 
-### Table Styling
-* HTML
+#### Scalable Vector Graphics (SVG)
+* SVG is basically an image format
+* SVG is different then bitmap image formats like JPEG and GI
+  * SVG images can be created and edited with any text editor
+  * SVG images can be searched, indexed, scripted, and compressed
+  * SVG images are scalable
+  * SVG images can be printed with high quality at any resolution
+  * SVG images are zoomable
+  * SVG graphics do NOT lose any quality if they are zoomed or resized
+  * SVG is an open standard
+  * SVG files are pure XML
+* Flash is comparable to SVG but FLASH is proprietary
 
-```html
+### Tables
+***
+
+```
+<!-- HTML -->
 <div class = "wrapper">
 <table class = "tbl">
   <caption> My Table </caption>
@@ -1245,11 +1272,8 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   </tbody>
 </table>
 </div>
-```
 
-* CSS 
-
-```css
+/* CSS */
 .tbl {
   border: 1px solid #000; 
   border-collapse:collapse;
@@ -1269,9 +1293,9 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   background-color: #f7f7f7l
 }
 ```
-Table Styling w/o CSS
-_____________________
 
+* Table Styling w/o CSS
+```html
 	<table border="1" align="center" bgcolor="lightblue" cellspacing="3" cellpadding="3" width="75%>
 
 		<tr>
@@ -1289,13 +1313,15 @@ _____________________
 		.cellpadding - creates space between conent and cell boarder
 		.bgcolor - background color for entire table contents
 
+```
+* Responsive Tables
 
 ### Float Based Layouts
 ***	 
 #### Centered - Fixed
 
 ```
-/* HTML */
+<!-- HTML -->
 <div class="wrapper">
   <div class="header">
     Branding
