@@ -1219,6 +1219,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   background-color: red;
  ...
 }
+```
 
 #### Filters
 
