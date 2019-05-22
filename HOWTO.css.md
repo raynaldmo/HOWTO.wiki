@@ -679,8 +679,11 @@ a:active {
   * Declarations that appear in an imported style sheet are considered to come before all declarations within the style sheet that imports them.
 
 
-### Units
+### Dimensions, Sizes & Units
 ***
+* Properties that take a unit value
+* ```font-size, width, height, padding, border, margin, top, bottom. left, right```
+
 #### Absolute units
 * pixels, inches, cm, mm, pt, pica
 * pixel size was originally based on pixel size of early computer monitors
@@ -694,10 +697,11 @@ a:active {
 * ```ems``` and ```rems```
 * 1 ```em``` is defined as the font size of the current element
     * Current element font size is typically inherited from the parent element (container)
-* 1 ```rem``` (root em) is relative to the font size of the root element (:root/html element)
+* 1 ```rem``` _**(root em)**_ is relative to the font size of the root element (:root/html element)
     * Most browsers set the root/default font size to 16px
 * Using ```rem``` for font size sets the font size relative to the browsers base font-size
-    * This allows font size to scale when user changes font size via browser settings
+    * _**This allows font size to scale when user changes font size via browser settings**_
+    * For example, when using Chrome browser, go to Settings -> Font size to change font size
 ```css
 /* Set default font size to 1em/16px */
 :root {
@@ -718,7 +722,12 @@ a:active {
 * The _**exception**_ to the above rules is when a specific desired layout requires
   that a particular property (width etc.) be specified as a fixed size (i.e in ``pixels```)
 
-* viewport-relative units define lengths relative to the browser’s viewport
+#### Percentages
+* Percentages are also considered relative units
+
+
+#### viewport-relative units
+* Define lengths relative to the browser’s viewport
   * vh   1/100th of the viewport height
   * vw   1/100th of the viewport width
   * vmin 1/100th of the smaller dimension, height or width (IE9 supports vm instead of vmin)
@@ -734,8 +743,7 @@ a:active {
 /* property: calc(expression) */
 width: calc(100% - 80px);
 ```
-#### Percentages
-* Percentages are also considered relative units
+
 
 #### Unit-less Measurements
 
@@ -749,8 +757,8 @@ line-height: 1.7;
 ### Box Model 
 ***
 * The _Box Model_ refers to the (usually) invisible rectangular area that is created for each HTML element
-* When you specify the height or width of an element, you’re setting the content size
-  * Any padding, border, and margin will be added to that.
+* When you specify the width and/or height of an element, _**you’re setting the content size**_
+  * Any padding, border, and margin will be added to the content size
 * Box Model has four basic components
     * Content
     * Padding
