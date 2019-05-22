@@ -1104,6 +1104,10 @@ div {
 
 ### Images
 ***
+#### ```<img>``` tag vs ```background-image``` property
+* Using ```<img>``` tag for images is better for accessibility but more difficult to style
+* Using ```background-image``` property for an image makes image easier to position and size
+
 #### Image ```<img>``` Styling
 * Best practice is to use container a ```div etc``` to wrap image
 * Image container must be block or inline-block element for image to respect width or height setting
