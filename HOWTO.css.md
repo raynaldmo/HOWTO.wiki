@@ -681,7 +681,7 @@ a:active {
 
 ### Dimensions, Sizes & Units
 ***
-* Properties that take a unit value
+#### Properties that take a unit value
 * ```font-size, width, height, padding, border, margin, top, bottom. left, right```
 
 #### Absolute units
