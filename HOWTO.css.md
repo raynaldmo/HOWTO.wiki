@@ -684,8 +684,10 @@ a:active {
 #### Properties that take a unit value
 * ```font-size, width, height, padding, border, margin, top, bottom. left, right```
 
-#### Absolute units
-* pixels, inches, cm, mm, pt, pica
+#### Absolute Units
+* These units mostly ignore user settings
+* ```pixels, inches, cm, mm, pt, pica```
+* For web use only ```pixels``` are used
 * pixel size was originally based on pixel size of early computer monitors
 * pixel size is now a CSS standard measurement and is _**not**_ related to pixels on your screen
 * Using pixels for measurement (margin, padding, font-size) isn't good practice though:
@@ -693,7 +695,8 @@ a:active {
     since the size is fixed (in pixels)
     * Use ```rem``` or ```em``` for font size 
 
-#### Relative units
+#### Font Relative Units
+* These units adjust to default font size
 * ```ems``` and ```rems```
 * 1 ```em``` is defined as the font size of the current element
     * Current element font size is typically inherited from the parent element (container)
@@ -724,9 +727,17 @@ a:active {
 
 #### Percentages
 * Percentages are also considered relative units
+* Three rules to remember concerning percentages
+1. If element has ```position: fixed```, containing block is viewport
+  * Percentage value is based on viewport width/height
+
+2. If element has ```position: absolute```, containing block is an ancestor element
+  * Ancestor element is any element that does _**not**_ have ```position: static```
+  * Percentage value is based on ancestor content width/height + padding
 
 
-#### viewport-relative units
+
+#### Viewport Relative Units
 * Define lengths relative to the browser’s viewport
   * vh   1/100th of the viewport height
   * vw   1/100th of the viewport width
