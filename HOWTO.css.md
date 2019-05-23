@@ -727,16 +727,19 @@ a:active {
 
 #### Percentages
 * Percentages are also considered relative units
-* Three rules to remember concerning percentages
-1. If element has ```position: fixed```, containing block is viewport
+* _**Three**_ rules to remember concerning percentages
+* Rule #1
+  * If element has ```position: fixed```, containing block is viewport
   * Percentage value is based on viewport width/height
 
-2. If element has ```position: absolute```, containing block is an ancestor element
+* Rule #2 
+  * If element has ```position: absolute```, containing block is an ancestor element
   * Ancestor element is any element that has ```position: relative, fixed, sticky```
   * If no such ancestor element exist, containing block is viewport
   * Percentage value is based on ancestor content width/height _**+ padding**_
 
-3. If element has ```position: relative or position: static```, containing block is an ancestor element
+* Rule #3 
+  * If element has ```position: relative or position: static```, containing block is an ancestor element
   * Ancestor element is closest block level element
   * If no such ancestor element exist, containing block is viewport
   * Percentage value is based on ancestor content width/height
