@@ -525,7 +525,7 @@ p, div, .box {
 h1 { color:red; }
 <h1> This is a <em> heading </em> </h1>
 ```			
-		
+* ```color, font, font-size``` are inheritable properties		
 * Most of the box-model properties including margins, padding, backgrounds, and borders 
 are **not** inherited
 * Inherited values have no specificity, universal selector (with zero specificity) can override them
@@ -699,32 +699,29 @@ a:active {
 * These units adjust to default font size
 * ```ems``` and ```rems```
 * 1 ```em``` is defined as the font size of the current element
-    * Current element font size is typically inherited from the parent element (container)
+    * If current element font size is not specified then font size is taken from closest ancestor element
 * 1 ```rem``` _**(root em)**_ is relative to the font size of the root element (:root/html element)
     * Most browsers set the root/default font size to 16px
 * Using ```rem``` for font size sets the font size relative to the browsers base font-size
     * _**This allows font size to scale when user changes font size via browser settings**_
     * For example, when using Chrome browser, go to Settings -> Font size to change font size
 ```css
-/* Set default font size to 1em/16px */
-/* Content without a specified font size will take this value */
+/* Set default font size to 18px */
+/* Over-rides browser default setting of 1em/16px */
+/* Content without a specified font size (either by specific rule or browser default) will take this value */
 :root {
-  font-size: 1em;
-}
-
-/* Set default font size to 14px */
-:root {
-  font-size: 0.875em;
+  font-size: 1.5em;
 }
 ```
 
-* Use ```rems``` or ```ems``` for padding, margin, height, border radius 
+* Use ```rem``` or ```em``` for padding, margin, height, border radius 
   * These settings will scale evenly with the element font size
   * (Percentages can be used for container widths (when necessary))
-* Use ```rems``` for font sizes
-* Use ```pixels``` for borders
+* Use ```rem``` for font sizes
+  * This will ensure that font sizes correctly scale if user changes font size via browser settings
+* Use ```px``` for borders
 * The _**exception**_ to the above rules is when a specific desired layout requires
-  that a particular property (width etc.) be specified as a fixed size (i.e in ``pixels```)
+  that a particular property (width etc.) be specified as a fixed size (i.e in ``px```)
 
 #### Percentages
 * Percentages are also considered relative units
@@ -798,7 +795,32 @@ body {
   * Your image can be inside a long container, but setting the image height to 100 vh, makes it exactly the height of the viewport
 * viewport-relative units are a newer feature for most browsers - so there maybe some quirks/bugs
 
-##### calc()
+#### Understanding ```min-width, min-height, max-width, max-height``` properties
+* Use ```max-width``` to constrain content (most commonly images) from getting too wide
+  as viewport widens
+
+```
+<!-- HTML -->
+<div class="image-container">
+  <img src="image.jpg" class="image">
+</div>
+
+/* Example CSS */
+.image-container {
+  ...
+  width: 65%;
+  max-width: 580px;  /* Limit image to be no wider than 580px */
+  display: inline-block;
+  ...
+}
+
+.image {
+  width: 100%
+}
+```
+* Use ```min-width``` to constrain content from getting too narrow as viewport narrows
+
+#### calc()
 * Use ```calc()``` function to calculate CSS property values
 ```css
 /* property: calc(expression) */
