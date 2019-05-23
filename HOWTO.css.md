@@ -707,6 +707,7 @@ a:active {
     * For example, when using Chrome browser, go to Settings -> Font size to change font size
 ```css
 /* Set default font size to 1em/16px */
+/* Content without a specified font size will take this value */
 :root {
   font-size: 1em;
 }
