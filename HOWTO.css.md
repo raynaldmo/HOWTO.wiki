@@ -732,11 +732,57 @@ a:active {
   * Percentage value is based on viewport width/height
 
 2. If element has ```position: absolute```, containing block is an ancestor element
-  * Ancestor element is any element that does _**not**_ have ```position: static```
-  * Percentage value is based on ancestor content width/height + padding
+  * Ancestor element is any element that has ```position: static, relative, fixed, sticky```
+  * If no such ancestor element exist, containing block is ```html``` element
+  * Percentage value is based on ancestor content width/height _**+ padding**_
 
+3. If element has ```position: relative or position: static```, containing block is an ancestor element
+  * Ancestor element is closest block level element
+  * If no such ancestor element exist, containing block is ```html``` element
+  * Percentage value is based on ancestor content width/height
 
+##### Fixes for setting ```height``` to a percentage value
+* At times specifying ```height``` as a percentage value may not work
 
+```html
+<!-- Sample HTML -->
+<div class="backdrop"></div>
+```
+* Solution #1
+  * ```body and html``` elements containers must specify ```height:100%```
+
+```
+/* CSS */
+html {
+  ...
+  height: 100%;
+  ...
+}
+
+body {
+  ...
+  height: 100%;
+  ...
+}
+
+.backdrop  {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+```
+* Solution #2
+  * Set element position to ```position: absolute``` or ```position: fixed```
+  * No need to set ```height:100%``` on ```body``` or ```html``` elements
+
+```css
+.backdrop  {
+  position: absolute;  /* position: fixed works too */
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+```
 #### Viewport Relative Units
 * Define lengths relative to the browser’s viewport
   * vh   1/100th of the viewport height
