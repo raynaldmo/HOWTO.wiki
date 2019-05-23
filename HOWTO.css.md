@@ -714,14 +714,14 @@ a:active {
 }
 ```
 
-* Use ```rem``` or ```em``` for padding, margin, height, border radius 
+* Use ```rem``` (preferred) or ```em``` for padding, margin, height, border radius 
   * These settings will scale evenly with the element font size
   * (Percentages can be used for container widths (when necessary))
 * Use ```rem``` for font sizes
   * This will ensure that font sizes correctly scale if user changes font size via browser settings
-* Use ```px``` for borders
+* Use ```px``` for borders and box-shadow
 * The _**exception**_ to the above rules is when a specific desired layout requires
-  that a particular property (width etc.) be specified as a fixed size (i.e in ``px```)
+  that a particular property (width etc.) be specified as a fixed size (i.e in ```px```)
 
 #### Percentages
 * Percentages are also considered relative units
