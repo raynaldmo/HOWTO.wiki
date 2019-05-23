@@ -732,7 +732,7 @@ a:active {
   * Percentage value is based on viewport width/height
 
 2. If element has ```position: absolute```, containing block is an ancestor element
-  * Ancestor element is any element that has ```position: static, relative, fixed, sticky```
+  * Ancestor element is any element that has ```position: relative, fixed, sticky```
   * If no such ancestor element exist, containing block is viewport
   * Percentage value is based on ancestor content width/height _**+ padding**_
 
