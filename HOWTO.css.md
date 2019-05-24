@@ -779,8 +779,8 @@ body {
 ```css
 .backdrop  {
   position: absolute;  /* position: fixed works too */
-  width: 100%;
-  height: 100%;
+  width: 100%;    /* or 100vw */
+  height: 100%;   /* or 100vh */
   background-color: rgba(0,0,0,0.5);
 }
 ```
@@ -798,6 +798,7 @@ body {
 #### Understanding ```min-width, min-height, max-width, max-height``` properties
 * Use ```max-width``` to constrain content (most commonly images) from getting too wide
   as viewport widens
+* Always use with ```width``` property
 
 ```
 <!-- HTML -->
@@ -819,6 +820,7 @@ body {
 }
 ```
 * Use ```min-width``` to constrain content from getting too narrow as viewport narrows
+* Always use with ```width``` property
 
 #### calc()
 * Use ```calc()``` function to calculate CSS property values
@@ -828,19 +830,19 @@ width: calc(100% - 80px);
 ```
 
 #### Summary - Recommended Unit to Use for Different Properties
-* ```font-size (root element)  % or don't specify```
-* ```font-size  rem (em for specific children)```
-* ```padding    rem```
-* ```margin     rem```
-* ```border     px```
-* ```width      % or vw```
-* ```max-width  % or px```
-* ```min-width  % or px```
-* ```height     % or vh```
-* ```top        %```
-* ```bottom     %```
-* ```left       %```
-* ```right      %```
+* ```font-size (root element):  % or don't specify```
+* ```font-size:  rem (em for specific children)```
+* ```padding:    rem```
+* ```margin:     rem```
+* ```border:     px```
+* ```width:      % or vw```
+* ```max-width:  % or px```
+* ```min-width:  % or px```
+* ```height:     % or vh```
+* ```top:        %```
+* ```bottom:     %```
+* ```left:       %```
+* ```right:      %```
 
 #### Unit-less Measurements
 
