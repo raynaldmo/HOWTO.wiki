@@ -110,6 +110,7 @@ Table of Contents
 
 
 ## Cascading Style Sheets (CSS)
+***
 * CSS stands for Cascading Style Sheets and is a separate, but complementary, language to HTML. 
 * CSS is used to apply styles to web page content.
     * Describes how elements should be rendered on screen, on paper, in speech, or on other media
@@ -119,7 +120,8 @@ Table of Contents
     * Split into different modules
 * (Use [Code Pen](https://codepen.io) for CSS testing/experimentation)
 
-#### References
+## References
+***
 * [CSS in Depth](https://www.safaribooksonline.com/library/view/css-in-depth/9781617293450/) 
 * [Cascading Style Sheet](https://developer.mozilla.org/en-US/docs/Web/CSS)  
 * [What's difference between author, user, user-agent styles ?](https://stackoverflow.com/questions/7022344/whats-difference-between-authors-style-readers-style-agents-style-or-aut)  
@@ -133,7 +135,8 @@ Table of Contents
 * [6 Methods For Vertical Centering With CSS](https://vanseodesign.com/css/vertical-centering/)  
 * [Understanding CSS Layout And The Block Formatting Context](https://www.smashingmagazine.com/2017/12/understanding-css-layout-block-formatting-context/)  
 
-### CSS Topics
+## CSS Topics
+***
 * HTML Elements
 * Including CSS in Page
 * Selectors
@@ -153,7 +156,6 @@ Table of Contents
 * SASS
 
 ### HTML Elements 
-***
 * Elements are the basis of HTML document structure (p, div, img, span, h1)
 * _Every element generates a box that contains the element's content_
 * Replaced elements also generate boxes in their display
@@ -169,7 +171,7 @@ Table of Contents
 * _**Margins**_ create extra space _**around**_ an element
 * _**Padding**_ creates extra space _**within**_ an element
 
-#### Display Roles
+### Display Roles
 * Block level element ```display: block```
   * Expand vertically to hold their contents
   * Generate breaks before and after element box
@@ -186,7 +188,6 @@ Table of Contents
    * Same behavior as Inline level elements but accepts margin, width, height properties
 
 ### Including CSS in Page
-***
 #### Inline Style
 
 ```html
