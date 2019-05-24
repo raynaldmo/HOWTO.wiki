@@ -1,5 +1,4 @@
-Table of Contents  
-=================   
+* [Table of Contents](#table-of-contents)  
       * [Cascading Style Sheets (CSS)](#cascading-style-sheets-css)  
             * [References](#references)  
          * [CSS Topics](#css-topics)  
