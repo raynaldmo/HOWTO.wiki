@@ -707,10 +707,10 @@ a:active {
     * For example, when using Chrome browser, go to Settings -> Font size to change font size
 ```css
 /* Set default font size to 18px */
-/* Over-rides browser default setting of 1em/16px */
+/* Over-rides browser default setting of 16px */
 /* Content without a specified font size (either by specific rule or browser default) will take this value */
 :root {
-  font-size: 1.5em;
+  font-size: 125%;
 }
 ```
 
@@ -784,7 +784,7 @@ body {
   background-color: rgba(0,0,0,0.5);
 }
 ```
-#### Viewport Relative Units
+#### Viewport Relative Units ```vw & vh```
 * Define lengths relative to the browser’s viewport
   * vh   1/100th of the viewport height
   * vw   1/100th of the viewport width
@@ -792,7 +792,7 @@ body {
   * vmax 1/100th of the larger dimension, height or width (not supported in IE or, at the time of writing, Edge)
 
 * viewport-relative lengths are great for things like making a large hero image fill the screen
-  * Your image can be inside a long container, but setting the image height to 100 vh, makes it exactly the height of the viewport
+  * Your image can be inside a long container, but setting the image ```height: 100vh```, makes it exactly the height of the viewport
 * viewport-relative units are a newer feature for most browsers - so there maybe some quirks/bugs
 
 #### Understanding ```min-width, min-height, max-width, max-height``` properties
@@ -826,6 +826,13 @@ body {
 /* property: calc(expression) */
 width: calc(100% - 80px);
 ```
+
+#### Summary - Which Unit to Use for Different Properties
+* ```font-size (root element)  % or don't specify```
+* ```font-size  rem (em for specific children)```
+* ```padding    rem```
+* ```margin     rem```
+* ```border     px```
 
 
 #### Unit-less Measurements
