@@ -827,13 +827,20 @@ body {
 width: calc(100% - 80px);
 ```
 
-#### Summary - Which Unit to Use for Different Properties
+#### Summary - Recommended Unit to Use for Different Properties
 * ```font-size (root element)  % or don't specify```
 * ```font-size  rem (em for specific children)```
 * ```padding    rem```
 * ```margin     rem```
 * ```border     px```
-
+* ```width      % or vw```
+* ```max-width  % or px```
+* ```min-width  % or px```
+* ```height     % or vh```
+* ```top        %```
+* ```bottom     %```
+* ```left       %```
+* ```right      %```
 
 #### Unit-less Measurements
 
