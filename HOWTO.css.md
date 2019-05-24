@@ -1,6 +1,4 @@
-Table of Contents  
-=================  
-  
+   * [Table of Contents](#table-of-contents)  
       * [Cascading Style Sheets (CSS)](#cascading-style-sheets-css)  
       * [References](#references)  
       * [CSS Topics](#css-topics)  
@@ -105,7 +103,7 @@ Table of Contents
             * [Sass Features](#sass-features)  
             * [References](#references-2)  
          * [CSS Review Questions](#css-review-questions)  
-  
+
 
 
 ## Cascading Style Sheets (CSS)
