@@ -195,12 +195,16 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 #### Functions
 [Functions - In Twig Templates](https://www.drupal.org/docs/8/theming/twig/functions-in-twig-templates)  
 
-#### Including other Templates
-
 #### Template Inheritance
 * Template inheritance allows you to build a base "skeleton" template that contains all the common elements of your site and defines blocks that child templates can override.
 
 [Template Inheritance](https://twig.symfony.com/doc/2.x/templates.html#template-inheritance)  
+
+#### Including other Templates
+* Use ```include()``` function to add template code/markup to specific pages
+* Template code/markup that should be added to all pages should be added in base template
+
+[Including other Templates](https://twig.symfony.com/doc/2.x/templates.html#including-other-templates)
 
 #### Resources
 [Twig – the Most Popular Stand-Alone PHP Template Engine](https://www.sitepoint.com/twig-popular-stand-alone-php-template-engine/)  
