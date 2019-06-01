@@ -1822,14 +1822,13 @@ TBD
 
 ### Responsive Design
 ***
-* A web page is _**responsive by default**_
+* A web page is essentially _**responsive by default**_
   * Before any CSS is applied:
     * Block-level elements are no wider than the viewport
     * Inline elements line wrap to avoid horizontal overflow
 * As styles and elements are added the default responsive nature of
   the page may break and/or the page may less visually appealing at 
   certain viewport sizes
-
 * Use the following _**three**_ principles to implement responsive designs
   * A _mobile-first_ approach to design
     * Build the mobile version before you construct the desktop layout
@@ -1842,6 +1841,14 @@ TBD
       * Allow containers to grow naturally to 100% (minus padding and/or margin)
       * Use _**flexbox**_ for multi-column sections
 * Use the viewport meta tag to instruct mobile devices to _**not**_ emulate desktop browser
+
+#### Hardware vs Software Pixels
+
+#### viewport ```<meta>``` tag
+
+#### Media Queries
+
+
 
 ```html
 <meta name="viewport" content="width=device-width, initial-scale=1">
