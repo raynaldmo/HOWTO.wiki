@@ -810,6 +810,8 @@ a:active {
 * Using ```rem``` for font size sets the font size relative to the browsers base font-size
     * _**This allows font size to scale when user changes font size via browser settings**_
     * For example, when using Chrome browser, go to Settings -> Font size to change font size
+    * User can also use ```Ctl/Cmd + or Ctl/Cmd``` - to zoom in/out 
+      * This zooms the entire page and is independent of font size change via browser settings
 ```css
 /* Set default font size to 18px */
 /* Over-rides browser default setting of 16px */
