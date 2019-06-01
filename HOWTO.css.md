@@ -1322,16 +1322,17 @@ div {
 * Using ```<img>``` tag for images is better for accessibility but more difficult to style
 * Using ```background-image``` property for an image makes image easier to position and size
 
-#### Image ```<img>``` Styling
-* Best practice is to use container a ```div etc``` to wrap image
+#### Image Styling
+* Image with ```<img>``` tag
+* Best practice is to use container a ```<div>``` etc to wrap image
 * Image container must be block or inline-block element for image to respect width or height setting
 ```css
 /* Constrain image to a certain height */
 .image-container {
- ...
- display: block; /* or inline-block */
- height: 50px;
- ...
+   ...
+   display: block; /* or inline-block */
+   height: 50px;
+   ...
 }
 
 /* Image will be constrained to height of 50px irrespective of actual height */
@@ -1342,10 +1343,10 @@ div {
 
 /* Constrain image to a certain width */
 .image-container {
- ...
- display: block; /* or inline-block *;
- width: 80%;
- ...
+   ...
+   display: block; /* or inline-block *;
+   width: 80%;
+   ...
 }
 
 /* Image height will automatically scale to maintain original aspect ratio */
