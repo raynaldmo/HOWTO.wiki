@@ -1869,12 +1869,16 @@ TBD
 /* styles for mobile display - outside of any media queries */
 ...
 
-@media (min-width: 35em) {      
+@media (min-width: 40rem) {      
   /* styles for tablet display */
+  /* 40rem = 640px */
+  /* start with this width and adjust as necessary */
 }
 
-@media (min-width: 50em) { 
+@media (min-width: 50rem) { 
   /* styles for desktop display */
+  /* 50rem = 800px */
+  /* start with this width and adjust as necessary */
 }
 ```
 
