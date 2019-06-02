@@ -1858,12 +1858,13 @@ TBD
 #### Methodology
 * Define content/HTML
 * Design wireframes
-  * Mobile
-  * Tablet
   * Desktop
-* Add styles for mobile display - without media queries
-* Add styles for tablet and desktop display using media queries
-* _mobile-first approach_ means the type of media query used most will be ```min-width```
+  * Tablet
+  * Mobile
+* Write styles for Desktoo display
+* Use browser Dev tools to determine breakpoints for tablet and mobile view
+* Adjust styles for tablet and mobile display by writing ```min-width``` media queries
+* _**Styles that apply to  mobile display should be outside of any media query**_
 
 ```css
 /* styles for mobile display - outside of any media queries */
