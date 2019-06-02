@@ -1842,17 +1842,19 @@ TBD
       * Use _**flexbox**_ for multi-column sections
 * Use the viewport meta tag to instruct mobile devices to _**not**_ emulate desktop browser
 
-#### Hardware vs Software Pixels
+#### Hardware vs Software (CSS) Pixels
+* See [mydevice.io](https://www.mydevice.io/) for smartphone/tablet pixels vs css pixels
 
 #### viewport ```<meta>``` tag
-
-#### Media Queries
-
-
+* Used to adjust website to device (smartphone, tablet etc.) viewport
 
 ```html
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 ```
+
+#### Media Queries
+* Allows design changes based on device viewport size (mainly width)
+
 #### Methodology
 * Define content/HTML
 * Design wireframes
@@ -1890,7 +1892,7 @@ TBD
 /* Mobile style */
 .hero {
   ...
-  background-image: url(coffee-beans-small.jpg);
+  background-image: url(image-small.jpg);
   ...
 }
 
@@ -1901,7 +1903,7 @@ TBD
 @media (min-width: 35em) {                               
   .hero {                                                
     ...                                                                   
-    background-image: url(coffee-beans-medium.jpg);
+    background-image: url(image-medium.jpg);
     ...                                                    
   }                                                      
 }                                                        
@@ -1914,7 +1916,7 @@ TBD
 @media (min-width: 50em) {                               
   .hero {                                                
     ...                                                                   
-    background-image: url(coffee-beans.jpg);
+    background-image: url(image.jpg);
     ...                                                    
   }                                                      
 }                                                               
@@ -1924,10 +1926,10 @@ TBD
 
 ```html
 <img alt="A white coffee mug on a bed of coffee beans"
-     src="coffee-beans-small.jpg"             
-     srcset="coffee-beans-small.jpg 560w,       
-             coffee-beans-medium.jpg 800w,
-             coffee-beans.jpg 1280w"
+     src="image-small.jpg"             
+     srcset="image-small.jpg 560w,       
+             image-medium.jpg 800w,
+             image.jpg 1280w"
 />
 ```
 * Always specify ```img { max-width: 100%; }``` to ensure images don't overflow
