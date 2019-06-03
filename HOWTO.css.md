@@ -1830,10 +1830,9 @@ TBD
   the page may break and/or the page may less visually appealing at 
   certain viewport sizes
 * Use the following _**three**_ principles to implement responsive designs
-  * A _mobile-first_ approach to design
-    * Build the mobile version before you construct the desktop layout
-  * Use media queries - ```@media```
-    * This tailors your styles for viewports of different sizes
+  * Use _mobile-first_ approach to design
+    * This means that styles that apply to mobile display should be outside of any media queries
+  * Use media queries - ```@media``` to adjust styles for tablet and desktop display
   * Use fluid (liquid) layouts
     * Allows containers to scale to different sizes based on the width of the viewport
     * Contrast with a _fixed_ layout where columns are defined using ```pixels``` or ```ems```
@@ -1864,7 +1863,7 @@ TBD
 * Write styles for Desktoo display
 * Use browser Dev tools to determine breakpoints for tablet and mobile view
 * Adjust styles for tablet and mobile display by writing ```min-width``` media queries
-* _**Styles that apply to  mobile display should be outside of any media query**_
+* _**Styles that apply to mobile display should be outside of any media query**_
 
 ```css
 /* styles for mobile display - outside of any media queries */
@@ -1902,10 +1901,10 @@ TBD
 }
 
 /* Tablet style */
-/* viewport width has to be at least 35em (560px) for the style(s) to apply
+/* viewport width has to be at least 35rem (560px) for the style(s) to apply
  * If less than this, style(s) won't apply and mobile style(s) will apply. 
  */                                      
-@media (min-width: 35em) {                               
+@media (min-width: 35rem) {                               
   .hero {                                                
     ...                                                                   
     background-image: url(image-medium.jpg);
@@ -1914,11 +1913,11 @@ TBD
 }                                                        
                                                          
 /* Desktop style */
-/* viewport width has to be at least 50em (800px) for the style(s) to apply
+/* viewport width has to be at least 50rem (800px) for the style(s) to apply
  * If less than this, style(s) won't apply and either mobile or tablet style(s) will
  * apply.
  */                                         
-@media (min-width: 50em) {                               
+@media (min-width: 50rem) {                               
   .hero {                                                
     ...                                                                   
     background-image: url(image.jpg);
