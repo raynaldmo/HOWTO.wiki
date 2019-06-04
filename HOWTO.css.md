@@ -1830,8 +1830,8 @@ TBD
   the page may break and/or the page may less visually appealing at 
   certain viewport sizes
 * Use the following _**three**_ principles to implement responsive designs
-  * Use _mobile-first_ approach to design
-    * This means that styles that apply to mobile display should be outside of any media queries
+  * Use _**"mobile-first"**_ approach to design
+    * Styles that apply to mobile display should be outside of any media queries
   * Use media queries - ```@media``` to adjust styles for tablet and desktop display
   * Use fluid (liquid) layouts
     * Allows containers to scale to different sizes based on the width of the viewport
