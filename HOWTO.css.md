@@ -1826,12 +1826,12 @@ TBD
   * Before any CSS is applied:
     * Block-level elements are no wider than the viewport
     * Inline elements line wrap to avoid horizontal overflow
-* As styles and elements are added the default responsive nature of
+* As styles and elements are added, the default responsive nature of
   the page may break and/or the page may less visually appealing at 
   certain viewport sizes
 * Use the following _**three**_ principles to implement responsive designs
   * Use _**"mobile-first"**_ approach to design
-    * Styles that apply to mobile display should be outside of any media queries
+    * This means that mobile display styles should be outside of any media queries
   * Use media queries - ```@media``` to adjust styles for tablet and desktop display
   * Use fluid (liquid) layouts
     * Allows containers to scale to different sizes based on the width of the viewport
@@ -1862,10 +1862,10 @@ TBD
   * Desktop
   * Tablet
   * Mobile
-* Write styles for Desktoo display
-* Use browser Dev tools to determine breakpoints for tablet and mobile view
+* Write styles for desktoo display
+* Use browser dev tools to determine breakpoints for tablet and mobile view
 * Adjust styles for tablet and mobile display by writing ```min-width``` media queries
-* _**Styles that apply to mobile display should be outside of any media query**_
+* _**Styles that apply to mobile display should be outside of any media queries**_
 
 ```css
 /* styles for mobile display - outside of any media queries */
