@@ -568,7 +568,7 @@ p, div, .box {
 
 ### Selector Properties & Values
 #### Properties
-* Examples
+* Example properties
 ```color, background-color, margin, display, width, font-size, height```
 * See [CSS Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference)
 
