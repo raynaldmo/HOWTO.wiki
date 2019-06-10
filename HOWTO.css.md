@@ -26,6 +26,7 @@
             * [Pseudo-Class Selector](#pseudo-class-selector)  
             * [Pseudo-Element Selector (single colon ok too)](#pseudo-element-selector-single-colon-ok-too)  
             * [Multiple Selectors](#multiple-selectors)  
+         * [<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors" rel="nofollow">Selector Reference</a>](#selector-reference)  
          * [Selector Properties &amp; Values](#selector-properties--values)  
             * [Properties](#properties)  
             * [Values](#values)  
@@ -68,7 +69,7 @@
          * [CSS Navigation](#css-navigation)  
          * [Images](#images)  
             * [&lt;img&gt; tag vs background-image property](#img-tag-vs-background-image-property)  
-            * [Image &lt;img&gt; Styling](#image-img-styling)  
+            * [Image Styling](#image-styling)  
             * [Background Images](#background-images)  
             * [Gradients](#gradients)  
             * [Stacking Multiple Background Images](#stacking-multiple-background-images)  
@@ -89,6 +90,10 @@
             * [Resources](#resources-2)  
          * [Grid System](#grid-system)  
          * [Responsive Design](#responsive-design)  
+            * [Hardware vs Software (CSS) Pixels](#hardware-vs-software-css-pixels)  
+            * [viewport &lt;meta&gt; tag](#viewport-meta-tag)  
+            * [Media Queries](#media-queries)  
+               * [Reference](#reference-1)  
             * [Methodology](#methodology)  
             * [Responsive Layout](#responsive-layout)  
             * [Responsive Images](#responsive-images)  
@@ -103,7 +108,6 @@
             * [Sass Features](#sass-features)  
             * [References](#references-2)  
          * [CSS Review Questions](#css-review-questions)  
-
 
 
 ## Cascading Style Sheets (CSS)
