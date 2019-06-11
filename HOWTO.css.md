@@ -1325,7 +1325,7 @@ div {
 ***
 #### Generic & Font Families
 * There are several _**Generic**_ font families ```serif```, ```sans-serif```, ```cursive```, ```monospace``` ```fantasy```
-* Each Generic font family contains specific font families
+* Each Generic font family has specific font family variations
 * serif
   * Times New Roman, Georgia
 * sans-serif
