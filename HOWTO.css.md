@@ -1343,22 +1343,22 @@ div {
     * "Standard font" will be the default font used
   * Generic Family (```serif```, ```sans-serif``` etc.)
   * Font Family (```Times```, ```Verdana``` etc.)
-* Font Family can be stored/retrieved from
+* Font Family can be stored/retrieved from:
   * User's computer (Locally installed fonts - OS dependent)
   * Web fonts (Use _Google Fonts_ or _FontSquirrel_)
-  * Specific server (Use ```@font-face``` CSS rule)
+  * Our website server (Use ```@font-face``` CSS rule)
 * _**Best practice is to use Web fonts and not rely on locally installed fonts**_
 
 #### Working with Google Fonts
-* Add to Google Fonts to site/page
-  * Navigate to [Google Fonts](https://fonts.google.com/)
-  * Search for or select font
-    * Optional: Choose desired font-weight and/or font style
-  * Click on red ```+``` sign to select the font
-  * "Family Selected" window will appear at bottom of page
-  * Open window to see instructions for adding font
-  * Instructions will show HTML and CSS to add
-  * See below example
+* To add Google Fonts to site/page:
+* Navigate to [Google Fonts](https://fonts.google.com/)
+* Search for or select font
+  * Optional: Choose desired font-weight and/or font style
+* Click on red ```+``` sign to select the font
+* "Family Selected" window will appear at bottom of page
+* Open window to see instructions for adding font
+* Instructions will show HTML and CSS to add
+* See below example:
 * Add to HTML page
 ```html
 ...
@@ -1379,11 +1379,50 @@ font-family: 'Roboto Mono', monospace;
 ```
 
 #### Working with ```@font-face``` CSS rule
-* Use this method to import and use custom fonts
-* Simulate a custom font (obviating the need to actually create one) by following 
-"Working with Google Fonts" section and **downloading** selected font
+* Use ```@font-face``` rule to import and use custom fonts directly from our website server 
+rather than a third-party server or CDN
+* Follow "Working with Google Fonts" section to select font and **download** font files
 * See below example using Anonymous Pro font
+```css
+/* Custom font only used on packages page */
+/* Use @font-face rule to grab font from our website server
+ * rather than a third-party server or CDN
+*/
+@font-face {
+  font-family: 'Anonymous Pro';
+  src: url('../fonts/AnonymousPro-Regular.ttf');
+}
 
+@font-face {
+  font-family: 'Anonymous Pro';
+  src: url('../fonts/AnonymousPro-Bold.ttf');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'Anonymous Pro';
+  src: url('../fonts/AnonymousPro-BoldItalic.ttf');
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Anonymous Pro';
+  src: url('../fonts/AnonymousPro-Italic.ttf');
+  font-style: italic;
+}
+...
+/* Normal weight */
+.package__title {
+  font-family: 'Anonymous Pro', sans-serif;
+}
+
+/* Bold */
+.package__title {
+  font-family: 'Anonymous Pro', sans-serif;
+  font-weight: 700;
+}
+```
 
 #### Font Properties
 
