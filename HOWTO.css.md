@@ -1332,53 +1332,62 @@ div {
   * Helvetica, Verdana
 * cursive
   * Brush Script, Mistral
-* monospace
+* monospace (same as fixed-width)
   * Courier New, Lucida Bright
 * fantasy
 
 ##### Font Selection
-* Three options
+* Three options to specify a font
   * Browser default (used when no generic family or font family is specified)
     * In Chrome browser go to Settings -> Customize fonts
     * "Standard font" will be the default font used
   * Generic Family (```serif```, ```sans-serif``` etc.)
   * Font Family (```Times```, ```Verdana``` etc.)
 * Font Family can be stored/retrieved from
-  * User's computer
-  * Web fonts (_Google Fonts_, _FontSquirrel_)
-  * Specific server
+  * User's computer (Locally installed fonts - OS dependent)
+  * Web fonts (Use _Google Fonts_ or _FontSquirrel_)
+  * Specific server (Use ``@font-face``` CSS rule)
+* _**Best practice is to use Web fonts and not rely on locally installed fonts**_
 
-
-#### Using & Importing Font Families
-
-#### Font Properties
-
-#### Font Shorthand
-
-#### Google Fonts
+#### Working with Google Fonts
 * Add to Google Fonts to site/page
   * Navigate to [Google Fonts](https://fonts.google.com/)
   * Search for or select font
+    * Optional: Choose desired font-weight and/or font style
   * Click on red ```+``` sign to select the font
   * "Family Selected" window will appear at bottom of page
   * Open window to see instructions for adding font
   * Instructions will show HTML and CSS to add
   * See below example
-
+* Add to HTML page
 ```html
 ...
 <link href="https://fonts.googleapis.com/css?family=Roboto+Mono" rel="stylesheet">
 ...
 ```
 
+* Add to CSS stylesheet
+```css
+@import url('https://fonts.googleapis.com/css?family=Roboto&display=swap');
+```
+
+* Use font on an element
 ```css
 body {
 font-family: 'Roboto Mono', monospace;
 }
 ```
 
-#### FontSquirrel
+#### Using ```@font-face``` CSS rule
+
+#### Font Properties
+
+#### Font Shorthand
+#### Working with FontSquirrel
 * [FontSquirrel](https://www.fontsquirrel.com/)
+
+##### References
+* [CSS Font Stack](https://www.cssfontstack.com/)
 
 ### Icon Fonts
 ***
