@@ -57,6 +57,38 @@
 
 ### Text Fonts
 ***
+#### Generic & Font Families
+* There are several _**Generic**_ font families ```serif```, ```sans-serif```, ```cursive```, ```monospace``` ```fantasy```
+* Each Generic font family contains specific font families
+* serif
+  * Times New Roman, Georgia
+* sans-serif
+  * Helvetica, Verdana
+* cursive
+  * Brush Script, Mistral
+* monospace
+  * Courier New, Lucida Bright
+* fantasy
+
+##### Font Selection
+* Three options
+  * Browser default (used when no generic family or font family is specified)
+    * In Chrome browser go to Settings -> Customize fonts
+    * "Standard font" will be the default font used
+  * Generic Family (```serif```, ```sans-serif``` etc.)
+  * Font Family (```Times```, ```Verdana``` etc.)
+* Font Family can be stored/retrieved from
+  * User's computer
+  * Web fonts (_Google Fonts_, _FontSquirrel_)
+  * Specific server
+
+
+#### Using & Importing Font Families
+
+#### Font Properties
+
+#### Font Shorthand
+
 #### Google Fonts
 * Add to Google Fonts to site/page
   * Navigate to [Google Fonts](https://fonts.google.com/)
