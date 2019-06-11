@@ -1358,23 +1358,22 @@ div {
 * "Family Selected" window will appear at bottom of page
 * Open window to see instructions for adding font
 * Instructions will show HTML and CSS to add
-* See below example:
-* Add to HTML page
+* See below examples:
 ```html
+<!-- Add to HTML page -->
 ...
 <link href="https://fonts.googleapis.com/css?family=Roboto+Mono" rel="stylesheet">
 ...
 ```
-
-* Add to CSS stylesheet
 ```css
+...
+/* Add to CSS stylesheet */
 @import url('https://fonts.googleapis.com/css?family=Roboto&display=swap');
-```
+...
+/* Use font on an element */
 
-* Use font on an element
-```css
 body {
-font-family: 'Roboto Mono', monospace;
+  font-family: 'Roboto Mono', monospace;
 }
 ```
 
