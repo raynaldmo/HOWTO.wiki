@@ -1336,7 +1336,7 @@ div {
   * Courier New, Lucida Bright
 * fantasy
 
-##### Font Selection
+#### Font Selection
 * Three options to specify a font
   * Browser default (used when no generic family or font family is specified)
     * In Chrome browser go to Settings -> Customize fonts
@@ -1346,7 +1346,7 @@ div {
 * Font Family can be stored/retrieved from
   * User's computer (Locally installed fonts - OS dependent)
   * Web fonts (Use _Google Fonts_ or _FontSquirrel_)
-  * Specific server (Use ``@font-face``` CSS rule)
+  * Specific server (Use ```@font-face``` CSS rule)
 * _**Best practice is to use Web fonts and not rely on locally installed fonts**_
 
 #### Working with Google Fonts
@@ -1378,16 +1378,23 @@ font-family: 'Roboto Mono', monospace;
 }
 ```
 
-#### Using ```@font-face``` CSS rule
+#### Working with ```@font-face``` CSS rule
+* Use this method to import and use custom fonts
+* Simulate a custom font (obviating the need to actually create one) by following 
+"Working with Google Fonts" section and **downloading** selected font
+* See below example using Anonymous Pro font
+
 
 #### Font Properties
 
 #### Font Shorthand
+
 #### Working with FontSquirrel
 * [FontSquirrel](https://www.fontsquirrel.com/)
 
 ##### References
 * [CSS Font Stack](https://www.cssfontstack.com/)
+* [CSS in Depth - Typography](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/kindle_split_024.html)
 
 ### Icon Fonts
 ***
