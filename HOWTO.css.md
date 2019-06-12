@@ -1346,7 +1346,7 @@ div {
   * Font Family (```Times```, ```Verdana``` etc.)
 * Font Family can be stored/retrieved from:
   * User's computer (Locally installed fonts - OS dependent)
-  * Web fonts (Use _Google Fonts_ or _FontSquirrel_)
+  * Web fonts (Use _Google Fonts_, _Adobe Fonts_, _FontSquirrel_)
   * Our website server (Use ```@font-face``` CSS rule)
 * _**Best practice is to use Web fonts and not rely on locally installed fonts**_
 
@@ -1367,12 +1367,12 @@ div {
 ...
 ```
 ```css
-...
 /* Add to CSS stylesheet */
+...
 @import url('https://fonts.googleapis.com/css?family=Roboto&display=swap');
 ...
-/* Use font on an element */
 
+/* Use font on an element */
 body {
   font-family: 'Roboto Mono', monospace;
 }
