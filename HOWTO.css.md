@@ -1428,7 +1428,9 @@ rather than a third-party server or CDN
 
 #### Font Shorthand
 
-#### Working with FontSquirrel
+#### Web Fonts
+* [Google Fonts](https://fonts.google.com/)  
+* [Adobe Fonts (Typekit)](https://fonts.adobe.com/)
 * [FontSquirrel](https://www.fontsquirrel.com/)
 
 ##### References
