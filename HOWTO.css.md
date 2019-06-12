@@ -1424,17 +1424,48 @@ rather than a third-party server or CDN
   font-weight: 700;
 }
 ```
+#### Font Formats
+* There are several types of Font Formats
+  * TTF/OTF - TrueType and OpenType (```.ttf```)
+  * WOFF - Web Open Font Format (```.woff```)
+  * WOFF 2.0 - Web Open Font Format (```.woff2```)
+  * EOT - Embedded OpenType fonts (```.eot```) (_Only supported by IE_)
+* Different browsers have different level of support for the various formats
+* Use @font-face rule as below to specify the various formats
+```css
+...
+/* Specify all formats in order to cover as many browsers as possible */
+@font-face {
+  font-family: 'Anonymous Pro';
+  src: url('../fonts/AnonymousPro-Regular.woff2') format('woff2'),
+       url('../fonts/AnonymousPro-Regular.woff') format('woff'),
+       url('../fonts/AnonymousPro-Regular.ttf') format('truetype');
+}
+...
 
 #### Font Properties
+* The following properties can be applied to any font
+* ```font-family```
+* ```font-size```
+* ```font-weight```
+* ```font-style```
+* ```line-height```
+* ```font-variant```
+* ```font-stretch```
 
-#### Font Shorthand
+#### Font Shorthand - ```font```
+* Use ```font``` CSS property as a shorthand for 
+```font-style, font-variant, font-weight, font-stretch, font-size, line-height, font-family```
+* Alternatively, it sets an element's font to a system font.
+##### Reference
+[MDN - font CSS property](https://developer.mozilla.org/en-US/docs/Web/CSS/font)
 
 #### Web Fonts
 * [Google Fonts](https://fonts.google.com/)  
 * [Adobe Fonts (Typekit)](https://fonts.adobe.com/)
 * [FontSquirrel](https://www.fontsquirrel.com/)
 
-##### References
+#### References
 * [CSS Font Stack](https://www.cssfontstack.com/)
 * [CSS in Depth - Typography](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/kindle_split_024.html)
 
