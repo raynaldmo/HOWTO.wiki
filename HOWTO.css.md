@@ -1442,6 +1442,7 @@ rather than a third-party server or CDN
        url('../fonts/AnonymousPro-Regular.ttf') format('truetype');
 }
 ...
+```
 
 #### Font Properties
 * The following properties can be applied to any font
