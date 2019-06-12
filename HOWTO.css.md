@@ -1338,7 +1338,8 @@ div {
 
 #### Font Selection
 * Three options to specify a font
-  * Browser default (used when no generic family or font family is specified)
+  * No specified font
+    * In this instance the browser default will be used
     * In Chrome browser go to Settings -> Customize fonts
     * "Standard font" will be the default font used
   * Generic Family (```serif```, ```sans-serif``` etc.)
