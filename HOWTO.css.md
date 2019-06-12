@@ -1324,6 +1324,7 @@ div {
 ### Text Fonts
 ***
 #### Generic & Font Families
+* Website text can be rendered in literally hundreds of different fonts
 * There are several _**Generic**_ font families ```serif```, ```sans-serif```, ```cursive```, ```monospace``` ```fantasy```
 * Each Generic font family has specific font family variations
 * serif
