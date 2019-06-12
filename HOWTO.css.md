@@ -1873,7 +1873,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 * Flexbox (Flexible Box Layout) is a new method for _laying out elements_ on a page
 * More predictable and offers far more specific control than floats
 * Supports vertical centering and equal height columns
-* Supported by all major browsers (partial support in IE10)
+* _**Supported by all major browsers (partial support in IE10**_)
 
 #### Flexbox Principles
 * Use ```display: flex;``` to turn an element to a _flex container_
