@@ -1379,11 +1379,12 @@ body {
 ```
 
 #### Working with ```@font-face``` CSS rule
-* Use ```@font-face``` rule to import and use custom fonts directly from our website server 
+* Use ```@font-face``` rule to import and use custom fonts directly from website server 
 rather than a third-party server or CDN
 * Follow "Working with Google Fonts" section to select font and **download** font files
 * See below example using Anonymous Pro font
 ```css
+/* packages.css */
 /* Custom font only used on packages page */
 /* Use @font-face rule to grab font from our website server
  * rather than a third-party server or CDN
