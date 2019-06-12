@@ -1445,16 +1445,18 @@ rather than a third-party server or CDN
 ```
 
 #### Font Properties
-* The following properties can be applied to any font
+* The following properties can be applied to any text
 * ```font-family```
 * ```font-size```
 * ```font-weight```
 * ```font-style```
 * ```font-variant```
 * ```font-stretch```
-* ``letter-spacing```
+* ```letter-spacing```
 * ```line-height```
 * ```whitespace```
+* ```text-decoration```
+* ```text-shadow```
 
 
 #### Font Shorthand - ```font```
