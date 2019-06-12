@@ -1287,56 +1287,7 @@ div {
 * Stacking contexts determines which elements are in front of other elements
   * Stacking context affects the behavior of an element's z-index value
 
-### CSS Navigation
-***
-```
-/* Vertical orientation */
-/* HTML */
-<div class="content">
-  <ul class="nav">
-    <li><a href="#">Home</a></li>
-    <li><a href="#"> About </a></li>
-    <li class="last"><a href="#"> Content </a></li>
-  </ul>
-</div>
 
-/* CSS */
-.nav { list-style: none; margin: 0; padding: 0; width: 200px; }
-.nav li { border-bottom: 1px solid black; }
-.nav li a {
-  display: block; 
-  padding: 0.5em;
-  text-decoration: none; 
-  color: black;
-  background-color: lightblue;
-  text-align: center;
-}
-
-.nav li a:hover { color: white; }
-
-/* Vertical orientation */
-/* Same HTML as above */
-
-/* CSS */
-.nav {
-  list-style: none;
-  margin:0; padding: 0;
-}
-
-.nav li { 
-  float: left;
-  border-right: 1px solid black;
-}
-
-/* Add class to resolve specificity problems */
-.nav li.last { 
-  border-right: none
-}
-
-```
-
-* [Vertical orientation](https://codepen.io/raynaldmo/pen/jYKjGr)				
-* [Horizontal orientation](https://codepen.io/raynaldmo/pen/ypEdjb)	
 
 ### Text Fonts
 ***
@@ -2040,6 +1991,55 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 ***
 TBD
 
+### CSS Navigation
+***
+```
+/* Vertical orientation */
+/* HTML */
+<div class="content">
+  <ul class="nav">
+    <li><a href="#">Home</a></li>
+    <li><a href="#"> About </a></li>
+    <li class="last"><a href="#"> Content </a></li>
+  </ul>
+</div>
+
+/* CSS */
+.nav { list-style: none; margin: 0; padding: 0; width: 200px; }
+.nav li { border-bottom: 1px solid black; }
+.nav li a {
+  display: block; 
+  padding: 0.5em;
+  text-decoration: none; 
+  color: black;
+  background-color: lightblue;
+  text-align: center;
+}
+
+.nav li a:hover { color: white; }
+
+/* Vertical orientation */
+/* Same HTML as above */
+
+/* CSS */
+.nav {
+  list-style: none;
+  margin:0; padding: 0;
+}
+
+.nav li { 
+  float: left;
+  border-right: 1px solid black;
+}
+
+/* Add class to resolve specificity problems */
+.nav li.last { 
+  border-right: none
+}
+```
+
+* [Vertical orientation](https://codepen.io/raynaldmo/pen/jYKjGr)				
+* [Horizontal orientation](https://codepen.io/raynaldmo/pen/ypEdjb)	
 
 ### Responsive Design
 ***
