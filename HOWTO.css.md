@@ -1450,9 +1450,12 @@ rather than a third-party server or CDN
 * ```font-size```
 * ```font-weight```
 * ```font-style```
-* ```line-height```
 * ```font-variant```
 * ```font-stretch```
+* ``letter-spacing```
+* ```line-height```
+* ```whitespace```
+
 
 #### Font Shorthand - ```font```
 * Use ```font``` CSS property as a shorthand for 
