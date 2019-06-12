@@ -1392,6 +1392,10 @@ rather than a third-party server or CDN
 @font-face {
   font-family: 'Anonymous Pro';
   src: url('../fonts/AnonymousPro-Regular.ttf');
+  /* Use this font-display property to control how text is rendered if there is excessive
+   * latency downloading the font
+   */
+  font-display: auto;  
 }
 
 @font-face {
