@@ -20,7 +20,7 @@
                * [Descendant Combinator](#descendant-combinator)  
                * [Child Combinator (&gt;)](#child-combinator-)  
                * [General Sibling Combinator (~)](#general-sibling-combinator-)  
-               * [Adjacent Sibling Selector ( )](#adjacent-sibling-selector-)  
+               * [Adjacent Sibling Selector  (+)](#adjacent-sibling-selector-)  
             * [Compound Selector](#compound-selector)  
             * [Attribute Selector](#attribute-selector)  
             * [Pseudo-Class Selector](#pseudo-class-selector)  
