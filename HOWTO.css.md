@@ -200,10 +200,12 @@
   * Generate an element box within a line of text and do not break up that flow  
   * Example elements: ```a, span, img, strong, em, input``` elements
   * Appear within content of another element
-    * Ignore margin, width, height properties
-    * Accept padding property
+    * Ignores margin-top, margin-bottom, width, height properties
+    * Accepts margin-left, margin-right
+    * Accepts padding property
 * Inline level block element ```display: inline-block```
-   * Same behavior as Inline level elements but accepts margin, width, height properties
+   * Same behavior as Inline level elements but accepts all margin 
+     properties (top, right, bottom, left) width, height properties
 
 ### Including CSS in Page
 #### Inline Style
