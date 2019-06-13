@@ -1871,7 +1871,9 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 ### Flexbox
 ***
 * Flexbox (Flexible Box Layout) is a new method for _laying out elements_ on a page
-* More predictable and offers far more specific control than floats
+* Removes the need to use floats for layout purposes
+  * More predictable and offers far more specific control than floats
+* Removes the need to use ```display: inline-block``` for layout purposes
 * Supports vertical centering and equal height columns
 * _**Supported by all major browsers (partial support in IE10**_)
 
@@ -1928,12 +1930,12 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 ```
 
 * Flex containers have 6 defined properties
-  * flex-direction
-  * flex-wrap
-  * flex-flow
-  * justify-content
-  * align-items
-  * align-content
+  * ```flex-direction```
+  * ```flex-wrap```
+  * ```flex-flow```
+  * ```justify-content```
+  * ```align-items```
+  * ```align-content```
 
 ```css
 .container {
@@ -1947,12 +1949,12 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 }
 ```
 * Flex items also have six defined properties
-  * flex-grow
-  * flex-shrink
-  * flex-basis
-  * flex
-  * align-self
-  * order
+  * ```flex-grow```
+  * ```flex-shrink```
+  * ```flex-basis```
+  * ```flex```
+  * ```align-self```
+  * ```order```
 
 ```css
 .flex-item {
@@ -1969,7 +1971,8 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   * Identify a container and its items 
     * Use ```display: flex;``` on the container
   * Set desired flex property values on the container
-  * Set margins and/or flex values for the flex items where necessary to control their size
+  * Set margins and/or flex values for the flex items where necessary to 
+    control their size
 
 #### Summary
 * Use flexbox for versatile, easy-to-control layout of page content
