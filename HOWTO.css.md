@@ -380,7 +380,7 @@ p .blue {color: blue;}
 <p>This line is <span class="blue">blue</span></p>
 ```
 				
-##### Child Combinator (>)
+##### Child Combinator ```(>)```
 * Similar to _Descendant Selector_ but targets immediate child elements
 
 ```css
@@ -403,7 +403,7 @@ p .blue {color: blue;}
 </div>							
 ```
 
-##### General Sibling Combinator (~)
+##### General Sibling Combinator ```(~)```
 * Selected elements are _next_ to each other
 
 ```css
@@ -422,7 +422,7 @@ h2 ~ p {
 </div>
 ```
 		
-##### Adjacent Sibling Selector (+)
+##### Adjacent Sibling Selector ```(+)```
 * Almost same as _General Sibling Combinator_ (~) but must be a immediate sibling
 
 ```css				
