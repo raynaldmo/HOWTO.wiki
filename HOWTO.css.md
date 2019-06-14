@@ -1872,7 +1872,8 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 
 ### Flexbox
 ***
-* Flexbox (Flexible Box Layout) is a new method for _laying out elements_ on a page
+* Flexbox (Flexible Box Layout) is a layout method for laying out elements in rows or columns 
+  * Elements "_flex_" to fill additional space and shrink to fit into smaller spaces
 * Removes the need to use floats for layout purposes
   * More predictable and offers far more specific control than floats
 * Removes the need to use ```display: inline-block``` for layout purposes
