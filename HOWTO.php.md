@@ -1,4 +1,115 @@
 # PHP
-* PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open
-source general-purpose scripting language that is especially suited for web
-development and can be embedded into HTML.
+* PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open  
+source general-purpose scripting language that is especially suited for web  
+development and can be embedded into HTML
+
+## PHP Tags
+* When PHP parses a file, it looks for opening and closing tags, which are :  
+```<?php and ?>```  
+
+* These tags tell PHP to start and stop interpreting the code between them.
+
+### Short tags
+```<? echo 'this code is within short tags'; ?>```
+* Code within these tags ```<?= 'some text' ?>``` is a shortcut for this code:  
+```<? echo 'some text' ?>```
+
+## Data Types
+* PHP implements several data types
+* Four scalar types
+```
+1. boolean       // true or false value
+2. integer       // whole number
+3. float/double  // decimal number
+4. string        // sequence of characters
+```
+* Two compound types
+```
+5. array         // map of names or numbers to values
+6. object        // contains properties and methods
+```
+* Two special types
+```
+7. resource      // reference to an external resource
+8. null          // can only contain null as a value,
+                 // means variable doesn't contain a value
+```
+* Use ```is_xxx()``` functions to check type  
+```is_int($x), is_float($f), is_array($arr), is_null($var) etc.```
+
+* Use ```gettype()``` to return a variable's type
+```
+$var;
+echo gettype($var)      // "NULL"
+$var = 100;
+echo gettype($var)      // "integer"
+```
+* Use settype() to set variable to a particular type  
+```
+$var = 8.23
+settype($var, 'string')  // changes type
+$newvar = (string)$var   // cast to string but $var type remains unaffected
+```
+* For security (when processing user input for example), use explicit casting  
+or settype() when data of a certain type is required
+
+### Type Conversion
+#### Arithmetic Operators ```+, -, *, /, %, **```
+- If either operand is a float, both operands are converted to float and
+result is float.
+
+- If operand is string, string is converted to integer (or float) and result
+is integer (or float). String will be converted to 0 if it can't be parsed
+as a number.
+
+- If one operand is string and other is integer, string is converted to integer
+and result is integer. String will be converted to 0 if it can't be parsed
+as a number.
+
+2. Comparison Operators (==, !=, <>, <, >, <=, >= )
+- If comparison is between number and string, string is converted to number
+and comparison is performed numerically. If string can't be parsed to number,
+it's set to 0
+
+- Above also applies to switch statement
+
+- Type conversion is not performed for ===, !==
+
+3. Bitwise Operators (&, |, ^, ~, <<, >>)
+- For &, | and ^, if both operands are strings, then ASCII value of characters
+that make up string will be used and result is string
+
+- Otherwise both operands are converted to integers and result is integer
+
+// Example (TBD)
+
+4. Logical Operators (&&, ||, and, or, xor, !)
+- Both operands are converted to boolean
+
+- Always returns boolean value - can't use && or || to set default value
+
+// Example
+$a = 0 || 'avocado';
+var_dump($a) // bool(true)
+
+- Compare with JavaScript, which would return 'avocado'
+
+- Use ternary operator for JavaScript effect
+
+$a = 0 ? 0 : 'avocado';
+
+5. String Operators (., .=) - String concatenation
+- Operands are treated as strings
+
+echo 1 . 2;     // 12
+echo 1 + 2;     // 3
+echo '1.0 ' . 1 // 1.01
+
+6. Array Operators (+, ==, ===, !=, <>, !===)
+- + operator means union
+
+$a = array('k1' => 1, 'k2' => 2);
+$b = array('k3' => 3);
+$a + $b    // k1 => 1, k2 => 2, k3 => 3
+
+[See PHP Manual for more examples]
