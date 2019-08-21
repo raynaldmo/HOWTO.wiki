@@ -82,7 +82,7 @@ $status = true;
 * Using cast
 ```
 $x = 100;
-$x_b = (bool)$x; // 'boolean' keyword can also be used
+$x_b = (bool)$x;    // 'boolean' keyword can also be used
 echo gettype($x_b); // 'boolean';
 ```
 * Cast is most times un-necessary since a _**value is automatically converted**_  
