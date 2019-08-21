@@ -67,31 +67,86 @@ echo gettype($var)      // "integer"
 * Use settype() to set variable to a particular type  
 ```
 $var = 8.23
-settype($var, 'string')  // changes type
+settype($var, 'string')  // changes type, returns true or false
 $newvar = (string)$var   // cast to string but $var type remains unaffected
 ```
 * For security (when processing user input for example), use explicit casting  
 or settype() when data of a certain type is required
 
-Boolean Type
-- Converting to boolean type:
-Use cast (most times un-necessary)
-
+### Boolean Type
+* Use constants ```true or false``` (case insensitive)
+```
+$status = true;
+```
+#### Converting to boolean
+* Using cast
+```
 $x = 100;
-$x_b = (bool)$x
-
-Cast is most times un-necessary since a value is automatically converted
+$x_b = (bool)$x; // 'boolean' keyword can also be used
+echo gettype($x_b); // 'boolean';
+```
+* Cast is most times un-necessary since a _**value is automatically converted**_  
 if an operator, function or control structure requires a boolean argument
 
-- Converting to boolean, the following are considered FALSE
-a) boolean FALSE
-b) integer 0
-c) float 0.0
-d) empty string ""
-e) array with zero elements
-f) object with zero members
+* Using ```settype()```
+```
+$x = 100;
+settype($x, 'bool');
+echo $x; // 1
+echo gettype($x); // 'boolean'
+```
+* When a value is converted to boolean, the following are considered FALSE  
+```
+boolean FALSE
+integer 0
+float 0.0
+empty string ""
+array with zero elements
+object with zero members
+```
+* All other values are considered TRUE, including any resource value
 
-All other values are considered TRUE, including any resource
+### Integer Type
+* PHP doesn't support unsigned integer*
+* Integer is a number in set  ```{..., -2, -1, 0, 1, 2,... }```
+* Number can be specified in decimal, hex, octal or binary  
+
+```$x = 1234, $x = 0123, $x = 0x1A, $x = 0b111```
+
+* Size of integer is platform dependent
+  * Use ```PHP_INT_SIZE``` and ```PHP_INT_MAX``` 
+    constants to determine size in bytes an max size
+* Integer overflow and division resulting in fractions are converted to float
+```
+var_dump(25/7) // float(3.57142)
+```
+#### Converting to integer
+Implicitly convert using cast -> similar to Number() in JavaScript
+$x = (integer)1.0;
+
+or use intval() function -> similar to parseInt() in JavaScript
+
+intval(4.2)             // 4
+intval('42')            // 42
+intval(('+42')          // 42
+intval ('10 banana')    // 10
+intval ('banana')       // 0
+(int)'10 banana'        // 10
+(int)'banana 10'        // 0
+
+a) Convert boolean to integer, TRUE becomes 1, FALSE becomes 0
+b) Convert floating point to integer, floating point number is rounded down
+c) Convert string to integer - similar to C strtod()
+
+If string doesn't contain characters '.', 'e', or 'E' and numeric value fits
+into integer limit (PHP_INT_MAX), string is evaluated as integer. Otherwise
+string is evaluated as float
+
+$x = 1 + "10.5"         // float (11.5)
+$x = 1 + 'robin10'      // integer (1)
+$x = 1 + '10robin'      // integer (11)
+$x = 1.0 + "100 apples" // float(101.0)
+
 
 ### Type Conversion
 #### Arithmetic Operators ```+, -, *, /, %, **```
