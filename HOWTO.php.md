@@ -14,8 +14,28 @@ development and can be embedded into HTML
 * Code within these tags ```<?= 'some text' ?>``` is a shortcut for this code:  
 ```<? echo 'some text' ?>```
 
+## Variable, Class and Function Names
+* In PHP function, keywords and class names are _**case insensitive**_
+* Variable names are _**case sensitive**_ and
+  * must start with ```$``` sign
+  * can only contain letters, numbers and underscore
+
+## Constants
+* Use ```define()``` function
+```
+define ('NAME', value)
+// Example
+define ('USERNAME', 'raynaldmo')
+```
+* Constants cannot be put within quotation marks to print
+```
+// Example
+echo "Username is USERNAME"    // this won't work
+echo "Username is " . USERNAME // this works (string concatenation)
+```
+
 ## Data Types
-* PHP implements several data types
+* PHP implements 8 data types
 * Four scalar types
 ```
 1. boolean       // true or false value
@@ -52,6 +72,26 @@ $newvar = (string)$var   // cast to string but $var type remains unaffected
 ```
 * For security (when processing user input for example), use explicit casting  
 or settype() when data of a certain type is required
+
+Boolean Type
+- Converting to boolean type:
+Use cast (most times un-necessary)
+
+$x = 100;
+$x_b = (bool)$x
+
+Cast is most times un-necessary since a value is automatically converted
+if an operator, function or control structure requires a boolean argument
+
+- Converting to boolean, the following are considered FALSE
+a) boolean FALSE
+b) integer 0
+c) float 0.0
+d) empty string ""
+e) array with zero elements
+f) object with zero members
+
+All other values are considered TRUE, including any resource
 
 ### Type Conversion
 #### Arithmetic Operators ```+, -, *, /, %, **```
