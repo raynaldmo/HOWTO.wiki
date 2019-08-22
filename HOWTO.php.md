@@ -115,7 +115,7 @@ object with zero members
 
 * Size of integer is platform dependent
   * Use ```PHP_INT_SIZE``` and ```PHP_INT_MAX``` 
-    constants to determine size in bytes an max size
+    constants to determine size in bytes and max size
 * Integer overflow and division resulting in fractions are converted to float
 ```
 var_dump(25/7) // float(3.57142)
