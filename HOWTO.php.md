@@ -64,14 +64,14 @@ echo gettype($var)      // "NULL"
 $var = 100;
 echo gettype($var)      // "integer"
 ```
-* Use settype() to set variable to a particular type  
+* Use ```settype()``` to set variable to a particular type  
 ```
 $var = 8.23
 settype($var, 'string')  // changes type, returns true or false
 $newvar = (string)$var   // cast to string but $var type remains unaffected
 ```
 * For _**security (when processing user input for example),**_ use explicit casting  
-or settype() when data of a certain type is required
+or ```settype()``` when data of a certain type is required
 
 ### Boolean Type
 * Use constants ```true or false``` (case insensitive)
