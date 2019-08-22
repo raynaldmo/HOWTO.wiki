@@ -198,6 +198,7 @@ $f = (float)$status;
 echo $f;             // 1
 echo gettype($f);    // double
 $status = false;
+$f = (float)$status;
 echo $f;             // 0 
 ```
 #### Convert integer to float
