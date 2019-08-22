@@ -70,7 +70,7 @@ $var = 8.23
 settype($var, 'string')  // changes type, returns true or false
 $newvar = (string)$var   // cast to string but $var type remains unaffected
 ```
-* For security (when processing user input for example), use explicit casting  
+* For _**security (when processing user input for example),**_ use explicit casting  
 or settype() when data of a certain type is required
 
 ### Boolean Type
@@ -107,7 +107,7 @@ object with zero members
 * All other values are considered TRUE, including any resource value
 
 ### Integer Type
-* PHP doesn't support unsigned integer*
+* PHP doesn't support ```unsigned integer```
 * Integer is a number in set  ```{..., -2, -1, 0, 1, 2,... }```
 * Number can be specified in decimal, hex, octal or binary  
 
