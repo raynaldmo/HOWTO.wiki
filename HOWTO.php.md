@@ -210,6 +210,205 @@ echo $f;             // 0
 #### Convert other types (array, object, resource) to float
 * Converting from these types to float is undefined (or may evaluate to 0 or 1)
 
+### String Type
+* A string is a series of characters, where a character is the same as a byte
+* This means PHP only supports a 256 byte character set and hence does not 
+  offer _**native**_ Unicode support
+* Compare to JavaScript where ```String``` type is 16-bit Unicode character
+* There is no byte type in PHP, string type fills this role
+
+* String literal can be specified in four different ways
+  * Single quoted
+  * Double quoted
+  * Heredoc syntax
+  * Nowdoc syntax
+
+#### Single quoted string 
+```
+echo 'This is a simple string';
+echo 'You can also have embedded newlines  
+in single quoted strings';
+
+// Escape single quote (\')
+echo 'I\'ll be back';             // I'll be back
+
+// Escape backslash  (\\)
+echo 'go to dir C:\\';           // go to dir C:\
+
+// No other escape sequences are recognized when using single quotes
+echo 'This is not a newline\n';  // This is not a newline\n
+```
+* _**Variable interpolation/parsing**_ is NOT performed when using single quotes
+```
+$x = 100;
+$fruit = 'apple';
+echo 'I have $x ${fruit}s';  // I have $x ${fruit}s
+
+// Compare with using double quoted string
+echo "I have $x ${fruit}s";  // I have 100 apples
+```
+
+#### Double quoted string
+* If a string is double quoted, the following escape character sequences are recognized:
+```
+\n, \r, \t, \r, \f
+\\
+\$
+\"
+\0 through \777    (character octal value)
+\x0 through \xff  (character hex value)
+```
+*  Double quoted string allow for _**variable parsing**_
+```
+// Ex1
+print "The sauce cost \$\061\060.\x32\x35.";  // The sauce cost $10.25.
+
+// Ex2
+$juices = array("apple", "orange", "koolaid" => 'purple');
+echo "I like ${juices['koolaid']}  juice";    // I like purple juice
+
+// Ex3
+class Shape {
+  public $width;
+}
+$square = new Shape();
+$square->width = 1;
+echo "This square is ${square->width}00 centimeters wide"  // This square is 100 centimeters wide
+
+// Ex4
+echo "Hello $person->name";
+
+c) Heredoc
+- Use for long strings with multiple single or double quotes and/or lots of
+variables. Quotes don't have to be escaped.
+
+// Example
+$cnt = 3;
+$str = <<< EOD
+Example of "string" spanning $cnt lines
+using heredoc syntax
+EOD;
+
+d) Nowdoc
+- Nowdocs are to single-quoted strings what heredocs are to double-quoted
+strings. No variable parsing/interpolation is done inside Nowdoc
+
+// Example
+$str = <<< 'EOD'
+Example string of two lines
+EOD;
+
+- Access characters in strings
+$str = 'This is a string';
+echo $str[0]       // 'T'
+echo $str{0}       // 'T'
+
+- Strings can be modified after they're created
+$str[0] = 't';
+echo $str;         // 'this is a string'
+$str = 'abcd';
+echo $str;         // 'abcd'
+$str[strlen($str) - 1] = 'z';
+echo $str;         // 'abcz'
+
+- Use ord() function to get ASCII code of string character
+$str = 'abcd';
+echo ord($str);    // 97
+echo ord($str[1])  // 98
+
+- Each character is string type
+echo gettype($str[1])  // 'string'
+
+- Converting to string
+Implicitly convert using cast
+$val = 100;
+$str = (string)$val;  // Compare with JavaScript String() constructor
+
+or use strval() function
+
+- In an expression, if string type is needed, string conversion is
+automatically done. This is what happens when using echo and print
+functions
+
+a) Convert boolean to string, TRUE becomes '1', FALSE becomes "" (empty string)
+b) Convert integer or float to string - converts to string representation
+
+$x = 100;
+$str = (string)$x; // '100'
+
+c) Array gets converted to string 'Array'
+d) Object gets converted to string 'Object'
+e) Null gets converted to empty string ""
+
+- Comparing Strings
+
+== converts operands to numbers
+3 == "3" // true
+
+=== does not convert operands and is strict comparison
+
+>, <, >=, <= when used in comparison when one operand is a number, other
+operand is converted to number
+
+- Use strcmp() and strcasecmp() to explicitly compare two strings as strings
+String Functions
+1. int strrpos (string $haystack , string $needle [, int $offset = 0 ])
+
+// Example 1
+if (strpos($_POST['email'], '@') === false) {
+    print 'There was no @ in the e-mail address!';
+}
+
+2. string substr ( string $string , int $start [, int $length ] )
+
+// Example 1
+$username = substr($_GET['username'],0,8);
+
+// Convert string to an array
+3. array explode ( string $delimiter , string $string [, int $limit ] )
+
+// Example 1
+$str = 'this is a string'
+$arr = explode(" ", $str);
+var_dump($arr);
+
+array(4) {
+  [0]=>
+  string(4) "this"
+  [1]=>
+  string(2) "is"
+  [2]=>
+  string(1) "a"
+  [3]=>
+  string(6) "string"
+}
+
+// Example 2
+$data = "test:*:1023:1000::/home/test:/bin/sh";
+list($user, $pass, $uid, $gid, $gecos, $home, $shell) = explode(":", $data);
+echo $user;   // "test"
+echo $pass;   // "*"
+echo $gecos;  // ""
+echo $home;   // "/home/test"
+echo $shell;  // "/bin/sh"
+
+4. // Convert array into string
+string implode ( string $glue , array $pieces )
+
+// Example 1
+$array = array('lastname', 'email', 'phone');
+$comma_separated = implode(",", $array);
+
+echo $comma_separated; // "lastname,email,phone"
+
+
+
+
+
+
+
+
+
 ### Type Conversion
 #### Arithmetic Operators ```+, -, *, /, %, **```
 - If either operand is a float, both operands are converted to float and
