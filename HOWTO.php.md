@@ -151,24 +151,24 @@ echo (int)$f; // 3
 ```
 
 #### Convert string to integer 
-// similar to C ```strtod()``` function
+* similar to C ```strtod()``` function
 
 * If string contain characters '.', 'e', or 'E' and numeric value fits into integer 
 limit (PHP_INT_MAX), string is evaluated as float.  Otherwise string is evaluated as float
 ```
-$x = 1 + "10.5"         // float (11.5)
-$x = 1 + 'robin10'      // integer (1)
-$x = 1 + '10robin'      // integer (11)
-$x = 1.0 + "100 apples" // float(101.0)
+$x = 1 + "10.5";         // float (11.5)
+$x = 1 + 'robin10';      // integer (1)
+$x = 1 + '10robin';      // integer (11)
+$x = 1.0 + "100 apples"; // float(101.0)
 ```
 #### Convert other types (array, object, resource) to integer
 * Converting from these types to integer is undefined (or may evaluate to 0 or 1)
 
 ### Float/Double Type
 ```
-$f = 1.234
-$f = 1.2e3
-$f = 7E-10
+$f = 1.234;
+$f = 1.2e3;
+$f = 7E-10;
 ```
 * Size of float is platform dependent but most likely follows 64 bit IEEE/IEEE 754 format
 * Use ```is_nan()``` function fo determine if a number is a valid floating point value
