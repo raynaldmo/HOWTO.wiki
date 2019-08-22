@@ -312,7 +312,28 @@ EOD;
 $juice = 'orange';
 echo "I like $juice juice" . PHP_EOL; // I like orange juice
 
-//
+// Ex2 - arrays
+$colors = ['yelllow', 'red', 'green', 'favorite' => 'blue'];
+echo "The first color is $colors[0]";               // yellow
+
+// Use curly braces ```{}``` when using quoted array keys
+// Either below syntax works
+echo "My favorite color is ${colors['favorite']}";  // blue
+echo "My favorite color is {$colors['favorite']}";  // blue
+
+// Ex3 - arrays
+$arr = array();
+$arr['key'] = [0, "one", "two", "three"];
+echo "Value is {$arr['key'][2]}"; // two
+
+// Ex4 - objects
+class Person {
+  public $name = '';
+}
+$person = new Person();
+$person->name = 'Raynald';
+echo "Hello person->name";  // Hello Raynald
+
 ```
 
 
