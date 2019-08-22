@@ -23,15 +23,15 @@ development and can be embedded into HTML
 ## Constants
 * Use ```define()``` function
 ```
-define ('NAME', value)
+define ('NAME', value);
 // Example
-define ('USERNAME', 'raynaldmo')
+define ('USERNAME', 'raynaldmo');
 ```
 * Constants cannot be put within quotation marks to print
 ```
 // Example
-echo "Username is USERNAME"    // this won't work
-echo "Username is " . USERNAME // this works (string concatenation)
+echo "Username is USERNAME";    // this won't work
+echo "Username is " . USERNAME; // this works (string concatenation)
 ```
 
 ## Data Types
@@ -60,15 +60,15 @@ echo "Username is " . USERNAME // this works (string concatenation)
 * Use ```gettype()``` to return a variable's type
 ```
 $var;
-echo gettype($var)      // "NULL"
+echo gettype($var);      // "NULL"
 $var = 100;
-echo gettype($var)      // "integer"
+echo gettype($var);      // "integer"
 ```
 * Use ```settype()``` to set variable to a particular type  
 ```
 $var = 8.23
-settype($var, 'string')  // changes type, returns true or false
-$newvar = (string)$var   // cast to string but $var type remains unaffected
+settype($var, 'string');  // changes type, returns true or false
+$newvar = (string)$var;   // cast to string but $var type remains unaffected
 ```
 * For _**security (when processing user input for example),**_ use explicit casting  
 or ```settype()``` when data of a certain type is required
@@ -92,10 +92,10 @@ if an operator, function or control structure requires a boolean argument
 ```
 $x = 100;
 settype($x, 'bool');
-echo $x; // 1
+echo $x;          // 1
 echo gettype($x); // 'boolean'
 ```
-* When a value is converted to boolean, the following are considered FALSE  
+* When a value of different type is converted to boolean the following are considered ```FALSE```  
 ```
 boolean FALSE
 integer 0
@@ -118,35 +118,51 @@ object with zero members
     constants to determine size in bytes and max size
 * Integer overflow and division resulting in fractions are converted to float
 ```
-var_dump(25/7) // float(3.57142)
+var_dump(25/7); // float(3.57142)
 ```
 #### Converting to integer
-Implicitly convert using cast -> similar to Number() in JavaScript
-$x = (integer)1.0;
+* Implicitly convert using cast - similar to ```Number()``` in JavaScript
+```
+$x = (integer)1.0;  // (int)1.0 also works
+```
 
-or use intval() function -> similar to parseInt() in JavaScript
+* or use ```intval()``` - similar to ```parseInt()``` in JavaScript
+```
+intval(4.2);             // 4
+intval('42');            // 42
+intval(('+42');          // 42
+intval ('10 banana');    // 10
+intval ('banana');       // 0
+(int)'10 banana';        // 10
+(int)'banana 10';        // 0
+```
+#### Convert boolean to integer
+```
+// TRUE becomes 1, FALSE becomes 0
+$status = true;
+echo intval($status); // 1
+```
 
-intval(4.2)             // 4
-intval('42')            // 42
-intval(('+42')          // 42
-intval ('10 banana')    // 10
-intval ('banana')       // 0
-(int)'10 banana'        // 10
-(int)'banana 10'        // 0
+#### Convert float to integer
+```
+// floating point number is rounded down
+$f = 3.14;
+echo (int)$f; // 3
+```
 
-a) Convert boolean to integer, TRUE becomes 1, FALSE becomes 0
-b) Convert floating point to integer, floating point number is rounded down
-c) Convert string to integer - similar to C strtod()
+#### Convert string to integer 
+// similar to C ```strtod()``` function
 
-If string doesn't contain characters '.', 'e', or 'E' and numeric value fits
-into integer limit (PHP_INT_MAX), string is evaluated as integer. Otherwise
-string is evaluated as float
-
+* If string contain characters '.', 'e', or 'E' and numeric value fits into integer 
+limit (PHP_INT_MAX), string is evaluated as float.  
+Otherwise string is evaluated as float
+```
 $x = 1 + "10.5"         // float (11.5)
 $x = 1 + 'robin10'      // integer (1)
 $x = 1 + '10robin'      // integer (11)
 $x = 1.0 + "100 apples" // float(101.0)
-
+```
+* _Convert other types (array, object, resource) to integer is undefined_
 
 ### Type Conversion
 #### Arithmetic Operators ```+, -, *, /, %, **```
