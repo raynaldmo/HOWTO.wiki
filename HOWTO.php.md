@@ -188,6 +188,7 @@ echo gettype($f); // double
 $f = floatval("3.14");
 echo $f;          // 3.14
 echo gettype($f); // double
+```
 
 #### Convert boolean to float
 ```
