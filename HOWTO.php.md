@@ -316,7 +316,7 @@ echo "I like $juice juice" . PHP_EOL; // I like orange juice
 $colors = ['yelllow', 'red', 'green', 'favorite' => 'blue'];
 echo "The first color is $colors[0]";               // yellow
 
-// Use curly braces ```{}``` when using quoted array keys
+// Use curly braces {} when using quoted array keys
 // Either below syntax works
 echo "My favorite color is ${colors['favorite']}";  // blue
 echo "My favorite color is {$colors['favorite']}";  // blue
