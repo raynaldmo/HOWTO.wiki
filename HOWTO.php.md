@@ -258,7 +258,7 @@ echo "I have $x ${fruit}s";  // I have 100 apples
 \0 through \777    (character octal value)
 \x0 through \xff  (character hex value)
 ```
-*  Double quoted string allow for _**variable parsing**_
+*  Double quoted strings allow for _**variable parsing**_
 ```
 // Ex1
 print "The sauce cost \$\061\060.\x32\x35.";  // The sauce cost $10.25.
@@ -280,7 +280,7 @@ echo "This square is ${square->width}00 centimeters wide"
 echo "Hello $person->name";
 ```
 
-* Heredoc
+#### Heredoc
 * Use for long strings with multiple single or double quotes and/or lots of  
 variables. Quotes don't have to be escaped.
 * Variable parsing/interpolation is done inside a Heredoc
@@ -294,38 +294,63 @@ EOD;
 $echo $str; // Example of "string" spanning 2 lines using heredoc syntax
 ```
 
-d) Nowdoc
-- Nowdocs are to single-quoted strings what heredocs are to double-quoted
-strings. No variable parsing/interpolation is done inside Nowdoc
-
+#### Nowdoc
+* Nowdocs are to single-quoted strings what Heredocs are to double-quoted  
+strings. 
+* No variable parsing/interpolation is done inside Nowdoc
+```
 // Example
 $str = <<< 'EOD'
-Example string of two lines
+Example string of two lines - line 1
+line 2
 EOD;
+```
+#### Variable parsing
+* Variables in double quoted strings and Heredocs are evaluated/parsed
+```
+// Ex1 - simple variables
+$juice = 'orange';
+echo "I like $juice juice" . PHP_EOL; // I like orange juice
 
-- Access characters in strings
+//
+```
+
+
+#### Accessing characters in strings
+```
 $str = 'This is a string';
-echo $str[0]       // 'T'
-echo $str{0}       // 'T'
-
-- Strings can be modified after they're created
+echo $str[0]       // T
+echo $str{0}       // T
+```
+* Strings can be modified after they're created
+```
+// Ex1
+$str = 'This is a string';
+echo $str;         // This is a string
 $str[0] = 't';
-echo $str;         // 'this is a string'
+echo $str;         // this is a string
+
+// Ex2
 $str = 'abcd';
 echo $str;         // 'abcd'
-$str[strlen($str) - 1] = 'z';
-echo $str;         // 'abcz'
+$str[strlen($str) - 2] = 'z';
+echo $str;         // 'abzd'
+```
 
-- Use ord() function to get ASCII code of string character
+* Use ```ord()``` function to get ASCII code of string character
+```
 $str = 'abcd';
 echo ord($str);    // 97
 echo ord($str[1])  // 98
+```
 
-- Each character is string type
-echo gettype($str[1])  // 'string'
+* Each character is string type
+```
+echo gettype($str[1])  // string
+```
 
-- Converting to string
-Implicitly convert using cast
+#### Converting to string
+* Implicitly convert using cast
 $val = 100;
 $str = (string)$val;  // Compare with JavaScript String() constructor
 
