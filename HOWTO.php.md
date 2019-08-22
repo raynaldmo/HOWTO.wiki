@@ -154,15 +154,59 @@ echo (int)$f; // 3
 // similar to C ```strtod()``` function
 
 * If string contain characters '.', 'e', or 'E' and numeric value fits into integer 
-limit (PHP_INT_MAX), string is evaluated as float.  
-Otherwise string is evaluated as float
+limit (PHP_INT_MAX), string is evaluated as float.  Otherwise string is evaluated as float
 ```
 $x = 1 + "10.5"         // float (11.5)
 $x = 1 + 'robin10'      // integer (1)
 $x = 1 + '10robin'      // integer (11)
 $x = 1.0 + "100 apples" // float(101.0)
 ```
-* _Convert other types (array, object, resource) to integer is undefined_
+#### Convert other types (array, object, resource) to integer
+* Converting from these types to integer is undefined (or may evaluate to 0 or 1)
+
+### Float/Double Type
+```
+$f = 1.234
+$f = 1.2e3
+$f = 7E-10
+```
+* Size of float is platform dependent but most likely follows 64 bit IEEE/IEEE 754 format
+* Use ```is_nan()``` function fo determine if a number is a valid floating point value
+* Don't compare floating point numbers directly for equality  
+  * Use BC math functions ```bccomp(), bcadd() etc.``` to compare and perform operations  
+    on float values
+
+#### Converting to float
+* Implicitly convert using cast
+```
+$f = (float)100;
+echo $f;          // 100;
+echo gettype($f); // double
+```
+* Use ```floatval()``` function
+```
+$f = floatval("3.14");
+echo $f;          // 3.14
+echo gettype($f); // double
+
+#### Convert boolean to float
+```
+// TRUE becomes 1, FALSE becomes 0
+$status = true;
+$f = (float)$status;
+echo $f;             // 1
+echo gettype($f);    // double
+$status = false;
+echo $f;             // 0 
+```
+#### Convert integer to float
+* Use cast or ```floatval()```
+
+#### Convert string to float
+* Use same rule for converting string to integer
+
+#### Convert other types (array, object, resource) to float
+* Converting from these types to float is undefined (or may evaluate to 0 or 1)
 
 ### Type Conversion
 #### Arithmetic Operators ```+, -, *, /, %, **```
