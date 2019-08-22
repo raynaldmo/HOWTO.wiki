@@ -273,21 +273,27 @@ class Shape {
 }
 $square = new Shape();
 $square->width = 1;
-echo "This square is ${square->width}00 centimeters wide"  // This square is 100 centimeters wide
+// This square is 100 centimeters wide
+echo "This square is ${square->width}00 centimeters wide"  
 
 // Ex4
 echo "Hello $person->name";
+```
 
-c) Heredoc
-- Use for long strings with multiple single or double quotes and/or lots of
+* Heredoc
+* Use for long strings with multiple single or double quotes and/or lots of  
 variables. Quotes don't have to be escaped.
-
+* Variable parsing/interpolation is done inside a Heredoc
+```
 // Example
-$cnt = 3;
+$cnt = 2;
 $str = <<< EOD
 Example of "string" spanning $cnt lines
-using heredoc syntax
+using heredoc syntax.
 EOD;
+```
+$echo $str; // Example of "string" spanning 2 lines using heredoc syntax
+```
 
 d) Nowdoc
 - Nowdocs are to single-quoted strings what heredocs are to double-quoted
