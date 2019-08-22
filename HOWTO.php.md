@@ -291,7 +291,6 @@ $str = <<< EOD
 Example of "string" spanning $cnt lines
 using heredoc syntax.
 EOD;
-```
 $echo $str; // Example of "string" spanning 2 lines using heredoc syntax
 ```
 
