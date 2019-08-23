@@ -411,6 +411,7 @@ $s = 'This is a string';
 $x = 100;
 echo "$arr $s $x";  // Array This is a string 100
 PHP Notice:  Array to string conversion 
+```
 
 #### Convert object to string
 ```
