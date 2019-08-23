@@ -242,7 +242,7 @@ echo 'This is not a newline\n';  // This is not a newline\n
 ```
 $x = 100;
 $fruit = 'apple';
-echo 'I have $x ${fruit}s';  // I have $x ${fruit}s
+echo 'I have $x {$fruit}s';  // I have $x {$fruit}s
 
 // Compare with using double quoted string
 echo "I have $x ${fruit}s";  // I have 100 apples
@@ -265,7 +265,7 @@ print "The sauce cost \$\061\060.\x32\x35.";  // The sauce cost $10.25.
 
 // Ex2
 $juices = array("apple", "orange", "koolaid" => 'purple');
-echo "I like ${juices['koolaid']}  juice";    // I like purple juice
+echo "I like {$juices['koolaid']}  juice";    // I like purple juice
 
 // Ex3
 class Shape {
@@ -273,8 +273,9 @@ class Shape {
 }
 $square = new Shape();
 $square->width = 1;
+
 // This square is 100 centimeters wide
-echo "This square is ${square->width}00 centimeters wide"  
+echo "This square is {$square->width}00 centimeters wide"  
 
 // Ex4
 echo "Hello $person->name";
@@ -336,7 +337,6 @@ echo "Hello person->name";  // Hello Raynald
 
 ```
 
-
 #### Accessing characters in strings
 ```
 $str = 'This is a string';
@@ -372,37 +372,75 @@ echo gettype($str[1])  // string
 
 #### Converting to string
 * Implicitly convert using cast
+```
 $val = 100;
 $str = (string)$val;  // Compare with JavaScript String() constructor
+```
+* Use ```strval()``` function
+```
+$f = 10.569;
+$s = strval($f);
+echo $s;          // 10.69
+echo gettype($s); // string
+```
 
-or use strval() function
-
-- In an expression, if string type is needed, string conversion is
-automatically done. This is what happens when using echo and print
+* In an expression, if string type is needed, string conversion is  
+automatically done. This is what happens when using ```echo``` and ```print```  
 functions
 
-a) Convert boolean to string, TRUE becomes '1', FALSE becomes "" (empty string)
-b) Convert integer or float to string - converts to string representation
-
+#### Convert boolean to string
+```
+// TRUE becomes '1', FALSE becomes "" (empty string)
+```
+#### Convert integer or float to string
+```
+// Converts to string representation
 $x = 100;
 $str = (string)$x; // '100'
+```
+#### Convert array to string
+```
+// Array gets converted to string 'Array' and generates
+// PHP Notice
+$arr = [];
+$s = 'This is a string';
+$x = 100;
+echo "$arr $s $x";  // Array This is a string 100
+PHP Notice:  Array to string conversion 
 
-c) Array gets converted to string 'Array'
-d) Object gets converted to string 'Object'
-e) Null gets converted to empty string ""
+#### Convert object to string
+```
+// Generates fatal error
+class Test1 { };
+$obj = new Test1();
+echo (string)$obj;
+PHP Catchable fatal error:  Object of class Test1 could not be converted to string
+```
+#### Convert null to string
+// Null gets converted to empty string ""
 
-- Comparing Strings
+#### Comparing Strings
+* ```==``` converts operands to numbers
+```
+echo (3 == '3' ? 'true' : 'false');  // true
+```
 
-== converts operands to numbers
-3 == "3" // true
+* ```===``` does not convert operands and is strict comparison
+```
+echo (3 === '3' ? 'true' : 'false');  // false
+```
 
-=== does not convert operands and is strict comparison
+* ```>, <, >=, <=``` when used in comparison when one operand is a number,
+other operand is converted to number
+```
+echo (3 < '4' ? 'true' : 'false');  // true
+echo (3 > '4' ? 'true' : 'false');  // false
+```
 
->, <, >=, <= when used in comparison when one operand is a number, other
-operand is converted to number
+* Use ```strcmp()``` and ```strcasecmp()``` to explicitly compare two 
+strings as strings
 
-- Use strcmp() and strcasecmp() to explicitly compare two strings as strings
-String Functions
+#### String Functions
 1. int strrpos (string $haystack , string $needle [, int $offset = 0 ])
 
 // Example 1
