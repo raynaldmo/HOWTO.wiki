@@ -386,7 +386,11 @@ echo gettype($s); // string
 
 * In an expression, if string type is needed, string conversion is  
 automatically done. This is what happens when using ```echo``` and ```print```  
-functions
+constructs
+```
+$x = 100;
+echo 'This is ' . $x; // This is 100
+```
 
 #### Convert boolean to string
 ```
