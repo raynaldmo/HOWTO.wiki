@@ -429,19 +429,19 @@ PHP Catchable fatal error:  Object of class Test1 could not be converted to stri
 #### Comparing Strings
 * ```==``` converts operands to numbers
 ```
-echo (3 == '3' ? 'true' : 'false');  // true
+echo (3 == '3' ? 'yes' : 'no');  // yes
 ```
 
 * ```===``` does not convert operands and is strict comparison
 ```
-echo (3 === '3' ? 'true' : 'false');  // false
+echo (3 === '3' ? 'yes' : 'no');  // no
 ```
 
 * ```>, <, >=, <=``` when used in comparison when one operand is a number,
 other operand is converted to number
 ```
-echo (3 < '4' ? 'true' : 'false');  // true
-echo (3 > '4' ? 'true' : 'false');  // false
+echo (3 < '4' ? 'yes' : 'no');   // yes
+echo (3 > '4' ? 'yes' : 'no');   // no
 ```
 
 * Use ```strcmp()``` and ```strcasecmp()``` to explicitly compare two 
