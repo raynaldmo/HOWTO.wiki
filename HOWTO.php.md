@@ -422,7 +422,9 @@ echo (string)$obj;
 PHP Catchable fatal error:  Object of class Test1 could not be converted to string
 ```
 #### Convert null to string
+```
 // Null gets converted to empty string ""
+```
 
 #### Comparing Strings
 * ```==``` converts operands to numbers
