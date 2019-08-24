@@ -540,7 +540,7 @@ printf()        // output a formatted string
 sprintf()       // return a formatted string
 trim()          // Strip whitespace (or other characters) from the beginning and end of a string
 ltrim()         // Strip whitespace (or other characters) from the beginning of a string
-rtrim)_         // Strip whitespace (or other characters) from the end of a string
+rtrim()         // Strip whitespace (or other characters) from the end of a string
 str_pad()       // Pad a string to a certain length with another string
 wordwrap()      // Wraps a string to a given number of characters
 number_format() // Format a number with grouped thousands
