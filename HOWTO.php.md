@@ -416,10 +416,22 @@ PHP Notice:  Array to string conversion
 #### Convert object to string
 ```
 // Generates fatal error
+// Ex1
 class Test1 { };
 $obj = new Test1();
 echo (string)$obj;
 PHP Catchable fatal error:  Object of class Test1 could not be converted to string
+
+// Ex2
+$obj1 = new stdClass;
+$obj1->name = 'Raynald';
+print_r($obj1);
+stdClass Object
+(
+    [name] => Raynald
+)
+echo (string)$obj1;
+PHP Catchable fatal error:  Object of class stdClass could not be converted to string
 ```
 #### Convert null to string
 ```
