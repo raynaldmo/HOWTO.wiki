@@ -535,6 +535,7 @@ strtr()           // replace certain characters in target string w/ other chars
 ```
 
 * Formatting strings
+```
 printf()        // output a formatted string
 sprintf()       // return a formatted string
 trim()          // Strip whitespace (or other characters) from the beginning and end of a string
@@ -544,7 +545,7 @@ str_pad()       // Pad a string to a certain length with another string
 wordwrap()      // Wraps a string to a given number of characters
 number_format() // Format a number with grouped thousands
 nl2br()         // Inserts HTML line breaks before all newlines in a string
-
+```
 
 
 
