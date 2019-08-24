@@ -460,26 +460,13 @@ echo (3 > '4' ? 'yes' : 'no');   // no
 strings as strings
 
 #### String Functions
-1. int strrpos (string $haystack , string $needle [, int $offset = 0 ])
-
-// Example 1
-if (strpos($_POST['email'], '@') === false) {
-    print 'There was no @ in the e-mail address!';
-}
-
-2. string substr ( string $string , int $start [, int $length ] )
-
-// Example 1
-$username = substr($_GET['username'],0,8);
-
-// Convert string to an array
-3. array explode ( string $delimiter , string $string [, int $limit ] )
-
-// Example 1
+* Commonly used string functions
+```
+explode()             // convert string to array
+// Ex
 $str = 'this is a string'
 $arr = explode(" ", $str);
 var_dump($arr);
-
 array(4) {
   [0]=>
   string(4) "this"
@@ -490,6 +477,33 @@ array(4) {
   [3]=>
   string(6) "string"
 }
+
+strlen()            // find length of string
+$char = $str[index] // access individual string characters
+
+substr()            // return part of string
+// Ex
+$username = substr($_GET['username'],0,8);
+
+strcmp()            // compare two strings
+
+```
+* String search functions
+```
+strstr()        // find first occurrence of a string
+
+strpos()        // find position of first occurrence of substring in string
+// Ex
+if (strpos($_POST['email'], '@') === false) {
+    print 'There was no @ in the e-mail address!';
+}
+
+strrpos()       // same as strpos() but finds last location
+strpbrk()       // search s string for any set of characters
+substr_count()  // count the number of substring occurrences
+preg_match()    // perform a regular expression match
+
+
 
 // Example 2
 $data = "test:*:1023:1000::/home/test:/bin/sh";
