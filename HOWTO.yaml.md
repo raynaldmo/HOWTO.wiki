@@ -1,5 +1,5 @@
 ## YAML - YAML Ain't Markup Language
-* YAML is a file format for describing data
+* YAML is a _**file format for describing data**_
 * It's intended to take complex data structures and represent them in a human readable way
   * Also easy for programming languages to parse into their native data structures
 
