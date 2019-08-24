@@ -462,8 +462,9 @@ strings as strings
 #### String Functions
 * Commonly used string functions
 ```
-explode()             // convert string to array
-// Ex
+// convert string to array
+explode()             
+// Ex1
 $str = 'this is a string'
 $arr = explode(" ", $str);
 var_dump($arr);
@@ -478,21 +479,44 @@ array(4) {
   string(6) "string"
 }
 
-strlen()            // find length of string
-$char = $str[index] // access individual string characters
+// Ex2
+$data = "test:*:1023:1000::/home/test:/bin/sh";
+list($user, $pass, $uid, $gid, $gecos, $home, $shell) = explode(":", $data);
+echo $user;   // "test"
+echo $pass;   // "*"
+echo $gecos;  // ""
+echo $home;   // "/home/test"
+echo $shell;  // "/bin/sh"
 
-substr()            // return part of string
+// Convert array into string
+implode()
+// Ex
+$array = array('lastname', 'email', 'phone');
+$comma_separated = implode(": ", $array);
+echo $comma_separated; // "lastname: email: phone"
+
+// find length of string
+strlen()
+
+// access individual string characters           
+$char = $str[index] 
+
+// return part of string
+substr()
 // Ex
 $username = substr($_GET['username'],0,8);
 
-strcmp()            // compare two strings
+// compare two strings
+strcmp() 
 
 ```
 * String search functions
 ```
-strstr()        // find first occurrence of a string
+// find first occurrence of a string
+strstr()
 
-strpos()        // find position of first occurrence of substring in string
+// find position of first occurrence of substring in string      
+strpos()        
 // Ex
 if (strpos($_POST['email'], '@') === false) {
     print 'There was no @ in the e-mail address!';
@@ -502,26 +526,28 @@ strrpos()       // same as strpos() but finds last location
 strpbrk()       // search s string for any set of characters
 substr_count()  // count the number of substring occurrences
 preg_match()    // perform a regular expression match
+```
+* Replacing text in strings
+```
+str_replace()     // replace search string with replacement string
+substr_replace()  // replace specified portion of target string
+strtr()           // replace certain characters in target string w/ other chars
+```
+
+* Formatting strings
+printf()        // output a formatted string
+sprintf()       // return a formatted string
+trim()          // Strip whitespace (or other characters) from the beginning and end of a string
+ltrim()         // Strip whitespace (or other characters) from the beginning of a string
+rtrim)_         // Strip whitespace (or other characters) from the end of a string
+str_pad()       // Pad a string to a certain length with another string
+wordwrap()      // Wraps a string to a given number of characters
+number_format() // Format a number with grouped thousands
+nl2br()         // Inserts HTML line breaks before all newlines in a string
 
 
 
-// Example 2
-$data = "test:*:1023:1000::/home/test:/bin/sh";
-list($user, $pass, $uid, $gid, $gecos, $home, $shell) = explode(":", $data);
-echo $user;   // "test"
-echo $pass;   // "*"
-echo $gecos;  // ""
-echo $home;   // "/home/test"
-echo $shell;  // "/bin/sh"
 
-4. // Convert array into string
-string implode ( string $glue , array $pieces )
-
-// Example 1
-$array = array('lastname', 'email', 'phone');
-$comma_separated = implode(",", $array);
-
-echo $comma_separated; // "lastname,email,phone"
 
 
 
