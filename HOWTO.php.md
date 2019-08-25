@@ -1016,21 +1016,32 @@ echo $str;      // 'apple pear orange'
 ```
 
 #### Array Functions
+* Commonly used array functions
+```
+// returns count of elements in array
+count()
+
+// Ex1
+$arr[0]  = 7;
+$arr[5]  = 9;
+$arr[10] = 11;
+echo count($arr);    // 3
+
+// Checks of a value exists in an arrary
+in_array($value, $arr) 
+
+// Example
+$fruit = array('apple', 'grapes', 'cherries');
+in_array('cherries', $fruit);   // true
+
+list
+each
 
 // Ex2
 // Use list() function in while loop
 while (list($key, $value) = each($book)) {
    echo "$key : $value\n";
 }
-count($arr) -  returns count of elements in array
-
-// Example
-$arr[0]  = 7;
-$arr[5]  = 9;
-$arr[10] = 11;
-count($arr);    // 3
-
-
 range(start, end) - create an array containing a range of elements
 
 // Example
@@ -1062,11 +1073,7 @@ array_key_exists($key, $arr) - Check if key (or index) exists in array
 $arr = array('first' => 1, 'second' => 2);
 array_key_exists('first', $arr));  // true
 
-in_array($value, $arr) - Checks of a value exists in an arrary
 
-// Example
-$fruit = array('apple', 'grapes', 'cherries');
-in_array('cherries', $fruit);   // true
 
 array_keys() - Return keys of an array
 
