@@ -1017,37 +1017,35 @@ echo $str;      // 'apple pear orange'
 
 #### Array Functions
 * Commonly used array functions
+* ```count()``` return count of elements in array
 ```
-// return count of elements in array
-count()
-
 // Ex1
 $arr[0]  = 7;
 $arr[5]  = 9;
 $arr[10] = 11;
 echo count($arr);    // 3
+```
 
-// check if value exists in an array
-in_array()
-
+* ```in_array()``` check if value exists in an array
+```
 // Ex1
 $fruit = array('apple', 'grapes', 'cherries');
 in_array('cherries', $fruit);   // true
+```
 
-// assign variables from array
-list()
-
+* ```list()``` assign variables from array
+```
 // Ex1
 $info = array('Ray', 'test@example', 'active');
 
 list($name, $email, $status) = $info;
 echo "$name $email $status" // 'Ray test@example.com active'
+```
 
-// return the current key and value pair from an array
-// advanced array 'cursor' with each call
-// NOTE: This function has been DEPRECATED as of PHP 7.2.0
-each()
-
+* ```each()``` return the current key and value pair from an array
+  * advanced array 'cursor' with each call
+* _**NOTE:**_ This function has been DEPRECATED as of PHP 7.2.0
+```
 // Ex1
 $book = [ 'title' => 'Black Genius', 'author' => 'Dick Russell', 
           'published' => 1993 
@@ -1092,32 +1090,20 @@ foreach($book as $key => $val) {
 title: Black Genius
 author: Dick Russell
 published: 1993
-
-// create an array containing a range of elements
-range() 
 ```
 
-array_slice($arr) - extract a slice of an array
+* ```range()``` create an array containing a range of elements
 
-// Example
+#### Adding and removing array elements
+```
+array_slice()    // extract a slice of an array
+array_push()     // add one or more elements to end of array
+array_unshift()  // add one or more elements to beginning of array
+array_pop()      // remove element at end of array
+array_shift()    // remove element at beginning of array
+```
 
-array_push($arr, val, [,val]) - Add one or more elements to end of array
-
-// Example
-
-array_unshift($arr, val, [,val]) - Add one or more elements to beginning of array
-
-// Example
-
-array_pop($arr) - Remove element at end of array
-
-// Example
-
-array_shift($arr) - Remove element at beginning of array
-
-// Example
-
-
+#### Other Array functions
 array_key_exists($key, $arr) - Check if key (or index) exists in array
 
 // Example
