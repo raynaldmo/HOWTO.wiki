@@ -547,6 +547,299 @@ number_format() // Format a number with grouped thousands
 nl2br()         // Inserts HTML line breaks before all newlines in a string
 ```
 
+### Array Type
+1. Two types of arrays
+
+Indexed      - Elements are referenced by numeric index
+Associative  - Elements are referenced by strings (key - value pair)
+
+// Example 1  (Indexed)
+$states = array('Alabama', 'Alaska', 'California', 49 => 'Wisconsin', Wyoming);
+echo count($states);    // 4
+echo $states[2];        // 'California'
+echo $states[49];       // 'Wisconsin'
+echo $states[50];       // 'Wyoming'
+echo $states[3];        // undefined offset
+
+// Example 2
+// Associative - use 'key' => 'value' syntax
+$state = array('AL' => 'Alabama', 'AK' => 'Alaska', 'CA' => 'California');
+echo $state['CA']; // 'California'
+
+- A second method of creating arrays is by means of the array operator ([]):
+
+// Example 3
+$arr[] = 10;    // no need to do $arr = array() first
+$arr['aa'] = 11;
+echo $arr[0];   // 10
+
+- Curly braces {} can also be used to access array elements
+
+// Example 4
+echo $arr{0};   // 10
+
+2. Multi-dimensional arrays
+
+// Example 1
+$nba = array(
+        array('city' => 'Golden State', 'team' => 'Warriors'),
+        array('city' => 'Portland', 'team' => 'Trailblazers')
+       );
+echo $nba[0]['city']; // 'Golden State'
+echo $nba[0]['team']; // 'Warriors'
+echo $nba[1]['city']; // 'Portland'
+echo $nba[1]['team']; // 'Trailblazers'
+
+// Example 2
+$arr = array("foo" => "bar", 42 => 24,
+         "multi" => array("dimensional" => array("array" => "foo"))
+       );
+
+var_dump($arr{"foo"});   // "bar"
+var_dump($arr{"multi"}{"dimensional"}{"array"}); // "foo"
+
+3. Convert array to list of variables - use list() function
+
+// Example
+$book = array('Black Genius', 'Dick Russell');
+list($title, $author) = $book;
+echo $title;   // 'Black Genius'
+echo $author;  // 'Dick Russell'
+
+
+4. Delete element from array (use unset())
+
+// Example
+$arr = array('a' => NULL, 'b' => 2);
+unset($a['b']);
+var_dump(in_array(2, $a)); // false
+
+5. Array copy/assignment
+
+- Array assignment copies array values. Use reference operator (&) to copy array
+by reference.
+
+// Example
+$arr1 = array(2,3);
+$arr2 = $arr1;  // $arr2 and $arr1 are NOT aliases
+$arr2[] = 4;    // $arr2 -> 2,3,4, $arr1 is unchanged, still 2,3
+
+$arr3 = &$arr1; // $arr3 is alias of $arr1
+$arr3[] = 4;    // $arr1 == $arr3, 2,3,4
+
+6. Array Iteration
+
+$arr = array('AL' => 'Alabama', 'AZ' => 'Arizona', 'CA' => 'California');
+
+// Example 1
+while ( $el = each($arr) ) {
+  echo "key: $el[0], value: $el[1]\n";
+}
+
+output:
+
+key: AL, value: Alabama
+key: AZ, value: Arizona
+key: CA, value: California
+
+// Example 2
+foreach($arr as $state) {
+  echo $state . PHP_EOL;
+}
+
+output:
+
+Alabama
+Arizona
+California
+
+// Example 3
+foreach ($arr as $key => $state) {
+  echo "$key, $state" . PHP_EOL;
+}
+
+AL, Alabama
+AZ, Arizona
+CA, California
+
+- Use reference operator if need to modify array value inside of foreach loop
+
+// Example 4
+$arr = array(1, 2, 3, 4);
+foreach ($arr as &$value) {   // note use of reference operator
+    $value = $value * 2;
+}
+
+- $arr is now array(2, 4, 6, 8)
+unset($value); // break the reference with the last element
+
+- Use list() function in while loop
+
+// Example 5
+while (list($key, $value) = each($book)) {
+   echo "$key : $value\n";
+}
+
+7. Convert between array and string
+
+Use explode()/split() and implode()/join() functions
+
+$fruit = 'apple pear orange';
+$arr = explode(' ', $fruit);
+print_r($arr);  // Array [0] => apple, [1] => pear, [2] => orange
+
+$str = implode(' ', $arr);
+echo $str;      // 'apple pear orange'
+
+8. Converting to array
+
+- For types integer, float, string, boolean and resource, converting to array
+results in an array with a single element.
+
+$x = 100;
+$arr = (array)$x;
+var_dump($arr)    // array(1) { [0] => int(100) }
+
+- Converting NULL to array results in an empty array
+Array Functions
+count($arr) -  returns count of elements in array
+
+// Example
+$arr[0]  = 7;
+$arr[5]  = 9;
+$arr[10] = 11;
+count($arr);    // 3
+
+range(start, end) - create an array containing a range of elements
+
+// Example
+
+array_slice($arr) - extract a slice of an array
+
+// Example
+
+array_push($arr, val, [,val]) - Add one or more elements to end of array
+
+// Example
+
+array_unshift($arr, val, [,val]) - Add one or more elements to beginning of array
+
+// Example
+
+array_pop($arr) - Remove element at end of array
+
+// Example
+
+array_shift($arr) - Remove element at beginning of array
+
+// Example
+
+
+array_key_exists($key, $arr) - Check if key (or index) exists in array
+
+// Example
+$arr = array('first' => 1, 'second' => 2);
+array_key_exists('first', $arr));  // true
+
+in_array($value, $arr) - Checks of a value exists in an arrary
+
+// Example
+$fruit = array('apple', 'grapes', 'cherries');
+in_array('cherries', $fruit);   // true
+
+array_keys() - Return keys of an array
+
+// Example
+$arr = array(0 => 100, "color" => "red");
+print_r(array_keys($arr));
+
+Array
+(
+    [0] => 0
+    [1] => color
+)
+
+array_values()  - Re-index arrays
+
+// Example
+$arr = ('k1' => 'apple', 'k2' => 'orange', 'k3' => 'cherries');
+$arr = array_values($arr);  // 0 => 'apple', 1 => 'orange', 2 => 'cherries'
+
+
+array_reverse($arr) - returns an array with elements in reverse order
+
+// Example
+$arr = array('x' => 'a', 10 => 'b', 'c');
+var_dump(array_reverse($arr));
+
+array(3) {
+  [0]=>
+  string(1) "c"
+  [1]=>
+  string(1) "b"
+  ["x"]=>
+  string(1) "a"
+}
+
+array_flip($arr) - Exchanges all keys with their associated values in an array
+
+// Example
+$input = array("oranges", "apples", "pears");
+$flipped = array_flip($input);
+
+print_r($flipped);
+
+Array
+(
+    [oranges] => 0
+    [apples] => 1
+    [pears] => 2
+)
+
+array_walk()
+array_diff()
+array_merge()
+
+array_combine($keys, $values) - Create an array by using one array for keys and another for its values
+
+// Example
+$keys = array('one', 'two', 'three');
+$values = array(1, 2, 3);
+$arr = array_combine($keys, $values);
+
+var_dump($arr);
+
+array(3) {
+  ["one"]=>
+  int(1)
+  ["two"]=>
+  int(2)
+  ["three"]=>
+  int(3)
+}
+Sorting Arrays
+// Indexed array
+// sort indexed array in ascending order
+sort()
+
+// sort indexed array in descending order
+rsort()
+
+// Associative array sort - preserves association of key - value pair
+// sort assoc. array ascending
+asort()
+
+// sort assoc. array descending
+arsort()
+
+// sort assoc. array by key ascending
+ksort()
+
+// sort assoc array by key descending
+krsort()
+
+// sort multiple arrays at once
+array_multisort()
 
 
 
