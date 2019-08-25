@@ -682,6 +682,8 @@ require('Employee.php');
 
 // Create departments
 // We don't use 'use' operator and specify the fully qualified class names
+// Best practice to always use leading \ when specifying fully qualified 
+// class name
 $hr = new \MyNamespace\Company\Department('Human Resources');
 $id = \MyNamespace\Company\DEPARTMENT_ID;
 $res = \MyNamespace\Company\process_department($hr);
@@ -751,3 +753,5 @@ $len = \strlen('I am a string');
 // global constant
 $init = \INI_ALL;
 ```
+#### References
+* [Namespaces and PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)
