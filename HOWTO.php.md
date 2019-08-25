@@ -625,8 +625,9 @@ $a + $b    // k1 => 1, k2 => 2, k3 => 3
 functions and constants
 * Use namespaces to prevent naming collisions between application code  
 (code libraries, included code etc.)
+
 ```
-// Ex 1
+// Ex1
 file /User/raynaldmo/projects/app/Department.php
 
 // namespace declaration must be on first line of file
@@ -689,7 +690,11 @@ $res = \MyNamespace\Company\process_department($hr);
 // Create employees:
 $emp1 = new \MyNamespace\Company\Employee('Sam Smith');
 // ....
+```
 
+* Use ```use``` operator for aliasing class names
+```
+// Ex2
 file /User/raynaldmo/projects/app/namespace2.php
 
 // Because we are not using any class loading mechanism we need to 
@@ -709,16 +714,17 @@ $hr = new Department('Human Resources');
 // Create employees:
 $emp1 = new Employee('Sam Smith');
 // ....
+```
 
-
-// Ex 2
+* Using a class from the current namespace as a type hint
+```
+// Ex 3
 file /User/raynaldmo/projects/lib/library.php
 
 namespace MyLibrary;
 
 class MyClass {}
 
-// using a class from the current namespace as a type hint
 function test(MyClass $typehintexample = null) 
 {
   // ...
@@ -728,15 +734,20 @@ function test(MyClass $typehintexample = null)
 function test(\MyLibrary\MyClass $typehintexample = null) {
   // ...
 }
+```
 
-// extending a class from the current namespace
+* Extending a class from the current namespace
+```
 class ChildClass extends MyClass {
   // ...
 }
+```
 
-// accessing a global function
+* Accessing a global function and constant
+```
+// global function
 $len = \strlen('I am a string');
 
-// accessing a global constant
+// global constant
 $init = \INI_ALL;
 ```
