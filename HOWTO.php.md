@@ -803,8 +803,24 @@ array(2) {
 }
 
 // Add new element to $arr2
-// $arr1 is unaffected
 $arr2['array'][] = 'four';
+
+// $arr1 is unaffected
+var_dump($arr1);
+array(2) {
+  [0] =>
+  int(2)
+  'array' =>
+  array(3) {
+    [0] =>
+    string(3) "one"
+    [1] =>
+    string(3) "two"
+    [2] =>
+    string(5) "three"
+  }
+}
+
 ```
 
 #### Array copy by reference
@@ -848,9 +864,9 @@ array(2) {
 }
 
 // Add new element to $arr3
-// element is also added to $arr1
 $arr3['array'][] = 'four';
 
+// element is also added to $arr1
 var_dump($arr1);
 array(2) {
   [0] =>
