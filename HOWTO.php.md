@@ -548,55 +548,151 @@ nl2br()         // Inserts HTML line breaks before all newlines in a string
 ```
 
 ### Array Type
-1. Two types of arrays
+* Two types of arrays
+  * Indexed  
+    * Elements are referenced by numeric index
+  * Associative 
+    * Elements are referenced by strings (key - value pair)
 
-Indexed      - Elements are referenced by numeric index
-Associative  - Elements are referenced by strings (key - value pair)
-
-// Example 1  (Indexed)
+#### Indexed array
+```
+// Ex1
 $states = array('Alabama', 'Alaska', 'California', 49 => 'Wisconsin', Wyoming);
 echo count($states);    // 4
 echo $states[2];        // 'California'
 echo $states[49];       // 'Wisconsin'
 echo $states[50];       // 'Wyoming'
 echo $states[3];        // undefined offset
+```
 
-// Example 2
-// Associative - use 'key' => 'value' syntax
+#### Associative array
+```
+// Ex2
+// Associative arrays - use 'key' => 'value' syntax
 $state = array('AL' => 'Alabama', 'AK' => 'Alaska', 'CA' => 'California');
 echo $state['CA']; // 'California'
+```
+#### Printing array contents
+* Use ```var_dump()``` or  ```print_r()```
+```
+var_dump($state);
+array(3) {
+  'AL' =>
+  string(7) "Alabama"
+  'AK' =>
+  string(6) "Alaska"
+  'CA' =>
+  string(10) "California"
+}
 
-- A second method of creating arrays is by means of the array operator ([]):
+print_r($state);
+Array
+(
+    [AL] => Alabama
+    [AK] => Alaska
+    [CA] => California
+)
+```
 
-// Example 3
-$arr[] = 10;    // no need to do $arr = array() first
-$arr['aa'] = 11;
-echo $arr[0];   // 10
+#### Creating arrays
+* A second method of creating arrays is by means of the array operator ```[]```
+```
+// Ex1
+$arr[] = 10;      // no need to do $arr = array() or $arr = [] first
+$arr[] = 11;      // dynamically add another element
+$arr['three'] = 3;
 
-- Curly braces {} can also be used to access array elements
+echo count($arr);  // 3
 
-// Example 4
+var_dump($arr);
+array(3) {
+  [0] =>
+  int(10)
+  [1] =>
+  int(11)
+  'three' =>
+  int(3)
+}
+
+// Curly braces {} can also be used to access array elements
+// Ex2
 echo $arr{0};   // 10
+```
 
-2. Multi-dimensional arrays
-
-// Example 1
+#### Multi-dimensional arrays
+```
+// Ex1
 $nba = array(
         array('city' => 'Golden State', 'team' => 'Warriors'),
-        array('city' => 'Portland', 'team' => 'Trailblazers')
+        array('city' => 'Portland', 'team' => 'Trailblazers'),
+        'team' => array('city' => 'Chicago', 'team' => 'Bulls')
        );
+
+var_dump($nba);
+array(3) {
+  [0] =>
+  array(2) {
+    'city' =>
+    string(12) "Golden State"
+    'team' =>
+    string(8) "Warriors"
+  }
+  [1] =>
+  array(2) {
+    'city' =>
+    string(8) "Portland"
+    'team' =>
+    string(12) "Trailblazers"
+  }
+  'team' =>
+  array(2) {
+    'city' =>
+    string(7) "Chicago"
+    'team' =>
+    string(5) "Bulls"
+  }
+}
+
 echo $nba[0]['city']; // 'Golden State'
 echo $nba[0]['team']; // 'Warriors'
 echo $nba[1]['city']; // 'Portland'
 echo $nba[1]['team']; // 'Trailblazers'
 
-// Example 2
-$arr = array("foo" => "bar", 42 => 24,
-         "multi" => array("dimensional" => array("array" => "foo"))
-       );
+echo $nba['team']['city']; // 'Chicago'
+echo $nba['team']['team']; // 'Bulls'
+```
+```
+// Ex2
+$arr1 = ['foo' => 'bar', 42 => 24,
+         'multi' => ['dimensional' => ['array' => 'foo'] ]
+       ];
 
-var_dump($arr{"foo"});   // "bar"
-var_dump($arr{"multi"}{"dimensional"}{"array"}); // "foo"
+echo ($arr1['foo']);                             // 'bar'
+echo ($arr1['multi']['dimensional']['array']);   // "foo"
+
+var_dump($arr1['multi']);
+array(1) {
+  'dimensional' =>
+  array(1) {
+    'array' =>
+    string(3) "foo"
+  }
+}
+
+// dynamically add an element
+$arr1['multi'][] = 3.14;
+
+var_dump($arr1['multi']);
+array(2) {
+  'dimensional' =>
+  array(1) {
+    'array' =>
+    string(3) "foo"
+  }
+  [0] =>
+  double(3.14)
+}
+```
 
 3. Convert array to list of variables - use list() function
 
@@ -914,8 +1010,8 @@ $a + $b    // k1 => 1, k2 => 2, k3 => 3
 
 ## PHP OOP
 ### Namespaces
-* PHP Namespaces provide a way to group related classes, interfaces,  
-functions and constants
+* PHP Namespaces _**provide a way to group related classes, interfaces,  **_
+_**functions and constants**_
 * Use namespaces to prevent naming collisions between application code  
 (code libraries, included code etc.)
 
