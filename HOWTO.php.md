@@ -627,9 +627,11 @@ functions and constants
 (code libraries, included code etc.)
 ```
 // Ex 1
-file /User/raynaldmo/projects/app/MyNamespace/Company/Department.php
+file /User/raynaldmo/projects/app/Department.php
 
 // namespace declaration must be on first line of file
+// If not using class autoloading, namespace can have any arbitrary name 
+// and need not match class file directory structure
 namespace MyNamespace\Company;
 
 class Department {
@@ -637,7 +639,7 @@ class Department {
     function __construct($name) {
         $this->_name = $name;
     }
-    function getName() {
+    public function getName() {
       return $this->_name;
     }
 }
@@ -650,7 +652,7 @@ function process_department($department) {
 // standalone constant
 const DEPARTMENT_ID = 100;
 
-file /User/raynaldmo/projects/app/MyNamespace/Company/Employee.php
+file /User/raynaldmo/projects/app/Employee.php
 
 namespace MyNamespace\Company;
 
@@ -669,25 +671,32 @@ function process_employees() {
   // ....
 }
 
-namespace1.php :
+file /User/raynaldmo/projects/app/namespace1.php
 
-require('MyNamespace/Company/Department.php');
-require('MyNamespace/Company/Employee.php');
+// Because we are not using any class loading mechanism we need to 
+// explicitly load the class files
+// Application file and class files are in the same directory
+require('Department.php');
+require('Employee.php');
 
 // Create departments
+// We don't use 'use' operator and specify the fully qualified class names
 $hr = new \MyNamespace\Company\Department('Human Resources');
 $id = \MyNamespace\Company\DEPARTMENT_ID;
 $res = \MyNamespace\Company\process_department($hr);
-....
+// ....
 
 // Create employees:
 $emp1 = new \MyNamespace\Company\Employee('Sam Smith');
-....
+// ....
 
-namespace2.php :
+file /User/raynaldmo/projects/app/namespace2.php
 
-require('MyNamespace/Company/Department.php');
-require('MyNamespace/Company/Employee.php');
+// Because we are not using any class loading mechanism we need to 
+// explicitly load the class files
+// Application file and class files are in the same directory
+require('Department.php');
+require('Employee.php');
 
 // Use 'use' operator for aliasing class names
 use MyNamespace\Company\Department;
@@ -695,32 +704,39 @@ use MyNamespace\Company\Employee;
 
 // Create departments
 $hr = new Department('Human Resources');
-....
+// ....
 
 // Create employees:
 $emp1 = new Employee('Sam Smith');
-....
+// ....
 
 
-// Example 2
-
-library.php :
+// Ex 2
+file /User/raynaldmo/projects/lib/library.php
 
 namespace MyLibrary;
 
 class MyClass {}
 
 // using a class from the current namespace as a type hint
-function test(MyClass $typehintexample = null) {}
-/
-/ another way to use a class from the current namespace as a type hint
-function test(\MyLibrary\MyClass $typehintexample = null) {}
+function test(MyClass $typehintexample = null) 
+{
+  // ...
+}
+
+// another way to use a class from the current namespace as a type hint
+function test(\MyLibrary\MyClass $typehintexample = null) {
+  // ...
+}
 
 // extending a class from the current namespace
-class ChildClass extends MyClass {}
+class ChildClass extends MyClass {
+  // ...
+}
 
 // accessing a global function
 $len = \strlen('I am a string');
 
 // accessing a global constant
 $init = \INI_ALL;
+```
