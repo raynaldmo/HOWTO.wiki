@@ -885,53 +885,143 @@ array(2) {
 }
 ```
 
-3. Convert array to list of variables - use list() function
+#### Delete element from array
+* Use ```unset()``` function
+```
+// Ex1
+$arr = array('a' => NULL, 'b' => 2);
+unset($arr['b']);
 
-// Example
+var_dump(in_array(2, $arr));
+bool(false)
+
+var_dump($arr);
+array(1) {
+  'a' =>
+  NULL
+}
+
+```
+#### Converting to array
+* For integer, float, string, boolean and resource types converting to array  
+  results in an array with a single element
+* Converting NULL type to an array results in an empty array
+* Implicit conversion using cast
+```
+// Ex1
+$x = 100;
+$f = 3.14;
+$s = 'This is a string';
+$status = true;
+$n = null;
+
+$arr = [ (array)$x, (array)$f, (array)$s, (array)$status, (array)$n ];
+
+var_dump($arr);
+array(5) {
+  [0] =>
+  array(1) {
+    [0] =>
+    int(100)
+  }
+  [1] =>
+  array(1) {
+    [0] =>
+    double(3.14)
+  }
+  [2] =>
+  array(1) {
+    [0] =>
+    string(16) "This is a string"
+  }
+  [3] =>
+  array(1) {
+    [0] =>
+    bool(true)
+  }
+  [4] =>
+  array(0) {
+  }
+}
+```
+
+#### Convert object to array
+* Object is converted to associative array or empty array
+```
+// Ex1
+$obj = new stdClass();
+$arr = (array)$obj;
+$arr = (array)$obj;
+
+// Empty array
+var_dump($arr);
+array(0) {
+}
+
+// Ex2
+$obj1 = new stdClass();
+$obj1->name = 'Ray';
+$arr1 = (array)$obj1;
+
+// Associative array
+var_dump($arr1);
+array(1) {
+  'name' =>
+  string(3) "Ray"
+}
+```
+
+#### Convert array to list of variables 
+* Use ```list()``` construct
+```
+// Ex1
 $book = array('Black Genius', 'Dick Russell');
 list($title, $author) = $book;
 echo $title;   // 'Black Genius'
 echo $author;  // 'Dick Russell'
+```
 
+#### Convert between array and string
+* Use ```explode()/split()``` and ```implode()/join()``` functions
+```
+// Ex1
+$fruit = 'apple pear orange';
 
-4. Delete element from array (use unset())
+// convert string to array - single element array
+$arr = (array)$fruit;
 
-// Example
-$arr = array('a' => NULL, 'b' => 2);
-unset($a['b']);
-var_dump(in_array(2, $a)); // false
+var_dump($arr);
+array(1) {
+  [0] =>
+  string(17) "apple pear orange"
 
+// convert string to array - multi element array
+$arr1 = explode(' ', $fruit);
 
+var_dump($arr1);
+array(3) {
+  [0] =>
+  string(5) "apple"
+  [1] =>
+  string(4) "pear"
+  [2] =>
+  string(6) "orange"
+}
 
-- Use list() function in while loop
+// Ex2
+// Convert array to string
+$fruit = [ 'apple' 'pear', 'orange' ];
+$str = implode(' ', $fruit);
+echo $str;      // 'apple pear orange'
+```
 
-// Example 5
+#### Array Functions
+
+// Ex2
+// Use list() function in while loop
 while (list($key, $value) = each($book)) {
    echo "$key : $value\n";
 }
-
-7. Convert between array and string
-
-Use explode()/split() and implode()/join() functions
-
-$fruit = 'apple pear orange';
-$arr = explode(' ', $fruit);
-print_r($arr);  // Array [0] => apple, [1] => pear, [2] => orange
-
-$str = implode(' ', $arr);
-echo $str;      // 'apple pear orange'
-
-8. Converting to array
-
-- For types integer, float, string, boolean and resource, converting to array
-results in an array with a single element.
-
-$x = 100;
-$arr = (array)$x;
-var_dump($arr)    // array(1) { [0] => int(100) }
-
-- Converting NULL to array results in an empty array
-Array Functions
 count($arr) -  returns count of elements in array
 
 // Example
@@ -939,6 +1029,7 @@ $arr[0]  = 7;
 $arr[5]  = 9;
 $arr[10] = 11;
 count($arr);    // 3
+
 
 range(start, end) - create an array containing a range of elements
 
