@@ -1018,7 +1018,7 @@ echo $str;      // 'apple pear orange'
 #### Array Functions
 * Commonly used array functions
 ```
-// returns count of elements in array
+// return count of elements in array
 count()
 
 // Ex1
@@ -1027,24 +1027,75 @@ $arr[5]  = 9;
 $arr[10] = 11;
 echo count($arr);    // 3
 
-// Checks of a value exists in an arrary
-in_array($value, $arr) 
+// check if value exists in an array
+in_array()
 
-// Example
+// Ex1
 $fruit = array('apple', 'grapes', 'cherries');
 in_array('cherries', $fruit);   // true
 
-list
-each
+// assign variables from array
+list()
+
+// Ex1
+$info = array('Ray', 'test@example', 'active');
+
+list($name, $email, $status) = $info;
+echo "$name $email $status" // 'Ray test@example.com active'
+
+// return the current key and value pair from an array
+// advanced array 'cursor' with each call
+// NOTE: This function has been DEPRECATED as of PHP 7.2.0
+each()
+
+// Ex1
+$book = [ 'title' => 'Black Genius', 'author' => 'Dick Russell', 
+          'published' => 1993 
+        ];
+
+// get first array element
+$el = each($book);
+echo $el[0];        // title
+echo $el[1];        // Black Genius
+echo $el['key'];    // title
+echo $el['value'];  // Black Genius
+
+// get second array element
+$el = each($book);
+echo $el[0];        // author
+echo $el[1];        // Dick Russell
+echo $el['key'];    // author
+echo $el['value'];  // Dick Russell
 
 // Ex2
-// Use list() function in while loop
+// Use each() function in while loop
+$book = [ 'title' => 'Black Genius', 'author' => 'Dick Russell', 
+          'published' => 1993 
+        ];
+
 while (list($key, $value) = each($book)) {
    echo "$key : $value\n";
 }
-range(start, end) - create an array containing a range of elements
 
-// Example
+// output
+title: Black Genius
+author: Dick Russell
+published: 1993
+
+// Ex3
+// recommended way of looping through array
+foreach($book as $key => $val) {
+  echo "$key: $val\n";
+}
+
+// output
+title: Black Genius
+author: Dick Russell
+published: 1993
+
+// create an array containing a range of elements
+range() 
+```
 
 array_slice($arr) - extract a slice of an array
 
@@ -1145,7 +1196,8 @@ array(3) {
   ["three"]=>
   int(3)
 }
-Sorting Arrays
+
+* Sorting Arrays
 // Indexed array
 // sort indexed array in ascending order
 sort()
