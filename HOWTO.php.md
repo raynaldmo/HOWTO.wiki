@@ -614,8 +614,9 @@ array(3) {
   int(3)
 }
 
-// Curly braces {} can also be used to access array elements
 // Ex2
+// Curly braces {} can also be used to access array elements
+
 echo $arr{0};   // 10
 ```
 
