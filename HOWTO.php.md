@@ -550,9 +550,9 @@ nl2br()         // Inserts HTML line breaks before all newlines in a string
 ### Array Type
 * Two types of arrays
   * Indexed  
-    * Elements are referenced by numeric index
+    * Elements are referenced by ```numeric index```
   * Associative 
-    * Elements are referenced by strings (key - value pair)
+    * Elements are referenced by strings - ```$key - $value pair```
 
 #### Indexed array
 ```
