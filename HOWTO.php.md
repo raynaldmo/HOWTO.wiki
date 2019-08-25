@@ -1104,18 +1104,17 @@ array_shift()    // remove element at beginning of array
 ```
 
 #### Other Array functions
-array_key_exists($key, $arr) - Check if key (or index) exists in array
-
-// Example
+* ```array_key_exists()```  check if key (or index) exists in array
+```
+// Ex
 $arr = array('first' => 1, 'second' => 2);
 array_key_exists('first', $arr));  // true
+```
 
-
-
-array_keys() - Return keys of an array
-
-// Example
-$arr = array(0 => 100, "color" => "red");
+* ```array_keys()```  return keys of an array
+```
+// Ex1
+$arr = array(0 => 100, 'color' => 'red');
 print_r(array_keys($arr));
 
 Array
@@ -1123,20 +1122,20 @@ Array
     [0] => 0
     [1] => color
 )
-
-array_values()  - Re-index arrays
-
-// Example
+```
+* ```array_values()``` re-index arrays
+```
+// Ex1
 $arr = ('k1' => 'apple', 'k2' => 'orange', 'k3' => 'cherries');
 $arr = array_values($arr);  // 0 => 'apple', 1 => 'orange', 2 => 'cherries'
+```
 
-
-array_reverse($arr) - returns an array with elements in reverse order
-
-// Example
+* ```array_reverse``` returns an array with elements in reverse order
+```
+// Ex1
 $arr = array('x' => 'a', 10 => 'b', 'c');
-var_dump(array_reverse($arr));
 
+var_dump(array_reverse($arr));
 array(3) {
   [0]=>
   string(1) "c"
@@ -1145,35 +1144,35 @@ array(3) {
   ["x"]=>
   string(1) "a"
 }
+```
 
-array_flip($arr) - Exchanges all keys with their associated values in an array
-
-// Example
+* ```array_flip()```  exchanges all keys with their associated values in an array
+```
+// Ex1
 $input = array("oranges", "apples", "pears");
 $flipped = array_flip($input);
 
 print_r($flipped);
-
 Array
 (
     [oranges] => 0
     [apples] => 1
     [pears] => 2
 )
+```
 
-array_walk()
-array_diff()
-array_merge()
+* ```array_walk()```  apply a user supplied function to every member of an array
+* ```array_diff()```  computes the difference of arrays
+* ```array_merge()``` merge one or more arrays
 
-array_combine($keys, $values) - Create an array by using one array for keys and another for its values
-
-// Example
+* ```array_combine()``` create an array by using one array for keys and another for its values
+```
+// Ex1
 $keys = array('one', 'two', 'three');
 $values = array(1, 2, 3);
 $arr = array_combine($keys, $values);
 
 var_dump($arr);
-
 array(3) {
   ["one"]=>
   int(1)
@@ -1182,6 +1181,7 @@ array(3) {
   ["three"]=>
   int(3)
 }
+```
 
 * Sorting Arrays
 // Indexed array
