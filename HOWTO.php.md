@@ -695,6 +695,180 @@ array(2) {
 }
 ```
 
+#### Array Iteration
+```
+// Ex1
+$states = array('AL' => 'Alabama', 'AZ' => 'Arizona', 'CA' => 'California');
+foreach($arr as $state) {
+  echo $state . PHP_EOL;
+}
+
+// output
+Alabama
+Arizona
+California
+
+// Ex2
+foreach ($arr as $key => $state) {
+  echo "$key, $state" . PHP_EOL;
+}
+
+// output
+AL, Alabama
+AZ, Arizona
+CA, California
+
+// Use reference operator if need to modify array value inside of ```foreach()``` loop
+
+// Ex3
+$arr = array(1, 2, 3, 4);
+foreach ($arr as $key => &$value) {   // note use of reference operator
+    $value *= 2;
+}
+var_dump($arr);
+array(4) {
+  [0] =>
+  int(2)
+  [1] =>
+  int(4)
+  [2] =>
+  int(6)
+  [3] =>
+  int(8)
+
+unset($value); // break the reference with the last element
+
+// Ex5
+// Use while loop to iterate array
+while ( $el = each($arr) ) {
+  echo "key: $el[0], value: $el[1]\n";
+}
+
+// output:
+key: AL, value: Alabama
+key: AZ, value: Arizona
+key: CA, value: California
+
+// Ex6
+// Use for loop to iterate array
+$names = ['Ray', 'Bill', 'Jermaine', 'Tyrone'];
+
+for ($i = 0; $i < count($names); $i++) {
+  echo "$names[$i]\n"
+}
+
+// output:
+Ray
+Bill
+Jermaine
+Tyrone
+```
+
+#### Array copy by value
+```
+// Ex1
+$arr1 = [2, 'array' => ['one', 'two', 'three'] ];
+
+// Copy by value
+$arr2 = $arr1;
+
+var_dump($arr1);
+array(2) {
+  [0] =>
+  int(2)
+  'array' =>
+  array(3) {
+    [0] =>
+    string(3) "one"
+    [1] =>
+    string(3) "two"
+    [2] =>
+    string(5) "three"
+  }
+}
+
+var_dump($arr2);
+array(2) {
+  [0] =>
+  int(2)
+  'array' =>
+  array(3) {
+    [0] =>
+    string(3) "one"
+    [1] =>
+    string(3) "two"
+    [2] =>
+    string(5) "three"
+  }
+}
+
+// Add new element to $arr2
+// $arr1 is unaffected
+$arr2['array'][] = 'four';
+```
+
+#### Array copy by reference
+* Use reference operator ```&``` to copy array by reference
+```
+// Ex1
+$arr1 = [2, 'array' => ['one', 'two', 'three'] ];
+
+// Copy by reference
+// $arr3 and $arr1 are aliases of each other
+$arr3 = &$arr1;
+
+var_dump($arr1);
+array(2) {
+  [0] =>
+  int(2)
+  'array' =>
+  array(3) {
+    [0] =>
+    string(3) "one"
+    [1] =>
+    string(3) "two"
+    [2] =>
+    string(5) "three"
+  }
+}
+
+var_dump($arr3);
+array(2) {
+  [0] =>
+  int(2)
+  'array' =>
+  array(3) {
+    [0] =>
+    string(3) "one"
+    [1] =>
+    string(3) "two"
+    [2] =>
+    string(5) "three"
+  }
+}
+
+// Add new element to $arr3
+// element is also added to $arr1
+$arr3['array'][] = 'four';
+
+var_dump($arr1);
+array(2) {
+  [0] =>
+  int(2)
+  'array' =>
+  array(4) {
+    [0] =>
+    string(3) "one"
+    [1] =>
+    string(3) "two"
+    [2] =>
+    string(5) "three"
+    [3] =>
+    string(4) "four"   <===== element added
+  }
+}
+```
+
 3. Convert array to list of variables - use list() function
 
 // Example
@@ -711,64 +885,7 @@ $arr = array('a' => NULL, 'b' => 2);
 unset($a['b']);
 var_dump(in_array(2, $a)); // false
 
-5. Array copy/assignment
 
-- Array assignment copies array values. Use reference operator (&) to copy array
-by reference.
-
-// Example
-$arr1 = array(2,3);
-$arr2 = $arr1;  // $arr2 and $arr1 are NOT aliases
-$arr2[] = 4;    // $arr2 -> 2,3,4, $arr1 is unchanged, still 2,3
-
-$arr3 = &$arr1; // $arr3 is alias of $arr1
-$arr3[] = 4;    // $arr1 == $arr3, 2,3,4
-
-6. Array Iteration
-
-$arr = array('AL' => 'Alabama', 'AZ' => 'Arizona', 'CA' => 'California');
-
-// Example 1
-while ( $el = each($arr) ) {
-  echo "key: $el[0], value: $el[1]\n";
-}
-
-output:
-
-key: AL, value: Alabama
-key: AZ, value: Arizona
-key: CA, value: California
-
-// Example 2
-foreach($arr as $state) {
-  echo $state . PHP_EOL;
-}
-
-output:
-
-Alabama
-Arizona
-California
-
-// Example 3
-foreach ($arr as $key => $state) {
-  echo "$key, $state" . PHP_EOL;
-}
-
-AL, Alabama
-AZ, Arizona
-CA, California
-
-- Use reference operator if need to modify array value inside of foreach loop
-
-// Example 4
-$arr = array(1, 2, 3, 4);
-foreach ($arr as &$value) {   // note use of reference operator
-    $value = $value * 2;
-}
-
-- $arr is now array(2, 4, 6, 8)
-unset($value); // break the reference with the last element
 
 - Use list() function in while loop
 
