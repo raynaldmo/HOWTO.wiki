@@ -618,3 +618,109 @@ $b = array('k3' => 3);
 $a + $b    // k1 => 1, k2 => 2, k3 => 3
 
 [See PHP Manual for more examples]
+
+## PHP OOP
+### Namespaces
+* PHP Namespaces provide a way to group related classes, interfaces,  
+functions and constants
+* Use namespaces to prevent naming collisions between application code  
+(code libraries, included code etc.)
+```
+// Ex 1
+file /User/raynaldmo/projects/app/MyNamespace/Company/Department.php
+
+// namespace declaration must be on first line of file
+namespace MyNamespace\Company;
+
+class Department {
+    private $_name;
+    function __construct($name) {
+        $this->_name = $name;
+    }
+    function getName() {
+      return $this->_name;
+    }
+}
+
+// standalone function
+function process_department($department) {
+  // ....
+}
+
+// standalone constant
+const DEPARTMENT_ID = 100;
+
+file /User/raynaldmo/projects/app/MyNamespace/Company/Employee.php
+
+namespace MyNamespace\Company;
+
+class Employee {
+  private $_name;
+  function __construct($name) {
+    $this->_name = $name;
+  }
+  function getName() {
+    return $this->_name;
+  }
+  ...
+}
+
+function process_employees() {
+  // ....
+}
+
+namespace1.php :
+
+require('MyNamespace/Company/Department.php');
+require('MyNamespace/Company/Employee.php');
+
+// Create departments
+$hr = new \MyNamespace\Company\Department('Human Resources');
+$id = \MyNamespace\Company\DEPARTMENT_ID;
+$res = \MyNamespace\Company\process_department($hr);
+....
+
+// Create employees:
+$emp1 = new \MyNamespace\Company\Employee('Sam Smith');
+....
+
+namespace2.php :
+
+require('MyNamespace/Company/Department.php');
+require('MyNamespace/Company/Employee.php');
+
+// Use 'use' operator for aliasing class names
+use MyNamespace\Company\Department;
+use MyNamespace\Company\Employee;
+
+// Create departments
+$hr = new Department('Human Resources');
+....
+
+// Create employees:
+$emp1 = new Employee('Sam Smith');
+....
+
+
+// Example 2
+
+library.php :
+
+namespace MyLibrary;
+
+class MyClass {}
+
+// using a class from the current namespace as a type hint
+function test(MyClass $typehintexample = null) {}
+/
+/ another way to use a class from the current namespace as a type hint
+function test(\MyLibrary\MyClass $typehintexample = null) {}
+
+// extending a class from the current namespace
+class ChildClass extends MyClass {}
+
+// accessing a global function
+$len = \strlen('I am a string');
+
+// accessing a global constant
+$init = \INI_ALL;
