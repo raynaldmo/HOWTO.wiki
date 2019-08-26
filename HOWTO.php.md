@@ -1247,29 +1247,20 @@ array(3) {
 }
 ```
 
-* Sorting Arrays
-// Indexed array
-// sort indexed array in ascending order
-sort()
+#### Sorting Arrays
+* ```sort()```   sort indexed array in ascending order
 
-// sort indexed array in descending order
-rsort()
+* ```rsort()```  sort indexed array in descending order
 
-// Associative array sort - preserves association of key - value pair
-// sort assoc. array ascending
-asort()
+* ```asort()```  sort associative array ascending order
 
-// sort assoc. array descending
-arsort()
+* ```arsort()``` sort associative array descending
 
-// sort assoc. array by key ascending
-ksort()
+* ```ksort()```  sort associative array by key ascending
 
-// sort assoc array by key descending
-krsort()
+* ```krsort()``` sort associative array by key descending
 
-// sort multiple arrays at once
-array_multisort()
+* ```array_multisort()``` sort multiple arrays at once
 
 
 
