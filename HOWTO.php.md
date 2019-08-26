@@ -1301,8 +1301,16 @@ call_user_func('cb');
 
 ### Type Conversion
 #### Arithmetic Operators ```+, -, *, /, %, **```
-* In general operands are if necessary converted to either an integer
+* Allowed operand types are ```integer``, ```float```, ```string```, ```boolean``` , ```null```
+* For other types (array, object etc.), result is undefined and will most 
+likely throw an exception
+
+* In general operands are, if necessary, converted to either an integer
 or a float and the result is an integer or a float
+  * boolean true gets converted to 1 or 1.0
+  * boolean false gets converted to 0 or 0.0
+  * string gets parsed to integer or float or 0 if not parsable
+  * null gets converted to 0 or 0.0
 
 * If both operands are integers, no conversion is necessary and result
 is an integer
@@ -1310,13 +1318,9 @@ is an integer
 * If both operands are floats, no conversion is necessary and result
 is a float
 
-* Allowed operand types are integer, float, string, boolean and null
-For other types (array, object etc.), result is undefined and will most 
-likely throw an exception
-
+##### Examples
 * If either operand is a float/double, both operands are converted to 
 float and result is float
-
 ```
 // Ex1
 // integer converted to float
@@ -1344,11 +1348,6 @@ $res = $s2 + $f;
 
 var_dump($res);
 double(3.14)
-
-// Ex4
-// bool true gets converted to 1.0
-// boolean false gets converted to 0.0
-
 ```
 
 * If both operands are strings, string is converted to integer or float
@@ -1362,16 +1361,16 @@ var_dump($s1 + $s2);
 double(1300)
 
 // Ex2
-$s1 = '1200';
+// string converted to integer
+$s1 = '1200 string';
 php > $s2 = '100';
 php > var_dump($s1 + $s2);
-php shell code:1:
 int(1300)
 ```
 
-- If one operand is string and other is integer, string is converted to integer
-and result is integer. String will be converted to 0 if it can't be parsed
-as a number.
+* If one operand is string and other is integer, string is converted to 
+integer and result is integer
+  * String will be converted to 0 if it can't be parsed as a number
 
 2. Comparison Operators (==, !=, <>, <, >, <=, >= )
 - If comparison is between number and string, string is converted to number
