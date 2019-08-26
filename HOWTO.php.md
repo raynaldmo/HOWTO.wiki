@@ -782,9 +782,9 @@ AL, Alabama
 AZ, Arizona
 CA, California
 
-// Use reference operator if need to modify array value inside of ```foreach()``` loop
-
 // Ex3
+// Use reference operator if need to modify array value inside of 
+// foreach() loop
 $arr = array(1, 2, 3, 4);
 foreach ($arr as $key => &$value) {   // note use of reference operator
     $value *= 2;
