@@ -1301,12 +1301,73 @@ call_user_func('cb');
 
 ### Type Conversion
 #### Arithmetic Operators ```+, -, *, /, %, **```
-- If either operand is a float, both operands are converted to float and
-result is float.
+* In general operands are if necessary converted to either an integer
+or a float and the result is an integer or a float
 
-- If operand is string, string is converted to integer (or float) and result
-is integer (or float). String will be converted to 0 if it can't be parsed
-as a number.
+* If both operands are integers, no conversion is necessary and result
+is an integer
+
+* If both operands are floats, no conversion is necessary and result
+is a float
+
+* Allowed operand types are integer, float, string, boolean and null
+For other types (array, object etc.), result is undefined and will most 
+likely throw an exception
+
+* If either operand is a float/double, both operands are converted to 
+float and result is float
+
+```
+// Ex1
+// integer converted to float
+$f = 3.14;
+$x = 100;
+$res = $x + $f;
+
+var_dump($res);
+double(103.14)
+
+// Ex2
+// string converted to float
+$f = 3.14;
+$s1 = '100 string';  // will be parsed to 100.0
+$res = $s1 + $f;
+
+var_dump($res);
+double(103.14)
+
+// Ex3
+// string converted to float
+$f = 3.14;
+$s2 = 'this is a string'; // will be parse to 0.0
+$res = $s2 + $f;
+
+var_dump($res);
+double(3.14)
+
+// Ex4
+// bool true gets converted to 1.0
+// boolean false gets converted to 0.0
+
+```
+
+* If both operands are strings, string is converted to integer or float
+and the result is integer or float
+```
+// Ex1
+// string converted to float
+$s1 = "1.2e3";;
+$s2 = "1.0e2";
+var_dump($s1 + $s2);
+double(1300)
+
+// Ex2
+$s1 = '1200';
+php > $s2 = '100';
+php > var_dump($s1 + $s2);
+php shell code:1:
+int(1300)
+```
 
 - If one operand is string and other is integer, string is converted to integer
 and result is integer. String will be converted to 0 if it can't be parsed
@@ -1363,7 +1424,7 @@ $a + $b    // k1 => 1, k2 => 2, k3 => 3
 
 ### Variables
 #### Variable State
-The Definitive Guide to isset() and empty() 
+
 
 - In PHP function names, keywords and class names are case insensitive.
 - Variable names though *are* case sensitive
@@ -1404,6 +1465,9 @@ sets $_GET['search'] to president and $_GET['status'] to the empty string
     $var; (a variable declared, but without a value)
 
 - empty() tells you whether a value is empty or not.
+
+##### Reference
+* The Definitive Guide to isset() and empty() 
 
 #### Variable Scope
 - Any variable used inside a function is by default limited to local function
