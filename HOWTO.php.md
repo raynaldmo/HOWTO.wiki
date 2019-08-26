@@ -1,10 +1,10 @@
 # PHP
-## References
-* [Using PHP from the command line](https://www.php.net/manual/en/features.commandline.php)
-
 * PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open  
 source general-purpose scripting language that is especially suited for web  
 development and can be embedded into HTML
+
+#### References
+* [Using PHP from the command line](https://www.php.net/manual/en/features.commandline.php)
 
 ## PHP Tags
 * When PHP parses a file, it looks for opening and closing tags, which are :  
