@@ -1264,26 +1264,40 @@ array(3) {
 
 
 ### Object Type
-- See OOP section
+* See PHP OOP section
 
 ### Resource Type
-- A resource type variable is a special variable holding a reference to an
+* A resource type variable is a special variable holding a reference to an  
 external resource - such as a database
-- Converting from any type to resource type is undefined
-- Use is_resource() to check if variable is resource type
-- Use get_resource_type() to determine what type of resource
+```
+// Ex1
+TBD
+```
+* Converting from any type to resource type is undefined
+* Use ```is_resource()``` to check if variable is resource type
+- Use ```get_resource_type()``` to determine what type of resource
 
-### Null Type
-- NULL value represents a variable with no value
-- NULL (case insensitive) is the only possible value of type null
+### Null Type 
+* ```NULL (or null)```  value represents a variable with no value
+* NULL is the only possible value of type null
+* A variable is considered to be null if
+  * it's assigned the constant NULL or null ```$val = NULL```
+  * it hasn't yet been set to a value
+  * it's been unset
 
-- A variable is considered to be null if
-1. it's assigned the constant NULL or null
-$var = NULL;
-2. it hasn't yet been set to a value
-3. it's been unset
+* Use ```isset()``` instead of ```is_null()``` to check if a variable has been set
 
-- Use isset() instead of is_null() to check if a variable has been set
+### Callable Type
+* Callable type is basically a callback function
+```
+// Ex1
+// Example callback function
+function cb() {
+  echo "Hello world!\n";
+}
+
+call_user_func('cb');
+```
 
 ### Type Conversion
 #### Arithmetic Operators ```+, -, *, /, %, **```
