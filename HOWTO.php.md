@@ -1263,14 +1263,27 @@ array(3) {
 * ```array_multisort()``` sort multiple arrays at once
 
 
+### Object Type
+- See OOP section
 
+### Resource Type
+- A resource type variable is a special variable holding a reference to an
+external resource - such as a database
+- Converting from any type to resource type is undefined
+- Use is_resource() to check if variable is resource type
+- Use get_resource_type() to determine what type of resource
 
+### Null Type
+- NULL value represents a variable with no value
+- NULL (case insensitive) is the only possible value of type null
 
+- A variable is considered to be null if
+1. it's assigned the constant NULL or null
+$var = NULL;
+2. it hasn't yet been set to a value
+3. it's been unset
 
-
-
-
-
+- Use isset() instead of is_null() to check if a variable has been set
 
 ### Type Conversion
 #### Arithmetic Operators ```+, -, *, /, %, **```
@@ -1332,6 +1345,336 @@ $b = array('k3' => 3);
 $a + $b    // k1 => 1, k2 => 2, k3 => 3
 
 [See PHP Manual for more examples]
+
+
+### Variables
+#### Variable State
+The Definitive Guide to isset() and empty() 
+
+- In PHP function names, keywords and class names are case insensitive.
+- Variable names though *are* case sensitive
+- Variables must start with a $ and can contain letters, numbers and underscore
+- A variable is either set or unset.
+- A variable with any value assigned to it, true or false, empty or nonempty, is set.
+- The function isset() returns true when passed a variable that’s set.
+- To turn a variable that’s set into one that’s unset, call unset() on the variable
+or assign NULL to the variable.
+- Scalars, arrays, and objects can all be passed to unset().
+- You can also pass unset() multiple variables to unset them all:
+
+// Examples
+unset($vegetables);
+unset($fruits[12]);
+unset($earth, $moon, $stars);
+
+- If a variable is present in the query string of a URL, even if it has no
+value assigned to it, it is set in the appropriate superglobal array.
+Thus:
+
+http://www.example.com/set.php?status=&search=president
+
+sets $_GET['search'] to president and $_GET['status'] to the empty string
+
+- isset() tells you if a variable is set or not
+
+- Empty variables have values that evaluate to false as a boolean.
+
+- The following things are considered to be empty:
+    "" (an empty string)
+    0 (0 as an integer)
+    0.0 (0 as a float)
+    "0" (0 as a string)
+    NULL
+    FALSE
+    array() (an empty array)
+    $var; (a variable declared, but without a value)
+
+- empty() tells you whether a value is empty or not.
+
+#### Variable Scope
+- Any variable used inside a function is by default limited to local function
+scope
+
+// Example 1
+$x = 1000; /* global scope */
+
+function f1()
+{
+    echo $x; /* reference to local scope variable */
+}
+
+f1(); // produces 'undefined variable'
+
+- Use global keyword to make global variables visible inside a function
+
+// Example 2
+$x = 1000; /* global scope */
+
+function f1()
+{
+    global $x;
+    echo $x;
+}
+
+f1(); // 100
+
+- Using $GLOBALS[] array also works
+
+// Example 3
+$x = 1000; /* global scope */
+
+function f1()
+{
+    echo $GLOBALS['x'];
+}
+
+f1(); // 100
+
+#### Pre-defined Variables
+- Several predefined variables in PHP are "superglobals", which means they're
+available in all scopes throughout a script. There is no need to do
+global $variable; to access them within functions or methods.
+
+* Superglobals are built-in variables that are always available in
+all scopes
+```
+$GLOBALS — References all variables available in global scope
+$_SERVER — Server and execution environment information
+$_GET — HTTP GET variables
+$_POST — HTTP POST variables
+$_FILES — HTTP File Upload variables
+$_REQUEST — HTTP Request variables
+$_SESSION — Session variables
+$_ENV — Environment variables
+$_COOKIE — HTTP Cookies
+$php_errormsg — The previous error message
+$HTTP_RAW_POST_DATA — Raw POST data
+$http_response_header — HTTP response headers
+$argc — The number of arguments passed to script
+$argv — Array of arguments passed to script
+
+#### Superglobals
+- superglobal variables
+
+$GLOBALS
+$_SERVER
+$_GET
+$_POST
+$_FILES
+$_COOKIE
+$_SESSION
+$_REQUEST
+$_ENV
+
+#### Variable variables
+- A variable variable takes the *value* of a variable and treats that as the
+name of a variable.
+
+- To reference the value of a variable whose name is stored in another variable
+use $$ notation
+
+// Example 1
+$food = 'fruit';
+$$food = 'apple';
+echo $fruit;  // 'apple'
+
+### Language Constructs
+- The following are PHP "language constructs" and not functions meaning
+parentheses are not necessarily required when using.
+
+1. die(), exit()
+
+2. echo(), print()
+
+3. return()
+
+4. empty(), isset(), unset()
+
+5. eval();
+
+6. include(), include_once(), require, require_once()
+
+7. list()
+- list() is used to assign a list of variables in one operation.
+
+// Example 1
+$user = array('Jack Johnson', 'jack@example.com');
+list($name, $email) = $user;
+echo "$name $user";   // 'Jack Johnson', 'jack@example.com'
+
+### Constants
+- Use define keyword
+
+define("DB_NAME", "posts");
+define("DB_USER", "test");
+define("DB_HOST", "localhost");
+
+- Like superglobals, the scope of a constant is global.
+You can access constants anywhere in your script without regard to scope.
+
+### Functions
+#### Basics
+- Defining a function
+
+function [&] function_name(param1 [,param2]) {
+  // statements
+}
+
+- Calling a function
+
+$value = function_name([param, ...])
+
+- Variable scope
+
+$a = 3;      // $a in global scope
+function f() {
+  $a +=2;    // this $a is not the same $a in global scope
+}
+f();         // "Notice:  Undefined variable: a"
+echo $a;     // 3
+
+- Set variable scope to global inside function
+
+$a = 3;      // $a in global scope
+function f() {
+  global $a;  // or $GLOBALS['a'] += 2;
+  $a +=2;
+}
+f();
+echo $a;     // 5
+
+#### Parameters
+- Pass by value
+
+$x = 100;
+function f($x) {
+  echo "\$x is $x";
+}
+f($x);  // $x is 100
+
+- Pass by reference (use & operator)
+
+// Example 1
+function doubler(&$val) {
+  $val <<= 1;
+}
+
+$x = 4;
+doubler($x);
+echo "\$x is $x";  // $x is 8
+
+// Example 2
+function wrap_in_html_tag(&$text, $tag = 'strong') {
+    $text = "<$tag>$text</$tag>";
+}
+
+$text = 'I am a man';
+echo $text;                // 'I am a man'
+wrap_in_html_tag($text);
+echo $text;                // '<strong>I am a man</strong>';
+
+- Default parameters
+
+function f($default_param = true) {
+  // statements
+}
+
+function f1($p1, $p2 = array(1,2,3) ) {
+  // params with default values must be right-most
+}
+
+- Variable parameters
+
+function f2() {
+  $arr = func_get_args();
+  $count = func_num_args();
+  $val = func_get_arg(arg_number);
+  // do processing
+}
+
+#### Return Values
+- Return multiple values - return an array
+
+function f() {
+  return array("pizza", "turkey", "ham');
+}
+
+$food = f();
+foreach ($food as $item) {
+  echo "food is $item\n";
+}
+
+'pizza'
+'turkey'
+'ham'
+
+- Return a value by reference (use & operator)
+
+// Example 1
+function &array_find_value($needle, &$haystack) {
+    foreach ($haystack as $key => $value) {
+        if ($needle == $value) {
+            return $haystack[$key];
+        }
+    }
+}
+
+$minnesota = array('Bob Dylan', 'F. Scott Fitzgerald',
+                   'Prince', 'Charles Schultz');
+
+$prince = &array_find_value('Prince', $minnesota);
+
+$prince = 'O(+>'; // The ASCII version of Prince's unpronounceable symbol
+
+print_r($minnesota);
+
+This prints:
+
+Array
+(
+    [0] => Bob Dylan
+    [1] => F. Scott Fitzgerald
+    [2] => O(+>
+    [3] => Charles Schultz
+)
+
+#### Static Variables
+- Static variables in functions (use static keyword)
+
+function nextNumber() {
+  static $counter = 0;
+  return ++$counter;
+}
+echo nextNumber(); // 1
+echo nextNumber(); // 2
+
+#### Variable Functions
+- Store function name in string
+
+$trig_functions = array('sin', 'cos', 'tan');
+$degrees = 45;
+foreach ($trig_functions as $f) {
+  echo "$f($degrees) = " . $f(deg2rand($degrees)). '\n';
+}
+// sin(45) = 0.707, cos(45) = 0.707, tan(45) = 1
+References
+- Variable references (use & operator)
+
+// Example 1
+$x = &$x1;
+$x = 100;
+echo "$x, $x1"; // 100, 100
+
+// Example 2
+$my_var = 123;
+$my_ref = &$my_var;  // $my_ref is an alias of $my_var;
+$my_ref++;
+echo $my_ref;  // 124
+echo $my_var;  // 124
+
+#### PHP Regular Expressions
+- TBD
+
 
 ## PHP OOP
 ### Namespaces
