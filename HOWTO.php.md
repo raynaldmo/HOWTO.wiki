@@ -1465,6 +1465,7 @@ $_COOKIE
 $_SESSION
 $_REQUEST
 $_ENV
+```
 
 #### Variable variables
 - A variable variable takes the *value* of a variable and treats that as the
