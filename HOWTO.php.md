@@ -1301,8 +1301,8 @@ call_user_func('cb');
 
 ### Type Conversion
 #### Arithmetic Operators ```+, -, *, /, %, **```
-* Allowed operand types are ```integer``, ```float```, ```string```, ```boolean``` , ```null```
-* For other types (array, object etc.), result is undefined and will most 
+* Allowed operand types are ```integer```, ```float```, ```string```, ```boolean``` , ```null```
+* For other types, ```array```, ```object``` etc., result is undefined and will most 
 likely throw an exception
 
 * In general operands are, if necessary, converted to either an integer
@@ -1318,7 +1318,6 @@ is an integer
 * If both operands are floats, no conversion is necessary and result
 is a float
 
-##### Examples
 * If either operand is a float/double, both operands are converted to 
 float and result is float
 ```
@@ -1343,13 +1342,12 @@ double(103.14)
 // Ex3
 // string converted to float
 $f = 3.14;
-$s2 = 'this is a string'; // will be parse to 0.0
+$s2 = 'this is a string'; // will be parsed to 0.0
 $res = $s2 + $f;
 
 var_dump($res);
 double(3.14)
 ```
-
 * If both operands are strings, string is converted to integer or float
 and the result is integer or float
 ```
@@ -1363,63 +1361,104 @@ double(1300)
 // Ex2
 // string converted to integer
 $s1 = '1200 string';
-php > $s2 = '100';
-php > var_dump($s1 + $s2);
+$s2 = '100';
+var_dump($s1 + $s2);
 int(1300)
 ```
 
 * If one operand is string and other is integer, string is converted to 
-integer and result is integer
-  * String will be converted to 0 if it can't be parsed as a number
+integer and result is integer. String will be converted to 0 if it can't 
+be parsed as a number
 
-2. Comparison Operators (==, !=, <>, <, >, <=, >= )
-- If comparison is between number and string, string is converted to number
+#### Comparison Operators ```==, !=, <>, <, >, <=, >=```
+* In general same behavior applies as with Arithmetic operators
+
+* Above behavior also applies when using switch statement
+
+* Type conversion is _**not**_ performed for ```===, !==```
+
+* If comparison is between number and string, string is converted to number
 and comparison is performed numerically. If string can't be parsed to number,
 it's set to 0
 
-- Above also applies to switch statement
+#### Bitwise Operators ```&, |, ^, ~, <<, >>```
+* For ```&, | and ^```, if both operands are strings, then ASCII value of characters
+that make up string will be used and result is string. Otherwise both operands are 
+converted to integers and result is integer
 
-- Type conversion is not performed for ===, !==
+#### Logical Operators ```&&, ||, and, or, xor, !```
+* Both operands are converted to boolean
+* Operation always returns boolean value
+* ```&& or ||``` operators can't be used to set a value
 
-3. Bitwise Operators (&, |, ^, ~, <<, >>)
-- For &, | and ^, if both operands are strings, then ASCII value of characters
-that make up string will be used and result is string
+```
+// Ex1
+$x = 100;
+$y = 1000;
+$f = 3.14;
+$s1 = 'string';
+$s2 = '';
+$n = null;
 
-- Otherwise both operands are converted to integers and result is integer
+var_dump($x && $y);
+bool(true)
 
-// Example (TBD)
+var_dump($x && $f);
+bool(true)
 
-4. Logical Operators (&&, ||, and, or, xor, !)
-- Both operands are converted to boolean
+var_dump($f && $s1);
+bool(true)
 
-- Always returns boolean value - can't use && or || to set default value
+var_dump($f && $s2);
+bool(false)
 
-// Example
-$a = 0 || 'avocado';
-var_dump($a) // bool(true)
+var_dump($s1 || $s2);
+bool(true)
 
-- Compare with JavaScript, which would return 'avocado'
+// Ex2
+// can't use || operator to set a value
+// compare with JavaScript, which would set $res to 'avocado'
+$res = 0 || 'avocado';
 
-- Use ternary operator for JavaScript effect
+var_dump($res);
+bool(true)
 
-$a = 0 ? 0 : 'avocado';
+// use ternary operator for JavaScript effect
+$res = null               // $res never set to a value or unset
+$res = $res ? 0 : 'avocado';
 
-5. String Operators (., .=) - String concatenation
-- Operands are treated as strings
+var_dump($res);
+string(7) "avocado"
 
-echo 1 . 2;     // 12
-echo 1 + 2;     // 3
-echo '1.0 ' . 1 // 1.01
+#### String Operators ```., .=``` 
+* Perform string concatenation
+* _**Operands are treated as strings**_
+```
+// Ex1
+echo 1 . 2;      // 12
+echo 1 + 2;      // 3
+echo '1.0 ' . 1  // 1.01
+```
 
-6. Array Operators (+, ==, ===, !=, <>, !===)
-- + operator means union
+#### Array Operators ```+, ==, ===, !=, <>, !===```
+* ```+``` operator means union
+```
+// Ex1
+$arr1 = array('k1' => 1, 'k2' => 2);
+$arr2 = ['k3' => 3];
+$arr1 + $arr2;
 
-$a = array('k1' => 1, 'k2' => 2);
-$b = array('k3' => 3);
-$a + $b    // k1 => 1, k2 => 2, k3 => 3
+var_dump($arr1 + $arr2);
+array(3) {
+  'k1' =>
+  int(1)
+  'k2' =>
+  int(2)
+  'k3' =>
+  int(3)
+}
 
-[See PHP Manual for more examples]
-
+* See PHP Manual for more examples
 
 ### Variables
 #### Variable State
