@@ -1349,7 +1349,8 @@ var_dump($res);
 double(3.14)
 ```
 * If both operands are strings, string is converted to integer or float
-and the result is integer or float
+and the result is integer or float. String will be converted to 0 if it can't 
+be parsed as a number
 ```
 // Ex1
 // string converted to float
@@ -1371,7 +1372,7 @@ integer and result is integer. String will be converted to 0 if it can't
 be parsed as a number
 
 #### Comparison Operators ```==, !=, <>, <, >, <=, >=```
-* In general same behavior applies as with Arithmetic operators
+* In general same type conversion behavior applies as with **Arithmetic operators**
 
 * Above behavior also applies when using switch statement
 
@@ -1462,51 +1463,129 @@ array(3) {
 * See PHP Manual for more examples
 
 ### Variables
+* In PHP function names, keywords and class names are _**case insensitive**_
+* Variable names though *are* case sensitive
+* Variables must start with a $ and can contain letters, numbers and underscore
+
 #### Variable State
+* A variable is _either set or unset_
+* _A variable with any value assigned to it, true or false, empty or nonempty, is set_
+* The language construct ```isset()``` returns true when passed a variable that’s set
+* To turn a variable that’s set into one that’s unset, call ```unset()``` on the variable
+or assign NULL to the variable
+* Scalars, arrays, and objects can all be passed to ```unset()```
+* You can also pass ```unset()``` multiple variables to unset them all
 
+* Examples with scalars
+```
+// Ex1
+$var = ''; // empty string
 
-- In PHP function names, keywords and class names are case insensitive.
-- Variable names though *are* case sensitive
-- Variables must start with a $ and can contain letters, numbers and underscore
-- A variable is either set or unset.
-- A variable with any value assigned to it, true or false, empty or nonempty, is set.
-- The function isset() returns true when passed a variable that’s set.
-- To turn a variable that’s set into one that’s unset, call unset() on the variable
-or assign NULL to the variable.
-- Scalars, arrays, and objects can all be passed to unset().
-- You can also pass unset() multiple variables to unset them all:
+// evaluates to TRUE so the text will be printed
+if (isset($var)) {
+    echo "This var is set so I will print.";
+}
 
-// Examples
-unset($vegetables);
-unset($fruits[12]);
-unset($earth, $moon, $stars);
+// Ex2
+$a = "test";
+$b = "anothertest";
 
-- If a variable is present in the query string of a URL, even if it has no
-value assigned to it, it is set in the appropriate superglobal array.
-Thus:
+var_dump(isset($a));      // TRUE
+var_dump(isset($a, $b));  // TRUE
 
-http://www.example.com/set.php?status=&search=president
+unset ($a);
 
-sets $_GET['search'] to president and $_GET['status'] to the empty string
+var_dump(isset($a));     // FALSE
+var_dump(isset($a, $b)); // FALSE
 
-- isset() tells you if a variable is set or not
+// Ex3
+$foo = NULL;
+var_dump(isset($foo));   // FALSE
+```
 
-- Empty variables have values that evaluate to false as a boolean.
+* Examples with arrays
+```
+// Ex1
+$a = array ('test' => 1, 'hello' => NULL, 'pie' => array('a' => 'apple'));
 
-- The following things are considered to be empty:
-    "" (an empty string)
-    0 (0 as an integer)
-    0.0 (0 as a float)
-    "0" (0 as a string)
-    NULL
-    FALSE
-    array() (an empty array)
-    $var; (a variable declared, but without a value)
+var_dump(isset($a['test']));            // TRUE
+var_dump(isset($a['foo']));             // FALSE
+var_dump(isset($a['hello']));           // FALSE
 
-- empty() tells you whether a value is empty or not.
+// user array_key_exists() to check for a valid key
+var_dump(array_key_exists('hello', $a)); // TRUE
 
-##### Reference
-* The Definitive Guide to isset() and empty() 
+// checking deeper array values
+var_dump(isset($a['pie']['a']));        // TRUE
+var_dump(isset($a['pie']['b']));        // FALSE
+var_dump(isset($a['cake']['a']['b']));  // FALSE
+```
+
+* Examples with objects
+```
+// Ex1
+$obj = new stdClass();
+
+// object has no methods or properties but is still considered set
+var_dump(isset($obj));
+bool(true)
+```
+
+##### Empty Variables
+* A variable is considered _**empty**_ if it does not exist or if its value 
+equals FALSE
+* Use language construct empty() to determine if a value is empty
+* empty() does not generate a warning if the variable does not exist.
+* Empty variables have values that evaluate to ```false``` as a boolean
+* The following things are considered to be _**empty**_
+  * ```"" an empty string```
+  * ```0 0 as an integer```
+  * ```0.0 (0 as a float```
+  * ```"0" (0 as a string```
+  * ```NULL```
+  * ```FALSE```
+  * ```array() empty array```
+  * ```$val; variable declared, but without a value```
+
+```
+// Ex1
+// the following variables are empty but are set since they all have values
+$x = 0;
+$s = "";
+$arr = [];
+
+var_dump(empty($x)); // same result for $s, $arr
+bool(true)
+
+var_dump(isset($x, $s, $arr));
+bool(true)
+
+// objects are not empty even without any properties or methods
+$obj = new stdClass();
+class Test { }
+$obj1 = new Test();
+
+var_dump(empty($obj));
+bool(false)
+
+var_dump(empty($obj1));
+bool(false)
+
+// variable never set to a value
+// variable is both empty and not set
+$no_value;
+
+// empty() won't issue a warning
+var_dump(empty($no_value));
+bool(true)
+
+// isset() won't issue a warning
+var_dump(isset($no_value));
+bool(false)
+```
+
+##### References
+* [The Definitive Guide To PHP's isset And empty](http://kunststube.net/isset/)
 
 #### Variable Scope
 - Any variable used inside a function is by default limited to local function
@@ -1548,7 +1627,7 @@ function f1()
 f1(); // 100
 
 #### Pre-defined Variables
-- Several predefined variables in PHP are "superglobals", which means they're
+- Several predefined variables in PHP are "Superglobals", which means they're
 available in all scopes throughout a script. There is no need to do
 global $variable; to access them within functions or methods.
 
@@ -1584,6 +1663,13 @@ $_REQUEST
 $_ENV
 ```
 
+* If a variable is present in the query string of a URL, even if it has no
+value assigned to it, it is set in the appropriate Superglobal array.
+Thus:
+
+http://www.example.com/set.php?status=&search=president
+
+sets $_GET['search'] to president and $_GET['status'] to the empty string
 #### Variable variables
 - A variable variable takes the *value* of a variable and treats that as the
 name of a variable.
