@@ -1586,53 +1586,11 @@ bool(false)
 ##### References
 * [The Definitive Guide To PHP's isset And empty](http://kunststube.net/isset/)
 
-#### Variable Scope
-- Any variable used inside a function is by default limited to local function
-scope
+#### Predefined Variables
+* PHP provides several predefined/built-in variables
 
-// Example 1
-$x = 1000; /* global scope */
-
-function f1()
-{
-    echo $x; /* reference to local scope variable */
-}
-
-f1(); // produces 'undefined variable'
-
-- Use global keyword to make global variables visible inside a function
-
-// Example 2
-$x = 1000; /* global scope */
-
-function f1()
-{
-    global $x;
-    echo $x;
-}
-
-f1(); // 100
-
-- Using $GLOBALS[] array also works
-
-// Example 3
-$x = 1000; /* global scope */
-
-function f1()
-{
-    echo $GLOBALS['x'];
-}
-
-f1(); // 100
-
-#### Pre-defined Variables
-- Several predefined variables in PHP are "Superglobals", which means they're
-available in all scopes throughout a script. There is no need to do
-global $variable; to access them within functions or methods.
-
-* Superglobals are built-in variables that are always available in
-all scopes
 ```
+Superglobals — built-in variables that are always available in all scopes
 $GLOBALS — References all variables available in global scope
 $_SERVER — Server and execution environment information
 $_GET — HTTP GET variables
@@ -1647,10 +1605,15 @@ $HTTP_RAW_POST_DATA — Raw POST data
 $http_response_header — HTTP response headers
 $argc — The number of arguments passed to script
 $argv — Array of arguments passed to script
+```
 
 #### Superglobals
-- superglobal variables
-
+* Several predefined variables _**Superglobals**_ 
+* Superglobals are available in all scopes throughout a PHP script or
+  application
+  * They don't require ``global $variable``` to access them within functions or methods
+```
+// Superglobals list
 $GLOBALS
 $_SERVER
 $_GET
@@ -1662,13 +1625,8 @@ $_REQUEST
 $_ENV
 ```
 
-* If a variable is present in the query string of a URL, even if it has no
-value assigned to it, it is set in the appropriate Superglobal array.
-Thus:
 
-http://www.example.com/set.php?status=&search=president
 
-sets $_GET['search'] to president and $_GET['status'] to the empty string
 #### Variable variables
 - A variable variable takes the *value* of a variable and treats that as the
 name of a variable.
@@ -1681,29 +1639,7 @@ $food = 'fruit';
 $$food = 'apple';
 echo $fruit;  // 'apple'
 
-### Language Constructs
-- The following are PHP "language constructs" and not functions meaning
-parentheses are not necessarily required when using.
 
-1. die(), exit()
-
-2. echo(), print()
-
-3. return()
-
-4. empty(), isset(), unset()
-
-5. eval();
-
-6. include(), include_once(), require, require_once()
-
-7. list()
-- list() is used to assign a list of variables in one operation.
-
-// Example 1
-$user = array('Jack Johnson', 'jack@example.com');
-list($name, $email) = $user;
-echo "$name $user";   // 'Jack Johnson', 'jack@example.com'
 
 ### Constants
 - Use define keyword
@@ -1726,25 +1662,6 @@ function [&] function_name(param1 [,param2]) {
 - Calling a function
 
 $value = function_name([param, ...])
-
-- Variable scope
-
-$a = 3;      // $a in global scope
-function f() {
-  $a +=2;    // this $a is not the same $a in global scope
-}
-f();         // "Notice:  Undefined variable: a"
-echo $a;     // 3
-
-- Set variable scope to global inside function
-
-$a = 3;      // $a in global scope
-function f() {
-  global $a;  // or $GLOBALS['a'] += 2;
-  $a +=2;
-}
-f();
-echo $a;     // 5
 
 #### Parameters
 - Pass by value
@@ -1786,7 +1703,65 @@ function f1($p1, $p2 = array(1,2,3) ) {
   // params with default values must be right-most
 }
 
-- Variable parameters
+#### Variable Scope
+* Any variable used inside a function is by default limited to local function
+scope
+
+$a = 3;      // $a in global scope
+function f() {
+  $a +=2;    // this $a is not the same $a in global scope
+}
+f();         // "Notice:  Undefined variable: a"
+echo $a;     // 3
+
+- Set variable scope to global inside function
+
+$a = 3;      // $a in global scope
+function f() {
+  global $a;  // or $GLOBALS['a'] += 2;
+  $a +=2;
+}
+f();
+echo $a;     // 5
+
+
+// Example 1
+$x = 1000; /* global scope */
+
+function f1()
+{
+    echo $x; /* reference to local scope variable */
+}
+
+f1(); // produces 'undefined variable'
+
+- Use global keyword to make global variables visible inside a function
+
+// Example 2
+$x = 1000; /* global scope */
+
+function f1()
+{
+    global $x;
+    echo $x;
+}
+
+f1(); // 100
+
+- Using $GLOBALS[] array also works
+
+// Example 3
+$x = 1000; /* global scope */
+
+function f1()
+{
+    echo $GLOBALS['x'];
+}
+
+f1(); // 100
+
+
+#### Variable parameters
 
 function f2() {
   $arr = func_get_args();
@@ -1874,6 +1849,24 @@ $my_ref = &$my_var;  // $my_ref is an alias of $my_var;
 $my_ref++;
 echo $my_ref;  // 124
 echo $my_var;  // 124
+
+### Language Constructs
+- The following are PHP "language constructs" and not functions meaning
+parentheses are not necessarily required when using.
+
+1. die(), exit()
+
+2. echo(), print()
+
+3. return()
+
+4. empty(), isset(), unset()
+
+5. eval();
+
+6. include(), include_once(), require, require_once()
+
+7. list()
 
 #### PHP Regular Expressions
 - TBD
@@ -2015,3 +2008,151 @@ $init = \INI_ALL;
 ```
 #### References
 * [Namespaces and PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)
+
+
+### Preserving State
+- Browser/client requests to a web server are independent of any previous requests.
+When a Web server receives a request to run a PHP script, the server loads
+the script into its memory, runs it, then removes all trace of it from memory.
+
+- In many applications though (shopping cart, user management. ) there is a need
+to preserve the current state of a user's interaction with an application from
+one request to the next.
+
+- Four ways to preserve application state between browser requests
+1. Use hidden fields in forms
+
+2. Query strings (store small amount of data in URL)
+
+3. Cookies (store larger amount of data in browser)
+
+4. Sessions (store even larger amount of data on server - securely)
+Data is stored in file or database on server
+Form Hidden Fields
+<form action="file.php" method="get">
+  ....
+  <input type="hidden" id="action" name="action" value="xxx">
+  ...
+</form>
+
+- Each type script is run update value to keep state
+
+#### Query Strings
+- Query string in URL appears after ? and  consists of name=value pairs separated by &
+
+// Example
+https://www.example.com/page1.php?name=Fred&status=Active
+
+- Get method in form will populate form variables as query string in URL
+(the entire query string will be visible in browser address bar)
+
+- Query string/URL can also be put in links
+
+// Ex1
+<a href="page1.php?name=Ray&status=Active>Status</a>
+
+// Ex2
+// index.php
+$name = 'Ray';
+$status = 'Active';
+$qs = "name=$name&status=$status";
+echo '<p><a href="info.php?' . $qs . '">Info</a></p>';
+
+// info.php
+// get $name and $status variables
+$name = $_GET['name'];
+$status = $_GET['status'];
+
+- By this mechanism data/state is passed from index.php script to info.php script.
+
+// Ex3
+* If a variable is present in the query string of a URL, even if it has no
+value assigned to it, it is set in the appropriate Superglobal array.
+Thus:
+
+http://www.example.com/set.php?status=&search=president
+
+sets $_GET['search'] to president and $_GET['status'] to the empty string
+
+- Only certain characters can appear in a query string (e.g. no spaces)
+Use urlencode() to encode each variable or use http_build_query($arr);
+
+Cookies
+- Cookies are a mechanism for storing data (small text strings) in a browser
+- Server tells browser to store (set) cookies via HTTP header
+- Browser sends cookies (in HTTP header) for each server request. This enables
+a web app to recognize requests from the same user/browser
+
+- setcookie() is used to set cookie in browser and must be called before any
+output is sent to the browser.
+
+- Syntax
+
+setcookie(name, value, expires, path, destination, secure, httpOnly);
+
+name      // name of cookie
+value     // value of cookie
+expires   // time that cookie should expire
+path      // path that browser should send cookie to
+domain    // domain name (www.example.com) browser sends cookie to
+secure    // if set, only send cookie if https connection
+httpOnly  // if set, cookie is only accessible via http
+          // e.g. cannot access cookie via JavaScript
+
+// Ex1
+setcookie('fontSize', 3, time() + 60*60*24, '/', 'www.example.com', false, true);
+
+// Ex2
+setcookie('fontSize', 3); // cookie lasts until browser is closed
+
+- Access cookie via $_COOKIE[] superglobal array
+print_r($_COOKIE);
+echo $_COOKIE['fontSize']; // 3
+
+- Always validate and/or filter cookie before using
+
+- Delete cookie
+setcookie('fontSize', '', time() - 3600); // set expires to time in past
+
+// Ex3 - user login/logout
+....
+if (loginOk) {
+  $user_name = $_GET['user_name']);
+  // filter/validate $user_name
+  setcookie('user_name', $user_name);
+  ....
+}
+
+(Access cookie)
+...
+if (!isset($_COOKIE['user_name'])) {
+  // user not logged in, redirect to login page
+}
+...
+Sessions
+- Much like setting a cookie, starting a session will enable the web app to
+recognize subsequent requests from the same user/web browser
+
+- Session data is stored in flat files in the server’s /tmp directory by default.
+(Session data can also be stored in a database or memcache.)
+
+- To start a session, call session_start() and populate $_SESSION[] superglobal
+array.
+
+// Ex1
+session_start();
+if (! isset($_SESSION['visits'])) {
+    $_SESSION['visits'] = 0;
+}
+$_SESSION['visits']++;
+print 'You have visited this site '. $_SESSION['visits'] .' times.';
+
+- To destroy a session, use session_destroy(). Also delete PHPSESSID cookie
+and clear $_SESSION[] superglobal array.
+
+...
+if(isset($_COOKIE[session_name()])) {
+  setcookie(session_name(), '', time() - 3600, '/');
+}
+$_SESSION = array();
+session_destroy();
