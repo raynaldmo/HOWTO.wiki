@@ -1574,6 +1574,33 @@ bool(false)
 ##### References
 * [The Definitive Guide To PHP's isset And empty](http://kunststube.net/isset/)
 
+#### Variable references
+* Use & operator to get _**reference**_ to a variable
+```
+// Ex1
+$x = &$x1;
+$x = 100;
+
+var_dump($x, $x1);
+int(100)
+int(100)
+
+// E2
+$my_var = 123;
+$my_ref = &$my_var;  // $my_ref is an alias of $my_var;
+$my_var++;
+
+var_dump($my_var, $my_ref);
+int(124)
+int(124)
+
+$my_ref++;
+
+var_dump($my_var, $my_ref);
+int(125)
+int(125)
+```
+
 #### Variable variables
 * A variable variable takes the _**value**_ of a variable and treats that as the
 name of a variable.
@@ -1613,7 +1640,7 @@ $argv — Array of arguments passed to script
 * Several predefined variables _**Superglobals**_ 
 * Superglobals are available in all scopes throughout a PHP script or
   application
-  * They don't require ``global $variable``` to access them within functions or methods
+  * They don't require ```global $variable``` to access them within functions or methods
 ```
 // list of Superglobals
 $GLOBALS
