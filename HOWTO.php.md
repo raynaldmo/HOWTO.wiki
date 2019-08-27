@@ -1429,6 +1429,7 @@ $res = $res ? 0 : 'avocado';
 
 var_dump($res);
 string(7) "avocado"
+```
 
 #### String Operators ```., .=``` 
 * Perform string concatenation
@@ -1457,7 +1458,7 @@ array(3) {
   'k3' =>
   int(3)
 }
-
+```
 * See PHP Manual for more examples
 
 ### Variables
