@@ -1575,7 +1575,7 @@ bool(false)
 * [The Definitive Guide To PHP's isset And empty](http://kunststube.net/isset/)
 
 #### Variable references
-* Use & operator to get _**reference**_ to a variable
+* Use ```&``` operator to get _**reference**_ to a variable
 ```
 // Ex1
 $x = &$x1;
@@ -1585,7 +1585,7 @@ var_dump($x, $x1);
 int(100)
 int(100)
 
-// E2
+// Ex2
 $my_var = 123;
 $my_ref = &$my_var;  // $my_ref is an alias of $my_var;
 $my_var++;
@@ -1679,29 +1679,35 @@ echo "Username is " . USERNAME . PHP_EOL; // this works (string concatenation)
 
 ### Functions
 #### Basics
-- Defining a function
-
+* Defining a function
+```
 function [&] function_name(param1 [,param2]) {
   // statements
 }
-
-- Calling a function
-
+```
+* Calling a function
+```
 $value = function_name([param, ...])
+```
 
-#### Parameters
-- Pass by value
-
+#### Function Parameters
+* Pass by value
+```
 $x = 100;
 function f($x) {
   echo "\$x is $x";
+  $x = 200
 }
 f($x);  // $x is 100
 
-- Pass by reference (use & operator)
+var_dump($x);
+```
 
-// Example 1
+* Pass by reference ```(use & operator)```
+```
+// Ex1
 function doubler(&$val) {
+  // val value is modified inside function
   $val <<= 1;
 }
 
