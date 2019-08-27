@@ -1468,15 +1468,15 @@ array(3) {
 * Variables must start with a $ and can contain letters, numbers and underscore
 
 #### Variable State
-* A variable is _either set or unset_
-* _A variable with any value assigned to it, true or false, empty or nonempty, is set_
+* A variable is either _**set or unset**_
+* A variable _**with any value assigned to it**_, true or false, empty or nonempty, is set
 * The language construct ```isset()``` returns true when passed a variable that’s set
 * To turn a variable that’s set into one that’s unset, call ```unset()``` on the variable
 or assign NULL to the variable
 * Scalars, arrays, and objects can all be passed to ```unset()```
 * You can also pass ```unset()``` multiple variables to unset them all
 
-* Examples with scalars
+##### Examples with scalars
 ```
 // Ex1
 $var = ''; // empty string
@@ -1503,7 +1503,7 @@ $foo = NULL;
 var_dump(isset($foo));   // FALSE
 ```
 
-* Examples with arrays
+##### Examples with arrays
 ```
 // Ex1
 $a = array ('test' => 1, 'hello' => NULL, 'pie' => array('a' => 'apple'));
@@ -1521,7 +1521,7 @@ var_dump(isset($a['pie']['b']));        // FALSE
 var_dump(isset($a['cake']['a']['b']));  // FALSE
 ```
 
-* Examples with objects
+##### Examples with objects
 ```
 // Ex1
 $obj = new stdClass();
@@ -1534,18 +1534,17 @@ bool(true)
 ##### Empty Variables
 * A variable is considered _**empty**_ if it does not exist or if its value 
 equals FALSE
-* Use language construct empty() to determine if a value is empty
-* empty() does not generate a warning if the variable does not exist.
-* Empty variables have values that evaluate to ```false``` as a boolean
-* The following things are considered to be _**empty**_
-  * ```"" an empty string```
-  * ```0 0 as an integer```
-  * ```0.0 (0 as a float```
-  * ```"0" (0 as a string```
+* Use language construct ```empty()``` to determine if a value is empty
+* ```empty()``` does not generate a warning if the variable does not exist.
+* The following things are considered to be empty
+  * ```""  an empty string```
+  * ```0   0 as an integer```
+  * ```0.0 0 as a float```
+  * ```"0" 0 as a string```
   * ```NULL```
   * ```FALSE```
   * ```array() empty array```
-  * ```$val; variable declared, but without a value```
+  * ```$no_value; variable declared, but without a value```
 
 ```
 // Ex1
