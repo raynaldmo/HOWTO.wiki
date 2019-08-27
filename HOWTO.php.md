@@ -84,19 +84,7 @@ development and can be embedded into HTML
   * must start with ```$``` sign
   * can only contain letters, numbers and underscore
 
-## Constants
-* Use ```define()``` function
-```
-define ('NAME', value);
-// Example
-define ('USERNAME', 'raynaldmo');
-```
-* Constants cannot be put within quotation marks to print
-```
-// Example
-echo "Username is USERNAME";    // this won't work
-echo "Username is " . USERNAME; // this works (string concatenation)
-```
+
 
 ## Data Types
 * PHP implements 8 data types
@@ -1586,6 +1574,20 @@ bool(false)
 ##### References
 * [The Definitive Guide To PHP's isset And empty](http://kunststube.net/isset/)
 
+#### Variable variables
+* A variable variable takes the _**value**_ of a variable and treats that as the
+name of a variable.
+* Use ```$$``` notation to reference the value of a variable whose name is stored 
+in another variable
+```
+// Ex1
+$food = 'fruit';
+$$food = 'apple';
+
+var_dump($fruit);
+string(5) "apple"
+```
+
 #### Predefined Variables
 * PHP provides several predefined/built-in variables
 
@@ -1613,7 +1615,7 @@ $argv — Array of arguments passed to script
   application
   * They don't require ``global $variable``` to access them within functions or methods
 ```
-// Superglobals list
+// list of Superglobals
 $GLOBALS
 $_SERVER
 $_GET
@@ -1625,31 +1627,28 @@ $_REQUEST
 $_ENV
 ```
 
-
-
-#### Variable variables
-- A variable variable takes the *value* of a variable and treats that as the
-name of a variable.
-
-- To reference the value of a variable whose name is stored in another variable
-use $$ notation
-
-// Example 1
-$food = 'fruit';
-$$food = 'apple';
-echo $fruit;  // 'apple'
-
-
-
-### Constants
-- Use define keyword
-
+#### Constants
+* Use ```define()``` function
+```
+// define ('NAME', value);
+// Ex1
 define("DB_NAME", "posts");
 define("DB_USER", "test");
 define("DB_HOST", "localhost");
 
-- Like superglobals, the scope of a constant is global.
-You can access constants anywhere in your script without regard to scope.
+// Ex2
+define ('USERNAME', 'raynaldmo');
+```
+
+* Constants cannot be put within quotation marks to print
+```
+// Ex1
+echo "Username is USERNAME";              // this won't work
+echo "Username is " . USERNAME . PHP_EOL; // this works (string concatenation)
+```
+
+* Like Superglobals, the scope of a constant is global
+  * A constant can be accessed anywhere without regard to scope
 
 ### Functions
 #### Basics
