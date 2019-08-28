@@ -98,7 +98,9 @@ Table of Contents
 source general-purpose scripting language that is especially suited for web  
 development and can be embedded into HTML
 
-#### References
+#### Links
+* [PHP The Right Way](http://www.phptherightway.com/)  
+* [DesignPatternsPHP](http://designpatternsphp.readthedocs.io/en/latest/README.html) 
 * [Using PHP from the command line](https://www.php.net/manual/en/features.commandline.php)
 
 ## PHP Tags
