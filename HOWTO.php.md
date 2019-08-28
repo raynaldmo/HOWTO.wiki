@@ -1701,9 +1701,11 @@ function f($x) {
 f($x);  // $x is 100
 
 var_dump($x);
+int(100)
 ```
 
-* Pass by reference ```(use & operator)```
+* Pass by reference  - use ```&``` operator
+* Use to modify variable value inside a function
 ```
 // Ex1
 function doubler(&$val) {
@@ -1715,7 +1717,7 @@ $x = 4;
 doubler($x);
 echo "\$x is $x";  // $x is 8
 
-// Example 2
+// Ex2
 function wrap_in_html_tag(&$text, $tag = 'strong') {
     $text = "<$tag>$text</$tag>";
 }
@@ -1724,89 +1726,75 @@ $text = 'I am a man';
 echo $text;                // 'I am a man'
 wrap_in_html_tag($text);
 echo $text;                // '<strong>I am a man</strong>';
+```
 
-- Default parameters
-
+* Default parameters
+```
+// Ex1
 function f($default_param = true) {
   // statements
 }
 
+// Ex2
 function f1($p1, $p2 = array(1,2,3) ) {
   // params with default values must be right-most
 }
+```
 
 #### Variable Scope
-* Any variable used inside a function is by default limited to local function
-scope
-
+* Any variable used inside a function is by default _**limited to local function scope**_
+```
+// Ex1
 $a = 3;      // $a in global scope
 function f() {
   $a +=2;    // this $a is not the same $a in global scope
 }
+
 f();         // "Notice:  Undefined variable: a"
 echo $a;     // 3
 
-- Set variable scope to global inside function
-
+// to make global variable visible inside function, use global keyword
+// Ex2
 $a = 3;      // $a in global scope
 function f() {
   global $a;  // or $GLOBALS['a'] += 2;
   $a +=2;
 }
+
 f();
 echo $a;     // 5
 
-
-// Example 1
-$x = 1000; /* global scope */
-
-function f1()
-{
-    echo $x; /* reference to local scope variable */
+// Ex 3
+// global variable must be manipulated directly
+// setting global variable to a local variable won't work
+$a = 3;
+function f1() {
+  $b = global $a;
+  $b += 2;   // copy global to local variable
 }
 
-f1(); // produces 'undefined variable'
+f1();
+echo $a;  // 3
 
-- Use global keyword to make global variables visible inside a function
-
-// Example 2
-$x = 1000; /* global scope */
-
-function f1()
-{
-    global $x;
-    echo $x;
-}
-
-f1(); // 100
-
-- Using $GLOBALS[] array also works
-
-// Example 3
-$x = 1000; /* global scope */
-
-function f1()
-{
-    echo $GLOBALS['x'];
-}
-
-f1(); // 100
-
-
-#### Variable parameters
-
+#### Variable Parameters
+* Use functions ```func_get_args(), func_num_args(), func_get_arg()``` to process functions
+that have a variable amount of parameters
+```
+// Ex1
 function f2() {
   $arr = func_get_args();
   $count = func_num_args();
   $val = func_get_arg(arg_number);
   // do processing
 }
+```
 
 #### Return Values
-- Return multiple values - return an array
-
+* Use an ```array()``` to return multiple values from a function
+```
+// Ex1
 function f() {
-  return array("pizza", "turkey", "ham');
+  return [ 'pizza', 'turkey', 'ham' ];
 }
 
 $food = f();
@@ -1817,14 +1805,27 @@ foreach ($food as $item) {
 'pizza'
 'turkey'
 'ham'
+```
 
-- Return a value by reference (use & operator)
+* Return a value by reference - use ```&``` operator
+```
+// Ex1 
+function &f(&$s) {
+  $s = 'This is a string';
+  return $s;
+}
 
-// Example 1
+$res = &f($s);
+var_dump($res);
+string(16) "This is a string"
+
+// Ex2
+// note $haystack array is passed by reference
+// and function returns a reference
 function &array_find_value($needle, &$haystack) {
     foreach ($haystack as $key => $value) {
         if ($needle == $value) {
-            return $haystack[$key];
+            return $haystack[$key];  <=== return value by reference
         }
     }
 }
@@ -1832,31 +1833,37 @@ function &array_find_value($needle, &$haystack) {
 $minnesota = array('Bob Dylan', 'F. Scott Fitzgerald',
                    'Prince', 'Charles Schultz');
 
+// $prince is a reference to the third element in $minnesota array
+// note & pre-pended to function call
 $prince = &array_find_value('Prince', $minnesota);
 
-$prince = 'O(+>'; // The ASCII version of Prince's unpronounceable symbol
+// modify array element that matched 'Prince'
+$prince = 'O(+>';
 
 print_r($minnesota);
-
-This prints:
-
 Array
 (
     [0] => Bob Dylan
     [1] => F. Scott Fitzgerald
-    [2] => O(+>
+    [2] => O(+>     <=== modified array element
     [3] => Charles Schultz
 )
+```
 
 #### Static Variables
-- Static variables in functions (use static keyword)
-
+* Use ```static``` keyword to implement a static variable inside a function
+```
+// Ex1
 function nextNumber() {
   static $counter = 0;
   return ++$counter;
 }
 echo nextNumber(); // 1
 echo nextNumber(); // 2
+
+var_dump($counter);
+NULL
+```
 
 #### Variable Functions
 - Store function name in string
@@ -1867,6 +1874,7 @@ foreach ($trig_functions as $f) {
   echo "$f($degrees) = " . $f(deg2rand($degrees)). '\n';
 }
 // sin(45) = 0.707, cos(45) = 0.707, tan(45) = 1
+
 References
 - Variable references (use & operator)
 
