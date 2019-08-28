@@ -1966,7 +1966,7 @@ functions
     Visibility can be ```public```, ```private```, ```protected```, ```final```, ```static```
 
 * Method
-  * Function declared inside class. 
+  * Function declared inside class
     Visibility can be ```public```, ```private```, ```final```, ```static```
 
 * Encapsulation
@@ -1977,7 +1977,7 @@ functions
     another class definition
   * Sub-class inherits properties and methods from base class and can over-ride them
   * Sub-class can add new functionality in addition to functionality in base class
-  * Uses ```extend``` keyword
+  * Uses ```extends``` keyword
 ```
 // Ex1
 class ParentClass {
@@ -1989,8 +1989,8 @@ class SubClass1 extends ParentClass {
 }
 ```
 
-* Access Control (Visibility)
-  * Controls the accessibility of class members (attributes and methods)
+* Access Control (_Visibility_)
+  * Controls the accessibility of class members (_attributes and methods_)
     outside the class and in subclasses of class (public, private, protected)
   * Access control keywords are ```public```, ```private```, ```protected```
 
