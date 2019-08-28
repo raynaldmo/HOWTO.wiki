@@ -1945,59 +1945,63 @@ functions
 * TBD
 
 ## PHP OOP
-OOP Benefits
-- Re-usability
-Incorporating methods and data into self-contained classes lends itself to code
-re-use
+### OOP Benefits
+* Re-usability
+  * Incorporating methods and data into self-contained classes lends itself to code
+    re-use
+* Extensible
+  * Base classes can be extended to provide additional functionality
+* Maintenance
+  * Debugging and maintenance is easier since all code/data is encapsulated in a class
 
-- Extensible
-Base classes can be extended to provide additional functionality
+### OOP Terms
+* Class
+  * Template for objects
 
-- Maintenance
-Debugging and maintenance is easier since all code/data is encapsulated in a class
-OOP Terms
-1. Class
-- Template for objects
+* Object
+  * Instance of a class
 
-2. Object
-- Instance of a class
+* Property/Attribute
+  * Variable declared in class
+    Visibility can be ```public```, ```private```, ```protected```, ```final```, ```static```
 
-3. Property/Attribute
-- Variable declared in class. Visibility can be public, private, protected,
-final, static
+* Method
+  * Function declared inside class. 
+    Visibility can be ```public```, ```private```, ```final```, ```static```
 
-4. Method
-- Function declared inside class. Visibility can be public, private, final,
-static
+* Encapsulation
+  * Wrapping up of data and functions that operate on that data inside a class
 
-5. Encapsulation
-- Wrapping up of data and functions that operate on that data inside a class
-
-6. Inheritance
-- The ability to use one class definition (sub-class) as the basis of
-another class definition.
-- Sub-class inherits properties and methods from base class and can over-ride them.
-- Sub-class can add new functionality in addition to functionality in base class
-
+* Inheritance
+  * The ability to use one class definition (sub-class) as the basis of
+    another class definition
+  * Sub-class inherits properties and methods from base class and can over-ride them
+  * Sub-class can add new functionality in addition to functionality in base class
+  * Uses ```extend``` keyword
+```
+// Ex1
 class ParentClass {
-  ....
+  // ....
 }
 
 class SubClass1 extends ParentClass {
-
+  // ...
 }
+```
 
-7. Access Control (Visibility)
-- Controls the accessibility of class members (attributes and methods)
-outside the class and in subclasses of class (public, private, protected)
+* Access Control (Visibility)
+  * Controls the accessibility of class members (attributes and methods)
+    outside the class and in subclasses of class (public, private, protected)
+  * Access control keywords are ```public```, ```private```, ```protected```
 
-8. Polymorphism
-- The ability of parent and sub-classes to define methods with the same name.
-Method execution is based on the class definition of the method.
+* Polymorphism
+  * _The ability of parent and sub-classes to define methods with the same name_
+  * Method execution is based on the class definition of the method
 
-9. Design Patterns
-- Recipes for solving common design problems
-Classes and Objects
+* Design Patterns
+  * Recipes for solving common design problems
+
+### Classes and Objects
 - Defining a class
 
 class Person {
@@ -2080,7 +2084,7 @@ class Employee {
 $emp = new Employee();
 $emp->set_ein('123-45-6789');   // $emp == $this
 
-Scope Resolution Operator
+### Scope Resolution Operator
 - Scope resolution operator (::)
 - Allows access to static, constant and overriden properties or methods of a class
 - Used to access class members through classes as opposed through instances
@@ -2132,6 +2136,7 @@ class ShopProduct {
 }
 
 echo ShopProduct::AVAILABLE;
+
 Constants
 - Use const keyword
 
