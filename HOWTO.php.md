@@ -2356,25 +2356,34 @@ object(Employee)#1 (2) {
 ```
 
 ### Constructor
-- Block of code (method) that automatically executes at time of object
-instantiation
-
+* Method that automatically executes at time of object instantiation
+* Use keyword  ```__construct``` to specify method is a constructor
+```
+// Ex1
 class Employee {
   private $ein;
 
-  function __construct($ein) {
+  public function __construct($ein) {
     $this->ein; $ein;
+  }
+
+  public function getEIN() {
+    return $this->ein;
   }
 }
 
 $emp = new Employee('123-45-6789');
-Destructor
-- Block of code (method) that automatically executes when object is destroyed
-or unset.
-- Most of the time, __destruct() method is not required since PHP will
-automatically destroy any objects in memory when script finishes executing.
-- May need to define custom __destruct() method in certain cases
+echo $emp->getEIN()    // '123-45-6789'
+```
 
+### Destructor
+* Method that automatically executes when object is destroyed or unset
+* Use keyword  ```__destruct``` to specify method is a destructor
+* Most of the time a destructor method is not required since PHP will
+automatically destroy any objects in memory when script finishes executing
+* May need though to define custom destructor method in certain cases
+```
+// Ex1
 class Employee {
   private $ein;
 
@@ -2385,23 +2394,23 @@ class Employee {
 
 $emp = new Employee();
 unset($emp);  // __destruct() is called
+```
 
 ### Magic Methods
-- Special class methods (with PHP reserved names) that implement specific
+* Special class methods (with PHP reserved names) that implement specific
 functionality
 
-1. __construct(), __destruct()
+* ```__construct(), __destruct()```
 
-2. __get(), __set(), __isset(), __unset()
+* ```__get(), __set(), __isset(), __unset()```
 
-3. __call() __callStatic()
+* ```__call() __callStatic()```
 
-4. __toString(), __clone(), __invoke(), __set_state()
+* ```__toString(), __clone(), __invoke(), __set_state()```
 
-5. __sleep(), __wakeup()
+* ```__sleep(), __wakeup()```
 
-6. __debugInfo()
-
+* ```__debugInfo()```
 
 ### Overloading
 - Overloading in PHP refers to the ability to dynamically create class
