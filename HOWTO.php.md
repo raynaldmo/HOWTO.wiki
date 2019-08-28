@@ -2198,6 +2198,7 @@ class SubClass extends ParentClass {
 * ```public```, ```private```, ```protected```, ```final```, ```static```, ```abstract```
 
 #### ```public``` scope
+* Method can be used in class or outside of class (via object)
 ```
 // Ex1
 class Visitors {
@@ -2212,22 +2213,49 @@ class Visitors {
 
 $v = new Visitors();
 $v->sayGoodbye();
-Visitors::greetVisitor(); // only valid if no $this reference inside greetVisitor()
+
+// only valid if no $this reference inside greetVisitor()
+Visitors::greetVisitor(); 
 ```
 
 #### ```private``` scope
-- Can only be used within originating class
-- Cannot be called by object instance or child class
-
-3. protected
-- Callable within originating class and child classes
-
+* Method can only be used within originating class
+* Method cannot be called by object instance or child class
+```
+// Ex1
 class Employee {
-  private $ein;
+  private function adjustWage() {
+    echo "adjustWage()\n";
+  }
+
+  public function calculateWage() {
+    $this->adjustWage();
+    echo "calculateWage()\n";
+  }
+}
+
+class Manager extends Employee {
+
+}
+
+$emp = new Employee();
+$emp->calculateWage(); 
+$emp->adjustWage();     // error
+
+$mgr = new Manager();
+$mgr->calculateWage(); 
+$mgr->adjustWage();     // error
+```
+
+### ```protected``` scope
+* Method can only be called within originating class and child classes
+```
+class Employee {
+  protected $ein;
 
   function __construct($ein) {
     if ($this->verifyEIN($ein) {
-      //
+      $this->ein = $ein;
     }
   }
 
@@ -2236,6 +2264,12 @@ class Employee {
   }
 }
 
+class Manager extends Employee {
+   public function checkMgrEIN($ein) {
+     return verifyEIN($ein)
+}
+
+```
 4. static
 - Method is shared by all class instances
 - Inside of class, static properties and methods are referred to using
