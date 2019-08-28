@@ -1945,6 +1945,747 @@ functions
 * TBD
 
 ## PHP OOP
+OOP Benefits
+- Re-usability
+Incorporating methods and data into self-contained classes lends itself to code
+re-use
+
+- Extensible
+Base classes can be extended to provide additional functionality
+
+- Maintenance
+Debugging and maintenance is easier since all code/data is encapsulated in a class
+OOP Terms
+1. Class
+- Template for objects
+
+2. Object
+- Instance of a class
+
+3. Property/Attribute
+- Variable declared in class. Visibility can be public, private, protected,
+final, static
+
+4. Method
+- Function declared inside class. Visibility can be public, private, final,
+static
+
+5. Encapsulation
+- Wrapping up of data and functions that operate on that data inside a class
+
+6. Inheritance
+- The ability to use one class definition (sub-class) as the basis of
+another class definition.
+- Sub-class inherits properties and methods from base class and can over-ride them.
+- Sub-class can add new functionality in addition to functionality in base class
+
+class ParentClass {
+  ....
+}
+
+class SubClass1 extends ParentClass {
+
+}
+
+7. Access Control (Visibility)
+- Controls the accessibility of class members (attributes and methods)
+outside the class and in subclasses of class (public, private, protected)
+
+8. Polymorphism
+- The ability of parent and sub-classes to define methods with the same name.
+Method execution is based on the class definition of the method.
+
+9. Design Patterns
+- Recipes for solving common design problems
+Classes and Objects
+- Defining a class
+
+class Person {
+  public $name = '';
+
+  function getName() {
+    return $this->name;
+  }
+
+  function setName($name) {
+    $this->name = $name;
+  }
+
+}
+
+- Creating an object
+
+$person  = new Person();
+$person->setName("Ray");
+$name = $person->getName();
+echo $name; // "Ray"
+Properties/Attributes
+- PHP supports five class property scopes
+public, private, protected, final, static
+
+1. public
+
+class Employee {
+  public $name;  // accessible outside of class
+}
+
+$emp = new Employee();
+$emp->name = "Buffy";
+
+2. private
+
+class Employee {
+  private $name;  // NOT accessible outside of class
+}
+
+$emp = new Employee();
+$emp->name = "Buffy";  // error
+
+3. final
+
+class Employee {
+  final $ssn;     // prevents value from being overwritten
+  private $name;  // NOT accessible outside of class
+}
+
+4. protected
+
+class Employee {
+  protected $wage;  // accessible in sub-class but not directly by object
+}
+
+5. static
+
+class Employee {
+  static $company = 'ACME';  // class level variable
+}
+
+(access via scope resolution operator ::)
+echo Employee::$company; // 'ACME'
+$this variable
+- $this pseudo-variable is available when a method is called from within
+an object context. $this is a reference to the calling object
+(usually the object to which the method belongs, but possibly another object,
+if the method is called statically from the context of a secondary object).
+
+// Example 1
+class Employee {
+  private $ein;
+
+  function set_ein($ein) {
+    $this->ein; $ein;   // $this represents calling object ($emp)
+  }
+}
+
+$emp = new Employee();
+$emp->set_ein('123-45-6789');   // $emp == $this
+
+Scope Resolution Operator
+- Scope resolution operator (::)
+- Allows access to static, constant and overriden properties or methods of a class
+- Used to access class members through classes as opposed through instances
+of the class (objects)
+
+// Ex1 - static members
+class Class1 {
+  public static $ein = 743578;
+  const companyName = 'ACME';
+
+}
+
+echo Class1::$ein;
+echo Class1::companyName;
+
+// Ex2 - self (keyword used within class)
+self keyword is to classes as $this pseudo-variable is to objects
+
+class Visitors {
+  private static $visitors = 0;
+
+  public static function getVisitors() {
+    return self::$visitors; // cannot use $this since $visitors is static
+  }
+
+}
+
+echo Visitors::getVisitors();
+
+// Ex3 - access parent method
+class ParentClass {
+  function __construct() {
+    echo 'using parent constructor' . PHP_EOL;
+  }
+}
+
+class SubClass extends ParentClass {
+  function __construct() {
+    parent::__construct();
+    echo 'using sub-class constructor' . PHP_EOL;
+  }
+}
+
+// Ex4 - constants
+class ShopProduct {
+  const AVAILABLE = 1;
+  const OUT_OF_STOCK = 2;
+  .....
+}
+
+echo ShopProduct::AVAILABLE;
+Constants
+- Use const keyword
+
+class mathFunctions {
+  const PI = '3.14159265';
+}
+
+echo mathFunctions::PI; // '3.14159265'
+Methods
+- PHP supports six method scopes
+public, private, protected, final, static, abstract
+
+1. public
+
+class Visitors {
+  public function greetVisitor() {
+    //
+  }
+
+  function sayGoodbye() {  // default scope is public
+    //
+  }
+}
+
+$v = new Visitors();
+$v->sayGoodbye();
+Visitors::greetVisitor(); // only valid if no $this reference inside greetVisitor()
+
+2. private
+- Can only be used within originating class
+- Cannot be called by object instance or child class
+
+3. protected
+- Callable within originating class and child classes
+
+class Employee {
+  private $ein;
+
+  function __construct($ein) {
+    if ($this->verifyEIN($ein) {
+      //
+    }
+  }
+
+  protected function verifyEIN($ein) {
+    return true;
+  }
+}
+
+4. static
+- Method is shared by all class instances
+- Inside of class, static properties and methods are referred to using
+'self' keyword
+
+class Visitor {
+  private static $visitors = 0;
+
+  private static function getVisitors() {
+    return self::$visitors;   // use 'self' instead of $this
+  }
+}
+
+echo Visitor:getVisitors(); // 0
+
+5. final
+- Prevents method from being overriden by a child/sub-class
+
+class Employee {
+  final function getName() {
+    //
+  }
+}
+
+6. abstract
+- Declared only within a parent class but implemented in child class
+- Used to define an API to be implemented
+
+abstract class Employee {
+  abstract function hire();
+  abstract function promote();
+}
+
+class Contractor extends Employee {
+  function hire() {
+    //
+  }
+
+  function promote() {
+    //
+  }
+}
+Constructor
+- Block of code (method) that automatically executes at time of object
+instantiation
+
+class Employee {
+  private $ein;
+
+  function __construct($ein) {
+    $this->ein; $ein;
+  }
+}
+
+$emp = new Employee('123-45-6789');
+Destructor
+- Block of code (method) that automatically executes when object is destroyed
+or unset.
+- Most of the time, __destruct() method is not required since PHP will
+automatically destroy any objects in memory when script finishes executing.
+- May need to define custom __destruct() method in certain cases
+
+class Employee {
+  private $ein;
+
+  function __destruct() {
+    //
+  }
+}
+
+$emp = new Employee();
+unset($emp);  // __destruct() is called
+Magic Methods
+- Special class methods (with PHP reserved names) that implement specific
+functionality
+
+1. __construct(), __destruct()
+
+2. __get(), __set(), __isset(), __unset()
+
+3. __call() __callStatic()
+
+4. __toString(), __clone(), __invoke(), __set_state()
+
+5. __sleep(), __wakeup()
+
+6. __debugInfo()
+
+//
+Overloading
+- Overloading in PHP refers to the ability to dynamically create class
+properties and methods
+- Does not work with static properties/attributes
+
+1. public mixed __get(string $name)  // $name is property name
+- Invoked when an undefined or inaccessible property is accessed
+
+2. public void __set(string $name, mixed $value)
+- Invoked when a value is assigned to an undefined or inaccessible property
+
+3. public bool __isset(string $name)
+- Invoked when isset() or empty() is called on an undefined or inaccessible
+property
+
+4. public void __unset(string $name)
+- Invoked when unset() is called on undefined or inaccessible property
+
+// Example
+class Person {
+    // list name and email as valid properties
+    protected $data = array('name' => '', 'email' => '');
+
+    // allows access to internal data (i.e. $obj->name) without separate
+    // individual getXXX() routines
+    public function __get($property) {
+        if (isset($this->data[$property])) {
+            return $this->data[$property];
+        } else {
+            return null;
+        }
+    }
+
+    // enforce the restriction of only setting
+    // pre-defined properties
+    public function __set($property, $value) {
+        if (isset($this->data[$property])) {
+            $this->data[$property] = $value;
+        }
+    }
+
+    public function __isset($property) {
+        return isset($this->data[$property]);
+    }
+
+    public function __unset($property) {
+        if (isset($this->data[$property])) {
+            unset($this->data[$property]);
+        }
+    }
+}
+
+5. public mixed __call(string $prop, array $args)
+- Invoked when an undefined or inaccessible non-static method is called
+
+6. public mixed __callStatic(string $prop, array $args)
+- Same as __call but applies to static method
+Object Cloning
+- Use clone operator
+- $destobj = clone $srcObj;
+
+- Define __clone method in class to add custom code after clone is called
+
+class Employee {
+  ....
+  function __clone() {
+    // custom code called after clone
+  }
+}
+Inheritance
+// Example
+class Employee {
+  ...
+}
+
+class Manager extends Employee {
+ ...
+}
+
+class Executive extends Manager {
+ ...
+}
+
+- Constructors
+1. If parent class defines constructor, it executes when child class is
+instantiated unless child class has defined its own constructor
+
+class Employee {
+  private $name;
+  function __construct($name) {  // not executed when Manager object is instantiated
+    $this->name = $name;
+    ...
+  }
+}
+
+class Manager extends Employee {
+  function __construct($name) { // overrides parent constructor
+    ....
+  }
+}
+
+2. To force parent constructor to be called, use parent keyword with scope
+resolution operator (::)
+
+class Executive extends Manager {
+  function __construct($name) {
+    parent::__construct($name);
+    ...
+  }
+}
+
+or call constructor using class name
+
+class Executive extends Manager {
+  function __construct($name) {
+    Employee::__construct($name);
+    Manager::__construct($name);
+    ...
+  }
+}
+Late Static Binding
+class Foo {
+   public static function baz() {
+      return new self();
+   }
+}
+
+$x = Foo::baz();  // $x is now a Foo
+You get a Foo even if the static qualifier you used was for a derived class:
+
+class Bar extends Foo {
+}
+
+$z = Bar::baz();  // $z is now a Foo
+
+If you want to enable polymorphism (in a sense), and have PHP take notice of the
+qualifier you used, you can swap the self keyword for the static keyword:
+
+class Foo {
+   public static function baz() {
+      return new static();
+   }
+}
+
+class Bar extends Foo {
+}
+
+$wow = Bar::baz();  // $wow is now a Bar, even though baz() is in base Foo.
+
+This is made possible by the PHP feature known as late static binding;
+don't confuse it for other, more conventional uses of the keyword static.
+
+Abstract Classes
+- An abstract class is template version of a parent class.
+- Serves as a base class to be inherited
+- Used to implement an API for sub-classes that have a 'is a' relationship
+to the parent abstract class.
+- abstract classes cannot be instantiated
+- abstract classes are meant to be extended by sub-class(es)
+- abstract methods are defined in abstract class (using abstract keyword)
+and must be implemented by any subclass
+- abstract class can implement non-abstract methods and attributes
+
+// Example
+
+abstract class Database {
+  abstract protected function connect($arr);
+  abstract protected function query($str);
+
+  protected function method3($var) {
+    // non-abstract method
+  }
+
+  protected $attr = 'database_class';
+}
+
+class MySQL extends Database {
+  protected $dbc;
+  protected $query;
+
+  // Implement abstract method
+  public function connect($arr) {
+    // do something with $arr
+  }
+
+  // Implement abstract method
+  public function query($str) {
+    // do something with $str
+  }
+
+}
+Interfaces
+- An interface defines a specification for implementing some functionality
+
+- classes that implement interfaces don't necessarily have an 'is a'
+relationship to the interface
+- interface establishes a 'contract' for a class that implements
+the interface
+- interface cannot be instantiated
+- all interface methods must be public
+- interface cannot have attributes
+- a class can implement multiple interfaces
+(a class CANNOT inherit from multiple parents)
+
+// Ex1
+interface Crud {
+  public function create($data);
+  public function read();
+  public function update($data);
+  public function delete();
+}
+
+class User implements Crud {
+  // implement all interface methods for user management
+
+}
+
+class Posts implements Crud {
+  // implement all interface methods for blog post management
+}
+
+// Ex2
+interface Printable {
+  function printOutput();
+}
+
+class ImagePrint implements Printable {
+  function printOutput() {
+    // custom printing algorithm for images
+  }
+}
+
+class DocumentPrint implements Printable {
+  function printOutput() {
+    // custom printing algorithm for documents
+  }
+}
+Traits
+- Traits allow you add functionality to a class without using
+inheritance.
+
+- Supported in PHP 5.4+
+- traits allow code re-use outside of any class inheritance or class hierarchy
+- traits cannot be instantiated
+- log or debug functions are common usage
+- multiple traits can be used by a class
+(use Trait1, Trait2 ... ;)
+- traits can have abstract methods
+
+// Example
+trait Logger {
+  public function log($logString) {
+    //....
+  }
+}
+
+class Class1 {
+  use Logger;
+  ......
+  function __construct($str) {
+    $this->log($str);
+  }
+
+}
+Introspection
+- Introspection is the ability of a program to examine an object's
+characteristics (name, class, parent class, properties, methods)
+
+// Check if object belongs to a class
+
+class ParentClass
+{
+}
+
+class MyClass extends ParentClass
+{
+}
+
+$a = new MyClass;
+
+var_dump($a instanceof MyClass);      // true
+var_dump($a instanceof ParentClass);  // true
+
+// Examine classes
+
+boolean class_exists(className)
+array get_declared_classes()
+array get_class_methods($className)
+array get_class_vars($className)
+
+// Examine objects
+
+boolean is_object($obj)
+string get_class($obj)
+boolean method_exists($obj, method)
+array get_object_vars($obj)
+string get_parent_class($className)
+Object Serialization
+- Serialization converts an object to a string to be stored in a file or
+database
+
+// Serialize object
+$s = serialize($obj);
+file_put_contents('file.txt', $s);
+
+// Un-serialize object
+$s = file_get_contents('file.txt');
+$obj = unserialize($s);
+Type Hinting
+- Type hinting is used in a method or a standalone function to indicate the
+data type of method or function parameter.
+
+// Example
+class MyClass {
+  public $var = 'Hello World';
+}
+
+function f1(MyClass $foo) {
+  echo $foo->var;
+}
+
+$obj = new MyClass;
+f1($obj); // ok
+
+$str = 'MyClass';
+f1($str); // error or warning
+
+Exception Handling
+- PHP has a built-in Exception class
+- Use try, catch, throw keywords/constructs
+
+// Example
+function f1($val) {
+  if ($val < 0) {
+    throw new Exception('Value is negative);
+  }
+}
+
+try  {
+  $res = $f1(-1);
+} catch (Exception $e) {
+    echo 'Caught exception : ' . $e->getMessage() . '<br>';
+}
+
+// Exception methods (i.e. $e->getMessage() )
+getMessage()
+getCode()
+getFile()
+getLine()
+getTrace()
+getTraceAsString()
+
+- Extending Exception class
+
+// Example
+class DatabaseException extends Exception {
+  // custom handling
+}
+
+class InvalidInputException extends Exception {
+  // custom handling
+}
+
+try {
+  // invoke a function or method
+} catch (DatabaseException $e) {
+  echo 'Database error: ' . $e->getMessage();
+} catch (InvalidInput Exception $e) {
+  echo 'Invalid input error: ' . $e->getMessage();
+} catch (Exception $e) {
+  echo 'Generic error: ' . $e->getMessage();
+}
+Design Patterns
+- A design pattern is a best practice programming approach for solving a
+particular design problem.
+
+1.  Design pattern categories
+- Creation patterns create objects
+* Singleton
+* Factory
+* Builder
+* Prototype
+
+- Structural patterns assist the creation and use of complex structures
+* Composite
+* Decorator
+* Proxy
+
+- Behavior patterns deals with how objects communicate and program flow
+* Strategy
+* Observer
+* Template
+
+2. Object creation patterns
+
+- Singleton pattern is used when an application requires a single
+instance of some class. This pattern guarantees this same single
+instance is used by all application components/code
+
+- Factory pattern is useful when the type of object to be
+created isn't known until run-time. It can dynamically create
+class objects based on user or other input.
+
+3. Structural patterns
+
+- Composite pattern is used in situations where a single entity and
+a collection of these entities need the same functionality
+
+Ex. Form and individual form elements need to be displayed,
+validated, added, removed etc.
+
+4. Behavioral patterns
+
+- Strategy pattern allows algorithms to process objects to change
+dynamically
+
 ### Namespaces
 * PHP Namespaces _**provide a way to group related classes, interfaces,  **_
 _**functions and constants**_
