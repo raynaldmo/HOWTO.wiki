@@ -2280,7 +2280,7 @@ class Contractor extends Employee {
 }
 
 #### Method Chaining
-* When a class methods return ```$this``` (the calling object), the methods
+* When class methods return ```$this``` (the calling object), the methods
 can be chained together
 ```
 // Ex1
