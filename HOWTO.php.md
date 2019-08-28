@@ -1866,15 +1866,16 @@ NULL
 ```
 
 #### Variable Functions
-- Store function name in string
-
+* Store function name in a string
+```
+// Ex1
 $trig_functions = array('sin', 'cos', 'tan');
 $degrees = 45;
 foreach ($trig_functions as $f) {
   echo "$f($degrees) = " . $f(deg2rand($degrees)). '\n';
 }
 // sin(45) = 0.707, cos(45) = 0.707, tan(45) = 1
-
+```
 References
 - Variable references (use & operator)
 
