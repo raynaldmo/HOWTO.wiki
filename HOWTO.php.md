@@ -2056,7 +2056,7 @@ class Employee {
 }
 
 $emp = new Employee();
-$emp->name = "Buffy";
+$emp->name = "Buffy";  // ok to access outside of class
 ```
 
 * ```private``` scope
@@ -2074,40 +2074,47 @@ $emp->name = "Bugs Bunny";  // error
 ```
 // Ex1
 class Employee {
-  protected $wage;  // accessible in sub-class but not directly by object
+  protected $wage;
+
+  public function setWage($wage) {
+    $this->wage= $wage;
+  }
+
+  public function getWage() {
+    return $this->wage;
+  }
 }
 
 class Manager extends Employee {
-   public function setWage($wage) {
-     $this->wage = $wage;
-   }
-   
-   public function getWage($wage) {
-     return $this->wage;
-   }
+
 }
 
 $emp = new Employee();
-$emp->wage = 10000;
-// Warning Uncaught Error: Cannot access protected property Employee::$wage
+$emp->wage = 10000;       // error
 
 $mgr = new Manager();
-$mgr->wage = 10000;
-// Warning: Uncaught Error: Cannot access protected property Manager::$wage
+$mgr->wage = 20000;      // error
 
-$mgr->setWage(10000);  // ok
-echo $mgr->getWage();  // 10000
+$emp->setWage(10000);
+echo $emp->getWage(). PHP_EOL;  // 10000
+
+$mgr->setWage(20000);
+echo $mgr->getWage(). PHP_EOL;  // 20000
 ```
 
-5. static
-
+* ```static``` scope
+```
+// static properties are class level variables
+// Ex1
 class Employee {
-  static $company = 'ACME';  // class level variable
+  static $company = 'ACME';  
 }
 
-(access via scope resolution operator ::)
-echo Employee::$company; // 'ACME'
-$this variable
+// access static variables via scope resolution operator ::
+echo Employee::$company;  // 'ACME'
+```
+
+### ```$this``` keyword
 - $this pseudo-variable is available when a method is called from within
 an object context. $this is a reference to the calling object
 (usually the object to which the method belongs, but possibly another object,
@@ -2117,7 +2124,7 @@ if the method is called statically from the context of a secondary object).
 class Employee {
   private $ein;
 
-  function set_ein($ein) {
+  public function set_ein($ein) {
     $this->ein; $ein;   // $this represents calling object ($emp)
   }
 }
