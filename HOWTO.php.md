@@ -2046,7 +2046,8 @@ echo $name; // "Ray"
 ```
 
 ### Properties/Attributes
-* PHP supports five class property scopes ```public, private, protected, static```
+* PHP supports four class property scopes ```public, private, protected, static```
+*  Note: ```final``` scope is not supported for properties or constants
 
 * ```public``` scope
 ```
