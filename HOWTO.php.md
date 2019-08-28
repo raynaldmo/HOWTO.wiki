@@ -2192,9 +2192,6 @@ class SubClass extends ParentClass {
 }
 ```
 
-
-
-
 ### Methods
 - PHP supports six method scopes
 public, private, protected, final, static, abstract
@@ -2260,7 +2257,7 @@ class Employee {
   }
 }
 
-* Properties and constants cannot be declared final, 
+* **Note:** Properties and constants cannot be declared final, 
   only classes and methods may be declared as final
 
 6. abstract
@@ -2283,8 +2280,38 @@ class Contractor extends Employee {
 }
 
 #### Method Chaining
+* When a class methods return ```$this``` (the calling object), the methods
+can be chained together
+```
+// Ex1
+class Employee {
+  private $name;
+  private $position;
 
+  public function setName($name) {
+    $this->name = $name;
+    return $this;
+  }
 
+  public function setPosition($position) {
+    $this->position = $position;
+    return $this;
+  }
+}
+
+$emp = new Employee();
+
+// look ma, method chaining!
+$emp->setName('Bugs Bunny')->setPosition('Actor');
+
+var_dump($emp);
+object(Employee)#1 (2) {
+  ["name":"Employee":private]=>
+  string(10) "Bugs Bunny"
+  ["position":"Employee":private]=>
+  string(5) "Actor"
+}
+```
 
 ### Constructor
 - Block of code (method) that automatically executes at time of object
