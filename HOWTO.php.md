@@ -1290,7 +1290,21 @@ array(3) {
 
 
 ### Object Type
-* See PHP OOP section
+#### Creating objects
+
+#### Printing object contents
+
+#### Object Iteration
+
+#### Object copy by value
+
+#### Object copy by reference
+
+#### Converting to object
+
+#### Convert array to object
+
+* For more See PHP OOP section
 
 ### Resource Type
 * A resource type variable is a special variable holding a reference to an  
@@ -2006,8 +2020,9 @@ class SubClass1 extends ParentClass {
   * Recipes for solving common design problems
 
 ### Classes and Objects
-- Defining a class
-
+* Defining a class
+```
+// Ex1
 class Person {
   public $name = '';
 
@@ -2018,49 +2033,71 @@ class Person {
   function setName($name) {
     $this->name = $name;
   }
-
 }
+```
 
-- Creating an object
-
+* Creating an object
+```
+// Ex1
 $person  = new Person();
 $person->setName("Ray");
 $name = $person->getName();
 echo $name; // "Ray"
-Properties/Attributes
-- PHP supports five class property scopes
-public, private, protected, final, static
+```
 
-1. public
+### Properties/Attributes
+* PHP supports five class property scopes ```public, private, protected, static```
 
+* ```public``` scope
+```
+// Ex1
 class Employee {
   public $name;  // accessible outside of class
 }
 
 $emp = new Employee();
 $emp->name = "Buffy";
+```
 
-2. private
-
+* ```private``` scope
+```
+// Ex1
 class Employee {
   private $name;  // NOT accessible outside of class
 }
 
 $emp = new Employee();
-$emp->name = "Buffy";  // error
+$emp->name = "Bugs Bunny";  // error
+```
 
-3. final
-
-class Employee {
-  final $ssn;     // prevents value from being overwritten
-  private $name;  // NOT accessible outside of class
-}
-
-4. protected
-
+* ```protected``` scope
+```
+// Ex1
 class Employee {
   protected $wage;  // accessible in sub-class but not directly by object
 }
+
+class Manager extends Employee {
+   public function setWage($wage) {
+     $this->wage = $wage;
+   }
+   
+   public function getWage($wage) {
+     return $this->wage;
+   }
+}
+
+$emp = new Employee();
+$emp->wage = 10000;
+// Warning Uncaught Error: Cannot access protected property Employee::$wage
+
+$mgr = new Manager();
+$mgr->wage = 10000;
+// Warning: Uncaught Error: Cannot access protected property Manager::$wage
+
+$mgr->setWage(10000);  // ok
+echo $mgr->getWage();  // 10000
+```
 
 5. static
 
@@ -2141,7 +2178,7 @@ class ShopProduct {
 
 echo ShopProduct::AVAILABLE;
 
-Constants
+### Constants
 - Use const keyword
 
 class mathFunctions {
@@ -2149,7 +2186,8 @@ class mathFunctions {
 }
 
 echo mathFunctions::PI; // '3.14159265'
-Methods
+
+### Methods
 - PHP supports six method scopes
 public, private, protected, final, static, abstract
 
@@ -2214,6 +2252,9 @@ class Employee {
   }
 }
 
+* Properties and constants cannot be declared final, 
+  only classes and methods may be declared as final
+
 6. abstract
 - Declared only within a parent class but implemented in child class
 - Used to define an API to be implemented
@@ -2232,7 +2273,11 @@ class Contractor extends Employee {
     //
   }
 }
-Constructor
+
+#### Method Chaining
+
+
+### Constructor
 - Block of code (method) that automatically executes at time of object
 instantiation
 
@@ -2262,7 +2307,8 @@ class Employee {
 
 $emp = new Employee();
 unset($emp);  // __destruct() is called
-Magic Methods
+
+### Magic Methods
 - Special class methods (with PHP reserved names) that implement specific
 functionality
 
@@ -2278,8 +2324,8 @@ functionality
 
 6. __debugInfo()
 
-//
-Overloading
+
+### Overloading
 - Overloading in PHP refers to the ability to dynamically create class
 properties and methods
 - Does not work with static properties/attributes
