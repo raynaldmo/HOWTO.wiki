@@ -1928,26 +1928,21 @@ echo $my_ref;  // 124
 echo $my_var;  // 124
 
 ### Language Constructs
-- The following are PHP "language constructs" and not functions meaning
-parentheses are not necessarily required when using.
+* The following are PHP _**language constructs**_ and not functions
+  * Parentheses are not necessarily required when using
+* Check with PHP manual as they may not completely behave like normal
+functions
 
-1. die(), exit()
+* ```die(), exit()```
+* ```echo(), print()```
+* ```return()```
+* ```empty(), isset(), unset()```
+* ```eval()```
+* ```include(), include_once(), require(), require_once()```
+* ```list()```
 
-2. echo(), print()
-
-3. return()
-
-4. empty(), isset(), unset()
-
-5. eval();
-
-6. include(), include_once(), require, require_once()
-
-7. list()
-
-#### PHP Regular Expressions
-- TBD
-
+### PHP Regular Expressions
+* TBD
 
 ## PHP OOP
 ### Namespaces
