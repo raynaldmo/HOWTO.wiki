@@ -2047,7 +2047,7 @@ echo $name; // "Ray"
 
 ### Properties/Attributes
 * PHP supports four class property scopes ```public, private, protected, static```
-*  Note: ```final``` scope is not supported for properties or constants
+*  **Note:** ```final``` scope is not supported for properties or constants
 
 * ```public``` scope
 ```
@@ -2117,12 +2117,10 @@ echo Employee::$company;  // 'ACME'
 ```
 
 ### ```$this``` keyword
-- $this pseudo-variable is available when a method is called from within
-an object context. $this is a reference to the calling object
-(usually the object to which the method belongs, but possibly another object,
-if the method is called statically from the context of a secondary object).
-
-// Example 1
+* ```$this``` is a reference to the calling object
+* Used within a class method to refer to the calling object  
+```
+// Ex 1
 class Employee {
   private $ein;
 
@@ -2133,13 +2131,15 @@ class Employee {
 
 $emp = new Employee();
 $emp->set_ein('123-45-6789');   // $emp == $this
+```
 
-### Scope Resolution Operator
-- Scope resolution operator (::)
-- Allows access to static, constant and overriden properties or methods of a class
-- Used to access class members through classes as opposed through instances
-of the class (objects)
-
+### Scope Resolution Operator ```::``
+* Scope resolution operator has several uses
+  * Allows access to static properties
+  * Allows access to constants
+  * Allows access to  overridden properties or methods of a class
+  * Access class members through classes as opposed through instances of the class (objects)
+```
 // Ex1 - static members
 class Class1 {
   public static $ein = 743578;
@@ -2284,6 +2284,7 @@ class Contractor extends Employee {
 }
 
 #### Method Chaining
+
 
 
 ### Constructor
