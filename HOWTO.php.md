@@ -72,7 +72,7 @@ Table of Contents
                * [Examples with arrays](#examples-with-arrays)  
                * [Examples with objects](#examples-with-objects)  
                * [Empty Variables](#empty-variables)  
-               * [Links](#links-1)  
+               * [Links](#links)  
             * [Variable references](#variable-references)  
             * [Variable variables](#variable-variables)  
             * [Predefined Variables](#predefined-variables)  
