@@ -73,8 +73,8 @@ Table of Contents
                * [Examples with objects](#examples-with-objects)  
                * [Empty Variables](#empty-variables)  
                * [Links](#links)  
-            * [Variable references](#variable-references)  
-            * [Variable variables](#variable-variables)  
+            * [Variable References](#variable-references)  
+            * [Variable Variables](#variable-variables)  
             * [Predefined Variables](#predefined-variables)  
             * [Superglobals](#superglobals)  
             * [Constants](#constants)  
@@ -90,9 +90,9 @@ Table of Contents
             * [PHP Regular Expressions](#php-regular-expressions)  
       * [PHP OOP](#php-oop)  
          * [Namespaces](#namespaces)  
-            * [References](#references-2)  
+            * [Links](#links-1)  
          * [Preserving State](#preserving-state)  
-            * [Query Strings](#query-strings)  
+            * [Query Strings](#query-strings)
 # PHP
 * PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open  
 source general-purpose scripting language that is especially suited for web  
