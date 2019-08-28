@@ -2108,12 +2108,13 @@ echo $mgr->getWage(). PHP_EOL;  // 20000
 #### ```static``` scope
 ```
 // static properties are class level variables
+// this means they can be accesses without instantiating an object
 // Ex1
 class Employee {
   public static $company = 'ACME';  
 }
 
-// access static variables via scope resolution operator ::
+// access static variables via scope resolution operator (::)
 echo Employee::$company;  // 'ACME'
 ```
 
@@ -2247,7 +2248,7 @@ $mgr->calculateWage();
 $mgr->adjustWage();     // error
 ```
 
-### ```protected``` scope
+#### ```protected``` scope
 * Method can only be called within originating class and child classes
 ```
 class Employee {
@@ -2270,37 +2271,40 @@ class Manager extends Employee {
 }
 
 ```
-4. static
-- Method is shared by all class instances
-- Inside of class, static properties and methods are referred to using
-'self' keyword
-
+#### ```static``` scope
+* Method is shared by all class instances
+* _Inside of class, static properties and methods are referred to using ```self``` keyword_
+```
+// Ex1
 class Visitor {
-  private static $visitors = 0;
+  private static $visitors = 'visitors';
 
   private static function getVisitors() {
     return self::$visitors;   // use 'self' instead of $this
   }
 }
 
-echo Visitor:getVisitors(); // 0
+echo Visitor:getVisitors(); // 'visitors'
+```
 
-5. final
-- Prevents method from being overriden by a child/sub-class
-
+#### ```final``` scope
+* Prevents class method from being overridden by a child/sub-class
+```
+// Ex1
 class Employee {
   final function getName() {
     //
   }
 }
+```
+* **Note:** Properties and constants cannot be declared ```final```
+* Only classes and methods may be declared as ```final```
 
-* **Note:** Properties and constants cannot be declared final, 
-  only classes and methods may be declared as final
-
-6. abstract
-- Declared only within a parent class but implemented in child class
-- Used to define an API to be implemented
-
+#### ```abstract``` scope
+* Declared only within a parent class but implemented in child class
+* Used to define an API to be implemented
+```
+// Ex1
 abstract class Employee {
   abstract function hire();
   abstract function promote();
@@ -2315,6 +2319,7 @@ class Contractor extends Employee {
     //
   }
 }
+```
 
 #### Method Chaining
 * When class methods return ```$this``` (the calling object), the methods
