@@ -1775,6 +1775,7 @@ function f1() {
 
 f1();
 echo $a;  // 3
+```
 
 #### Variable Parameters
 * Use functions ```func_get_args(), func_num_args(), func_get_arg()``` to process functions
@@ -1876,6 +1877,7 @@ foreach ($trig_functions as $f) {
 }
 // sin(45) = 0.707, cos(45) = 0.707, tan(45) = 1
 ```
+
 References
 - Variable references (use & operator)
 
