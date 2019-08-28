@@ -2133,23 +2133,23 @@ $emp = new Employee();
 $emp->set_ein('123-45-6789');   // $emp == $this
 ```
 
-### Scope Resolution Operator ```::``
+### Scope Resolution Operator ```::```
 * Scope resolution operator has several uses
   * Allows access to static properties
   * Allows access to constants
   * Allows access to  overridden properties or methods of a class
   * Access class members through classes as opposed through instances of the class (objects)
 ```
-// Ex1 - static members
+// Ex1 - static properties and constants
 class Class1 {
   public static $ein = 743578;
   const companyName = 'ACME';
-
 }
 
 echo Class1::$ein;
 echo Class1::companyName;
 
+```
 // Ex2 - self (keyword used within class)
 self keyword is to classes as $this pseudo-variable is to objects
 
