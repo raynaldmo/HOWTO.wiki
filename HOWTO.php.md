@@ -1605,7 +1605,7 @@ var_dump(isset($no_value));
 bool(false)
 ```
 
-##### References
+##### Links
 * [The Definitive Guide To PHP's isset And empty](http://kunststube.net/isset/)
 
 #### Variable references
