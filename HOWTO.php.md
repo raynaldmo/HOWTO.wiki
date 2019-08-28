@@ -1995,7 +1995,7 @@ functions
     another class definition
   * Sub-class inherits properties and methods from base class and can over-ride them
   * Sub-class can add new functionality in addition to functionality in base class
-  * Uses ```extends``` keyword
+  * Use ```extends``` keyword to extend a class
 ```
 // Ex1
 class ParentClass {
@@ -2133,68 +2133,67 @@ $emp = new Employee();
 $emp->set_ein('123-45-6789');   // $emp == $this
 ```
 
-### Scope Resolution Operator ```::```
-* Scope resolution operator has several uses
-  * Allows access to static properties
-  * Allows access to constants
-  * Allows access to  overridden properties or methods of a class
-  * Access class members through classes as opposed through instances of the class (objects)
+### Constants
+* Use ```const``` keyword
 ```
-// Ex1 - static properties and constants
-class Class1 {
-  public static $ein = 743578;
-  const companyName = 'ACME';
+// Ex1
+class mathFunctions {
+  const PI = '3.14159265';
 }
 
-echo Class1::$ein;
-echo Class1::companyName;
+echo mathFunctions::PI; // '3.14159265';
+```
+
+### Scope Resolution Operator ```::```
+* Scope resolution operator to:
+  * Access static properties
+  * Access constants
+  * Access static properties within a class method (use with ```self``` keyword)
+  * Allow access to overridden class properties or methods
+  * Access class members through classes as opposed through instances of the class (objects)
+```
+// Ex1 - Access static properties and constants
+class Class1 {
+  public static $ein = 743578;
+  const COMPANY_NAME = 'ACME';
+}
+
+echo Class1::$ein;        // 743578
+echo Class1::COMPANY_NAME; // 'ACME'
+```
 
 ```
-// Ex2 - self (keyword used within class)
-self keyword is to classes as $this pseudo-variable is to objects
-
+// Ex2 - Access static properties within a class method
+// self keyword is to classes as $this is to objects
 class Visitors {
-  private static $visitors = 0;
+  private static $visitors = 'I am a visitor';
 
   public static function getVisitors() {
     return self::$visitors; // cannot use $this since $visitors is static
   }
-
 }
 
-echo Visitors::getVisitors();
+echo Visitors::getVisitors();  // 'I am a visitor'
+```
 
-// Ex3 - access parent method
+```
+// Ex3 - Access parent method
 class ParentClass {
   function __construct() {
-    echo 'using parent constructor' . PHP_EOL;
+    echo 'Using parent constructor' . PHP_EOL;
   }
 }
 
 class SubClass extends ParentClass {
   function __construct() {
     parent::__construct();
-    echo 'using sub-class constructor' . PHP_EOL;
+    echo 'using SubClass constructor' . PHP_EOL;
   }
 }
+```
 
-// Ex4 - constants
-class ShopProduct {
-  const AVAILABLE = 1;
-  const OUT_OF_STOCK = 2;
-  .....
-}
 
-echo ShopProduct::AVAILABLE;
 
-### Constants
-- Use const keyword
-
-class mathFunctions {
-  const PI = '3.14159265';
-}
-
-echo mathFunctions::PI; // '3.14159265'
 
 ### Methods
 - PHP supports six method scopes
