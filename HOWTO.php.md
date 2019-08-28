@@ -1608,7 +1608,7 @@ bool(false)
 ##### Links
 * [The Definitive Guide To PHP's isset And empty](http://kunststube.net/isset/)
 
-#### Variable references
+#### Variable References
 * Use ```&``` operator to get _**reference**_ to a variable
 ```
 // Ex1
@@ -1635,7 +1635,7 @@ int(125)
 int(125)
 ```
 
-#### Variable variables
+#### Variable Variables
 * A variable variable takes the _**value**_ of a variable and treats that as the
 name of a variable.
 * Use ```$$``` notation to reference the value of a variable whose name is stored 
@@ -2083,7 +2083,7 @@ $len = \strlen('I am a string');
 // global constant
 $init = \INI_ALL;
 ```
-#### References
+#### Links
 * [Namespaces and PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)
 
 
