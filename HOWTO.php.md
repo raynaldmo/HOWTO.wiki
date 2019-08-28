@@ -2073,6 +2073,7 @@ $emp->name = "Bugs Bunny";  // error
 * ```protected``` scope
 ```
 // property is accessible within class and sub-class but not outside of class
+// Ex1
 class Employee {
   protected $wage;
 
