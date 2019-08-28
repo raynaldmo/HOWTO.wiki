@@ -1974,14 +1974,14 @@ functions
 
 ### OOP Terms
 * Class
-  * Template for objects
+  * A class is a _**template**_ for objects
 
 * Object
   * Instance of a class
 
 * Property/Attribute
-  * Variable declared in class
-    Visibility can be ```public```, ```private```, ```protected```, ```final```, ```static```
+  * A variable declared in class
+    Visibility can be ```public```, ```private```, ```protected```, ```static```
 
 * Method
   * Function declared inside class
@@ -2046,10 +2046,11 @@ echo $name; // "Ray"
 ```
 
 ### Properties/Attributes
-* PHP supports four class property scopes ```public, private, protected, static```
+* PHP supports four class property scopes ```public```, ```private```, ```protected```, ```static```
+  * Also called _**Access Modifiers**_
 *  **Note:** ```final``` scope is not supported for properties or constants
 
-* ```public``` scope
+#### ```public``` scope
 ```
 // Ex1
 class Employee {
@@ -2060,7 +2061,7 @@ $emp = new Employee();
 $emp->name = "Buffy";  // ok to access outside of class
 ```
 
-* ```private``` scope
+#### ```private``` scope
 ```
 // Ex1
 class Employee {
@@ -2071,7 +2072,7 @@ $emp = new Employee();
 $emp->name = "Bugs Bunny";  // error
 ```
 
-* ```protected``` scope
+#### ```protected``` scope
 ```
 // property is accessible within class and sub-class but not outside of class
 // Ex1
@@ -2104,12 +2105,12 @@ $mgr->setWage(20000);
 echo $mgr->getWage(). PHP_EOL;  // 20000
 ```
 
-* ```static``` scope
+#### ```static``` scope
 ```
 // static properties are class level variables
 // Ex1
 class Employee {
-  static $company = 'ACME';  
+  public static $company = 'ACME';  
 }
 
 // access static variables via scope resolution operator ::
@@ -2193,11 +2194,12 @@ class SubClass extends ParentClass {
 ```
 
 ### Methods
-- PHP supports six method scopes
-public, private, protected, final, static, abstract
+* PHP supports six method scopes 
+* ```public```, ```private```, ```protected```, ```final```, ```static```, ```abstract```
 
-1. public
-
+#### ```public``` scope
+```
+// Ex1
 class Visitors {
   public function greetVisitor() {
     //
@@ -2211,8 +2213,9 @@ class Visitors {
 $v = new Visitors();
 $v->sayGoodbye();
 Visitors::greetVisitor(); // only valid if no $this reference inside greetVisitor()
+```
 
-2. private
+#### ```private``` scope
 - Can only be used within originating class
 - Cannot be called by object instance or child class
 
