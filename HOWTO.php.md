@@ -2033,10 +2033,10 @@ functions
   * Wrapping up of data and functions that operate on that data inside a class
 
 * Inheritance
-  * The ability to use one class definition (sub-class) as the basis of
-    another class definition
-  * Sub-class inherits properties and methods from base class and can over-ride them
-  * Sub-class can add new functionality in addition to functionality in base class
+  * _**Inheritance**_ is the ability to use one class definition (Child class) as the basis of
+    another class definition (Parent class)
+  * Child class inherits properties and methods from base class and can over-ride them
+  * Child class can add new functionality in addition to functionality in base class
   * Use ```extends``` keyword to extend a class
 ```
 // Ex1
@@ -2044,7 +2044,7 @@ class ParentClass {
   // ....
 }
 
-class SubClass1 extends ParentClass {
+class ChildClass extends ParentClass {
   // ...
 }
 ```
@@ -2330,17 +2330,28 @@ echo Visitor:getVisitors(); // 'visitors'
 ```
 
 #### ```final``` scope
-* Prevents class method from being overridden by a child/sub-class
+* Prevents class method from being overridden by a child class
 ```
 // Ex1
 class Employee {
-  final function getName() {
+  // final keyword prevents child class from over-ridding getName() method
+  final public function getName() {
     //
   }
 }
+
+class Manager extends Employee {
+  public function getName() {
+    //
+  }
+}
+
+$emp = new Employee();
+$emp->getName();       // ok
+
+$mgr = new Manager();
+$mgr->getName();       // error - cannot over-ride getName() method
 ```
-* **Note:** Properties and constants cannot be declared ```final```
-* Only classes and methods may be declared as ```final```
 
 #### ```abstract``` scope
 * Declared only within a parent class but implemented in child class
@@ -2526,6 +2537,8 @@ class Employee {
 }
 
 ### Inheritance
+* _**Inheritance**_ is the ability to use one class definition (Child class) as the basis of
+    another class definition (Parent class)
 // Example
 class Employee {
   ...
