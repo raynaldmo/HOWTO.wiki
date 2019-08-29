@@ -2469,7 +2469,8 @@ class Person {
 
 6. public mixed __callStatic(string $prop, array $args)
 - Same as __call but applies to static method
-Object Cloning
+
+### Object Cloning
 - Use clone operator
 - $destobj = clone $srcObj;
 
@@ -2481,7 +2482,8 @@ class Employee {
     // custom code called after clone
   }
 }
-Inheritance
+
+### Inheritance
 // Example
 class Employee {
   ...
@@ -2532,7 +2534,8 @@ class Executive extends Manager {
     ...
   }
 }
-Late Static Binding
+
+### Late Static Binding
 class Foo {
    public static function baz() {
       return new self();
@@ -2564,7 +2567,7 @@ $wow = Bar::baz();  // $wow is now a Bar, even though baz() is in base Foo.
 This is made possible by the PHP feature known as late static binding;
 don't confuse it for other, more conventional uses of the keyword static.
 
-Abstract Classes
+### Abstract Classes
 - An abstract class is template version of a parent class.
 - Serves as a base class to be inherited
 - Used to implement an API for sub-classes that have a 'is a' relationship
@@ -2603,7 +2606,8 @@ class MySQL extends Database {
   }
 
 }
-Interfaces
+
+### Interfaces
 - An interface defines a specification for implementing some functionality
 
 - classes that implement interfaces don't necessarily have an 'is a'
@@ -2649,7 +2653,8 @@ class DocumentPrint implements Printable {
     // custom printing algorithm for documents
   }
 }
-Traits
+
+### Traits
 - Traits allow you add functionality to a class without using
 inheritance.
 
@@ -2676,7 +2681,8 @@ class Class1 {
   }
 
 }
-Introspection
+
+### Introspection
 - Introspection is the ability of a program to examine an object's
 characteristics (name, class, parent class, properties, methods)
 
@@ -2709,7 +2715,8 @@ string get_class($obj)
 boolean method_exists($obj, method)
 array get_object_vars($obj)
 string get_parent_class($className)
-Object Serialization
+
+### Object Serialization
 - Serialization converts an object to a string to be stored in a file or
 database
 
@@ -2720,7 +2727,8 @@ file_put_contents('file.txt', $s);
 // Un-serialize object
 $s = file_get_contents('file.txt');
 $obj = unserialize($s);
-Type Hinting
+
+### Type Hinting
 - Type hinting is used in a method or a standalone function to indicate the
 data type of method or function parameter.
 
@@ -2738,95 +2746,6 @@ f1($obj); // ok
 
 $str = 'MyClass';
 f1($str); // error or warning
-
-Exception Handling
-- PHP has a built-in Exception class
-- Use try, catch, throw keywords/constructs
-
-// Example
-function f1($val) {
-  if ($val < 0) {
-    throw new Exception('Value is negative);
-  }
-}
-
-try  {
-  $res = $f1(-1);
-} catch (Exception $e) {
-    echo 'Caught exception : ' . $e->getMessage() . '<br>';
-}
-
-// Exception methods (i.e. $e->getMessage() )
-getMessage()
-getCode()
-getFile()
-getLine()
-getTrace()
-getTraceAsString()
-
-- Extending Exception class
-
-// Example
-class DatabaseException extends Exception {
-  // custom handling
-}
-
-class InvalidInputException extends Exception {
-  // custom handling
-}
-
-try {
-  // invoke a function or method
-} catch (DatabaseException $e) {
-  echo 'Database error: ' . $e->getMessage();
-} catch (InvalidInput Exception $e) {
-  echo 'Invalid input error: ' . $e->getMessage();
-} catch (Exception $e) {
-  echo 'Generic error: ' . $e->getMessage();
-}
-Design Patterns
-- A design pattern is a best practice programming approach for solving a
-particular design problem.
-
-1.  Design pattern categories
-- Creation patterns create objects
-* Singleton
-* Factory
-* Builder
-* Prototype
-
-- Structural patterns assist the creation and use of complex structures
-* Composite
-* Decorator
-* Proxy
-
-- Behavior patterns deals with how objects communicate and program flow
-* Strategy
-* Observer
-* Template
-
-2. Object creation patterns
-
-- Singleton pattern is used when an application requires a single
-instance of some class. This pattern guarantees this same single
-instance is used by all application components/code
-
-- Factory pattern is useful when the type of object to be
-created isn't known until run-time. It can dynamically create
-class objects based on user or other input.
-
-3. Structural patterns
-
-- Composite pattern is used in situations where a single entity and
-a collection of these entities need the same functionality
-
-Ex. Form and individual form elements need to be displayed,
-validated, added, removed etc.
-
-4. Behavioral patterns
-
-- Strategy pattern allows algorithms to process objects to change
-dynamically
 
 ### Namespaces
 * PHP Namespaces _**provide a way to group related classes, interfaces,  **_
@@ -2963,6 +2882,98 @@ $init = \INI_ALL;
 ```
 #### Links
 * [Namespaces and PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)
+
+
+### Exception Handling
+- PHP has a built-in Exception class
+- Use try, catch, throw keywords/constructs
+
+// Example
+function f1($val) {
+  if ($val < 0) {
+    throw new Exception('Value is negative);
+  }
+}
+
+try  {
+  $res = $f1(-1);
+} catch (Exception $e) {
+    echo 'Caught exception : ' . $e->getMessage() . '<br>';
+}
+
+// Exception methods (i.e. $e->getMessage() )
+getMessage()
+getCode()
+getFile()
+getLine()
+getTrace()
+getTraceAsString()
+
+- Extending Exception class
+
+// Example
+class DatabaseException extends Exception {
+  // custom handling
+}
+
+class InvalidInputException extends Exception {
+  // custom handling
+}
+
+try {
+  // invoke a function or method
+} catch (DatabaseException $e) {
+  echo 'Database error: ' . $e->getMessage();
+} catch (InvalidInput Exception $e) {
+  echo 'Invalid input error: ' . $e->getMessage();
+} catch (Exception $e) {
+  echo 'Generic error: ' . $e->getMessage();
+}
+
+### Design Patterns
+- A design pattern is a best practice programming approach for solving a
+particular design problem.
+
+1.  Design pattern categories
+- Creation patterns create objects
+* Singleton
+* Factory
+* Builder
+* Prototype
+
+- Structural patterns assist the creation and use of complex structures
+* Composite
+* Decorator
+* Proxy
+
+- Behavior patterns deals with how objects communicate and program flow
+* Strategy
+* Observer
+* Template
+
+2. Object creation patterns
+
+- Singleton pattern is used when an application requires a single
+instance of some class. This pattern guarantees this same single
+instance is used by all application components/code
+
+- Factory pattern is useful when the type of object to be
+created isn't known until run-time. It can dynamically create
+class objects based on user or other input.
+
+3. Structural patterns
+
+- Composite pattern is used in situations where a single entity and
+a collection of these entities need the same functionality
+
+Ex. Form and individual form elements need to be displayed,
+validated, added, removed etc.
+
+4. Behavioral patterns
+
+- Strategy pattern allows algorithms to process objects to change
+dynamically
+
 
 
 ### Preserving State
