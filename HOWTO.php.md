@@ -2563,6 +2563,7 @@ class Manager extends Employee {
 class Executive extends Manager {
  ...
 }
+```
 
 #### Constructors
 * If parent class defines constructor, it executes when child class is
