@@ -2600,7 +2600,7 @@ $mgr = new Manager('manager');    // 'Manager constructor'
 echo $mgr->getName() . PHP_EOL;   // 'Manager manager'
 ```
 
-* To force parent constructor to be called, use ```parent``` keyword 
+* To force parent constructor to be called, use ```parent``` keyword  
   with scope resolution operator ```::```
 ```
 // Ex2
