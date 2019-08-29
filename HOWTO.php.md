@@ -2023,11 +2023,11 @@ functions
 
 * Property/Attribute
   * A variable declared in class
-    Visibility can be ```public```, ```private```, ```protected```, ```static```
+  * Scope can be ```public```, ```private```, ```protected```, ```static```
 
 * Method
   * Function declared inside class
-    Visibility can be ```public```, ```private```, ```final```, ```static```
+  * Scope can be ```public```, ```private```, ```final```, ```static```, ```abstract```
 
 * Encapsulation
   * Wrapping up of data and functions that operate on that data inside a class
@@ -2049,7 +2049,7 @@ class SubClass1 extends ParentClass {
 }
 ```
 
-* Access Control (_Visibility_)
+* Access Control (_Scope or Visibility_)
   * Controls the accessibility of class members (_attributes and methods_)
     outside the class and in subclasses of class (public, private, protected)
   * Access control keywords are ```public```, ```private```, ```protected```
