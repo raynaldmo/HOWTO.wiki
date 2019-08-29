@@ -2033,8 +2033,8 @@ functions
   * Wrapping up of data and functions that operate on that data inside a class
 
 * Inheritance
-  * _**Inheritance**_ is the ability to use one class definition (Child class) as the basis of
-    another class definition (Parent class)
+  * _**Inheritance**_ is the ability to use one class definition (child class) as the basis of
+    another class definition (parent class)
   * Child class inherits properties and methods from base class and can over-ride them
   * Child class can add new functionality in addition to functionality in base class
   * Use ```extends``` keyword to extend a class
@@ -2055,7 +2055,7 @@ class ChildClass extends ParentClass {
   * Access control keywords are ```public```, ```private```, ```protected```
 
 * Polymorphism
-  * _The ability of parent and sub-classes to define methods with the same name_
+  * _The ability of parent and child classes to define methods with the same name_
   * Method execution is based on the class definition of the method
 
 * Design Patterns
@@ -2116,7 +2116,7 @@ $emp->name = "Bugs Bunny";  // error
 
 #### ```protected``` scope
 ```
-// property is accessible within class and sub-class but not outside of class
+// property is accessible within parent class and child class but not outside of class
 // Ex1
 class Employee {
   protected $wage;
@@ -2189,12 +2189,11 @@ echo mathFunctions::PI; // '3.14159265';
 ```
 
 ### Scope Resolution Operator ```::```
-* Scope resolution operator to:
-  * Access static properties
-  * Access constants
-  * Access static properties within a class method (use with ```self``` keyword)
+* Use scope resolution operator to:
+  * Access static properties and constants
+  * Access static properties within a class method - use with ```self``` keyword
   * Allow access to overridden class properties or methods
-  * Access class members through classes as opposed through instances of the class (objects)
+  * Access class members through class as opposed through instances of the class (objects)
 ```
 // Ex1 - Access static properties and constants
 class Class1 {
@@ -2230,10 +2229,20 @@ class ParentClass {
 
 class SubClass extends ParentClass {
   function __construct() {
-    parent::__construct();
+    parent::__construct();  // access over-ridden parent constructor
     echo 'using SubClass constructor' . PHP_EOL;
   }
 }
+```
+
+```
+// Ex4 - Access class members through class
+class Class1 {
+  public static staticProperty = true;
+  // ....
+}
+
+echo Class1::staticProperty;  // 1
 ```
 
 ### Methods
@@ -2625,10 +2634,10 @@ don't confuse it for other, more conventional uses of the keyword static.
 ### Abstract Classes
 - An abstract class is template version of a parent class.
 - Serves as a base class to be inherited
-- Used to implement an API for sub-classes that have a 'is a' relationship
+- Used to implement an API for child classes that have a 'is a' relationship
 to the parent abstract class.
 - abstract classes cannot be instantiated
-- abstract classes are meant to be extended by sub-class(es)
+- abstract classes are meant to be extended by child class(es)
 - abstract methods are defined in abstract class (using abstract keyword)
 and must be implemented by any subclass
 - abstract class can implement non-abstract methods and attributes
