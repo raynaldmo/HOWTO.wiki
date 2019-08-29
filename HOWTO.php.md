@@ -2550,6 +2550,7 @@ class Employee {
 ### Inheritance
 * _**Inheritance**_ is the ability to use one class definition (parent class) as the basis of
     another class definition (child class)
+```
 // Ex1
 class Employee {
   ...
@@ -2598,8 +2599,8 @@ $mgr = new Manager('manager');    // 'Manager constructor'
 echo $mgr->getName() . PHP_EOL;   // 'Manager manager'
 ```
 
-* To force parent constructor to be called, use ```parent``` keyword with scope
-  resolution operator ```::```
+* To force parent constructor to be called, use ```parent``` keyword 
+  with scope resolution operator ```::```
 ```
 // Ex2
 class Executive extends Manager {
