@@ -2033,8 +2033,8 @@ functions
   * Wrapping up of data and functions that operate on that data inside a class
 
 * Inheritance
-  * _**Inheritance**_ is the ability to use one class definition (child class) as the basis of
-    another class definition (parent class)
+  * _**Inheritance**_ is the ability to use one class definition (parent class) as the basis of
+    another class definition (child class)
   * Child class inherits properties and methods from base class and can over-ride them
   * Child class can add new functionality in addition to functionality in base class
   * Use ```extends``` keyword to extend a class
@@ -2364,21 +2364,23 @@ $mgr->getName();       // error - cannot over-ride getName() method
 
 #### ```abstract``` scope
 * Declared only within a parent class but implemented in child class
-* Used to define an API to be implemented
+* Used to define an API that is to be implemented
 ```
 // Ex1
 abstract class Employee {
+  // Define APIs for child classes to implement
   abstract function hire();
   abstract function promote();
 }
 
+// Contractor class implements hire() and promote() methods
 class Contractor extends Employee {
   function hire() {
-    //
+    // ...
   }
 
   function promote() {
-    //
+    // ...
   }
 }
 ```
@@ -2546,9 +2548,9 @@ class Employee {
 }
 
 ### Inheritance
-* _**Inheritance**_ is the ability to use one class definition (Child class) as the basis of
-    another class definition (Parent class)
-// Example
+* _**Inheritance**_ is the ability to use one class definition (parent class) as the basis of
+    another class definition (child class)
+// Ex1
 class Employee {
   ...
 }
@@ -2561,36 +2563,58 @@ class Executive extends Manager {
  ...
 }
 
-- Constructors
-1. If parent class defines constructor, it executes when child class is
-instantiated unless child class has defined its own constructor
-
+#### Constructors
+* If parent class defines constructor, it executes when child class is
+  instantiated unless child class has defined its own constructor
+```
+// Ex1
 class Employee {
-  private $name;
-  function __construct($name) {  // not executed when Manager object is instantiated
-    $this->name = $name;
-    ...
+  protected $name;
+  
+  // not executed when Manager object is instantiated
+  public function __construct($name) {  
+    $this->name = __CLASS__  . ' '. $name;
+    echo __CLASS__ . ' constructor' . PHP_EOL;
+  }
+  
+  public function getName() {
+    return $this->name;
   }
 }
 
 class Manager extends Employee {
-  function __construct($name) { // overrides parent constructor
-    ....
+
+  // overrides parent constructor
+  public function __construct($name) { 
+    $this->name = __CLASS__  . ' '. $name;
+    echo __CLASS__ . ' constructor' . PHP_EOL;
   }
 }
 
-2. To force parent constructor to be called, use parent keyword with scope
-resolution operator (::)
+$emp = new Employee('employee');  // 'Employee constructor'
+echo $emp->getName() . PHP_EOL;   // 'Employee employee'
 
+$mgr = new Manager('manager');    // 'Manager constructor'
+echo $mgr->getName() . PHP_EOL;   // 'Manager manager'
+```
+
+* To force parent constructor to be called, use ```parent``` keyword with scope
+  resolution operator ```::```
+```
+// Ex2
 class Executive extends Manager {
-  function __construct($name) {
+  public function __construct($name) {
     parent::__construct($name);
-    ...
   }
 }
 
-or call constructor using class name
+$exec = new Executive('executive'); // 'Manager constructor'
+echo $exec->getName() . PHP_EOL;    // 'Manager executive''
+```
 
+* Calling constructor using class name also works
+```
+// Ex3
 class Executive extends Manager {
   function __construct($name) {
     Employee::__construct($name);
@@ -2598,6 +2622,7 @@ class Executive extends Manager {
     ...
   }
 }
+```
 
 ### Late Static Binding
 class Foo {
