@@ -2188,7 +2188,7 @@ class mathFunctions {
 echo mathFunctions::PI; // '3.14159265';
 ```
 
-### Scope Resolution Operator ```::```
+### Scope Resolution Operator
 * Use scope resolution operator to:
   * Access static properties and constants
   * Access static properties within a class method - use with ```self``` keyword
@@ -2385,7 +2385,7 @@ class Contractor extends Employee {
 }
 ```
 
-#### Method Chaining
+### Method Chaining
 * When class methods return ```$this``` (the calling object), the methods
 can be chained together
 ```
@@ -2459,6 +2459,32 @@ class Employee {
 $emp = new Employee();
 unset($emp);  // __destruct() is called
 ```
+### Static Methods and Properties
+* Static methods and properties are _**class wide**_
+* Can be accessed without the need to create an object
+* Useful for implementing
+  * Counters
+  * Utility methods
+```
+// Ex1
+// Counter example
+class Utils {
+   public static $count = 0;
+
+   // updateCnt() must be declared as static because it accesses
+   // a static property
+   public static function updateCnt($val) {
+     self::$count += $val;
+   }
+}
+
+echo Utils::$count;        // 0
+echo Utils::updateCnt(1)   // 1
+echo Utils::updateCnt(2)   // 3
+echo Utils::updateCnt(-1)  // 2
+
+```
+
 
 ### Magic Methods
 * Special class methods (with PHP reserved names) that implement specific
