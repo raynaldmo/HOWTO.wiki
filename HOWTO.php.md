@@ -2049,14 +2049,14 @@ class ChildClass extends ParentClass {
 }
 ```
 
-* Access Control (_Scope or Visibility_)
+* Access Control - _**Scope or Visibility**_
   * Controls the accessibility of class members (_attributes and methods_)
     outside the class and in subclasses of class (public, private, protected)
   * Access control keywords are ```public```, ```private```, ```protected```
 
 * Polymorphism
-  * _The ability of parent and child classes to define methods with the same name_
-  * Method execution is based on the class definition of the method
+  * Polymorphism is the _**ability of parent and child classes to define methods with the same name**_
+  * _**Method execution is based on the class definition of the method**_
 
 * Design Patterns
   * Recipes for solving common design problems
@@ -2766,6 +2766,13 @@ class DocumentPrint implements Printable {
     * A child class can implement multiple interfaces
   * Abstract Classes
     * A child class can only inherit from one abstract class
+
+### Polymorphism
+* Polymorphism is the _**ability of parent and child classes to define methods with the same name**_
+* _**Method execution is based on the class definition of the method**_
+
+
+
 
 ### Traits
 - Traits allow you add functionality to a class without using
