@@ -2462,7 +2462,7 @@ unset($emp);  // __destruct() is called
 ### Static Methods and Properties
 * Static methods and properties are _**class wide**_
 * Can be accessed without the need to create an object
-* Useful for implementing
+* Useful and typically used for implementing
   * Counters
   * Utility methods
 ```
@@ -2475,6 +2475,11 @@ class Utils {
    // a static property
    public static function updateCnt($val) {
      self::$count += $val;
+     return self::$count;
+   }
+   // Ok for non-static method to access static property
+   public test function showCount() {
+     return self::$count;
    }
 }
 
@@ -2483,6 +2488,22 @@ echo Utils::updateCnt(1)   // 1
 echo Utils::updateCnt(2)   // 3
 echo Utils::updateCnt(-1)  // 2
 
+$util = new Utils();
+echo $util->showCount() . PHP_EOL;  // 2
+```
+
+```
+// Ex2
+// Utils example
+class Utils {
+  // use header function to redirect user
+  public static function redirect($url) {
+    header("Location: $url");
+    exit; }
+  }
+}
+
+Utils::redirect('http://www.phpenthusiast.com');
 ```
 
 
