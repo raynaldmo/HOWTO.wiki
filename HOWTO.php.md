@@ -2842,8 +2842,8 @@ $str = 'MyClass';
 f1($str); // error or warning
 
 ### Namespaces
-* PHP Namespaces _**provide a way to group related classes, interfaces,  **_
-_**functions and constants**_
+* PHP Namespaces provide a way _**to group related classes, interfaces,**_
+  _**functions and constants**_
 * Use namespaces to prevent naming collisions between application code  
 (code libraries, included code etc.)
 
