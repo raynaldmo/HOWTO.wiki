@@ -1336,7 +1336,9 @@ array(3) {
 * ```array_multisort()``` sort multiple arrays at once
 
 
-### Object Type
+### Object Type 
+_**TBD**_
+
 #### Creating objects
 
 #### Printing object contents
@@ -2511,6 +2513,39 @@ class Utils {
 Utils::redirect('http://www.phpenthusiast.com');
 ```
 
+### Type Hinting
+* Type hinting is used in methods or standalone functions to indicate the  
+  data type of method/function parameters
+* Useful for detecting type mis-matches leading to potential errors
+* PHP5 and PHP7 support type hinting for ```array``` and ```object``` types
+* PHP7 adds type hinting for scalars -  ```boolean```, ```integer```, ```float```, ```string```
+```
+// Ex1
+// array type in a function
+// note array keyword proceeding argument $arg
+function f(array $arg) {
+    // ...
+}
+
+f('string');      // generates fatal error
+f([ 1, 2, 3 ]);   // ok
+
+// Ex2
+// class/object type
+class MyClass {
+  public $str = 'Hello World';
+}
+
+function f1(MyClass $foo) {
+  echo $foo->str;
+}
+
+$obj = new MyClass();
+f1($obj); // ok
+
+$str = 'MyClass';
+f1($str); // fatal error
+```
 
 ### Magic Methods
 * Special class methods (with PHP reserved names) that implement specific
@@ -2943,24 +2978,7 @@ file_put_contents('file.txt', $s);
 $s = file_get_contents('file.txt');
 $obj = unserialize($s);
 
-### Type Hinting
-- Type hinting is used in a method or a standalone function to indicate the
-data type of method or function parameter.
 
-// Example
-class MyClass {
-  public $var = 'Hello World';
-}
-
-function f1(MyClass $foo) {
-  echo $foo->var;
-}
-
-$obj = new MyClass;
-f1($obj); // ok
-
-$str = 'MyClass';
-f1($str); // error or warning
 
 ### Namespaces
 * PHP Namespaces provide a way _**to group related classes, interfaces,**_
