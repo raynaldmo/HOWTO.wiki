@@ -2729,20 +2729,34 @@ class Posts implements Crud {
   // implement all interface methods for blog post management
 }
 
-// Ex2
+// Ex2 - Implement multiple interfaces
 interface Printable {
-  function printOutput();
+  public function printOutput();
 }
 
-class ImagePrint implements Printable {
-  function printOutput() {
+interface Scannable {
+  public function ScanInput();
+}
+
+// Implement multiple interfaces
+class Image implements Printable, Scannable {
+  public function printOutput() {
     // custom printing algorithm for images
+  }
+
+  public function scanInput() {
+    // custom scanning algorithm for images
   }
 }
 
-class DocumentPrint implements Printable {
-  function printOutput() {
+// Implement multiple interfaces
+class Document implements Printable, Scannable {
+  public function printOutput() {
     // custom printing algorithm for documents
+  }
+
+  public function scanInput() {
+    // custom scanning algorithm for documents
   }
 }
 ```
@@ -2770,9 +2784,38 @@ class DocumentPrint implements Printable {
 ### Polymorphism
 * Polymorphism is the _**ability of parent and child classes to define methods with the same name**_
 * _**Method execution is based on the class definition of the method**_
+```
+// Ex1
+// Polymorphism example
+// Abstract class to handle geometric shapes
+abstract class Shape {
+  // ...
+  abstract protected function calcArea();
+  // ...
+}
 
+class Circle extends Shape {
+  // ...
+  public function calcArea($radius) {
+    // calculate circle area
+  }
+}
 
+class Rectangle extends Shape {
+  // ...
+  public function calcArea($width, $height) {
+    // calculate rectangle area
+  }
+}
 
+// Polymorphism at work - method to calculate circle area is invoked
+$circle = new Circle();
+$circle->calcArea(2);
+
+// Polymorphism at work - method to calculate rectangle area is invoked
+$rect = new Rectangle();
+$rect->calcArea(3, 4);
+```
 
 ### Traits
 - Traits allow you add functionality to a class without using
