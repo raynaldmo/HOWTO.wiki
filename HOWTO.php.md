@@ -2702,18 +2702,18 @@ class MySQL extends Database {
 ```
 
 ### Interfaces
-- An interface defines a specification for implementing some functionality
-
-- classes that implement interfaces don't necessarily have an 'is a'
-relationship to the interface
-- interface establishes a 'contract' for a class that implements
-the interface
-- interface cannot be instantiated
-- all interface methods must be public
-- interface cannot have properties/attributes
-- a class can implement multiple interfaces
-(a class CANNOT inherit from multiple parents)
-
+* An Interface defines a specification for implementing some functionality
+* Classes that implement Interfaces don't necessarily have an ``'is a'```    
+  relationship to the Interface
+* An Interface establishes a _**contract**_ for a class that implements  
+  the Interface
+* An Interface cannot be instantiated
+* All Interface methods must be public
+* An Interface cannot have properties/attributes
+* A class can implement multiple interfaces
+* Note that a class _**cannot**_ inherit from multiple parents
+* Use the ```implements``` keyword to implement an interface
+```
 // Ex1
 interface Crud {
   public function create($data);
@@ -2747,16 +2747,26 @@ class DocumentPrint implements Printable {
     // custom printing algorithm for documents
   }
 }
+```
 
-### Abstract Classes vs Interfaces
+### Abstract Class vs Interface differences
+* Code
+  * Interface can have:
+    * abstract methods, constants
+  * Abstract Class can have:
+    * abstract methods, constants, concrete methods, properties
 
-| First Header  | Second Header |
-| ------------- | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+* Access Modifiers
+  * Interface supports:
+    * public
+  * Abstract Class supports:
+    * pubic, private, protected
 
-
-
+* Number of Parents
+  * Interface
+    * A child class can implement multiple interfaces
+  * Abstract Class
+    * A child class can only inherit from one abstract class
 
 ### Traits
 - Traits allow you add functionality to a class without using
