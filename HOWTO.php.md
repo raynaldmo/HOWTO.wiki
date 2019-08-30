@@ -2749,21 +2749,22 @@ class DocumentPrint implements Printable {
 
 ### Abstract Class vs Interface differences
 * **Code**
-  * Interface can have:
+  * Interfaces can have:
     * abstract methods, constants
-  * Abstract Class can have:
+    * no need to use ```abstract``` keyword for methods
+  * Abstract Classes can have:
     * abstract methods, constants, concrete methods, properties
 
 * **Access Modifiers**
-  * Interface supports:
+  * Interfaces support:
     * public
-  * Abstract Class supports:
-    * pubic, private, protected
+  * Abstract Classes support:
+    * public, private, protected
 
 * **Number of Parents**
-  * Interface
+  * Interfaces
     * A child class can implement multiple interfaces
-  * Abstract Class
+  * Abstract Classes
     * A child class can only inherit from one abstract class
 
 ### Traits
