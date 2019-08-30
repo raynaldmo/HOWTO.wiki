@@ -2710,7 +2710,7 @@ relationship to the interface
 the interface
 - interface cannot be instantiated
 - all interface methods must be public
-- interface cannot have attributes
+- interface cannot have properties/attributes
 - a class can implement multiple interfaces
 (a class CANNOT inherit from multiple parents)
 
