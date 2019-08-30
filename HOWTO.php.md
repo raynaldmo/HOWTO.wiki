@@ -2659,29 +2659,32 @@ This is made possible by the PHP feature known as late static binding;
 don't confuse it for other, more conventional uses of the keyword static.
 
 ### Abstract Classes
-- An abstract class is template version of a parent class.
-- Serves as a base class to be inherited
-- Used to implement an API for child classes that have a 'is a' relationship
-to the parent abstract class.
-- abstract classes cannot be instantiated
-- abstract classes are meant to be extended by child class(es)
-- abstract methods are defined in abstract class (using abstract keyword)
-and must be implemented by any subclass
-- abstract class can implement non-abstract methods and attributes
-
-// Example
-
+* An ```abstract``` class is _**template**_ version of a parent class
+* Serves as a parent (base) class to be inherited
+* Used to implement an API for child classes that have a ```'is a'```  
+  relationship to the parent abstract class
+* Abstract classes _**cannot be instantiated**_
+* Abstract classes are meant to be extended by child class(es)
+* Abstract methods are defined in abstract class - using ```abstract``` keyword  
+  and must be implemented by any child class
+* Abstract classes can implement non-abstract methods and attributes
+```
+// Ex1
+// parent abstract class
 abstract class Database {
+  protected $attr = 'database_class';
+
+  // abstract methods
   abstract protected function connect($arr);
   abstract protected function query($str);
-
+  
+  // non-abstract method
   protected function method3($var) {
-    // non-abstract method
-  }
 
-  protected $attr = 'database_class';
+  }
 }
 
+// child class that extends abstract parent class
 class MySQL extends Database {
   protected $dbc;
   protected $query;
@@ -2695,8 +2698,8 @@ class MySQL extends Database {
   public function query($str) {
     // do something with $str
   }
-
 }
+```
 
 ### Interfaces
 - An interface defines a specification for implementing some functionality
