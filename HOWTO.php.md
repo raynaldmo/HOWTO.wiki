@@ -2748,6 +2748,16 @@ class DocumentPrint implements Printable {
   }
 }
 
+### Abstract Classes vs Interfaces
+
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+
+
+
+
 ### Traits
 - Traits allow you add functionality to a class without using
 inheritance.
