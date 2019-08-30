@@ -107,7 +107,7 @@ Table of Contents
             * [static scope](#static-scope)  
          * [$this keyword](#this-keyword)  
          * [Constants](#constants-1)  
-         * [Scope Resolution Operator ::](#scope-resolution-operator-)  
+         * [Scope Resolution Operator](#scope-resolution-operator)  
          * [Methods](#methods)  
             * [public scope](#public-scope-1)  
             * [private scope](#private-scope-1)  
@@ -115,16 +115,20 @@ Table of Contents
             * [static scope](#static-scope-1)  
             * [final scope](#final-scope)  
             * [abstract scope](#abstract-scope)  
-            * [Method Chaining](#method-chaining)  
+         * [Method Chaining](#method-chaining)  
          * [Constructor](#constructor)  
          * [Destructor](#destructor)  
+         * [Static Methods and Properties](#static-methods-and-properties)  
          * [Magic Methods](#magic-methods)  
          * [Overloading](#overloading)  
          * [Object Cloning](#object-cloning)  
          * [Inheritance](#inheritance)  
+            * [Constructors](#constructors)  
          * [Late Static Binding](#late-static-binding)  
          * [Abstract Classes](#abstract-classes)  
          * [Interfaces](#interfaces)  
+         * [Abstract Class vs Interface differences](#abstract-class-vs-interface-differences)  
+         * [Polymorphism](#polymorphism)  
          * [Traits](#traits)  
          * [Introspection](#introspection)  
          * [Object Serialization](#object-serialization)  
@@ -134,7 +138,8 @@ Table of Contents
          * [Exception Handling](#exception-handling)  
          * [Design Patterns](#design-patterns)  
          * [Preserving State](#preserving-state)  
-            * [Query Strings](#query-strings)  
+            * [Query Strings](#query-strings) 
+
 # PHP
 * PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open  
 source general-purpose scripting language that is especially suited for web  
@@ -1147,7 +1152,7 @@ $str = implode(' ', $fruit);
 echo $str;      // 'apple pear orange'
 ```
 
-#### Array Functions
+#### Array functions
 * Commonly used array functions
 * ```count()``` return count of elements in array
 ```
