@@ -2702,11 +2702,9 @@ class MySQL extends Database {
 ```
 
 ### Interfaces
-* An Interface defines a specification for implementing some functionality
-* Classes that implement Interfaces don't necessarily have an ``'is a'```    
+* An Interface defines a _**specification for implementing some functionality**_
+* Classes that implement Interfaces don't necessarily have an ```'is a'```    
   relationship to the Interface
-* An Interface establishes a _**contract**_ for a class that implements  
-  the Interface
 * An Interface cannot be instantiated
 * All Interface methods must be public
 * An Interface cannot have properties/attributes
