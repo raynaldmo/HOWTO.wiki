@@ -52,7 +52,7 @@ Table of Contents
             * [Convert object to array](#convert-object-to-array)  
             * [Convert array to list of variables](#convert-array-to-list-of-variables)  
             * [Convert between array and string](#convert-between-array-and-string)  
-            * [Array Functions](#array-functions)  
+            * [Array functions](#array-functions)  
             * [Adding and removing array elements](#adding-and-removing-array-elements)  
             * [Other Array functions](#other-array-functions)  
             * [Sorting Arrays](#sorting-arrays)  
@@ -119,6 +119,7 @@ Table of Contents
          * [Constructor](#constructor)  
          * [Destructor](#destructor)  
          * [Static Methods and Properties](#static-methods-and-properties)  
+         * [Type Hinting](#type-hinting)  
          * [Magic Methods](#magic-methods)  
          * [Overloading](#overloading)  
          * [Object Cloning](#object-cloning)  
@@ -132,13 +133,12 @@ Table of Contents
          * [Traits](#traits)  
          * [Introspection](#introspection)  
          * [Object Serialization](#object-serialization)  
-         * [Type Hinting](#type-hinting)  
          * [Namespaces](#namespaces)  
             * [Links](#links-2)  
          * [Exception Handling](#exception-handling)  
          * [Design Patterns](#design-patterns)  
          * [Preserving State](#preserving-state)  
-            * [Query Strings](#query-strings) 
+            * [Query Strings](#query-strings)  
 
 # PHP
 * PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open  
