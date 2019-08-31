@@ -2841,32 +2841,40 @@ class Document implements Printable, Scannable {
     * A child class can only inherit from one abstract class
 
 ### Traits
+* In PHP a child class can only inherit from a single parent class  
+  * At times though we would like to use functionality from multiple classes
+  * One way to do this is to _chain_ classes
+  * An alternative way is to use Traits
 * Traits allow you add functionality to a class without using inheritance
-
-- Supported in PHP 5.4+
-- traits allow code re-use outside of any class inheritance or class hierarchy
-- traits cannot be instantiated
-- log or debug functions are common usage
-- multiple traits can be used by a class
-(use Trait1, Trait2 ... ;)
-- traits can have abstract methods
-
-// Example
+  * Supported in PHP 5.4+
+  * Using a Trait in a class is pretty much equivalent to doing a  
+    ```require()``` or ```include()``` inside the class
+* Multiple traits can be used by a class
+* Traits cannot be instantiated
+* Traits can have abstract methods, properties and constants
+* Logging or debug functions are common usage for Traits
+* Use ```trait``` keyword to label a class as a Trait
+* Use ```use``` keyword to use a Trait in a class
+```
+// Ex1
 trait Logger {
-  public function log($logString) {
-    //....
+  public function log($message) {
+    echo "$message\n";
   }
 }
 
 class Class1 {
-  use Logger;
-  ......
+  use Logger;    // Use Trait in class
+  // ......
   function __construct($str) {
     $this->log($str);
   }
-
 }
 
+$class1 = new Class1('I am Class1');
+$class1->log("Look ma, I'm using a Trait!");
+
+```
 ### Polymorphism
 * Polymorphism is the _**ability of parent and child classes to define methods with the same name**_
 * _**Method execution is based on the class definition of the method**_
