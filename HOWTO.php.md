@@ -2713,37 +2713,7 @@ class Executive extends Manager {
 }
 ```
 
-### Late Static Binding
-class Foo {
-   public static function baz() {
-      return new self();
-   }
-}
 
-$x = Foo::baz();  // $x is now a Foo
-You get a Foo even if the static qualifier you used was for a derived class:
-
-class Bar extends Foo {
-}
-
-$z = Bar::baz();  // $z is now a Foo
-
-If you want to enable polymorphism (in a sense), and have PHP take notice of the
-qualifier you used, you can swap the self keyword for the static keyword:
-
-class Foo {
-   public static function baz() {
-      return new static();
-   }
-}
-
-class Bar extends Foo {
-}
-
-$wow = Bar::baz();  // $wow is now a Bar, even though baz() is in base Foo.
-
-This is made possible by the PHP feature known as late static binding;
-don't confuse it for other, more conventional uses of the keyword static.
 
 ### Abstract Classes
 * An ```abstract``` class is _**template**_ version of a parent class
@@ -2868,6 +2838,34 @@ class Document implements Printable, Scannable {
   * Abstract Classes
     * A child class can only inherit from one abstract class
 
+### Traits
+- Traits allow you add functionality to a class without using
+inheritance.
+
+- Supported in PHP 5.4+
+- traits allow code re-use outside of any class inheritance or class hierarchy
+- traits cannot be instantiated
+- log or debug functions are common usage
+- multiple traits can be used by a class
+(use Trait1, Trait2 ... ;)
+- traits can have abstract methods
+
+// Example
+trait Logger {
+  public function log($logString) {
+    //....
+  }
+}
+
+class Class1 {
+  use Logger;
+  ......
+  function __construct($str) {
+    $this->log($str);
+  }
+
+}
+
 ### Polymorphism
 * Polymorphism is the _**ability of parent and child classes to define methods with the same name**_
 * _**Method execution is based on the class definition of the method**_
@@ -2904,80 +2902,37 @@ $rect = new Rectangle();
 $rect->calcArea(3, 4);
 ```
 
-### Traits
-- Traits allow you add functionality to a class without using
-inheritance.
-
-- Supported in PHP 5.4+
-- traits allow code re-use outside of any class inheritance or class hierarchy
-- traits cannot be instantiated
-- log or debug functions are common usage
-- multiple traits can be used by a class
-(use Trait1, Trait2 ... ;)
-- traits can have abstract methods
-
-// Example
-trait Logger {
-  public function log($logString) {
-    //....
-  }
+### Late Static Binding
+class Foo {
+   public static function baz() {
+      return new self();
+   }
 }
 
-class Class1 {
-  use Logger;
-  ......
-  function __construct($str) {
-    $this->log($str);
-  }
+$x = Foo::baz();  // $x is now a Foo
+You get a Foo even if the static qualifier you used was for a derived class:
 
+class Bar extends Foo {
 }
 
-### Introspection
-- Introspection is the ability of a program to examine an object's
-characteristics (name, class, parent class, properties, methods)
+$z = Bar::baz();  // $z is now a Foo
 
-// Check if object belongs to a class
+If you want to enable polymorphism (in a sense), and have PHP take notice of the
+qualifier you used, you can swap the self keyword for the static keyword:
 
-class ParentClass
-{
+class Foo {
+   public static function baz() {
+      return new static();
+   }
 }
 
-class MyClass extends ParentClass
-{
+class Bar extends Foo {
 }
 
-$a = new MyClass;
+$wow = Bar::baz();  // $wow is now a Bar, even though baz() is in base Foo.
 
-var_dump($a instanceof MyClass);      // true
-var_dump($a instanceof ParentClass);  // true
-
-// Examine classes
-
-boolean class_exists(className)
-array get_declared_classes()
-array get_class_methods($className)
-array get_class_vars($className)
-
-// Examine objects
-
-boolean is_object($obj)
-string get_class($obj)
-boolean method_exists($obj, method)
-array get_object_vars($obj)
-string get_parent_class($className)
-
-### Object Serialization
-- Serialization converts an object to a string to be stored in a file or
-database
-
-// Serialize object
-$s = serialize($obj);
-file_put_contents('file.txt', $s);
-
-// Un-serialize object
-$s = file_get_contents('file.txt');
-$obj = unserialize($s);
-
+This is made possible by the PHP feature known as late static binding;
+don't confuse it for other, more conventional uses of the keyword static.
 
 
 ### Namespaces
@@ -3163,6 +3118,52 @@ try {
   echo 'Generic error: ' . $e->getMessage();
 }
 
+### Introspection
+- Introspection is the ability of a program to examine an object's
+characteristics (name, class, parent class, properties, methods)
+
+// Check if object belongs to a class
+
+class ParentClass
+{
+}
+
+class MyClass extends ParentClass
+{
+}
+
+$a = new MyClass;
+
+var_dump($a instanceof MyClass);      // true
+var_dump($a instanceof ParentClass);  // true
+
+// Examine classes
+
+boolean class_exists(className)
+array get_declared_classes()
+array get_class_methods($className)
+array get_class_vars($className)
+
+// Examine objects
+
+boolean is_object($obj)
+string get_class($obj)
+boolean method_exists($obj, method)
+array get_object_vars($obj)
+string get_parent_class($className)
+
+### Object Serialization
+- Serialization converts an object to a string to be stored in a file or
+database
+
+// Serialize object
+$s = serialize($obj);
+file_put_contents('file.txt', $s);
+
+// Un-serialize object
+$s = file_get_contents('file.txt');
+$obj = unserialize($s);
+
 ### Design Patterns
 - A design pattern is a best practice programming approach for solving a
 particular design problem.
@@ -3208,8 +3209,7 @@ validated, added, removed etc.
 dynamically
 
 
-
-### Preserving State
+## Preserving State
 - Browser/client requests to a web server are independent of any previous requests.
 When a Web server receives a request to run a PHP script, the server loads
 the script into its memory, runs it, then removes all trace of it from memory.
@@ -3236,7 +3236,7 @@ Form Hidden Fields
 
 - Each type script is run update value to keep state
 
-#### Query Strings
+### Query Strings
 - Query string in URL appears after ? and  consists of name=value pairs separated by &
 
 // Example
@@ -3276,7 +3276,7 @@ sets $_GET['search'] to president and $_GET['status'] to the empty string
 - Only certain characters can appear in a query string (e.g. no spaces)
 Use urlencode() to encode each variable or use http_build_query($arr);
 
-Cookies
+### Cookies
 - Cookies are a mechanism for storing data (small text strings) in a browser
 - Server tells browser to store (set) cookies via HTTP header
 - Browser sends cookies (in HTTP header) for each server request. This enables
@@ -3328,7 +3328,8 @@ if (!isset($_COOKIE['user_name'])) {
   // user not logged in, redirect to login page
 }
 ...
-Sessions
+
+### Sessions
 - Much like setting a cookie, starting a session will enable the web app to
 recognize subsequent requests from the same user/web browser
 
