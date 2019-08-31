@@ -2478,14 +2478,15 @@ unset($emp);  // __destruct() is called
 // Ex1
 // Counter example
 class Utils {
+   // static property
    public static $count = 0;
 
-   // updateCnt() must be declared as static because it accesses
-   // a static property
+   // static method
    public static function updateCnt($val) {
      self::$count += $val;
      return self::$count;
    }
+
    // Ok for non-static method to access static property
    public test function showCount() {
      return self::$count;
@@ -2912,37 +2913,76 @@ $rect->calcArea(3, 4);
 ```
 
 ### Late Static Binding
+* This is made possible by the PHP feature known as _**Late Static Binding**_
+  * Don't confuse this for other, more conventional uses of the keyword static
+```
+// Ex1
 class Foo {
    public static function baz() {
-      return new self();
+     // return $this won't work since baz() is a static function
+     return new self();
+   }
+   
+   public function msg() {
+     return __CLASS__;
    }
 }
 
-$x = Foo::baz();  // $x is now a Foo
-You get a Foo even if the static qualifier you used was for a derived class:
+// $x is a Foo object
+$x = Foo::baz();       
+echo "{$x->msg()}\n";  // 'Foo'
+```
 
+* You get a Foo even if using child class static qualifier
+
+```
+// Ex2
 class Bar extends Foo {
+  public function msg() {
+     return __CLASS__;
+   }
 }
 
-$z = Bar::baz();  // $z is now a Foo
+// $z is also a Foo object
+$z = Foo::baz();       
+echo "{$z->msg()}\n";  // 'Foo'
 
-If you want to enable polymorphism (in a sense), and have PHP take notice of the
-qualifier you used, you can swap the self keyword for the static keyword:
+// use child class static qualifier
+// $z is still a Foo object !
+$z = Bar::baz();       
+echo "{$z->msg()}\n";  // 'Foo'
+```
 
+* To achieve _**Polymorphism**_ substitute the qualifier keyword ```static```
+  for ```self``` when returning the object
+
+```
+// Ex3
 class Foo {
    public static function baz() {
-      return new static();
+     // return $this won't work since baz() is a static function      
+     return new static();
+   }
+
+   public function msg() {
+     return __CLASS__;
    }
 }
 
 class Bar extends Foo {
+  public function msg() {
+     return __CLASS__;
+   }
 }
 
-$wow = Bar::baz();  // $wow is now a Bar, even though baz() is in base Foo.
+// $wow is a Foo object
+$wow = Foo::baz();  
+echo "{$wow->msg()}\n";  // 'Foo'
 
-This is made possible by the PHP feature known as late static binding;
-don't confuse it for other, more conventional uses of the keyword static.
-
+// $wow is Bar object, even though baz() is defined in  Foo parent
+$wow = Bar::baz();  
+echo "{$wow->msg()}\n";  // 'Bar'
+```
 
 ### Namespaces
 * PHP Namespaces provide a way _**to group related classes, interfaces,**_
