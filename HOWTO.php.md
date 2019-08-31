@@ -2841,8 +2841,7 @@ class Document implements Printable, Scannable {
     * A child class can only inherit from one abstract class
 
 ### Traits
-- Traits allow you add functionality to a class without using
-inheritance.
+* Traits allow you add functionality to a class without using inheritance
 
 - Supported in PHP 5.4+
 - traits allow code re-use outside of any class inheritance or class hierarchy
