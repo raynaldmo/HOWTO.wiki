@@ -3215,7 +3215,7 @@ file_put_contents('file.txt', $s);
 $s = file_get_contents('file.txt');
 $obj = unserialize($s);
 
-### Design Patterns
+## OOP Design Patterns
 - A design pattern is a best practice programming approach for solving a
 particular design problem.
 
