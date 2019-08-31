@@ -2913,8 +2913,10 @@ $rect->calcArea(3, 4);
 ```
 
 ### Late Static Binding
-* This is made possible by the PHP feature known as _**Late Static Binding**_
-  * Don't confuse this for other, more conventional uses of the keyword static
+* Late static binding is a feature  which can be used to reference the called  
+  class in a context of static inheritance
+* Can be used to achieve _**Polymorphism**_ with static methods/inheritance
+* Supported in PHP 5.3+
 ```
 // Ex1
 class Foo {
