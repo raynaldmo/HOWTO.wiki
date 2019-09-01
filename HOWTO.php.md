@@ -3318,241 +3318,7 @@ validated, added, removed etc.
 - Strategy pattern allows algorithms to process objects to change
 dynamically
 
-## Error Reporting
-Configuration
-- Display errors in browser
-(Can also set in php.ini file)
-
-ini_set('display_errors', '0'); // don't show errors in browser
-ini_set('display_errors', '1'); // show errors in browser
-
-- Set error level
-error_reporting(E_ALL);             // report all errors
-error_reporting(0);                 // report no errors
-error_reporting(E_ALL & ~E_NOTICE); // suppress notices
-
-- Suppress errors with @ symbol
-@f1();
-$res = @f2($a, $b, $c)
-
-- Triggering an error - use trigger_error() function
-$message = 'An event of interest occurred';
-trigger_error($message, E_USER_NOTICE);
-trigger_error($message, E_USER_WARNING);
-trigger_error($message, E_USER_ERROR);
-
-- Define custom error handler
-function error_handler($e_number, $e_message, $e_file, $e_line, $e_vars) {
-  ....
-}
-set_error_handler('error_handler');
-Logging
-- Logging errors
-ini_set('log_errors', '1'); // always log
-ini_set('log_errors', '0'); // don't log
-
-- Use error_log() function to log errors
-$message = 'An error occurred';
-error_log( $message, 0);                    // log message to /var/log/syslog
-error_log( $message, 3,  /var/tmp/log.txt); // log message to file
-error_log ($message, 1, $contact_email);    // Send email.
-
-// Example - custom error handler
-$debug = 1;
-$admin_path = './';
-define ('APPLOG', '/app_log.txt');
-
-function error_handler($errno, $errstr, $errfile, $errline, $errcontext) {
-  global $debug, $admin_path;
-
-  $levels = array (
-    E_WARNING =>  "Warning",
-    E_NOTICE =>  "Notice",
-    E_USER_ERROR =>  "User Error",
-    E_USER_WARNING =>  "User Warning",
-    E_USER_NOTICE =>  "User Notice",
-    E_STRICT =>  "Strict warning",
-    E_RECOVERABLE_ERROR =>  "Recoverable error",
-    E_DEPRECATED =>  "Deprecated feature",
-    E_USER_DEPRECATED =>  "Deprecated feature"
-  );
-
-  $message = date( "Y-m-d H:i:s - ");
-  $message .= $levels[$errno] . ' ('. $errno . ')'. " : $errstr in $errfile,
-  line $errline\n";
-
-  // $message .= 'Log to file ' . $admin_path . APPLOG . "\n\n";
-
-  $message .= "Variables:\n";
-  $message .= print_r( $errcontext, true ) . "\n\n";
-
-  if ($debug) {
-    // error_log( $message, 0);
-    // error_log( $message, 3,  $admin_path . APPLOG);
-    file_put_contents( $admin_path . APPLOG, $message, FILE_APPEND);
-  } else {
-    // error_log ($message, 1, $contact_email); // Send email.
-    // error_log( $message, 3,  $admin_path . APPLOG);
-    file_put_contents( 'php://stderr', $message);
-
-    $ok = array(E_NOTICE, E_USER_NOTICE, E_WARNING, E_USER_WARNING);
-    if (! in_array($errno, $ok)) {
-      die('<div style="color:orangered"><<A system error occurred.
-          Try reloading the page.>></div>');
-    }
-  }
-}
-set_error_handler('report_errors');
-
-## Preserving State
-- Browser/client requests to a web server are independent of any previous requests.
-When a Web server receives a request to run a PHP script, the server loads
-the script into its memory, runs it, then removes all trace of it from memory.
-
-- In many applications though (shopping cart, user management. ) there is a need
-to preserve the current state of a user's interaction with an application from
-one request to the next.
-
-- Four ways to preserve application state between browser requests
-1. Use hidden fields in forms
-
-2. Query strings (store small amount of data in URL)
-
-3. Cookies (store larger amount of data in browser)
-
-4. Sessions (store even larger amount of data on server - securely)
-Data is stored in file or database on server
-Form Hidden Fields
-<form action="file.php" method="get">
-  ....
-  <input type="hidden" id="action" name="action" value="xxx">
-  ...
-</form>
-
-- Each type script is run update value to keep state
-
-### Query Strings
-- Query string in URL appears after ? and  consists of name=value pairs separated by &
-
-// Example
-https://www.example.com/page1.php?name=Fred&status=Active
-
-- Get method in form will populate form variables as query string in URL
-(the entire query string will be visible in browser address bar)
-
-- Query string/URL can also be put in links
-
-// Ex1
-<a href="page1.php?name=Ray&status=Active>Status</a>
-
-// Ex2
-// index.php
-$name = 'Ray';
-$status = 'Active';
-$qs = "name=$name&status=$status";
-echo '<p><a href="info.php?' . $qs . '">Info</a></p>';
-
-// info.php
-// get $name and $status variables
-$name = $_GET['name'];
-$status = $_GET['status'];
-
-- By this mechanism data/state is passed from index.php script to info.php script.
-
-// Ex3
-* If a variable is present in the query string of a URL, even if it has no
-value assigned to it, it is set in the appropriate Superglobal array.
-Thus:
-
-http://www.example.com/set.php?status=&search=president
-
-sets $_GET['search'] to president and $_GET['status'] to the empty string
-
-- Only certain characters can appear in a query string (e.g. no spaces)
-Use urlencode() to encode each variable or use http_build_query($arr);
-
-### Cookies
-- Cookies are a mechanism for storing data (small text strings) in a browser
-- Server tells browser to store (set) cookies via HTTP header
-- Browser sends cookies (in HTTP header) for each server request. This enables
-a web app to recognize requests from the same user/browser
-
-- setcookie() is used to set cookie in browser and must be called before any
-output is sent to the browser.
-
-- Syntax
-
-setcookie(name, value, expires, path, destination, secure, httpOnly);
-
-name      // name of cookie
-value     // value of cookie
-expires   // time that cookie should expire
-path      // path that browser should send cookie to
-domain    // domain name (www.example.com) browser sends cookie to
-secure    // if set, only send cookie if https connection
-httpOnly  // if set, cookie is only accessible via http
-          // e.g. cannot access cookie via JavaScript
-
-// Ex1
-setcookie('fontSize', 3, time() + 60*60*24, '/', 'www.example.com', false, true);
-
-// Ex2
-setcookie('fontSize', 3); // cookie lasts until browser is closed
-
-- Access cookie via $_COOKIE[] superglobal array
-print_r($_COOKIE);
-echo $_COOKIE['fontSize']; // 3
-
-- Always validate and/or filter cookie before using
-
-- Delete cookie
-setcookie('fontSize', '', time() - 3600); // set expires to time in past
-
-// Ex3 - user login/logout
-....
-if (loginOk) {
-  $user_name = $_GET['user_name']);
-  // filter/validate $user_name
-  setcookie('user_name', $user_name);
-  ....
-}
-
-(Access cookie)
-...
-if (!isset($_COOKIE['user_name'])) {
-  // user not logged in, redirect to login page
-}
-...
-
-### Sessions
-- Much like setting a cookie, starting a session will enable the web app to
-recognize subsequent requests from the same user/web browser
-
-- Session data is stored in flat files in the server’s /tmp directory by default.
-(Session data can also be stored in a database or memcache.)
-
-- To start a session, call session_start() and populate $_SESSION[] superglobal
-array.
-
-// Ex1
-session_start();
-if (! isset($_SESSION['visits'])) {
-    $_SESSION['visits'] = 0;
-}
-$_SESSION['visits']++;
-print 'You have visited this site '. $_SESSION['visits'] .' times.';
-
-- To destroy a session, use session_destroy(). Also delete PHPSESSID cookie
-and clear $_SESSION[] superglobal array.
-
-...
-if(isset($_COOKIE[session_name()])) {
-  setcookie(session_name(), '', time() - 3600, '/');
-}
-$_SESSION = array();
-session_destroy();
-
-PHP 7
+## PHP 7
 Type Checking
 Return Type Declarations (Compound Types)
 * Return Type Declarations (Compound Types)
@@ -3820,3 +3586,239 @@ Throwable Interface
 
 * Custom classes cannot implement Throwable interface directly
 * Custom classes must extend Error or Exception class
+
+
+## Error Reporting
+Configuration
+- Display errors in browser
+(Can also set in php.ini file)
+
+ini_set('display_errors', '0'); // don't show errors in browser
+ini_set('display_errors', '1'); // show errors in browser
+
+- Set error level
+error_reporting(E_ALL);             // report all errors
+error_reporting(0);                 // report no errors
+error_reporting(E_ALL & ~E_NOTICE); // suppress notices
+
+- Suppress errors with @ symbol
+@f1();
+$res = @f2($a, $b, $c)
+
+- Triggering an error - use trigger_error() function
+$message = 'An event of interest occurred';
+trigger_error($message, E_USER_NOTICE);
+trigger_error($message, E_USER_WARNING);
+trigger_error($message, E_USER_ERROR);
+
+- Define custom error handler
+function error_handler($e_number, $e_message, $e_file, $e_line, $e_vars) {
+  ....
+}
+set_error_handler('error_handler');
+Logging
+- Logging errors
+ini_set('log_errors', '1'); // always log
+ini_set('log_errors', '0'); // don't log
+
+- Use error_log() function to log errors
+$message = 'An error occurred';
+error_log( $message, 0);                    // log message to /var/log/syslog
+error_log( $message, 3,  /var/tmp/log.txt); // log message to file
+error_log ($message, 1, $contact_email);    // Send email.
+
+// Example - custom error handler
+$debug = 1;
+$admin_path = './';
+define ('APPLOG', '/app_log.txt');
+
+function error_handler($errno, $errstr, $errfile, $errline, $errcontext) {
+  global $debug, $admin_path;
+
+  $levels = array (
+    E_WARNING =>  "Warning",
+    E_NOTICE =>  "Notice",
+    E_USER_ERROR =>  "User Error",
+    E_USER_WARNING =>  "User Warning",
+    E_USER_NOTICE =>  "User Notice",
+    E_STRICT =>  "Strict warning",
+    E_RECOVERABLE_ERROR =>  "Recoverable error",
+    E_DEPRECATED =>  "Deprecated feature",
+    E_USER_DEPRECATED =>  "Deprecated feature"
+  );
+
+  $message = date( "Y-m-d H:i:s - ");
+  $message .= $levels[$errno] . ' ('. $errno . ')'. " : $errstr in $errfile,
+  line $errline\n";
+
+  // $message .= 'Log to file ' . $admin_path . APPLOG . "\n\n";
+
+  $message .= "Variables:\n";
+  $message .= print_r( $errcontext, true ) . "\n\n";
+
+  if ($debug) {
+    // error_log( $message, 0);
+    // error_log( $message, 3,  $admin_path . APPLOG);
+    file_put_contents( $admin_path . APPLOG, $message, FILE_APPEND);
+  } else {
+    // error_log ($message, 1, $contact_email); // Send email.
+    // error_log( $message, 3,  $admin_path . APPLOG);
+    file_put_contents( 'php://stderr', $message);
+
+    $ok = array(E_NOTICE, E_USER_NOTICE, E_WARNING, E_USER_WARNING);
+    if (! in_array($errno, $ok)) {
+      die('<div style="color:orangered"><<A system error occurred.
+          Try reloading the page.>></div>');
+    }
+  }
+}
+set_error_handler('report_errors');
+
+## Preserving State
+- Browser/client requests to a web server are independent of any previous requests.
+When a Web server receives a request to run a PHP script, the server loads
+the script into its memory, runs it, then removes all trace of it from memory.
+
+- In many applications though (shopping cart, user management. ) there is a need
+to preserve the current state of a user's interaction with an application from
+one request to the next.
+
+- Four ways to preserve application state between browser requests
+1. Use hidden fields in forms
+
+2. Query strings (store small amount of data in URL)
+
+3. Cookies (store larger amount of data in browser)
+
+4. Sessions (store even larger amount of data on server - securely)
+Data is stored in file or database on server
+Form Hidden Fields
+<form action="file.php" method="get">
+  ....
+  <input type="hidden" id="action" name="action" value="xxx">
+  ...
+</form>
+
+- Each type script is run update value to keep state
+
+### Query Strings
+- Query string in URL appears after ? and  consists of name=value pairs separated by &
+
+// Example
+https://www.example.com/page1.php?name=Fred&status=Active
+
+- Get method in form will populate form variables as query string in URL
+(the entire query string will be visible in browser address bar)
+
+- Query string/URL can also be put in links
+
+// Ex1
+<a href="page1.php?name=Ray&status=Active>Status</a>
+
+// Ex2
+// index.php
+$name = 'Ray';
+$status = 'Active';
+$qs = "name=$name&status=$status";
+echo '<p><a href="info.php?' . $qs . '">Info</a></p>';
+
+// info.php
+// get $name and $status variables
+$name = $_GET['name'];
+$status = $_GET['status'];
+
+- By this mechanism data/state is passed from index.php script to info.php script.
+
+// Ex3
+* If a variable is present in the query string of a URL, even if it has no
+value assigned to it, it is set in the appropriate Superglobal array.
+Thus:
+
+http://www.example.com/set.php?status=&search=president
+
+sets $_GET['search'] to president and $_GET['status'] to the empty string
+
+- Only certain characters can appear in a query string (e.g. no spaces)
+Use urlencode() to encode each variable or use http_build_query($arr);
+
+### Cookies
+- Cookies are a mechanism for storing data (small text strings) in a browser
+- Server tells browser to store (set) cookies via HTTP header
+- Browser sends cookies (in HTTP header) for each server request. This enables
+a web app to recognize requests from the same user/browser
+
+- setcookie() is used to set cookie in browser and must be called before any
+output is sent to the browser.
+
+- Syntax
+
+setcookie(name, value, expires, path, destination, secure, httpOnly);
+
+name      // name of cookie
+value     // value of cookie
+expires   // time that cookie should expire
+path      // path that browser should send cookie to
+domain    // domain name (www.example.com) browser sends cookie to
+secure    // if set, only send cookie if https connection
+httpOnly  // if set, cookie is only accessible via http
+          // e.g. cannot access cookie via JavaScript
+
+// Ex1
+setcookie('fontSize', 3, time() + 60*60*24, '/', 'www.example.com', false, true);
+
+// Ex2
+setcookie('fontSize', 3); // cookie lasts until browser is closed
+
+- Access cookie via $_COOKIE[] superglobal array
+print_r($_COOKIE);
+echo $_COOKIE['fontSize']; // 3
+
+- Always validate and/or filter cookie before using
+
+- Delete cookie
+setcookie('fontSize', '', time() - 3600); // set expires to time in past
+
+// Ex3 - user login/logout
+....
+if (loginOk) {
+  $user_name = $_GET['user_name']);
+  // filter/validate $user_name
+  setcookie('user_name', $user_name);
+  ....
+}
+
+(Access cookie)
+...
+if (!isset($_COOKIE['user_name'])) {
+  // user not logged in, redirect to login page
+}
+...
+
+### Sessions
+- Much like setting a cookie, starting a session will enable the web app to
+recognize subsequent requests from the same user/web browser
+
+- Session data is stored in flat files in the server’s /tmp directory by default.
+(Session data can also be stored in a database or memcache.)
+
+- To start a session, call session_start() and populate $_SESSION[] superglobal
+array.
+
+// Ex1
+session_start();
+if (! isset($_SESSION['visits'])) {
+    $_SESSION['visits'] = 0;
+}
+$_SESSION['visits']++;
+print 'You have visited this site '. $_SESSION['visits'] .' times.';
+
+- To destroy a session, use session_destroy(). Also delete PHPSESSID cookie
+and clear $_SESSION[] superglobal array.
+
+...
+if(isset($_COOKIE[session_name()])) {
+  setcookie(session_name(), '', time() - 3600, '/');
+}
+$_SESSION = array();
+session_destroy();
+
