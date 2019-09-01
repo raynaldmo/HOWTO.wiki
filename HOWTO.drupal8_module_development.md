@@ -1,6 +1,7 @@
 Table of Contents  
 =================  
   
+   * [Table of Contents](#table-of-contents)  
          * [Drupal 8 Module Development Resources](#drupal-8-module-development-resources)  
          * [Installing Drupal](#installing-drupal)  
          * [Object-Oriented PHP](#object-oriented-php)  
@@ -81,7 +82,7 @@ Table of Contents
          * [Migrations, Migrate API and importing data into Drupal](#migrations-migrate-api-and-importing-data-into-drupal)  
          * [Debugging](#debugging)  
             * [Resources](#resources-25)  
-         * [Miscellaneous Resources](#miscellaneous-resources)  
+         * [Miscellaneous Resources](#miscellaneous-resources)
 
 ### Drupal 8 Module Development Resources
 [Drupal 8 Documentation](https://www.drupal.org/docs/8)  
