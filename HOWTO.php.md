@@ -3147,7 +3147,7 @@ try  {
 }
 
 ```
-*  Exception methods
+*  ```Exception``` methods
 
 ```getMessage()```  
 ```getCode()```  
@@ -3156,7 +3156,7 @@ try  {
 ```getTrace()```  
 ```getTraceAsString()```
 
-* Extending Exception class
+* Extending ```Exception``` class
 ```
 // Ex1
 class DatabaseException extends Exception {
