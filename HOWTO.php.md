@@ -2628,17 +2628,72 @@ class Person {
 - Same as __call but applies to static method
 
 ### Object Cloning
-- Use clone operator
-- $destobj = clone $srcObj;
+* Use ```clone``` function
+```
+// Ex1
+$destobj = clone $srcObj;
 
-- Define __clone method in class to add custom code after clone is called
+// Define __clone method in class to add custom code after clone is called
 
 class Employee {
-  ....
+  // ...
   function __clone() {
     // custom code called after clone
   }
 }
+```
+
+### Introspection
+* Introspection is the ability of a program to examine object  
+  characteristics (name, class, parent class, properties, methods)
+
+* Check if object belongs to a class
+```
+// Ex1
+class ParentClass
+{
+}
+
+class MyClass extends ParentClass
+{
+}
+
+$a = new MyClass;
+
+var_dump($a instanceof MyClass);      // true
+var_dump($a instanceof ParentClass);  // true
+```
+
+* Examine classes
+
+```boolean class_exists(className)```
+```array get_declared_classes()```
+```array get_class_methods($className)```
+```array get_class_vars($className)```
+
+* Examine objects
+
+```boolean is_object($obj)```
+```string get_class($obj)```
+```boolean method_exists($obj, method)```
+```array get_object_vars($obj)```
+```string get_parent_class($className)```
+
+### Object Serialization
+* Serialization converts an object to a string to be stored in a file or  
+database
+
+* Serialize object
+```
+$s = serialize($obj);
+file_put_contents('file.txt', $s);
+```
+
+* Un-serialize object
+```
+$s = file_get_contents('file.txt');
+$obj = unserialize($s);
+```
 
 ### Inheritance
 * _**Inheritance**_ is the ability to use one class definition (parent class) as the basis of
@@ -3178,51 +3233,7 @@ try {
 }
 ```
 
-### Introspection
-- Introspection is the ability of a program to examine an object's
-characteristics (name, class, parent class, properties, methods)
 
-// Check if object belongs to a class
-
-class ParentClass
-{
-}
-
-class MyClass extends ParentClass
-{
-}
-
-$a = new MyClass;
-
-var_dump($a instanceof MyClass);      // true
-var_dump($a instanceof ParentClass);  // true
-
-// Examine classes
-
-boolean class_exists(className)
-array get_declared_classes()
-array get_class_methods($className)
-array get_class_vars($className)
-
-// Examine objects
-
-boolean is_object($obj)
-string get_class($obj)
-boolean method_exists($obj, method)
-array get_object_vars($obj)
-string get_parent_class($className)
-
-### Object Serialization
-- Serialization converts an object to a string to be stored in a file or
-database
-
-// Serialize object
-$s = serialize($obj);
-file_put_contents('file.txt', $s);
-
-// Un-serialize object
-$s = file_get_contents('file.txt');
-$obj = unserialize($s);
 
 ## OOP Design Patterns
 - A design pattern is a best practice programming approach for solving a
