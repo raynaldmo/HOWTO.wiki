@@ -3822,3 +3822,114 @@ if(isset($_COOKIE[session_name()])) {
 $_SESSION = array();
 session_destroy();
 
+## Security
+### Data Validation
+
+### Cross-Site Scripting (XSS)
+- Malicious code (html or JavaScript) is entered by user in a form or URL and
+re-displayed in a browser.
+
+- Or malicious code is retrieved via AJAX
+
+- Solution : Use the following functions to convert hml tags to entities or
+strip tags altogether before sending to browser
+
+- htmlentities($string), htmlspecialchars($string), striptags($string)
+
+### SQL Injection
+- User/hacker enters form or url data that results in database access on server
+
+- Potential exists that entered data can be used to add, delete or change
+database data
+
+// Example - user login form
+$sql = "select * from users ";
+$sql .= "where username = '${username}' ";
+$sql .= "and password='${passwd}'";
+
+// Values from $_POST
+$username = "jsmith' or 1=1; --";  // -- is a comment in sql statement
+$passwd = 'blank';
+
+echo $sql;
+// select * from users where username='jsmith' or 1=1; --' and password='blank'
+
+- In the above resulting sql, the select statement retrieve all users instead of
+just user jsmith
+- The 'malicious code' is single quote in the entered username
+
+- Solutions:
+
+1. Give limited privileges to application database user (dis-allow ability to
+drop tables, truncate tables etc.)
+
+2. Sanitize input for SQL
+- Use msqli_real_escape_string($dbc, $sql_string)
+
+3. Use prepared statements
+- Using a prepared statement, sql string is parsed and validated first, if
+ok then call msqli_stmt_execute()
+
+### Cross-site Request Forgery (CSRF)
+- Hacker tricks user into making a request to a third-party malicious website
+
+// Example
+1. User logs in to bank account
+2. User navigates away from window but doesn't log out - session is still open
+3. User accesses malicious site with the following image link
+
+<img src="https://bank.com/transfer?amount=1000&to=987654321/>
+
+- If user click on the above link he may in-advertenly transfer money from his
+account to given (hacker) account
+
+Solution:
+
+1. Only use POST requests for making changes (modifying database etc.)
+Clicking a link or an image will always generate a GET request to the server
+
+2. For forms that do generate a POST request, store user token in form
+hidden field and validate token when processing POST request
+
+## Time & Date
+
+
+## File System
+
+
+## Database
+
+
+## Forms
+* Basic form
+```
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Basic Form</title>
+</head>
+<body>
+<form action="<?php echo $_SERVER['PHP_SELF']?>" method="post">
+  <p>Username</p>
+  <input type="text" name="username">
+  <p>Email</p>
+  <input type="text" name="email">
+  <br><br>
+  <input type="submit" name="submit" value="Register">
+</form>
+
+<?php
+if (isset($_POST['submit'])) {
+  $username = $_POST['username'];
+  $email = $_POST['email'];
+
+  echo "<p>Username : " . $username . "</p>";
+  echo "<p>Email: " . $email . "</p>";
+}
+?>
+
+</body>
+
+</html>
+```
