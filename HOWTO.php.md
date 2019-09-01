@@ -3131,8 +3131,7 @@ $init = \INI_ALL;
   * Database access errors
   * API errors
 * PHP has a built-in ```Exception``` class
-* Use ```try```, ```catch```, ```throw``` keywords/constructs  
-  to implement exception handling
+* Use ```try```, ```catch```, ```throw``` keywords/constructs to implement exception handling
 ```
 // Ex1
 function f1($val) {
