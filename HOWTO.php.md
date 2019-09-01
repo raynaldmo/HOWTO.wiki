@@ -2574,33 +2574,17 @@ functionality
   * Does not work with static properties/attributes
 
 * ```__get()``` - invoked when an undefined or inaccessible property is accessed  
-```__get(string $name)  // $name is property name
-```
 
 * ```__set()``` - invoked when a value is assigned to an undefined or inaccessible property  
-```
-void __set(string $name, mixed $value)
-```
 
 * ```__isset()``` - invoked when ```isset() or empty()``` is called on an undefined or  
 inaccessible property  
-```
-bool __isset(string $name)
-```
 
 * ```__unset()``` - invoked when ```unset()``` is called on undefined or inaccessible property  
-```
-void __unset(string $name)
-```
 
 * ```__call()``` - invoked when an undefined or inaccessible non-static method is called
-```
-public mixed __call(string $prop, array $args)
-```
 
 * ```__callStatic()``` Same as __call but applies to static method
-```
-public mixed __callStatic(string $prop, array $args)
 ```
 // Ex1
 class Person {
