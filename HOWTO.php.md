@@ -3231,7 +3231,7 @@ try {
 ## Dependency Injection
 * Dependency injection is a way to avoid tight coupling of classes
 * Dependency injection means you pass an object to a class (typically via constructor)  
-  instead of creating the object inside the class
+  instead of creating the object inside the class or creating object in global space
 
 ```
 // Ex1
