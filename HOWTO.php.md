@@ -3898,7 +3898,14 @@ hidden field and validate token when processing POST request
 
 
 ## Database
+* ```PDO``` (PHP Data Objects) is a PHP extension through which we can access  
+and work with databases
+* PDO has the following features
+  * Works with a variety of databases MySQL, MariaDB, PostgreSQL, SQLite, Oracle
+  * Object oriented at its core
+  * Provides better protection against hackers
 
+* **Examples (TBD)**
 
 ## Forms
 * Basic form
