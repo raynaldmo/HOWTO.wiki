@@ -2570,12 +2570,12 @@ functionality
 * ```__debugInfo()```
 
 ### Overloading
-- Overloading in PHP refers to the ability to dynamically create class
-properties and methods
-- Does not work with static properties/attributes
+* Overloading refers to the _**ability to dynamically create class properties and methods**_
+  * Does not work with static properties/attributes
 
-1. public mixed __get(string $name)  // $name is property name
-- Invoked when an undefined or inaccessible property is accessed
+* ```__get(string $name)  // $name is property name```
+* Invoked when an undefined or inaccessible property is accessed
+
 
 2. public void __set(string $name, mixed $value)
 - Invoked when a value is assigned to an undefined or inaccessible property
@@ -2676,7 +2676,7 @@ var_dump($a instanceof ParentClass);  // true
 ```boolean is_object($obj)```  
 ```string get_class($obj)```  
 ```boolean method_exists($obj, method)```  
-```array get_object_vars($obj)```
+```array get_object_vars($obj)```  
 ```string get_parent_class($className)```  
 
 ### Object Serialization
