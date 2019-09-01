@@ -2666,18 +2666,18 @@ var_dump($a instanceof ParentClass);  // true
 
 * Examine classes
 
-```boolean class_exists(className)```
-```array get_declared_classes()```
-```array get_class_methods($className)```
-```array get_class_vars($className)```
+```boolean class_exists(className)```  
+```array get_declared_classes()```  
+```array get_class_methods($className)```  
+```array get_class_vars($className)```  
 
 * Examine objects
 
-```boolean is_object($obj)```
-```string get_class($obj)```
-```boolean method_exists($obj, method)```
+```boolean is_object($obj)```  
+```string get_class($obj)```  
+```boolean method_exists($obj, method)```  
 ```array get_object_vars($obj)```
-```string get_parent_class($className)```
+```string get_parent_class($className)```  
 
 ### Object Serialization
 * Serialization converts an object to a string to be stored in a file or  
