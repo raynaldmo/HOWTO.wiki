@@ -3226,7 +3226,7 @@ try {
   echo 'Generic error: ' . $e->getMessage();
 }
 ```
-
+## Dependency Injection
 
 
 ## OOP Design Patterns
@@ -3273,6 +3273,91 @@ validated, added, removed etc.
 - Strategy pattern allows algorithms to process objects to change
 dynamically
 
+## Error Reporting
+Configuration
+- Display errors in browser
+(Can also set in php.ini file)
+
+ini_set('display_errors', '0'); // don't show errors in browser
+ini_set('display_errors', '1'); // show errors in browser
+
+- Set error level
+error_reporting(E_ALL);             // report all errors
+error_reporting(0);                 // report no errors
+error_reporting(E_ALL & ~E_NOTICE); // suppress notices
+
+- Suppress errors with @ symbol
+@f1();
+$res = @f2($a, $b, $c)
+
+- Triggering an error - use trigger_error() function
+$message = 'An event of interest occurred';
+trigger_error($message, E_USER_NOTICE);
+trigger_error($message, E_USER_WARNING);
+trigger_error($message, E_USER_ERROR);
+
+- Define custom error handler
+function error_handler($e_number, $e_message, $e_file, $e_line, $e_vars) {
+  ....
+}
+set_error_handler('error_handler');
+Logging
+- Logging errors
+ini_set('log_errors', '1'); // always log
+ini_set('log_errors', '0'); // don't log
+
+- Use error_log() function to log errors
+$message = 'An error occurred';
+error_log( $message, 0);                    // log message to /var/log/syslog
+error_log( $message, 3,  /var/tmp/log.txt); // log message to file
+error_log ($message, 1, $contact_email);    // Send email.
+
+// Example - custom error handler
+$debug = 1;
+$admin_path = './';
+define ('APPLOG', '/app_log.txt');
+
+function error_handler($errno, $errstr, $errfile, $errline, $errcontext) {
+  global $debug, $admin_path;
+
+  $levels = array (
+    E_WARNING =>  "Warning",
+    E_NOTICE =>  "Notice",
+    E_USER_ERROR =>  "User Error",
+    E_USER_WARNING =>  "User Warning",
+    E_USER_NOTICE =>  "User Notice",
+    E_STRICT =>  "Strict warning",
+    E_RECOVERABLE_ERROR =>  "Recoverable error",
+    E_DEPRECATED =>  "Deprecated feature",
+    E_USER_DEPRECATED =>  "Deprecated feature"
+  );
+
+  $message = date( "Y-m-d H:i:s - ");
+  $message .= $levels[$errno] . ' ('. $errno . ')'. " : $errstr in $errfile,
+  line $errline\n";
+
+  // $message .= 'Log to file ' . $admin_path . APPLOG . "\n\n";
+
+  $message .= "Variables:\n";
+  $message .= print_r( $errcontext, true ) . "\n\n";
+
+  if ($debug) {
+    // error_log( $message, 0);
+    // error_log( $message, 3,  $admin_path . APPLOG);
+    file_put_contents( $admin_path . APPLOG, $message, FILE_APPEND);
+  } else {
+    // error_log ($message, 1, $contact_email); // Send email.
+    // error_log( $message, 3,  $admin_path . APPLOG);
+    file_put_contents( 'php://stderr', $message);
+
+    $ok = array(E_NOTICE, E_USER_NOTICE, E_WARNING, E_USER_WARNING);
+    if (! in_array($errno, $ok)) {
+      die('<div style="color:orangered"><<A system error occurred.
+          Try reloading the page.>></div>');
+    }
+  }
+}
+set_error_handler('report_errors');
 
 ## Preserving State
 - Browser/client requests to a web server are independent of any previous requests.
@@ -3421,3 +3506,272 @@ if(isset($_COOKIE[session_name()])) {
 }
 $_SESSION = array();
 session_destroy();
+
+PHP 7
+Type Checking
+Return Type Declarations (Compound Types)
+* Return Type Declarations (Compound Types)
+* Specifies data type returned by a function or method
+* Specifying the return type is OPTIONAL, but if used prevents unintended
+return values.
+* Forces sub-classes to return expected data type
+* Forces interface method implementation to return expected data type
+* Specifying return type is a robust way of documenting return type information
+* Returning wrong data type generates fatal TypeError.
+
+- Valid Compound Return Types
+* Class name
+* Interface name
+* array
+* callable (function or method returns another function)
+* self
+* parent
+
+- Restrictions
+* Return types can't be specified on class constructors, destructors, or clone
+methods
+* Can't specify multiple return types
+* Returning mixed, null or void is not permitted
+
+* Syntax
+
+function F1() : datatype {
+  // function body
+}
+
+// Example 1
+function F1($string)  : array {   // <=== specify array return type
+    if (empty($string) || is_null($string)) {
+        return '';
+    }
+    $string = explode(' ', $string);
+    return array_map('strtoupper', $string);
+}
+
+$input = 'one two three';
+
+// array is returned no error
+$output= wordsToUpper($input);
+
+$input = '';
+
+// string is returned.
+// Uncaught TypeError exception is generated
+$output = wordsToUpper($input);
+
+Scalar Type Hinting
+- Scalar Type Hinting
+* PHP has four scalar types:
+1. Boolean
+2. Integer
+3. Float
+4. String
+
+* Using Scalar Type hinting is optional
+* Existing PHP scripts can remain un-changed
+
+- Valid scalar data types
+* bool
+* int
+* float
+* string
+
+- Invalid types
+* null
+* void
+* mixed
+
+
+- Scalar type hinting has two modes
+
+* Weak mode (this is the default)
+1. Data type are converted automatically (type juggling)
+2. Conversion rules are the same as previous PHP versions
+3. Type hints can lead to un-expected results.
+4. Built-in PHP functions behave the same as in PHP 5.x
+
+* Strict mode - must be explicitly turned on
+1. Add declare (strict_types = 1) as first line in PHP file.
+2. Enabled on a file by file basis
+3. Parent and include file(s) are not affected.
+4. Data types are enforced.
+5. Only type conversion allowed is float type will accept integer argument.
+No other type conversion is allowed.
+6. Strict mode also applies to built-in PHP functions
+
+// Example 1
+function add(int $a, int $b) : int {
+    return $a + $b
+}
+
+Scalar Return Type Declarations
+* Mode is determined by file where function is defined
+* Weak mode
+  - Return type is cast to the specified type
+* Strict mode
+  - Return type must match the specified type (or Uncaught TypeError is thrown)
+
+// Example 1
+// Weakly type-checked return values
+// In weak mode, the return value is cast to the specified type
+function getInteger($input) : int {
+    return $input;
+}
+
+function getFloat($input) : float {
+    return $input;
+}
+
+function getString($input) : string {
+    return $input;
+}
+
+function getBoolean($input) : bool {
+    return $input;
+}
+
+echo getInteger(4.5) // 4
+echo getFloat(4.5)   // 4.5
+echo getString(4.5)  // "4.5"
+echo getBoolean(4.5)  // true
+
+// Example 2
+// Strictly type-checked return values
+// The return value must be of the declared type
+
+// Strict/weak mode declaration takes effect in file which has function declaration
+declare(strict_types=1);
+
+function getInteger($input) : int {
+    return $input;
+}
+
+function getFloat($input) : float {
+    return $input;
+}
+
+function getString($input) : string {
+    return $input;
+}
+
+function getBoolean($input) : bool {
+    return $input;
+}
+
+echo getInteger(4.5) // Uncaught TypeError (integer must be returned)
+echo getFloat(4.5)   // 4.5
+echo getString(4.5)  // Uncaught TypeError (string must be returned)
+echo getBoolean(4.5)  // Uncaught TypeError (boolean must be returned)
+
+Scalar Parameter Declarations
+* Mode is determined by file that calls the function
+* Weak mode in file that calls the function
+  - Parameters are cast to specified data type
+* Strict mode in file that calls the function
+  - Parameters must match the specified type (or Uncaught TypeError is thrown)
+
+// Turn on or turn off strict mode
+// With parameter type hinting strict/weak mode declaration takes effect in
+// file that makes function call
+declare(strict_types=1);
+
+function addIntegers(int $a, int $b) {
+    return $a + $b;
+}
+
+function addFloats(float $a, float $b) {
+    return $a + $b;
+}
+
+function upperRev(string $a) {
+    return strtoupper(strrev($a));
+}
+
+function isItTrue(bool $a) {
+    return $a ? 'true' : 'false';
+}
+
+// declare(strict_types=1);
+echo addIntegers(4.5, 3.4)  // 7
+echo addFloats(5, '3')  // 8
+echo upperRev(12345)    // '54321'
+echo isItTrue(3.6)      // 'true'
+
+declare(strict_types=1);
+echo addIntegers(4.5, 3.4)  // Uncaught TypeError
+echo addFloats(5, '3')  // Uncaught TypeError
+echo upperRev(12345)    // Uncaught TypeError
+echo isItTrue(3.6)      // Uncaught TypeError
+Scalar Type Hints Summary
+* Parameter type hints
+  - Mode is determined by the file calling the function
+
+* Return type declarations
+   - Mode is determined by the file that defines the function
+
+* Weak mode casts values to the specified type
+* Strict mode enforces use of the specified type
+* Mode also applies to PHP built-in functions
+Scalar Type Hints Resources
+Typed Drupal Module in PHP7
+Error Handling
+Catching Fatal Errors
+* PHP 7 throws most fatal errors like exceptions
+- Fatal errors are NOT exceptions and are implemented in a separate class
+- Fatal errors throw "Uncaught Error"
+- Fatal errors are caught by Error data type
+- For all objects created in try clause _destruct() method will be called
+  (if defined)
+
+// Example 1
+try {
+  $obj = new Class1();
+  // Code that causes fatal error (divide by zero etc.)
+  ...
+} catch (Exception $e) {
+   echo $e->getMessage() . '
+';
+} catch (Error $e) {               <===== catch fatal errors
+    echo $e->getMessage() . '
+';
+} finally {
+   echo 'Finally block called
+';  <==== finally clause will be executed too
+}
+
+// Example 2
+try {
+  // Code that may throw an error or exception
+} catch (Throwable $e)
+  // Hand error or exception
+}
+
+
+Throwable Interface
+* PHP 7 throws most fatal errors like exceptions
+* Fatal errors can be caught in a "catch" block
+* Exceptions and errors belong to different classes
+* Both classess implement the Throwable interface
+* Specify Throwable in catch block to catch Errors and Exceptions
+
+* Exception Hierarchy
+ - Exception implememts Throwable
+    ....
+ - Error implements Throwable
+   - TypeError extends Error (thrown for data type mismatches)
+   - ParseError extends Error
+   - AssertionError extends Error (assert condition isn't met)
+   ( zend.assertion = 1 and assert.exception = 1 must be set in php.ini)
+
+* Available methods
+  - getMessage()
+  - getCode()
+  - getFile()
+  - getLine()
+  - getTrace()
+  - getTraceAsString()
+  - getPrevious()
+  - __toString()
+
+* Custom classes cannot implement Throwable interface directly
+* Custom classes must extend Error or Exception class
