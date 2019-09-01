@@ -3229,7 +3229,48 @@ try {
 }
 ```
 ## Dependency Injection
+* Dependency injection is a way to avoid tight coupling of classes
+* Dependency injection means you pass an object to a class (typically via constructor)  
+  instead of creating the object inside the class
 
+```Ex1
+// Allow the use of different mailers to send user emails
+interface Mailer {
+  public function sendMail($message);
+}
+
+class Mailer1 implements Mailer {
+  public function sendMail($message) {
+    return __CLASS__ . ': ' . $message;
+  }
+}
+
+class Mailer2 implements Mailer {
+  public function sendMail($message) {
+    return __CLASS__ . ': ' . $message;
+  }
+}
+
+class User {
+  protected $mailer = '';
+
+  public function __construct(Mailer $mailer) {
+    $this->mailer = $mailer;
+  }
+  
+  public function getMailer() {
+    return $this->mailer;
+  }
+}
+
+$user = new User(new Mailer1());
+echo $user->getMailer()->sendMail('Send mail to user.') . PHP_EOL;
+// Mailer1: Send mail to user.
+
+$user = new User(new Mailer2());
+echo $user->getMailer()->sendMail('Send mail to user.') . PHP_EOL;
+// Mailer2: Send mail to user.
+```
 
 ## OOP Design Patterns
 - A design pattern is a best practice programming approach for solving a
