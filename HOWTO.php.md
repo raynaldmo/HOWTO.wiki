@@ -3124,6 +3124,7 @@ $init = \INI_ALL;
 
 
 ### Exception Handling
+* Exception handling is an elegant way to handle errors 
 - PHP has a built-in Exception class
 - Use try, catch, throw keywords/constructs
 
