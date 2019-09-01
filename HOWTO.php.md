@@ -3233,7 +3233,8 @@ try {
 * Dependency injection means you pass an object to a class (typically via constructor)  
   instead of creating the object inside the class
 
-```Ex1
+```
+// Ex1
 // Allow the use of different mailers to send user emails
 interface Mailer {
   public function sendMail($message);
@@ -3270,6 +3271,7 @@ echo $user->getMailer()->sendMail('Send mail to user.') . PHP_EOL;
 $user = new User(new Mailer2());
 echo $user->getMailer()->sendMail('Send mail to user.') . PHP_EOL;
 // Mailer2: Send mail to user.
+
 ```
 
 ## OOP Design Patterns
