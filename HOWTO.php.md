@@ -1391,6 +1391,9 @@ call_user_func('cb');
 ```
 
 ### Type Conversion
+* When an operator or a statement expects a value of a certain type  
+but a different type is given, PHP does automatic type conversion
+
 #### Arithmetic Operators ```+, -, *, /, %, **```
 * Allowed operand types are ```integer```, ```float```, ```string```, ```boolean``` , ```null```
 * For other types, ```array```, ```object``` etc., result is undefined and will most 
@@ -3124,11 +3127,14 @@ $init = \INI_ALL;
 
 
 ### Exception Handling
-* Exception handling is an elegant way to handle errors 
-- PHP has a built-in Exception class
-- Use try, catch, throw keywords/constructs
-
-// Example
+* Exception handling is an elegant way to handle external errors
+  * Database access errors
+  * API errors
+* PHP has a built-in ```Exception``` class
+* Use ```try```, ```catch```, ```throw``` keywords/constructs  
+  to implement exception handling
+```
+// Ex1
 function f1($val) {
   if ($val < 0) {
     throw new Exception('Value is negative);
@@ -3141,17 +3147,19 @@ try  {
     echo 'Caught exception : ' . $e->getMessage() . '<br>';
 }
 
-// Exception methods (i.e. $e->getMessage() )
-getMessage()
-getCode()
-getFile()
-getLine()
-getTrace()
-getTraceAsString()
+```
+*  Exception methods
 
-- Extending Exception class
+```getMessage()```  
+```getCode()```  
+```getFile()```  
+```getLine()```  
+```getTrace()```  
+```getTraceAsString()```
 
-// Example
+* Extending Exception class
+```
+// Ex1
 class DatabaseException extends Exception {
   // custom handling
 }
@@ -3169,6 +3177,7 @@ try {
 } catch (Exception $e) {
   echo 'Generic error: ' . $e->getMessage();
 }
+```
 
 ### Introspection
 - Introspection is the ability of a program to examine an object's
