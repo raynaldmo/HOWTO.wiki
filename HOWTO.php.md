@@ -2573,21 +2573,36 @@ functionality
 * Overloading refers to the _**ability to dynamically create class properties and methods**_
   * Does not work with static properties/attributes
 
-* ```__get(string $name)  // $name is property name```
-* Invoked when an undefined or inaccessible property is accessed
+* ```__get()``` - invoked when an undefined or inaccessible property is accessed  
+```__get(string $name)  // $name is property name
+```
 
+* ```__set()``` - invoked when a value is assigned to an undefined or inaccessible property  
+```
+void __set(string $name, mixed $value)
+```
 
-2. public void __set(string $name, mixed $value)
-- Invoked when a value is assigned to an undefined or inaccessible property
+* ```__isset()``` - invoked when ```isset() or empty()``` is called on an undefined or  
+inaccessible property  
+```
+bool __isset(string $name)
+```
 
-3. public bool __isset(string $name)
-- Invoked when isset() or empty() is called on an undefined or inaccessible
-property
+* ```__unset()``` - invoked when ```unset()``` is called on undefined or inaccessible property  
+```
+void __unset(string $name)
+```
 
-4. public void __unset(string $name)
-- Invoked when unset() is called on undefined or inaccessible property
+* ```__call()``` - invoked when an undefined or inaccessible non-static method is called
+```
+public mixed __call(string $prop, array $args)
+```
 
-// Example
+* ```__callStatic()``` Same as __call but applies to static method
+```
+public mixed __callStatic(string $prop, array $args)
+```
+// Ex1
 class Person {
     // list name and email as valid properties
     protected $data = array('name' => '', 'email' => '');
@@ -2620,12 +2635,7 @@ class Person {
         }
     }
 }
-
-5. public mixed __call(string $prop, array $args)
-- Invoked when an undefined or inaccessible non-static method is called
-
-6. public mixed __callStatic(string $prop, array $args)
-- Same as __call but applies to static method
+```
 
 ### Object Cloning
 * Use ```clone``` function
