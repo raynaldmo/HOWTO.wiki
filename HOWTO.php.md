@@ -123,6 +123,8 @@ Table of Contents
          * [Magic Methods](#magic-methods)  
          * [Overloading](#overloading)  
          * [Object Cloning](#object-cloning)  
+         * [Introspection](#introspection)  
+         * [Object Serialization](#object-serialization)  
          * [Inheritance](#inheritance)  
             * [Constructors](#constructors)  
          * [Abstract Classes](#abstract-classes)  
@@ -134,13 +136,13 @@ Table of Contents
          * [Namespaces](#namespaces)  
             * [Links](#links-2)  
          * [Exception Handling](#exception-handling)  
-         * [Introspection](#introspection)  
-         * [Object Serialization](#object-serialization)  
-         * [Design Patterns](#design-patterns)  
+      * [Dependency Injection](#dependency-injection)  
+      * [OOP Design Patterns](#oop-design-patterns)  
+      * [Error Reporting](#error-reporting)  
       * [Preserving State](#preserving-state)  
          * [Query Strings](#query-strings)  
          * [Cookies](#cookies)  
-         * [Sessions](#sessions)  
+         * [Sessions](#sessions) 
 
 # PHP
 * PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open  
