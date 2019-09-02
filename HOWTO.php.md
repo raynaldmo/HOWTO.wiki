@@ -3490,6 +3490,7 @@ echo addIntegers(4.5, 3.4)  // Uncaught TypeError
 echo addFloats(5, '3')      // Uncaught TypeError
 echo upperRev(12345)        // Uncaught TypeError
 echo isItTrue(3.6)          // Uncaught TypeError
+```
 
 #### Scalar Type Hints Summary
 * Return type declarations
@@ -3504,22 +3505,15 @@ echo isItTrue(3.6)          // Uncaught TypeError
 * [PHP 7 Type Hinting in Drupal 8 Module](https://github.com/aghan/typed_drupal)
 
 ### Compound Return Type Declarations
-* Return Type Declarations (Compound Types)
-* Specifies data type returned by a function or method
+* Specifies compound data type returned by a function or method
+  * Valid compound types
+    * ```Class name```, ```Interface name```, ```self```, ```parent```, ```array```, ```callable```
 * Specifying the return type is OPTIONAL, but if used prevents unintended
 return values.
 * Forces sub-classes to return expected data type
 * Forces interface method implementation to return expected data type
 * Specifying return type is a robust way of documenting return type information
 * Returning wrong data type generates fatal TypeError.
-
-- Valid Compound Return Types
-* Class name
-* Interface name
-* array
-* callable (function or method returns another function)
-* self
-* parent
 
 - Restrictions
 * Return types can't be specified on class constructors, destructors, or clone
