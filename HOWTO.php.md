@@ -3940,3 +3940,10 @@ if (isset($_POST['submit'])) {
 
 </html>
 ```
+
+## Packagist and Composer
+* Packagist is a PHP code repository
+* Composer is a dependency manager which allows code download from Packagist
+
+## Autoloading
+* Autoloading allows us to use PHP classes without the need to ```require()``` or ```include()```
