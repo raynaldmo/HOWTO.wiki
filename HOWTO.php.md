@@ -3337,8 +3337,8 @@ dynamically
   * Improved error handling
 
 ### Scalar Type Hinting
-* Scalar typing hinting does type checking for scalar variables 
-* ```boolean```,  ```integer```, ```float```, ```string```
+* Scalar typing hinting does type checking for scalar variables  
+```boolean```,  ```integer```, ```float```, ```string```
 
 * Scalar type hinting includes:
   * Scalar return type declaration _(return type hinting)_
