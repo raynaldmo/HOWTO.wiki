@@ -3363,15 +3363,10 @@ dynamically
     * Strict mode also applies to built-in PHP functions
 
 * Valid scalar data types for type hinting
-* ```bool```
-* ```int```
-* ```float```
-* ```string```
+```bool```, ```int```, ```float```, ```string```
 
 * Invalid types for type hinting
-* ```null```
-* ```void```
-* ```mixed```
+ ```null```,  ```void```, ```mixed```
 ```
 // Ex1
 // Type hint for parameters and return value
@@ -3388,7 +3383,7 @@ function add(int $a, int $b) : int {
 * Strict mode
   * Return type must match the specified type (or Uncaught TypeError is thrown)
 
-* Weakly type-checked return values
+##### Weakly type-checked return values
 ```
 // Ex1
 // Weakly type-checked return values
@@ -3409,13 +3404,13 @@ function getBoolean($input) : bool {
     return $input;
 }
 
-echo getInteger(4.5) // 4
-echo getFloat(4.5)   // 4.5
-echo getString(4.5)  // "4.5"
+echo getInteger(4.5)  // 4
+echo getFloat(4.5)    // 4.5
+echo getString(4.5)   // "4.5"
 echo getBoolean(4.5)  // true
 ```
 
-* Strictly type-checked return values
+##### Strictly type-checked return values
 ```
 // Ex2
 // Strictly type-checked return values
@@ -3454,8 +3449,7 @@ echo getBoolean(4.5)  // Uncaught TypeError (boolean must be returned)
 * If strict mode is specified in file that calls the function
   * Parameters must match the specified type (or Uncaught TypeError is thrown)
 
-* Weakly type-checked parameters
-
+##### Weakly type-checked parameters
 ```
 // Ex1
 // Turn on or turn off strict mode
@@ -3481,36 +3475,33 @@ function isItTrue(bool $a) {
 
 // don't enforce parameter type checking
 // declare(strict_types=1);
-echo addIntegers(4.5, 3.4)  // 7
-echo addFloats(5, '3')  // 8
-echo upperRev(12345)    // '54321'
-echo isItTrue(3.6)      // 'true'
+echo addIntegers(4.5, 3.4)   // 7
+echo addFloats(5, '3')       // 8
+echo upperRev(12345)        // '54321'
+echo isItTrue(3.6)          // 'true'
 ```
 
-* Strictly type-checked parameters
+##### Strictly type-checked parameters
 ```
 // Ex2
 // enforce parameter type checking
 declare(strict_types=1);
 echo addIntegers(4.5, 3.4)  // Uncaught TypeError
-echo addFloats(5, '3')  // Uncaught TypeError
-echo upperRev(12345)    // Uncaught TypeError
-echo isItTrue(3.6)      // Uncaught TypeError
+echo addFloats(5, '3')      // Uncaught TypeError
+echo upperRev(12345)        // Uncaught TypeError
+echo isItTrue(3.6)          // Uncaught TypeError
 
-Scalar Type Hints Summary
-* Parameter type hints
-  - Mode is determined by the file calling the function
-
+#### Scalar Type Hints Summary
 * Return type declarations
-   - Mode is determined by the file that defines the function
-
+  * Mode is determined by the file that defines the function
+* Parameter type declarations
+  * Mode is determined by the file calling the function
 * Weak mode casts values to the specified type
 * Strict mode enforces use of the specified type
 * Mode also applies to PHP built-in functions
 
-
-Scalar Type Hints Resources
-Typed Drupal Module in PHP7
+#### Scalar Type Hints Resources
+* [PHP 7 Type Hinting in Drupal 8 Module](https://github.com/aghan/typed_drupal)
 
 ### Compound Return Type Declarations
 * Return Type Declarations (Compound Types)
