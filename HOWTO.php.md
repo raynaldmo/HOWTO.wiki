@@ -3331,67 +3331,40 @@ validated, added, removed etc.
 dynamically
 
 ## PHP 7
-Type Checking
-Return Type Declarations (Compound Types)
-* Return Type Declarations (Compound Types)
-* Specifies data type returned by a function or method
-* Specifying the return type is OPTIONAL, but if used prevents unintended
-return values.
-* Forces sub-classes to return expected data type
-* Forces interface method implementation to return expected data type
-* Specifying return type is a robust way of documenting return type information
-* Returning wrong data type generates fatal TypeError.
+* PHP 7 adds the following features (over PHP 5)
+  * Scalar type hinting
+  * Compound type return declaration
+  * Improved error handling
 
-- Valid Compound Return Types
-* Class name
-* Interface name
-* array
-* callable (function or method returns another function)
-* self
-* parent
+### Scalar Type Hinting
+* Scalar typing hinting does type checking for scalar variables 
+* ```boolean```
+* ```integer```
+* ```float```
+* ```string```
 
-- Restrictions
-* Return types can't be specified on class constructors, destructors, or clone
-methods
-* Can't specify multiple return types
-* Returning mixed, null or void is not permitted
+* Scalar type hinting includes:
+  * Scalar return type declaration
+  * Scalar parameter declaration
 
-* Syntax
+* Using Scalar type hinting is optional
+  * Existing PHP code/scripts can remain un-changed
 
-function F1() : datatype {
-  // function body
-}
+* Scalar type hinting has _**two modes**_
+  * Weak mode - _**default mode**_
+    * Type conversion of variables is automatically done - when needed
+    * Conversion rules are the same as in PHP 5
+3. Type hints can lead to un-expected results.
+4. Built-in PHP functions behave the same as in PHP 5.x
 
-// Example 1
-function F1($string)  : array {   // <=== specify array return type
-    if (empty($string) || is_null($string)) {
-        return '';
-    }
-    $string = explode(' ', $string);
-    return array_map('strtoupper', $string);
-}
-
-$input = 'one two three';
-
-// array is returned no error
-$output= wordsToUpper($input);
-
-$input = '';
-
-// string is returned.
-// Uncaught TypeError exception is generated
-$output = wordsToUpper($input);
-
-Scalar Type Hinting
-- Scalar Type Hinting
-* PHP has four scalar types:
-1. Boolean
-2. Integer
-3. Float
-4. String
-
-* Using Scalar Type hinting is optional
-* Existing PHP scripts can remain un-changed
+* Strict mode - must be explicitly turned on
+1. Add declare (strict_types = 1) as first line in PHP file.
+2. Enabled on a file by file basis
+3. Parent and include file(s) are not affected.
+4. Data types are enforced.
+5. Only type conversion allowed is float type will accept integer argument.
+No other type conversion is allowed.
+6. Strict mode also applies to built-in PHP functions
 
 - Valid scalar data types
 * bool
@@ -3405,22 +3378,7 @@ Scalar Type Hinting
 * mixed
 
 
-- Scalar type hinting has two modes
 
-* Weak mode (this is the default)
-1. Data type are converted automatically (type juggling)
-2. Conversion rules are the same as previous PHP versions
-3. Type hints can lead to un-expected results.
-4. Built-in PHP functions behave the same as in PHP 5.x
-
-* Strict mode - must be explicitly turned on
-1. Add declare (strict_types = 1) as first line in PHP file.
-2. Enabled on a file by file basis
-3. Parent and include file(s) are not affected.
-4. Data types are enforced.
-5. Only type conversion allowed is float type will accept integer argument.
-No other type conversion is allowed.
-6. Strict mode also applies to built-in PHP functions
 
 // Example 1
 function add(int $a, int $b) : int {
@@ -3537,6 +3495,59 @@ Scalar Type Hints Summary
 * Mode also applies to PHP built-in functions
 Scalar Type Hints Resources
 Typed Drupal Module in PHP7
+
+Type Checking
+Return Type Declarations (Compound Types)
+* Return Type Declarations (Compound Types)
+* Specifies data type returned by a function or method
+* Specifying the return type is OPTIONAL, but if used prevents unintended
+return values.
+* Forces sub-classes to return expected data type
+* Forces interface method implementation to return expected data type
+* Specifying return type is a robust way of documenting return type information
+* Returning wrong data type generates fatal TypeError.
+
+- Valid Compound Return Types
+* Class name
+* Interface name
+* array
+* callable (function or method returns another function)
+* self
+* parent
+
+- Restrictions
+* Return types can't be specified on class constructors, destructors, or clone
+methods
+* Can't specify multiple return types
+* Returning mixed, null or void is not permitted
+
+* Syntax
+
+function F1() : datatype {
+  // function body
+}
+
+// Example 1
+function F1($string)  : array {   // <=== specify array return type
+    if (empty($string) || is_null($string)) {
+        return '';
+    }
+    $string = explode(' ', $string);
+    return array_map('strtoupper', $string);
+}
+
+$input = 'one two three';
+
+// array is returned no error
+$output= wordsToUpper($input);
+
+$input = '';
+
+// string is returned.
+// Uncaught TypeError exception is generated
+$output = wordsToUpper($input);
+
+
 Error Handling
 Catching Fatal Errors
 * PHP 7 throws most fatal errors like exceptions
