@@ -3344,55 +3344,56 @@ dynamically
 * ```string```
 
 * Scalar type hinting includes:
-  * Scalar return type declaration
-  * Scalar parameter declaration
+  * Scalar return type declaration _(return type hinting)_
+  * Scalar parameter declaration   _(parameter type hinting)_
 
 * Using Scalar type hinting is optional
   * Existing PHP code/scripts can remain un-changed
 
 * Scalar type hinting has _**two modes**_
-  * Weak mode - _**default mode**_
-    * Type conversion of variables is automatically done - when needed
+  * _**Weak mode**_ - _default mode_
+    * Type conversion of variables is automatically done when needed
     * Conversion rules are the same as in PHP 5
-3. Type hints can lead to un-expected results.
-4. Built-in PHP functions behave the same as in PHP 5.x
+    * Type hints can lead to un-expected results
+    * Built-in PHP functions behave the same as in PHP 5
+  * _**Strict mode**_ - _must be explicitly turned on_
+    * Add ```declare (strict_types = 1)``` on first line in PHP file
+    * Can be enabled on a file by file basis
+    * Parent and include file(s) are not affected
+    * Data type checking is enforced
+    * Only type conversion allowed is float type will accept integer argument
+    * No other type conversion is allowed.
+    * Strict mode also applies to built-in PHP functions
 
-* Strict mode - must be explicitly turned on
-1. Add declare (strict_types = 1) as first line in PHP file.
-2. Enabled on a file by file basis
-3. Parent and include file(s) are not affected.
-4. Data types are enforced.
-5. Only type conversion allowed is float type will accept integer argument.
-No other type conversion is allowed.
-6. Strict mode also applies to built-in PHP functions
+* Valid scalar data types for type hinting
+* ```bool```
+* ```int```
+* ```float```
+* ```string```
 
-- Valid scalar data types
-* bool
-* int
-* float
-* string
-
-- Invalid types
-* null
-* void
-* mixed
-
-
-
-
-// Example 1
+* Invalid types for type hinting
+* ```null```
+* ```void```
+* ```mixed```
+```
+// Ex1
+// Type hint for parameters and return value
 function add(int $a, int $b) : int {
     return $a + $b
 }
+```
 
-Scalar Return Type Declarations
-* Mode is determined by file where function is defined
+#### Scalar Return Type Declaration
+* Specifies the scalar data type of a return value
+* _**Mode is determined by file where function is defined**_
 * Weak mode
-  - Return type is cast to the specified type
+  * Return type is cast to the specified type
 * Strict mode
-  - Return type must match the specified type (or Uncaught TypeError is thrown)
+  * Return type must match the specified type (or Uncaught TypeError is thrown)
 
-// Example 1
+* Weakly type-checked return values
+```
+// Ex1
 // Weakly type-checked return values
 // In weak mode, the return value is cast to the specified type
 function getInteger($input) : int {
@@ -3415,8 +3416,11 @@ echo getInteger(4.5) // 4
 echo getFloat(4.5)   // 4.5
 echo getString(4.5)  // "4.5"
 echo getBoolean(4.5)  // true
+```
 
-// Example 2
+* Strictly type-checked return values
+```
+// Ex2
 // Strictly type-checked return values
 // The return value must be of the declared type
 
@@ -3439,18 +3443,24 @@ function getBoolean($input) : bool {
     return $input;
 }
 
-echo getInteger(4.5) // Uncaught TypeError (integer must be returned)
-echo getFloat(4.5)   // 4.5
-echo getString(4.5)  // Uncaught TypeError (string must be returned)
+echo getInteger(4.5)  // Uncaught TypeError (integer must be returned)
+echo getFloat(4.5)    // 4.5
+echo getString(4.5)   // Uncaught TypeError (string must be returned)
 echo getBoolean(4.5)  // Uncaught TypeError (boolean must be returned)
+```
 
-Scalar Parameter Declarations
-* Mode is determined by file that calls the function
-* Weak mode in file that calls the function
-  - Parameters are cast to specified data type
-* Strict mode in file that calls the function
-  - Parameters must match the specified type (or Uncaught TypeError is thrown)
+#### Scalar Parameter Declaration
+* Specifies the scalar data type of function parameters
+* _**Mode is determined by file that calls the function**_
+* If weak mode is specified in file that calls the function:
+  * Parameters are cast to specified data type
+* If strict mode is specified in file that calls the function
+  * Parameters must match the specified type (or Uncaught TypeError is thrown)
 
+* Weakly type-checked parameters
+
+```
+// Ex1
 // Turn on or turn off strict mode
 // With parameter type hinting strict/weak mode declaration takes effect in
 // file that makes function call
@@ -3472,17 +3482,24 @@ function isItTrue(bool $a) {
     return $a ? 'true' : 'false';
 }
 
+// don't enforce parameter type checking
 // declare(strict_types=1);
 echo addIntegers(4.5, 3.4)  // 7
 echo addFloats(5, '3')  // 8
 echo upperRev(12345)    // '54321'
 echo isItTrue(3.6)      // 'true'
+```
 
+* Strictly type-checked parameters
+```
+// Ex2
+// enforce parameter type checking
 declare(strict_types=1);
 echo addIntegers(4.5, 3.4)  // Uncaught TypeError
 echo addFloats(5, '3')  // Uncaught TypeError
 echo upperRev(12345)    // Uncaught TypeError
 echo isItTrue(3.6)      // Uncaught TypeError
+
 Scalar Type Hints Summary
 * Parameter type hints
   - Mode is determined by the file calling the function
@@ -3493,11 +3510,12 @@ Scalar Type Hints Summary
 * Weak mode casts values to the specified type
 * Strict mode enforces use of the specified type
 * Mode also applies to PHP built-in functions
+
+
 Scalar Type Hints Resources
 Typed Drupal Module in PHP7
 
-Type Checking
-Return Type Declarations (Compound Types)
+### Compound Return Type Declarations
 * Return Type Declarations (Compound Types)
 * Specifies data type returned by a function or method
 * Specifying the return type is OPTIONAL, but if used prevents unintended
@@ -3548,7 +3566,7 @@ $input = '';
 $output = wordsToUpper($input);
 
 
-Error Handling
+### Error Handling
 Catching Fatal Errors
 * PHP 7 throws most fatal errors like exceptions
 - Fatal errors are NOT exceptions and are implemented in a separate class
@@ -3581,7 +3599,7 @@ try {
 }
 
 
-Throwable Interface
+### Throwable Interface
 * PHP 7 throws most fatal errors like exceptions
 * Fatal errors can be caught in a "catch" block
 * Exceptions and errors belong to different classes
