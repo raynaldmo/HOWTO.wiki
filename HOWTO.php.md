@@ -3334,6 +3334,7 @@ dynamically
 * PHP 7 adds the following features (over PHP 5)
   * Scalar type hinting
   * Compound type return declaration
+    * _**Note:**_ PHP 5 already supports Compound type hinting
   * Improved error handling
 
 ### Scalar Type Hinting
@@ -3404,10 +3405,10 @@ function getBoolean($input) : bool {
     return $input;
 }
 
-echo getInteger(4.5)  // 4
-echo getFloat(4.5)    // 4.5
-echo getString(4.5)   // "4.5"
-echo getBoolean(4.5)  // true
+echo getInteger(4.5);  // 4,    type == 'integer'
+echo getFloat(4.5);    // 4.5   type == 'double'
+echo getString(4.5);   // "4.5" type == 'string'
+echo getBoolean(4.5);  // 1     type == 'boolean'
 ```
 
 ##### Strictly type-checked return values
@@ -3474,7 +3475,7 @@ function isItTrue(bool $a) {
 }
 
 // don't enforce parameter type checking
-// declare(strict_types=1);
+// declare(strict_types = 1);
 echo addIntegers(4.5, 3.4)   // 7
 echo addFloats(5, '3')       // 8
 echo upperRev(12345)        // '54321'
@@ -3485,7 +3486,7 @@ echo isItTrue(3.6)          // 'true'
 ```
 // Ex2
 // enforce parameter type checking
-declare(strict_types=1);
+declare(strict_types = 1 );
 echo addIntegers(4.5, 3.4)  // Uncaught TypeError
 echo addFloats(5, '3')      // Uncaught TypeError
 echo upperRev(12345)        // Uncaught TypeError
@@ -3508,45 +3509,45 @@ echo isItTrue(3.6)          // Uncaught TypeError
 * Specifies compound data type returned by a function or method
   * Valid compound types
     * ```Class name```, ```Interface name```, ```self```, ```parent```, ```array```, ```callable```
-* Specifying the return type is OPTIONAL, but if used prevents unintended
+* Specifying the return type is _**optional**_, but if used prevents unintended  
 return values.
 * Forces sub-classes to return expected data type
 * Forces interface method implementation to return expected data type
 * Specifying return type is a robust way of documenting return type information
-* Returning wrong data type generates fatal TypeError.
-
-- Restrictions
-* Return types can't be specified on class constructors, destructors, or clone
+* Returning wrong data type generates fatal TypeError exception
+* Restrictions
+  * Return types can't be specified on class constructors, destructors, or clone  
 methods
-* Can't specify multiple return types
-* Returning mixed, null or void is not permitted
+  * Can't specify multiple return types
+  * Returning ```mixed```, ```null``` or ```void``` is not permitted
 
 * Syntax
-
+```
 function F1() : datatype {
   // function body
 }
-
-// Example 1
+```
+```
+// Ex1
 function F1($string)  : array {   // <=== specify array return type
     if (empty($string) || is_null($string)) {
         return '';
     }
-    $string = explode(' ', $string);
-    return array_map('strtoupper', $string);
+    $arr = explode(' ', $string);
+    return array_map('strtoupper', $arr);
 }
 
 $input = 'one two three';
 
 // array is returned no error
-$output= wordsToUpper($input);
+$output= F1($input);
 
 $input = '';
 
-// string is returned.
+// string is returned
 // Uncaught TypeError exception is generated
-$output = wordsToUpper($input);
-
+$output = F1($input);
+```
 
 ### Error Handling
 Catching Fatal Errors
