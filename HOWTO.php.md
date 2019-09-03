@@ -3505,7 +3505,7 @@ echo isItTrue(3.6)          // Uncaught TypeError
 #### Scalar Type Hints Resources
 * [PHP 7 Type Hinting in Drupal 8 Module](https://github.com/aghan/typed_drupal)
 
-### Compound Return Type Declarations
+### Compound Type Return Declaration
 * Specifies compound data type returned by a function or method
   * Valid compound types
     * ```Class name```, ```Interface name```, ```self```, ```parent```, ```array```, ```callable```
