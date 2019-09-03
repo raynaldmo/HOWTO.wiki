@@ -1,4 +1,7 @@
+## MySQL
+
 ## MySQL Administration
+* [mysqladmin commands](http://www.tecmint.com/mysqladmin-commands-for-database-administration-in-linux/)
 
 ### mysqladmin
 ```bash
