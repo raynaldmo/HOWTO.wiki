@@ -1,9 +1,6 @@
 ### Virtual host set up
 http://foundationphp.com/tutorials/vhosts_mamp.php
 
-### MYSQL administration
-http://www.tecmint.com/mysqladmin-commands-for-database-administration-in-linux/
-
 ### MAMP/MAMP PRO Welcome page & phpinfo
 http://localhost/MAMP  
 http://localhost:8888/MAMP/?language=English
