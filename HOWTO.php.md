@@ -3551,7 +3551,7 @@ $output = F1($input);
 
 ### Error Handling
 * In PHP 7 most fatal errors are handled like exceptions
-  * Fatal errors are _**not**_ exceptions and are implemented in a separate class
+  * Fatal errors are _**not**_ exceptions and are implemented in a separate ```Error``` class
   * Fatal errors throw _Uncaught Error_
   * Fatal errors are caught by ```Error``` data type
   * For all objects created in try clause ```_destruct()``` method will be called  
@@ -3564,15 +3564,12 @@ try {
   ...
 } catch (Exception $e) {
    echo $e->getMessage() . ' ';
-} catch (Error $e) {               <===== catch fatal errors
+} catch (Error $e) {               <=== catch fatal errors
     echo $e->getMessage() . ' ';
 } finally {
-   echo 'Finally block called';  <==== finally clause will be executed too
+   echo 'Finally block called';  <=== finally clause will be executed too
 }
 ```
-Hand error or exception
-}
-
 
 #### Throwable Interface
 * PHP 7 adds the ```Throwable``` interface to consolidate  
