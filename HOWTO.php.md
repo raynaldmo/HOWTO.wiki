@@ -3360,7 +3360,7 @@ dynamically
     * Parent and include file(s) are not affected
     * Data type checking is enforced
     * Only type conversion allowed is float type will accept integer argument
-    * No other type conversion is allowed.
+      * No other type conversion is allowed.
     * Strict mode also applies to built-in PHP functions
 
 * Valid scalar data types for type hinting
@@ -3550,67 +3550,54 @@ $output = F1($input);
 ```
 
 ### Error Handling
-Catching Fatal Errors
-* PHP 7 throws most fatal errors like exceptions
-- Fatal errors are NOT exceptions and are implemented in a separate class
-- Fatal errors throw "Uncaught Error"
-- Fatal errors are caught by Error data type
-- For all objects created in try clause _destruct() method will be called
+* In PHP 7 most fatal errors are handled like exceptions
+  * Fatal errors are _**not**_ exceptions and are implemented in a separate class
+  * Fatal errors throw _Uncaught Error_
+  * Fatal errors are caught by ```Error``` data type
+  * For all objects created in try clause ```_destruct()``` method will be called  
   (if defined)
-
-// Example 1
+```
+// Ex1
 try {
   $obj = new Class1();
   // Code that causes fatal error (divide by zero etc.)
   ...
 } catch (Exception $e) {
-   echo $e->getMessage() . '
-';
+   echo $e->getMessage() . ' ';
 } catch (Error $e) {               <===== catch fatal errors
-    echo $e->getMessage() . '
-';
+    echo $e->getMessage() . ' ';
 } finally {
-   echo 'Finally block called
-';  <==== finally clause will be executed too
+   echo 'Finally block called';  <==== finally clause will be executed too
+}
+```
+Hand error or exception
 }
 
-// Example 2
+
+#### Throwable Interface
+* PHP 7 adds the ```Throwable``` interface to consolidate  
+  Exception and Error handling
+* Specify ```Throwable``` in catch block to catch Exceptions _**and**_ Errors
+* ```Exception``` implements ```Throwable```
+* ```Error``` implements ```Throwable```
+  * ```TypeError``` extends ```Error``` - thrown for data type mismatches
+  * ```ParseError``` extends ```Error```
+  * ```AssertionError``` extends ```Error``` -  assert condition isn't met
+
+* Throwable interface methods:  
+```getMessage(), getCode(), getFile(), getLine(), getTrace()```    
+```getTraceAsString(), getPrevious(), __toString()```  
+
+* Custom classes can't implement ```Throwable``` interface directly
+* Custom classes must extend ```Error``` or ```Exception``` class
+
+```
+// Ex2
 try {
-  // Code that may throw an error or exception
+  // Code that may throw an Error or exception
 } catch (Throwable $e)
-  // Hand error or exception
-}
-
-
-### Throwable Interface
-* PHP 7 throws most fatal errors like exceptions
-* Fatal errors can be caught in a "catch" block
-* Exceptions and errors belong to different classes
-* Both classess implement the Throwable interface
-* Specify Throwable in catch block to catch Errors and Exceptions
-
-* Exception Hierarchy
- - Exception implememts Throwable
-    ....
- - Error implements Throwable
-   - TypeError extends Error (thrown for data type mismatches)
-   - ParseError extends Error
-   - AssertionError extends Error (assert condition isn't met)
-   ( zend.assertion = 1 and assert.exception = 1 must be set in php.ini)
-
-* Available methods
-  - getMessage()
-  - getCode()
-  - getFile()
-  - getLine()
-  - getTrace()
-  - getTraceAsString()
-  - getPrevious()
-  - __toString()
-
-* Custom classes cannot implement Throwable interface directly
-* Custom classes must extend Error or Exception class
-
+  // 
+```
 
 ## Error Reporting
 Configuration
@@ -3932,7 +3919,7 @@ and work with databases
 * **Examples (TBD)**
 
 ## Forms
-* Basic form
+* Basic Form
 ```
 <!doctype html>
 <html lang="en">
