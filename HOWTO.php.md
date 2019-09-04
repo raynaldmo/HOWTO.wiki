@@ -139,6 +139,18 @@ Table of Contents
       * [Dependency Injection](#dependency-injection)  
       * [OOP Design Patterns](#oop-design-patterns)  
       * [PHP 7](#php-7)  
+         * [Scalar Type Hinting](#scalar-type-hinting)  
+            * [Scalar Return Type Declaration](#scalar-return-type-declaration)  
+               * [Weakly type-checked return values](#weakly-type-checked-return-values)  
+               * [Strictly type-checked return values](#strictly-type-checked-return-values)  
+            * [Scalar Parameter Declaration](#scalar-parameter-declaration)  
+               * [Weakly type-checked parameters](#weakly-type-checked-parameters)  
+               * [Strictly type-checked parameters](#strictly-type-checked-parameters)  
+            * [Scalar Type Hints Summary](#scalar-type-hints-summary)  
+            * [Scalar Type Hints Resources](#scalar-type-hints-resources)  
+         * [Compound Type Return Declaration](#compound-type-return-declaration)  
+         * [Error Handling](#error-handling)  
+            * [Throwable Interface](#throwable-interface)  
       * [Error Reporting](#error-reporting)  
       * [Preserving State](#preserving-state)  
          * [Query Strings](#query-strings)  
@@ -155,7 +167,6 @@ Table of Contents
       * [Forms](#forms)  
       * [Packagist and Composer](#packagist-and-composer)  
       * [Autoloading](#autoloading)  
-
 # PHP
 * PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open  
 source general-purpose scripting language that is especially suited for web  
