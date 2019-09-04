@@ -1,7 +1,7 @@
 ## Twig Templating
 
 Twig is a templating language for PHP 
- * It is a "tool" used to output variables inside HTML
+ * It is a _**tool**_ used to output variables inside HTML
 
 [Twig](https://twig.symfony.com/)  
 [Twig for Template Designers](https://twig.symfony.com/doc/2.x/templates.html)  
@@ -196,7 +196,7 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 [Functions - In Twig Templates](https://www.drupal.org/docs/8/theming/twig/functions-in-twig-templates)  
 
 #### Template Inheritance
-* Template inheritance allows you to build a base "skeleton" template that contains all the common elements of your site and defines blocks that child templates can override.
+* Template inheritance allows you to build a base _**skeleton**_ template that contains all the common elements of your site and defines blocks that child templates can override.
 
 [Template Inheritance](https://twig.symfony.com/doc/2.x/templates.html#template-inheritance)  
 
