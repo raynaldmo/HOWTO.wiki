@@ -2682,7 +2682,23 @@ $a = new MyClass;
 var_dump($a instanceof MyClass);      // true
 var_dump($a instanceof ParentClass);  // true
 ```
+* Get class name as a string
+```
+// use ::class notation
+// Ex1
+namespace Test\Introspection;
+class ParentClass {
+}
 
+class MyClass extends ParentClass {
+}
+
+echo \Test\Introspection\ParentClass::class . PHP_EOL;
+'Test\Introspection\ParentClass'
+
+echo \Test\Introspection\MyClass::class . PHP_EOL;
+'Test\Introspection\MyClass'
+```
 * Examine classes
 
 ```boolean class_exists(className)```  
