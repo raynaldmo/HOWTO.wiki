@@ -434,6 +434,10 @@ git show HEAD~1
 git show <SHA-1>
 git show <SHA-1> --name-only
 
+# show commit message and summary of changes
+git show --stat          # last commit
+git show HEAD^2 --stat   # two commits ago
+
 # show files in arbitrary hash
 # hash can be from a different branch
 git show SHA-1^{tree}
