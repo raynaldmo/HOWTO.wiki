@@ -17,6 +17,11 @@ http://localhost:8888/MAMP/?language=English
 http://localhost/phpMyAdmin  
 http://localhost:8888/phpMyAdmin
 
+### MAMP logs
+```bash
+/Applications/MAMP/logs
+```
+
 ### Xdebug in MAMP
 * php.ini file is in two places:
   * /Applications/MAMP/conf/php7.0.0/php.ini
