@@ -34,11 +34,15 @@ $ mysql
 $ mysql -h localhost
 
 # remote login from different host
-# for this to work may need to add "bind-address = 192.168.0.252"
+# for this to work may need to add "bind-address = 192.168.0.1"
 # to /etc/mysql/my.cnf
 
-$ mysql -h 192.168.252 -u root -p
-$ mysql -h 192.168.252 -u test -p
+$ mysql -h 192.168.0.1 -u root -p
+$ mysql -h 192.168.0.1 -u test -p
+
+# log in with all options specified
+$ mysql --host=192.168.0.1 --port=57777 --user=test \ 
+  --password=test  --database=test
 ```
 ### Keyboard Shortcuts
 ```
@@ -63,9 +67,46 @@ mysql> SELECT NOW(),
 mysql>
 ```
 
+### CLI Help
+```
+# get list of CLI commands
+mysql> help
+...
+List of all MySQL commands:
+Note that all text commands must be first on line and end with ';'
+?         (\?) Synonym for `help'.
+clear     (\c) Clear the current input statement.
+connect   (\r) Reconnect to the server. Optional arguments are db and host.
+...
+status    (\s) Get status information from the server.
+...
+
+# get server status
+mysql> status
+
+# get help on commands
+mysql> help contents
+mysql> help data manipulation
+mysql> help show
+mysql> help show databases
+```
+
+### Batch Mode
+* Use _Batch mode_ to read in and execute a list of commands from a file
+```
+# from shell
+# batch file is count_users.sql
+$ mysql -h host -u user -p < <full-path>/count_users.sql 
+
+# from CLI
+mysql> source <full-path>/count_users.sql
+mysql> \. <full-path>/count_users.sql
+```
+
 ### User Management
 ```
 # change to mysql database
+# mysql database is used to store information about users & MySQL related config/status
 mysql> use mysql;
 
 # show users
@@ -90,15 +131,7 @@ mysql> set password for 'newuser'@'localhost' = password('abc789');
 mysql> flush privileges;
 ```
 
-### Batch Mode
-```
-# from shell
-$ mysql -h host -u user -p < batch-file
 
-# from CLI
-mysql> source batch-file
-mysql> \. batch-file
-```
 
 ### Importing Data
 ```
@@ -116,6 +149,9 @@ vendors.csv
 
 ### Common Commands
 ```
+# show version
+mysql> select version();
+
 # show databases
 mysql> show databases;
 
