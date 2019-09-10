@@ -131,8 +131,6 @@ mysql> set password for 'newuser'@'localhost' = password('abc789');
 mysql> flush privileges;
 ```
 
-
-
 ### Importing Data
 ```
 # Load table data from (tab delimited) file
@@ -182,13 +180,98 @@ show table status\G
 show table status like 'table_name'\G
 ```
 
+## Relational Database Concepts
+- A RELATIONAL DATABASE is just a collection of data stored in tables 
+with links between the tables
 
+- Database SCHEMA is the set of tables, relationship between tables and
+table structure of those tables in a database.
 
-# create database
-# CREATE DATABASE [IF NOT EXISTS] db_name [CHARACTER SET charset] [COLLATE collation];
-mysql> create database mydb character set utf8 collate utf8_general_ci;
+- A table consists of ROW(s) and COLUMNS(s), both of which hold the data.
 
+- Each table column is assigned a specific data type. The data type determines
+what kind of data the column is allowed to hold. Specifying the column data
+type helps to maintain the integrity of the data.
 
+- A row is a record in the table - the record is composed of a single set of
+the columns defined for the table.
 
+- The PRIMARY KEY of a table is a column or set of columns whose value(s)
+uniquely identify every row in a table;
+
+- FOREIGN KEY(s) in a table is/are column(s) in one table that contains
+the primary key value from another table.
+
+This linkage defines the relationship between the tables and facilitates
+JOIN-ing tables
+
+- Table JOIN is a mechanism used to associate tables when query-ing data
+from tables (used with the SELECT statement)
+
+Relational Database Design
+Normalization
+- Normalization is a process of reducing redundancies of data in a database.
+
+- A database before normalization is one that has not been broken down
+logically into smaller, more manageable tables.
+
+- Normalization provides the following benefits to a database.
+
+a) Greater overall database organization
+b) Reduction of redundant data
+c) Data consistency within the database
+d) A much more flexible database design
+e) A better handle on database security
+f) Reinforcement of the concept of referential integrity
+
+- There are a series of rules called "normal forms" that help define the
+organization of the database;
+
+Data Relationships
+- Data relationships refers to how data in one table relates to the
+data in another table.
+
+- There are three types of relationships
+a) one-to-one
+b) one-to-many
+c) many-to-many
+d) (a fourth is un-related)
+
+- Avoid defining  tables with many-to-many relationships. Re-design these
+types of tables with multiple tables with one-to-many relationships
+
+Design Steps
+- First step to creating and using a database is to define the database
+structure - i.e. database schema
+
+- Second step is to identify/create a Primary Key:
+
+Primary KEY:
+a) Always has a value.
+b) Value never changes
+c) Unique value for each row in table
+d) Column(s) does not allow NULL value
+
+- Third step: proceed with Normalization process
+
+- First Normal Form (1NF)
+
+Every table in the database must have the following two qualities to be in 1NF.
+
+a) Each column must contain only one value
+b) No table can have same data repeated across multiple columns
+(if so put repeating column groups into their own table)
+
+- Second Normal Form (2NF)
+
+1. Database must already be in First Normal Form (1NF)
+2. No column should have non-key item that is the same in multiple rows
+
+- Third Normal Form (3NF)
+
+1. Database must already be in Second Normal Form (2NF)
+2. In each table all non-key columns are mutually independent
+(you know this is not true if changing the value in one table column
+requires changing the value in another table column)
 
 
