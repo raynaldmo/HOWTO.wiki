@@ -40,7 +40,7 @@ $ mysql -h localhost
 $ mysql -h 192.168.252 -u root -p
 $ mysql -h 192.168.252 -u test -p
 ```
-### Keyboard shortcuts
+### Keyboard Shortcuts
 ```
   Up arrow or CTL-P       - Recall previous line
   Down arrow or CTL-N     - Recall next line
@@ -90,59 +90,48 @@ mysql> set password for 'newuser'@'localhost' = password('abc789');
 mysql> flush privileges;
 ```
 
+### Batch Mode
+```
+# from shell
+$ mysql -h host -u user -p < batch-file
 
+# from CLI
+mysql> source batch-file
+mysql> \. batch-file
+```
 
-# show current database
+### Importing Data
+```
+# Load table data from (tab delimited) file
+mysql> LOAD DATA LOCAL INFILE '/path/file.txt' INTO TABLE table_name;
+```
+
+### Exporting Data
+```
+# export tables as CSV file 
+# from shell
+$ echo "select * from vendors" | mysql -B -uroot -p crashcourse | sed s/\\t/,/g
+vendors.csv
+```
+
+### Common Commands
+```
+# show databases
+mysql> show databases;
+
+# show currently selected database
 mysql> select database();
 
 # change to mysql database
 mysql> use mysql;
 
-# create database
-# CREATE DATABASE [IF NOT EXISTS] db_name [CHARACTER SET charset] [COLLATE collation];
-mysql> create database mydb character set utf8 collate utf8_general_ci;
-
-# Show database creation
+# show database creation
 mysql> show create database mydb\G
 
-
-
-
-
-
-
-Batch Mode
-$ mysql -h host -u user -p < batch-file
-
-OR
-
-mysql> source batch-file
-mysql> \. batch-file
-Importing Data
-- Load table data from (tab delimited) file
-
-mysql> LOAD DATA LOCAL INFILE '/path/file.txt' INTO TABLE table_name;
-Exporting Data
-- To export tables as csv file use the following:
-
-$ echo "select * from vendors" | mysql -B -uroot -p crashcourse | sed s/\\t/,/g
-vendors.csv
-
-- Import into mongodb:
-
-$ mongoimport -d crashcourse -c vendors --type csv --headerline < vendors.csv
-
-Useful Show Commands
-- Show databases
-mysql> show databases;
-
-- Show currently selected database
-mysql> select database();
-
-- Show (current) database tables
+# show (current) database tables
 mysql> show tables;
 
-- Show structure of database table
+# show structure of database table
 mysql> describe table_name;
 mysql> show columns from table_name
 
@@ -155,9 +144,13 @@ show errors
 show warnings
 show table status\G
 show table status like 'table_name'\G
+```
 
 
 
+# create database
+# CREATE DATABASE [IF NOT EXISTS] db_name [CHARACTER SET charset] [COLLATE collation];
+mysql> create database mydb character set utf8 collate utf8_general_ci;
 
 
 
