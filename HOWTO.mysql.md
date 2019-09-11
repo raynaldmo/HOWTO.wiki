@@ -181,34 +181,34 @@ show table status like 'table_name'\G
 ```
 
 ## Relational Database Concepts
-- A RELATIONAL DATABASE is just a collection of data stored in tables 
-with links between the tables
+* A _**Relational Database**_ is just a _collection of data stored in tables _
+_with links between the tables_
 
-- Database SCHEMA is the set of tables, relationship between tables and
+* Database _**Schema**_ is the set of tables, relationship between tables and 
 table structure of those tables in a database.
 
-- A table consists of ROW(s) and COLUMNS(s), both of which hold the data.
+* A table consists of _**rows and columns**_, both of which hold data
 
-- Each table column is assigned a specific data type. The data type determines
-what kind of data the column is allowed to hold. Specifying the column data
-type helps to maintain the integrity of the data.
+* Each _**table column**_ is assigned a specific data type
+  * The data type determines what kind of data the column is allowed to hold
+  * Specifying the column data type helps to maintain the integrity of the data
 
-- A row is a record in the table - the record is composed of a single set of
+* A _**row is a record in the table**_ - the record is composed of a single set of  
 the columns defined for the table.
 
-- The PRIMARY KEY of a table is a column or set of columns whose value(s)
-uniquely identify every row in a table;
+* The **Primary Key** of a table is a column or set of columns whose value(s)  
+uniquely identify every row in a table
 
-- FOREIGN KEY(s) in a table is/are column(s) in one table that contains
-the primary key value from another table.
+* _**Foreign Keys(s)**_ in a table is/are column(s) in one table that contains  
+the primary key value from another table
 
-This linkage defines the relationship between the tables and facilitates
-JOIN-ing tables
+* This linkage defines the relationship between the tables and facilitates  
+Join-ing tables
 
-- Table JOIN is a mechanism used to associate tables when query-ing data
-from tables (used with the SELECT statement)
+* Table _**Join **_is a mechanism used to associate tables when query-ing data  
+from tables (used with the **SELECT** statement)
 
-Relational Database Design
+### Relational Database Design
 Normalization
 - Normalization is a process of reducing redundancies of data in a database.
 
