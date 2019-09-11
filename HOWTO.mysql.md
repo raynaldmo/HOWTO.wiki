@@ -197,25 +197,22 @@ table structure of those tables in a database.
 the columns defined for the table.
 
 * The **Primary Key** of a table is a column or set of columns whose value(s)  
-uniquely identify every row in a table
+_uniquely identify every row in a table_
 
 * _**Foreign Keys(s)**_ in a table is/are column(s) in one table that contains  
 the primary key value from another table
+  * This linkage defines the relationship between the tables and facilitates  
+    _**Join-ing**_ tables
 
-* This linkage defines the relationship between the tables and facilitates  
-Join-ing tables
-
-* Table _**Join **_is a mechanism used to associate tables when query-ing data  
+* Table _**Join **_ is a mechanism used to associate tables when query-ing data  
 from tables (used with the **SELECT** statement)
 
 ### Relational Database Design
-Normalization
-- Normalization is a process of reducing redundancies of data in a database.
-
-- A database before normalization is one that has not been broken down
+#### Normalization
+* _**Normalization**_ is a process of reducing data redundancies in a database
+* A database before normalization is one that has not been broken down  
 logically into smaller, more manageable tables.
-
-- Normalization provides the following benefits to a database.
+* Normalization provides the following benefits to a database
 
 a) Greater overall database organization
 b) Reduction of redundant data
