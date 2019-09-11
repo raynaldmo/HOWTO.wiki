@@ -205,9 +205,11 @@ _uniquely identify every row in a table_
 
 * _**Foreign Keys(s)**_ in a table is/are column(s) in one table that contains  
 the primary key value from another table
+  * Foreign keys are used for data integrity 
 
-* Table _**Join **_ is a mechanism used to associate tables when query-ing data  
-from tables (used with the **SELECT** statement)
+* Table _**Join**_ is a mechanism used to associate tables when query-ing data  
+from tables
+  * Used with the **SELECT** statement
 
 ### Relational Database Design
 #### Normalization
