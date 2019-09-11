@@ -94,6 +94,10 @@ mysql> help show databases
 ### Batch Mode
 * Use _Batch mode_ to read in and execute a list of commands from a file
 ```
+$ cat count_users.sql
+use mysql;
+SELECT count(*) from user;
+
 # from shell
 # batch file is count_users.sql
 $ mysql -h host -u user -p < <full-path>/count_users.sql 
@@ -201,8 +205,6 @@ _uniquely identify every row in a table_
 
 * _**Foreign Keys(s)**_ in a table is/are column(s) in one table that contains  
 the primary key value from another table
-  * This linkage defines the relationship between the tables and facilitates  
-    _**Join-ing**_ tables
 
 * Table _**Join **_ is a mechanism used to associate tables when query-ing data  
 from tables (used with the **SELECT** statement)
@@ -213,62 +215,56 @@ from tables (used with the **SELECT** statement)
 * A database before normalization is one that has not been broken down  
 logically into smaller, more manageable tables.
 * Normalization provides the following benefits to a database
+  * Greater overall database organization
+  * Reduction of redundant data
+  * Data consistency within the database
+  * A much more flexible database design
+  * A better handle on database security
+  * Reinforcement of the concept of referential integrity
 
-a) Greater overall database organization
-b) Reduction of redundant data
-c) Data consistency within the database
-d) A much more flexible database design
-e) A better handle on database security
-f) Reinforcement of the concept of referential integrity
+* There are a series of rules called _**Normal Forms**_ that help define the  
+organization of the database
 
-- There are a series of rules called "normal forms" that help define the
-organization of the database;
-
-Data Relationships
-- Data relationships refers to how data in one table relates to the
+#### Data Relationships
+* Data relationships refers to how data in one table relates to the  
 data in another table.
 
-- There are three types of relationships
-a) one-to-one
-b) one-to-many
-c) many-to-many
-d) (a fourth is un-related)
+* There are three types of relationships  
+  * one-to-one
+  * one-to-many
+  * many-to-many
+  * (a fourth is un-related)
 
-- Avoid defining  tables with many-to-many relationships. Re-design these
-types of tables with multiple tables with one-to-many relationships
+* Avoid defining tables with many-to-many relationships
+  * Re-design these types of tables with multiple tables with one-to-many relationships
 
-Design Steps
-- First step to creating and using a database is to define the database
-structure - i.e. database schema
+#### Design Steps
+* First step to creating and using a database is to define the database  
+structure - i.e. _**database schema**_
 
-- Second step is to identify/create a Primary Key:
+* Second step is to identify/create a Primary Key
+  * Primary KEY
+    * Always has a value.
+    * Value never changes
+    * Unique value for each row in table
+    * Cannot have NULL value
 
-Primary KEY:
-a) Always has a value.
-b) Value never changes
-c) Unique value for each row in table
-d) Column(s) does not allow NULL value
+* Third step - proceed with _**Normalization**_ process
 
-- Third step: proceed with Normalization process
+##### First Normal Form (1NF)
+* Every table in the database must have the following two qualities to be in 1NF
+  * Each column must contain only one value
+  * No table can have same data repeated across multiple columns
+    * if so put repeating column groups into their own table
 
-- First Normal Form (1NF)
+##### Second Normal Form (2NF)
+* Database must already be in First Normal Form (1NF)
+* No column should have non-key item that is the same in multiple rows
 
-Every table in the database must have the following two qualities to be in 1NF.
-
-a) Each column must contain only one value
-b) No table can have same data repeated across multiple columns
-(if so put repeating column groups into their own table)
-
-- Second Normal Form (2NF)
-
-1. Database must already be in First Normal Form (1NF)
-2. No column should have non-key item that is the same in multiple rows
-
-- Third Normal Form (3NF)
-
-1. Database must already be in Second Normal Form (2NF)
-2. In each table all non-key columns are mutually independent
-(you know this is not true if changing the value in one table column
-requires changing the value in another table column)
+##### Third Normal Form (3NF)
+* Database must already be in Second Normal Form (2NF)
+* In each table all non-key columns are mutually independent
+  * you know this is not true if changing the value in one table column requires  
+    changing the value in another table column)
 
 
