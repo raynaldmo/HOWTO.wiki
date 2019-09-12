@@ -292,4 +292,311 @@ structure - i.e. _**database schema**_
   * you know this is not true if changing the value in one table column requires  
     changing the value in another table column)
 
+## SQL Command Types
+* The main SQL command categories are
+  * Data Definition Language (DDL)
+  * Data Manipulation Language (DML)
+  * Data Query Language (DQL)
+  * Data Control Language (DCL)
+  * Data administration commands
+  * Transactional control commands
 
+### Data Definition Language (DDL)
+* Data Definition Language (DDL) enables a database user to create and 
+restructure database objects, such as the creation or the deletion of a table
+* DDL commands include
+```
+CREATE TABLE
+ALTER TABLE
+DROP TABLE
+CREATE INDEX
+ALTER INDEX
+DROP INDEX
+CREATE VIEW
+DROP VIEW
+```
+Data Manipulation Language (DML)
+- Data Manipulation Language (DML) is the part of SQL used to manipulate data
+within objects of a relational database.
+
+- The three basic DML commands are
+
+INSERT
+
+UPDATE
+
+DELETE
+
+Data Query Language (DQL)
+Data Query Language (DQL) is the most concentrated focus of SQL for modern
+relational database users.
+
+The base command is SELECT.
+
+This command, accompanied by many options and clauses, is used to
+compose queries against a relational database.
+
+A query is an inquiry to the database for information.
+
+Data Control Language (DCL)
+Data control commands in SQL enable you to control access to data within the
+database. These Data Control Language (DCL) commands are normally used to
+create objects related to user access and also control the distribution of
+privileges among users.
+
+Some data control commands are as follows:
+
+ALTER PASSWORD
+
+GRANT
+
+REVOKE
+
+CREATE SYNONYM
+Data Administration Commands
+Data administration commands enable the user to perform audits and perform
+analyses on operations within the database. They can also be used to help
+analyze system performance.
+
+Data administration is much more specific to each SQL implementation
+than are those core commands of the SQL language.
+
+Two general data administration commands are as follows:
+
+START AUDIT
+
+STOP AUDIT
+Transactional Control Commands
+In addition to the previously introduced categories of commands,
+there are commands that enable the user to manage database transactions:
+
+COMMIT— Saves database transactions
+
+ROLLBACK— Undoes database transactions
+
+SAVEPOINT— Creates points within groups of transactions in which to ROLLBACK
+
+SET TRANSACTION— Places a name on a transaction
+Database Objects
+A database object is any defined object in a database that is used to store
+or reference data. Some examples of database objects include tables, views,
+clusters, sequences, indexes, and synonyms.
+(In this section we also consider the database itself as an object)
+
+A schema is a collection of database objects normally associated with one
+particular database username. This username is called the schema owner,
+or the owner of the related group of objects.
+
+Database and Table Names
+Database and table name case sensitivity depends on host OS.
+For UNIX they are case sensitive, for Windows they're case insensitive.
+
+Alias names are case sensitive
+
+For the most part, column, index names etc. are case insensitive
+
+Best practice: Create database names and tables in lowercase
+Character Sets
+MySQL supports multiple character sets, and character sets can be specified
+independently at the server, database, table, column, or string constant
+level.
+
+Collation (or collating sequence) refers to how characters are sorted (from
+lowest to highest) within the given character set.
+
+Example:
+
+ASCII collating sequence, the characters are in the following sequence from
+lowest value to highest value:
+
+. . . 0123456789 . . . ABC . . . XYZ . . . abc . . . xyz . . .
+
+Show available character sets and collation:
+
+SHOW CHARACTER SET;
+SHOW COLLATION;
+SHOW COLLATION LIKE 'utf8%';
+
+Show current character set and collation:
+
+SHOW VARIABLES LIKE 'character\_set\_%';
+SHOW VARIABLES LIKE 'collation\_%';
+
+Set character set and collation
+CHARSET charset
+COLLATE collation
+Database
+Database Level Operations
+USE db_name;
+
+Create database:
+
+CREATE DATABASE [IF NOT EXISTS] db_name
+[CHARACTER SET charset] [COLLATE collation];
+
+CREATE DATABASE mydb
+CHARACTER SET utf8 COLLATE utf8_icelandic_ci;
+
+Show database creation:
+
+SHOW CREATE DATABASE mydb\G
+
+Drop database:
+
+DROP DATABASE mydb;
+
+Alter database:
+
+ALTER DATABASE [db_name] [CHARACTER SET charset] [COLLATE collation];
+
+Tables
+The table is the primary storage object for data in a relational database.
+In its simplest form, a table consists of row(s) and column(s), both of which
+hold data. A table takes up physical space in a database and can be permanent
+or temporary.
+
+A table is composed of various columns, with each column having attributes;
+those attributes consist of column name, data type and constraints,
+such as NOT NULL values, primary keys, foreign keys, and unique values.
+Storage Engines
+- MySQL supports several different types of storage engines used for managing
+different types of tables.
+
+- Two most common are InnoDB and MyISAM
+
+SHOW ENGINES\G
+*************************** 1. row ***************************
+      Engine: InnoDB
+     Support: DEFAULT
+     Comment: Supports transactions, row-level locking, and foreign keys
+Transactions: YES
+          XA: YES
+  Savepoints: YES
+...
+*************************** 8. row ***************************
+      Engine: MyISAM
+     Support: YES
+     Comment: MyISAM storage engine
+Transactions: NO
+          XA: NO
+  Savepoints: NO
+...
+
+Data Types
+- The SQL Standard defines seven general categories of types of data:
+
+CHARACTER,
+NATIONAL CHARACTER,
+BINARY,
+NUMERIC,
+BOOLEAN,
+DATETIME,
+INTERVAL
+Integrity Constraints
+Integrity constraints ensure accuracy and consistency of data in a relational
+database. Data integrity is handled in a relational database through the
+concept of referential integrity.
+
+Many types of integrity constraints play a role in referential integrity (RI).
+
+1. Primary Key
+
+Primary key is a column or set of columns whose value(s) uniquely
+identify every row in a table;
+
+No two table records can have the same primary key.
+
+If a record is inserted with an existing primary key value, insert will fail
+and "Duplicate Key" error will be generated.
+
+2. Unique Column Constraint (Unique Key)
+
+A unique column (also called Unique Key or Unique Index) constraint in a table
+is similar to primary key in that the value in that column for table record
+must have a unique value.
+
+Unique can be placed on any column and on multiple columns.
+
+"Duplicate Key" error will result if table record is inserted with a column
+value the same as existing unique key.
+
+
+3. Foreign Key Constraints
+
+Foreign key is a column in one table that contains the primary key value
+from another table. This linkage defines the relationship between the
+tables.
+
+A foreign key establishes a parent-child relationship between two or more
+tables. Each child table's foreign key is the parent table's PRIMARY KEY.
+
+// Example 1
+
+CREATE TABLE posts (
+  post_id       INTEGER UNSIGNED  NOT NULL  AUTO_INCREMENT,
+  post_title    VARCHAR(50)       NOT NULL,
+  post_text     TEXT              NOT NULL,
+  post_date     TIMESTAMP         DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (post_id)
+) ENGINE=MyISAM
+
+
+CREATE TABLE comments(
+  post_id       INTEGER UNSIGNED  NOT NULL,
+  user_id       INTEGER UNSIGNED  NOT NULL,
+  post_comment  VARCHAR(255)      NOT NULL,
+  comment_date  TIMESTAMP         DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(user_id),
+  FOREIGN KEY (post_id) REFERENCES posts (post_id)
+) ENGINE=InnoDB
+
+For a value to be inserted for post_id in comments table, a value for post_id
+in posts table must exist. Likewise, for a value to be removed for
+post_id in the parent table, all corresponding values for post_id must be
+removed from the child table.
+
+// Example 2
+
+CREATE TABLE parent
+(
+  par_id    INT NOT NULL,
+  PRIMARY KEY (par_id)
+) ENGINE = INNODB;
+
+CREATE TABLE child
+(
+  par_id    INT NOT NULL,
+  child_id  INT NOT NULL,
+  PRIMARY KEY (par_id, child_id),
+  FOREIGN KEY (par_id) REFERENCES parent (par_id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+) ENGINE = INNODB;
+
+The foreign key in this case uses ON DELETE CASCADE to specify that when a row
+is deleted from the parent table, MySQL also should remove child rows with a
+matching par_id value automatically.
+
+ON UPDATE CASCADE indicates that if a parent row par_id value is changed,
+MySQL also should change any matching par_id values in the child table to the
+new value.
+
+
+4. Not NULL Constraints
+
+This constraint disallows the entrance of NULL values into a column;
+in other words, data is required in a NOT NULL column for each row of data in
+the table. NULL is generally the default for a column if NOT NULL
+is not specified, allowing NULL values in a column.
+
+(Appears that for MySQL data is allowed to be inserted but a warning
+message is sent)
+
+5. Check Constraints
+
+(CHK) constraints check the validity of data entered into particular
+table columns. Check constraints provide back-end database edits,
+although edits are commonly found in the front-end application as well.
+General edits restrict values that can be entered into columns or objects,
+whether within the database or on a front-end application.
+The check constraint is a way of providing another protective layer for the data.
