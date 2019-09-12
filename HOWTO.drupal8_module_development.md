@@ -121,7 +121,7 @@ Table of Contents
 
 ### Annotations
 ***
-* Annotations are specially-formatted PHP docblock comments used for class discovery and metadata description
+* Annotations are specially-formatted PHP docblock comments used for _**class discovery and metadata description**_
   * Parsed to retrieve metadata and/or provide configuration for PHP classes 
   * Basically is a key-value data structure with nesting support
 * Annotations syntax comes from the Doctrine project
