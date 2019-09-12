@@ -1,3 +1,26 @@
+Table of Contents  
+=================  
+  
+      * [MySQL](#mysql)  
+      * [MySQL Administration](#mysql-administration)  
+      * [MySQL Monitor (CLI)](#mysql-monitor-cli)  
+         * [Logging in](#logging-in)  
+         * [Keyboard Shortcuts](#keyboard-shortcuts)  
+         * [CLI Help](#cli-help)  
+         * [Batch Mode](#batch-mode)  
+         * [User Management](#user-management)  
+         * [Importing Data](#importing-data)  
+         * [Exporting Data](#exporting-data)  
+         * [Common Commands](#common-commands)  
+      * [Relational Database Concepts](#relational-database-concepts)  
+         * [Relational Database Design](#relational-database-design)  
+            * [Normalization](#normalization)  
+            * [Data Relationships](#data-relationships)  
+            * [Design Steps](#design-steps)  
+               * [First Normal Form (1NF)](#first-normal-form-1nf)  
+               * [Second Normal Form (2NF)](#second-normal-form-2nf)  
+               * [Third Normal Form (3NF)](#third-normal-form-3nf)  
+
 ## MySQL
 
 ## MySQL Administration
