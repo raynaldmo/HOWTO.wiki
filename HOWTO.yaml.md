@@ -1,7 +1,8 @@
 ## YAML - YAML Ain't Markup Language
 * YAML is a _**file format for describing data**_
 * It's intended to take complex data structures and represent them in a human readable way
-  * Also easy for programming languages to parse into their native data structures
+* Easy for programming languages to parse into their native data structures
+  * Ex: PHP YAML parser converts YAML to arrays
 
 ### Why YAML ?
 * Easy to read, no opening/closing tags
@@ -9,7 +10,7 @@
 * Superset of JSON, so you can use JSON-like syntax
 * Smart about scalar types
 * You can leave comments in your YAML files.
-* Symfony is already using it
+* Symfony uses it
 
 #### Example YAML value (key/value pair)
 
