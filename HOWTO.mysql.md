@@ -315,69 +315,59 @@ DROP INDEX
 CREATE VIEW
 DROP VIEW
 ```
-Data Manipulation Language (DML)
-- Data Manipulation Language (DML) is the part of SQL used to manipulate data
+
+### Data Manipulation Language (DML)
+* Data Manipulation Language (DML) is the part of SQL used to manipulate data  
 within objects of a relational database.
-
-- The three basic DML commands are
-
+* The three basic DML commands are
+```
 INSERT
-
 UPDATE
-
 DELETE
+```
 
-Data Query Language (DQL)
-Data Query Language (DQL) is the most concentrated focus of SQL for modern
-relational database users.
-
-The base command is SELECT.
-
-This command, accompanied by many options and clauses, is used to
+### Data Query Language (DQL)
+* Data Query Language (DQL) is the most concentrated focus of SQL for modern  
+relational database users
+* The basic DQL command is ```SELECT```
+* The ```SELECT``` command, accompanied by many options and clauses, is used to  
 compose queries against a relational database.
+* A _**query**_ is an inquiry to the database for information
 
-A query is an inquiry to the database for information.
-
-Data Control Language (DCL)
-Data control commands in SQL enable you to control access to data within the
-database. These Data Control Language (DCL) commands are normally used to
-create objects related to user access and also control the distribution of
-privileges among users.
-
-Some data control commands are as follows:
-
+### Data Control Language (DCL)
+* Data control commands in SQL enable you to control access to data within  
+the database. These commands are normally used to create objects related to 
+user access and also control the distribution of privileges among users.
+* Some data control commands are as follows:
+```
 ALTER PASSWORD
-
 GRANT
-
 REVOKE
-
 CREATE SYNONYM
-Data Administration Commands
-Data administration commands enable the user to perform audits and perform
-analyses on operations within the database. They can also be used to help
+```
+### Data Administration Commands
+* Data administration commands enable the user to perform audits and perform  
+analyses on operations within the database. They can also be used to help   
 analyze system performance.
-
-Data administration is much more specific to each SQL implementation
+* Data administration is much more specific to each SQL implementation  
 than are those core commands of the SQL language.
-
-Two general data administration commands are as follows:
-
+* Two general data administration commands are as follows:
+```
 START AUDIT
-
 STOP AUDIT
-Transactional Control Commands
-In addition to the previously introduced categories of commands,
+```
+
+### Transactional Control Commands
+* In addition to the previously introduced categories of commands,  
 there are commands that enable the user to manage database transactions:
+```
+COMMIT          Saves database transactions
+ROLLBACK        Undo database transactions
+SAVEPOINT       Creates points within groups of transactions in which to ROLLBACK
+SET TRANSACTION Places a name on a transaction
+```
 
-COMMIT— Saves database transactions
-
-ROLLBACK— Undoes database transactions
-
-SAVEPOINT— Creates points within groups of transactions in which to ROLLBACK
-
-SET TRANSACTION— Places a name on a transaction
-Database Objects
+## Database Objects
 A database object is any defined object in a database that is used to store
 or reference data. Some examples of database objects include tables, views,
 clusters, sequences, indexes, and synonyms.
