@@ -125,7 +125,7 @@ Table of Contents
   * Parsed to retrieve metadata and/or provide configuration for PHP classes 
   * Basically is a key-value data structure with nesting support
 * Annotations syntax comes from the Doctrine project
-* Annotations are read by Doctrine annotation parser and turned into a PHP object  
+* _**Annotations are read by Doctrine annotation parser and turned into a PHP object**_  
 * Mechanism for "Lazy" loading classes and efficient way to collect class metadata
 * D8 uses Annotations for:
   * Plugins
