@@ -298,8 +298,8 @@ structure - i.e. _**database schema**_
   * Data Manipulation Language (DML)
   * Data Query Language (DQL)
   * Data Control Language (DCL)
-  * Data administration commands
-  * Transactional control commands
+  * Data Administration Commands
+  * Transactional Control Commands
 
 ### Data Definition Language (DDL)
 * Data Definition Language (DDL) enables a database user to create and 
@@ -368,28 +368,29 @@ SET TRANSACTION Places a name on a transaction
 ```
 
 ## Database Objects
-A database object is any defined object in a database that is used to store
-or reference data. Some examples of database objects include tables, views,
-clusters, sequences, indexes, and synonyms.
-(In this section we also consider the database itself as an object)
+* A database object is any defined object in a database that is used to store  
+or reference data
+* Some examples of database objects are:
+  * Tables
+  * Views
+  * Clusters
+  * Sequences
+  * Indexes
+  * Synonyms
+  * (the database itself can also be considered as an object)
 
-A schema is a collection of database objects normally associated with one
-particular database username. This username is called the schema owner,
-or the owner of the related group of objects.
+### Database and Table Names
+* Database and table name case sensitivity depends on host OS
+* For UNIX they are case sensitive, for Windows they're case insensitive
+* Alias names are case sensitive
+* For the most part, column, index names etc. are case insensitive
+* **Best practice**
+  * Create database names and tables in lowercase
 
-Database and Table Names
-Database and table name case sensitivity depends on host OS.
-For UNIX they are case sensitive, for Windows they're case insensitive.
-
-Alias names are case sensitive
-
-For the most part, column, index names etc. are case insensitive
-
-Best practice: Create database names and tables in lowercase
-Character Sets
+### Character Sets
 MySQL supports multiple character sets, and character sets can be specified
 independently at the server, database, table, column, or string constant
-level.
+level
 
 Collation (or collating sequence) refers to how characters are sorted (from
 lowest to highest) within the given character set.
