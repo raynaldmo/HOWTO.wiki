@@ -2199,19 +2199,24 @@ echo Employee::$company;  // 'ACME'
 
 ### ```$this``` keyword
 * ```$this``` is a reference to the calling object
-* Used within a class method to refer to the calling object  
+* _Used within a class method to refer to the calling object_  
 ```
 // Ex 1
 class Employee {
   private $ein;
 
-  public function set_ein($ein) {
-    $this->ein; $ein;   // $this represents calling object ($emp)
+  public function setEin($ein) {
+    $this->ein = $ein;   // $this represents calling object ($emp)
+  }
+  
+  public function getEin() {
+   return $this->ein;
   }
 }
 
 $emp = new Employee();
-$emp->set_ein('123-45-6789');   // $emp == $this
+$emp->setEin('123-45-6789');   // $emp == $this
+echo $emp->getEin();           // '123-45-6789'
 ```
 
 ### Constants
