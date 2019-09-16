@@ -570,30 +570,25 @@ CREATE TABLE child
     ON UPDATE CASCADE
 ) ENGINE = INNODB;
 ```
-    * The foreign key in this case uses ON DELETE CASCADE to specify that when a row  
-      is deleted from the parent table, MySQL also should remove child rows with a  
-      matching par_id value automatically.
 
-    * ON UPDATE CASCADE indicates that if a parent row par_id value is changed,  
-      MySQL also should change any matching par_id values in the child table to the  
-      new value
+* The foreign key in this case uses ON DELETE CASCADE to specify that when a row  
+is deleted from the parent table, MySQL also should remove child rows with a  
+matching par_id value automatically.
 
+* ON UPDATE CASCADE indicates that if a parent row par_id value is changed,  
+MySQL also should change any matching par_id values in the child table to the  
+new value
 
-4. Not NULL Constraints
+* **NOT NULL Constraint**
+* This constraint disallows a NULL value in a column
+  * NULL is generally the default for a column - this allows a NULL  
+    value in the column
+  * If NOT NULL is specified, valid data is required in the column
 
-This constraint disallows the entrance of NULL values into a column;
-in other words, data is required in a NOT NULL column for each row of data in
-the table. NULL is generally the default for a column if NOT NULL
-is not specified, allowing NULL values in a column.
-
-(Appears that for MySQL data is allowed to be inserted but a warning
-message is sent)
-
-5. Check Constraints
-
-(CHK) constraints check the validity of data entered into particular
-table columns. Check constraints provide back-end database edits,
-although edits are commonly found in the front-end application as well.
-General edits restrict values that can be entered into columns or objects,
-whether within the database or on a front-end application.
-The check constraint is a way of providing another protective layer for the data.
+* **Check Constraint**
+* CHK constraints check the validity of data entered a into a table column
+* Check constraints provide back-end database edits,  
+  although edits are commonly found in the front-end application as well
+* General edits restrict values that can be entered into columns or objects,
+  whether within the database or on a front-end application
+* The check constraint is a way of providing another protective layer for the data
