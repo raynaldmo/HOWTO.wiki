@@ -536,7 +536,6 @@ CREATE TABLE posts (
   PRIMARY KEY (post_id)
 ) ENGINE=MyISAM
 
-
 CREATE TABLE comments(
   post_id       INTEGER UNSIGNED  NOT NULL,
   user_id       INTEGER UNSIGNED  NOT NULL,
@@ -545,13 +544,11 @@ CREATE TABLE comments(
   FOREIGN KEY (user_id) REFERENCES users(user_id),
   FOREIGN KEY (post_id) REFERENCES posts (post_id)
 ) ENGINE=InnoDB
-
+```
     * For a value to be inserted for post_id in comments table, a value for post_id
       in posts table must exist
     * Likewise, for a value to be removed for post_id in the parent table, all corresponding  
       values for post_id must be removed from the child table
-
-```
 ```
 // Example 2
 
@@ -570,7 +567,6 @@ CREATE TABLE child
     ON DELETE CASCADE
     ON UPDATE CASCADE
 ) ENGINE = INNODB;
-
 ```
     * The foreign key in this case uses ON DELETE CASCADE to specify that when a row  
       is deleted from the parent table, MySQL also should remove child rows with a  
