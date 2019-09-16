@@ -389,8 +389,8 @@ or reference data
 
 ### Character Sets
 * MySQL supports multiple _**character sets**_ 
-  * Character sets can be specified independently at the server  
-    database, table, column, or string constant level
+* Character sets can be specified independently at the server, database,  
+table, column, or string constant level
 
 ### Collation
 * Collation (or collating sequence) refers to how characters are sorted  
@@ -458,7 +458,7 @@ ALTER DATABASE [db_name] [CHARACTER SET charset] [COLLATE collation];
   * Attributes are
     * Column name
     * Data type 
-    * Constraints - sNOT NULL values, primary keys, foreign keys, and unique values
+    * Constraints - NOT NULL values, primary keys, foreign keys, and unique values
 
 ### Storage Engines
 * MySQL supports several different types of storage engines used for managing  
@@ -497,43 +497,35 @@ INTERVAL
 ```
 
 ## Integrity Constraints
-Integrity constraints ensure accuracy and consistency of data in a relational
-database. Data integrity is handled in a relational database through the
-concept of referential integrity.
+* Integrity constraints _**ensure accuracy and consistency of data**_ in a relational
+database
+* Data integrity is handled in a relational database through the concept of  
+_**referential integrity**_
 
-Many types of integrity constraints play a role in referential integrity (RI).
+* Many types of integrity constraints play a role in referential integrity (RI)
+  * **Primary Key**
+    * Primary key is a column or set of columns whose value(s) uniquely identify  
+      every row in a table
+    * No two table rows can have the same Primary key
+    * If a record is inserted with an existing primary key value, insert will fail  
+      and _"Duplicate Key"_ error will be generated
 
-1. Primary Key
+  * **Unique Column (Unique Key)**
+    * A Unique column (also called Unique key or Unique index) constraint in a table  
+      is similar to Primary key in that the value in that column for all table rows 
+      must have a unique value
+    * A Unique key can be placed on any column and on multiple columns
+    * A _"Duplicate Key"_ error will result if a table row is inserted with a column  
+      value that is the same the existing Unique key
 
-Primary key is a column or set of columns whose value(s) uniquely
-identify every row in a table;
-
-No two table records can have the same primary key.
-
-If a record is inserted with an existing primary key value, insert will fail
-and "Duplicate Key" error will be generated.
-
-2. Unique Column Constraint (Unique Key)
-
-A unique column (also called Unique Key or Unique Index) constraint in a table
-is similar to primary key in that the value in that column for table record
-must have a unique value.
-
-Unique can be placed on any column and on multiple columns.
-
-"Duplicate Key" error will result if table record is inserted with a column
-value the same as existing unique key.
-
-
-3. Foreign Key Constraints
-
-Foreign key is a column in one table that contains the primary key value
-from another table. This linkage defines the relationship between the
-tables.
-
-A foreign key establishes a parent-child relationship between two or more
-tables. Each child table's foreign key is the parent table's PRIMARY KEY.
-
+  * Foreign Key
+    * A Foreign key is a column in one table that contains the Primary key value  
+      from another table
+    * _**This linkage defines the relationship between the tables**_
+    * A Foreign key establishes a parent-child relationship between two or more  
+      tables
+    * Each child table's Foreign key is the parent table's Primary key
+```
 // Example 1
 
 CREATE TABLE posts (
@@ -554,11 +546,12 @@ CREATE TABLE comments(
   FOREIGN KEY (post_id) REFERENCES posts (post_id)
 ) ENGINE=InnoDB
 
-For a value to be inserted for post_id in comments table, a value for post_id
-in posts table must exist. Likewise, for a value to be removed for
-post_id in the parent table, all corresponding values for post_id must be
-removed from the child table.
+* For a value to be inserted for post_id in comments table, a value for post_id
+in posts table must exist
+* Likewise, for a value to be removed for post_id in the parent table, all corresponding  
+values for post_id must be removed from the child table
 
+```
 // Example 2
 
 CREATE TABLE parent
@@ -577,13 +570,14 @@ CREATE TABLE child
     ON UPDATE CASCADE
 ) ENGINE = INNODB;
 
-The foreign key in this case uses ON DELETE CASCADE to specify that when a row
-is deleted from the parent table, MySQL also should remove child rows with a
+```
+* The foreign key in this case uses ON DELETE CASCADE to specify that when a row  
+is deleted from the parent table, MySQL also should remove child rows with a  
 matching par_id value automatically.
 
-ON UPDATE CASCADE indicates that if a parent row par_id value is changed,
-MySQL also should change any matching par_id values in the child table to the
-new value.
+* ON UPDATE CASCADE indicates that if a parent row par_id value is changed,  
+MySQL also should change any matching par_id values in the child table to the  
+new value
 
 
 4. Not NULL Constraints
