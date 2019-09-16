@@ -225,11 +225,11 @@ show table status like 'table_name'\G
 ```
 
 ## Relational Database Concepts
-* A _**Relational Database**_ is just a _collection of data stored in tables_
+* A _**Relational Database**_ is a _collection of data stored in tables_
 _with links between the tables_
 
-* Database _**Schema**_ is the set of tables, relationship between tables and 
-table structure of those tables in a database.
+* A database _**Schema**_ is the set of tables, table structure and the relationship 
+between tables in a database
 
 * A table consists of _**rows and columns**_, both of which hold data
 
