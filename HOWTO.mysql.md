@@ -610,7 +610,8 @@ new value
 * The check constraint is a way of providing another protective layer for the data
 
 ## Queries (DQL)
-* **Note:** Databases used in query examples: _SQL Queries for Mere Mortals_ - sales
+* **Note:** Databases used in query examples is from book _SQL Queries for Mere Mortals_  
+sales database
 ```
 use sales;
 show tables;
@@ -632,8 +633,8 @@ show tables;
 +---------------------+
 ```
 
-SELECT Clauses and Their Sequence
------------------------------------
+* SELECT Clauses and Their Sequence
+```
 Clause  Description
 
 SELECT    Columns or expressions to be returned
@@ -650,6 +651,7 @@ WHERE  conditions to satisfy
 GROUP BY col1,col2
 ORDER BY col1, col2
 LIMIT [x], y // x is optional skip number
+```
 
 Basic Retrieval
 - Value expression is a column reference, a literal value, or an
@@ -956,8 +958,11 @@ AND EndDate >= CAST('2012-10-01' As DATE);
 |               46 |       1400.00 | 2012-10-28 | 2012-11-05 |
 +------------------+---------------+------------+------------+
 23 rows in set (0.01 sec)
-Wildcard Filtering
-- Use LIKE and NOT LIKE in WHERE clause
+
+### Wildcard Filtering
+* Use LIKE and NOT LIKE in WHERE clause
+* Use ```%``` to match all strings
+* Use underscore ```_``` to match a single character
 
 select ProductNumber,ProductName
 from Products
@@ -1002,6 +1007,7 @@ where ProductName not like '%Bike%' and ProductName not like '%Helmet%';
 |            40 | Ultimate Export 2G Car Rack         |
 +---------------+-------------------------------------+
 31 rows in set (0.01 sec)
+```
 
 Regex Filtering
 - Use REGEXP in WHERE clause
