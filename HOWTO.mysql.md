@@ -1,6 +1,7 @@
 Table of Contents  
 =================  
   
+   * [Table of Contents](#table-of-contents)  
    * [MySQL](#mysql)  
       * [MySQL Administration](#mysql-administration)  
       * [MySQL Monitor (CLI)](#mysql-monitor-cli)  
@@ -20,7 +21,23 @@ Table of Contents
                * [First Normal Form (1NF)](#first-normal-form-1nf)  
                * [Second Normal Form (2NF)](#second-normal-form-2nf)  
                * [Third Normal Form (3NF)](#third-normal-form-3nf)  
-
+      * [SQL Command Types](#sql-command-types)  
+         * [Data Definition Language (DDL)](#data-definition-language-ddl)  
+         * [Data Manipulation Language (DML)](#data-manipulation-language-dml)  
+         * [Data Query Language (DQL)](#data-query-language-dql)  
+         * [Data Control Language (DCL)](#data-control-language-dcl)  
+         * [Data Administration Commands](#data-administration-commands)  
+         * [Transactional Control Commands](#transactional-control-commands)  
+      * [Database Objects](#database-objects)  
+         * [Database and Table Names](#database-and-table-names)  
+         * [Character Sets](#character-sets)  
+         * [Collation](#collation)  
+         * [Database](#database)  
+            * [Database Level Operations](#database-level-operations)  
+         * [Tables](#tables)  
+         * [Storage Engines](#storage-engines)  
+         * [Data Types](#data-types)  
+      * [Integrity Constraints](#integrity-constraints) 
 # MySQL
 
 ## MySQL Administration
