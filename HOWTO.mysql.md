@@ -544,11 +544,13 @@ CREATE TABLE comments(
   FOREIGN KEY (user_id) REFERENCES users(user_id),
   FOREIGN KEY (post_id) REFERENCES posts (post_id)
 ) ENGINE=InnoDB
+
 ```
-    * For a value to be inserted for post_id in comments table, a value for post_id
-      in posts table must exist
-    * Likewise, for a value to be removed for post_id in the parent table, all corresponding  
-      values for post_id must be removed from the child table
+* For a value to be inserted for post_id in comments table, a value for post_id
+in posts table must exist
+* Likewise, for a value to be removed for post_id in the parent table, all corresponding  
+values for post_id must be removed from the child table
+
 ```
 // Example 2
 
