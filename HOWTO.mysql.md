@@ -388,73 +388,83 @@ or reference data
   * Create database names and tables in lowercase
 
 ### Character Sets
-MySQL supports multiple character sets, and character sets can be specified
-independently at the server, database, table, column, or string constant
-level
+* MySQL supports multiple _**character sets**_ 
+  * Character sets can be specified independently at the server  
+    database, table, column, or string constant level
 
-Collation (or collating sequence) refers to how characters are sorted (from
-lowest to highest) within the given character set.
-
-Example:
-
+### Collation
+* Collation (or collating sequence) refers to how characters are sorted  
+(from lowest to highest) within the given _**character set**_
+* Example
+```
 ASCII collating sequence, the characters are in the following sequence from
 lowest value to highest value:
 
 . . . 0123456789 . . . ABC . . . XYZ . . . abc . . . xyz . . .
-
-Show available character sets and collation:
-
+```
+* Show available character sets and collation
+```
 SHOW CHARACTER SET;
 SHOW COLLATION;
 SHOW COLLATION LIKE 'utf8%';
-
-Show current character set and collation:
-
+```
+* Show current character set and collation:
+```
 SHOW VARIABLES LIKE 'character\_set\_%';
 SHOW VARIABLES LIKE 'collation\_%';
+```
 
-Set character set and collation
+* Set character set and collation
+```
 CHARSET charset
 COLLATE collation
-Database
-Database Level Operations
+```
+
+### Database
+#### Database Level Operations
+* Switch to a database
+```
 USE db_name;
+```
 
-Create database:
+* Create database
+```
+CREATE DATABASE [IF NOT EXISTS] db_name [CHARACTER SET charset] [COLLATE collation];
 
-CREATE DATABASE [IF NOT EXISTS] db_name
-[CHARACTER SET charset] [COLLATE collation];
+CREATE DATABASE mydb CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+```
 
-CREATE DATABASE mydb
-CHARACTER SET utf8 COLLATE utf8_icelandic_ci;
-
-Show database creation:
-
+* Show database creation
+```
 SHOW CREATE DATABASE mydb\G
+```
 
-Drop database:
-
+* Drop database
+```
 DROP DATABASE mydb;
+```
 
-Alter database:
-
+* Alter database
+```
 ALTER DATABASE [db_name] [CHARACTER SET charset] [COLLATE collation];
+```
 
-Tables
-The table is the primary storage object for data in a relational database.
-In its simplest form, a table consists of row(s) and column(s), both of which
-hold data. A table takes up physical space in a database and can be permanent
-or temporary.
+### Tables
+* Tables are the primary storage objects for data in a relational database
+  * In its simplest form, a table consists of row(s) and column(s), both of which hold data
+  * A table takes up physical space in a database and can be permanent or temporary
 
-A table is composed of various columns, with each column having attributes;
-those attributes consist of column name, data type and constraints,
-such as NOT NULL values, primary keys, foreign keys, and unique values.
-Storage Engines
-- MySQL supports several different types of storage engines used for managing
-different types of tables.
+* A table is composed of various columns - with each column having _**attributes**_
+  * Attributes are
+    * Column name
+    * Data type 
+    * Constraints - sNOT NULL values, primary keys, foreign keys, and unique values
 
-- Two most common are InnoDB and MyISAM
-
+### Storage Engines
+* MySQL supports several different types of storage engines used for managing  
+different types of tables
+* The two most common storage engines are _**InnoDB**_ and _**MyISAM**_
+```
 SHOW ENGINES\G
 *************************** 1. row ***************************
       Engine: InnoDB
@@ -472,10 +482,11 @@ Transactions: NO
           XA: NO
   Savepoints: NO
 ...
+```
 
-Data Types
-- The SQL Standard defines seven general categories of types of data:
-
+### Data Types
+* The SQL Standard defines seven general categories of types of data
+```
 CHARACTER,
 NATIONAL CHARACTER,
 BINARY,
@@ -483,7 +494,9 @@ NUMERIC,
 BOOLEAN,
 DATETIME,
 INTERVAL
-Integrity Constraints
+```
+
+## Integrity Constraints
 Integrity constraints ensure accuracy and consistency of data in a relational
 database. Data integrity is handled in a relational database through the
 concept of referential integrity.
