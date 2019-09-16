@@ -504,27 +504,27 @@ _**referential integrity**_
 
 * Many types of integrity constraints play a role in referential integrity (RI)
   * **Primary Key**
-    * Primary key is a column or set of columns whose value(s) uniquely identify  
+    * Primary Key is a column or set of columns whose value(s) uniquely identify  
       every row in a table
-    * No two table rows can have the same Primary key
-    * If a record is inserted with an existing primary key value, insert will fail  
+    * No two table rows can have the same Primary Key
+    * If a record is inserted with an existing Primary Key value, insert will fail  
       and _"Duplicate Key"_ error will be generated
 
   * **Unique Column (Unique Key)**
-    * A Unique column (also called Unique key or Unique index) constraint in a table  
-      is similar to Primary key in that the value in that column for all table rows 
+    * A Unique Column (also called Unique Key or Unique Index) constraint in a table  
+      is similar to Primary Key in that the value in that column for all table rows 
       must have a unique value
-    * A Unique key can be placed on any column and on multiple columns
+    * A Unique Key can be placed on any column and on multiple columns
     * A _"Duplicate Key"_ error will result if a table row is inserted with a column  
-      value that is the same the existing Unique key
+      value that is the same the existing Unique Key
 
-  * Foreign Key
-    * A Foreign key is a column in one table that contains the Primary key value  
+  * **Foreign Key**
+    * A Foreign Key is a column in one table that contains the Primary Key value  
       from another table
     * _**This linkage defines the relationship between the tables**_
-    * A Foreign key establishes a parent-child relationship between two or more  
+    * A Foreign Key establishes a parent-child relationship between two or more  
       tables
-    * Each child table's Foreign key is the parent table's Primary key
+    * Each child table's Foreign Key is the parent table's Primary Key
 ```
 // Example 1
 
@@ -546,11 +546,12 @@ CREATE TABLE comments(
   FOREIGN KEY (post_id) REFERENCES posts (post_id)
 ) ENGINE=InnoDB
 
-* For a value to be inserted for post_id in comments table, a value for post_id
-in posts table must exist
-* Likewise, for a value to be removed for post_id in the parent table, all corresponding  
-values for post_id must be removed from the child table
+    * For a value to be inserted for post_id in comments table, a value for post_id
+      in posts table must exist
+    * Likewise, for a value to be removed for post_id in the parent table, all corresponding  
+      values for post_id must be removed from the child table
 
+```
 ```
 // Example 2
 
@@ -571,13 +572,13 @@ CREATE TABLE child
 ) ENGINE = INNODB;
 
 ```
-* The foreign key in this case uses ON DELETE CASCADE to specify that when a row  
-is deleted from the parent table, MySQL also should remove child rows with a  
-matching par_id value automatically.
+    * The foreign key in this case uses ON DELETE CASCADE to specify that when a row  
+      is deleted from the parent table, MySQL also should remove child rows with a  
+      matching par_id value automatically.
 
-* ON UPDATE CASCADE indicates that if a parent row par_id value is changed,  
-MySQL also should change any matching par_id values in the child table to the  
-new value
+    * ON UPDATE CASCADE indicates that if a parent row par_id value is changed,  
+      MySQL also should change any matching par_id values in the child table to the  
+      new value
 
 
 4. Not NULL Constraints
