@@ -385,8 +385,7 @@ SET TRANSACTION Places a name on a transaction
 ```
 
 ## Database Objects
-* A database object is any defined object in a database that is used to store  
-or reference data
+* A database object stores or references data
 * Some examples of database objects are:
   * Tables
   * Views
