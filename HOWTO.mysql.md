@@ -1633,38 +1633,32 @@ WHERE e.emp_id = p.emp_id
 GROUP BY city, zip WITH ROLLUP;
 
 ## Multiple Table Queries
-* To understand how to extract data from multiple tables, it's useful to  
-understand set operations
+* To understand how to extract data from multiple tables, _**it's useful to  **_
+_**understand set operations**_
+* The three most common _**set operations**_ are
+  * **Intersection**
+  * Used to find the common elements in two or more different sets
+    * “List all students and the classes for which they are currently enrolled.”
+    * “Show recipes that contain both lamb and rice.”
+    * “Show me the customers who ordered both bicycles and helmets.”
+  * **Difference**
+  * Used to find items that are in one set but not another
+    * “Show recipes that contain lamb but do not contain rice.”
+    * “Show customers who ordered a bicycle but not a helmet.”
+  * **Union**
+  * Used to combine two or more similar sets
+    * “Show me all the recipes that contain either lamb or rice.”
+    * “Show customers who ordered either a bicycle or a helmet.”
+    * “List the names and addresses for both staff and students.”
 
-The three most common set operations are:
+* To implement the above set operations in SQL, ```SELECT``` is used 
+with ```INNTER JOIN```, ```OUTER JOIN``` or ```UNION``` clause
 
-1. Intersection
-- Used to find the common elements in two or more different sets
+* For set Intersection use INNER JOIN clause
+* For set Difference use OUTER JOIN clause
+* For set Union use UNION clause
 
-“List all students and the classes for which they are currently enrolled.”
-“Show recipes that contain both lamb and rice.”
-“Show me the customers who ordered both bicycles and helmets.”
-
-2. Difference
-- Used to find items that are in one set but not another
-
-“Show recipes that contain lamb but do not contain rice.”
-“Show customers who ordered a bicycle but not a helmet.”
-
-3. Union
-- Used to combine two or more similar sets
-
-“Show me all the recipes that contain either lamb or rice.”
-“Show customers who ordered either a bicycle or a helmet.”
-“List the names and addresses for both staff and students.”
-
-- To implement the above set operations in SQL, SELECT is used
-with JOIN or UNION keyword
-
-1. Intersection ---> INNER JOIN
-2. Difference   ---> OUTER JOIN
-3. Union        ---> UNION
-Query Joins
+### Query Joins
 - A join combines two or more tables to retrieve data from multiple tables.
 Tables are joined by matching rows that have the same column values.
 The column values are normally PRIMARY and FOREIGN key values;
@@ -2285,7 +2279,7 @@ SELECT employee_tbl.emp_id, employee_pay_tbl.date_hire
 FROM employee_tbl, employee_pay_tbl
 where employee_tbl.emp_id != employee_pay_tbl.emp_id;
 
-Subqueries
+## Subqueries
 - Types of subqueries
 
 1. Row subquery - an embedded SELECT expression that returns more than one
