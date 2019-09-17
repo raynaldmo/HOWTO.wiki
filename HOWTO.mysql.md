@@ -1115,7 +1115,7 @@ FROM customers limit 3;
 +------------+-----------+
 ```
 
-* 'AS' keyword is optional - the above query could also be written as
+* ```AS``` keyword is optional - the above query could also be written as
 ```
 SELECT CustFirstName "First Name", CustLastName "Last Name" 
 FROM customers limit 3;
@@ -1136,7 +1136,7 @@ used in ```ORDER BY```, ```HAVING``` and ```GROUP BY``` clauses
 
 ### Table Aliases
 * Use an alias as a shorthand for a table name
-* As with column name alias the 'AS' keyword is optional
+* As with column name alias the ```AS``` keyword is optional
 ```
 SELECT e.EmployeeID AS id, e.EmpCity as City, e.EmpState AS State 
 FROM Employees AS e ORDER BY e.EmpState LIMIT 3;
