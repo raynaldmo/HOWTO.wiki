@@ -1149,6 +1149,7 @@ WHERE OrderNumber = 64;
 |      1056.687500 |
 +------------------+
 1 row in set (0.00 sec)
+```
 
 #### ```MAX()```
 * Use ```MAX()``` aggregate function to find largest value
