@@ -653,10 +653,10 @@ ORDER BY col1, col2
 LIMIT [x], y // x is optional skip number
 ```
 
-Basic Retrieval
-- Value expression is a column reference, a literal value, or an
+### Basic Retrieval
+* A _**value expression**_ is a column reference, a literal value, or an
 expression
-
+```
 describe Products;
 +--------------------+---------------+------+-----+---------+-------+
 | Field              | Type          | Null | Key | Default | Extra |
@@ -716,9 +716,10 @@ select count(*) from Product_Vendors;
 |       90 |
 +----------+
 1 row in set (0.00 sec)
+```
 
-- Combine two or more columns to create/calculate/derive new field/column
-
+* Combine two or more columns to create/calculate/derive new field/column
+```
 describe Order_Details;
 +-----------------+---------------+------+-----+---------+-------+
 | Field           | Type          | Null | Key | Default | Extra |
@@ -728,7 +729,6 @@ describe Order_Details;
 | QuotedPrice     | decimal(15,2) | YES  |     | 0.00    |       |
 | QuantityOrdered | smallint(6)   | YES  |     | 0       |       |
 +-----------------+---------------+------+-----+---------+-------+
-
 
 select OrderNumber,ProductNumber,QuantityOrdered,QuotedPrice
 from Order_Details where OrderNumber=500;
@@ -753,17 +753,18 @@ where OrderNumber=500;
 |         500 |            21 |               3 |       55.00 |     165.00 |
 |         500 |            31 |               1 |       22.00 |      22.00 |
 +-------------+---------------+-----------------+-------------+------------+
+```
 
-
-- In the above example  QuantityOrdered*QuotedPrice is a value expression
+* In the above example  QuantityOrdered*QuotedPrice is a _**value expression**_  
 (or just expression)
 
-Sorting Data
-- Sort by using ORDER BY clause with ASC or DESC keyword
+### Sorting Data
+* Sort by using ```ORDER BY``` clause with ```ASC``` or ```DESC``` keyword
 * By default sorting is case insensitive
-* Use BINARY keyword for ASCII sorting behavior where uppercase comes before lowercase
-* ORDER BY BINARY
+* Use ```BINARY``` keyword for ASCII sorting behavior where uppercase comes before lowercase
+* i.e ```ORDER BY BINARY```
 
+```
 select ProductNumber,ProductName
     -> from Products
     -> order by ProductName;
@@ -782,53 +783,47 @@ select ProductNumber,ProductName
 |            27 | X-Pro All Weather Tires               |
 +---------------+---------------------------------------+
 40 rows in set (0.00 sec)
+```
 
-Filtering Data
-- SELECT query rows are filtered using the WHERE clause
+### Filtering Data
+* ```SELECT``` query rows are filtered using the ```WHERE``` clause
+* The SQL Standard defines 18 operator classes (called predicates)
+* The basic ones are
+  * Comparison, ```BETWEEN```, ```IN```, ```LIKE```,```NOT``` and ```IS NULL```
+  * Also can combine operators with ```AND (&&), OR (||) , NOT (!) and XOR```
 
-- The SQL Standard defines 18 predicates (operator classes)
-The basic ones are: Comparison, BETWEEN, IN, LIKE, NOT and IS NULL.
-Also can combine operators with AND (&&), OR (||) , NOT (!) and XOR
-1. Comparison
-
-- Use one of the six comparison operators to compare one value expression to
-another value expression.
-
-=  equal to
-
-<> not equal to
-
-<  less than
-
->  greater than
-
-<= less than or equal to
-
->=  greater than or equal to
-
+#### Comparison
+* Use one of the six comparison operators to compare one _**value expression**_ to  
+another value expression
 * Can use BINARY keyword in string comparisons
 
-2. BETWEEN (Range)
+```
+=  equal to
+<> not equal to
+<  less than
+>  greater than
+<= less than or equal to
+>=  greater than or equal to
+```
 
-- The BETWEEN predicate lets you test whether the value of a given value
-expression falls within a specified range of values.
-You specify the range using two value expressions separated by the AND keyword.
+#### ```BETWEEN``` (Range)
+* The BETWEEN predicate lets you test whether the value of a given value  
+expression falls within a specified range of values
+* You specify the range using two value expressions separated by the ```AND``` keyword
 
-3. IN (Membership)
+#### ```IN``` (Membership)
+* You can test whether the value of a given value expression matches an item
+in a given list of values using the ```IN``` predicate
 
-- You can test whether the value of a given value expression matches an item
-in a given list of values using the IN predicate.
+#### ```LIKE``` (Pattern Match)
+* The ```LIKE``` predicate allows you to test whether a character string value
+expression matches a specified character string pattern
 
-4. LIKE (Pattern Match)
+#### ```IS NULL```
+* Use the IS NULL predicate to determine whether a value expression evaluates  
+to Null
 
-The LIKE predicate allows you to test whether a character string value
-expression matches a specified character string pattern.
-
-5. IS NULL
-
-Use the IS NULL predicate to determine whether a value expression evaluates
-to Null.
-
+```
 // Examples
 
 select ProductName,RetailPrice
@@ -863,12 +858,10 @@ where RetailPrice between 50 and 100;
 +---------------------------------+-------------+
 8 rows in set (0.00 sec)
 
-- Above is same as :
-
+// Above query is the same as 
 select ProductName,RetailPrice
 from Products
 where RetailPrice >= 50 and RetailPrice <= 100;
-
 
 select ProductNumber,ProductName,RetailPrice,QuantityOnHand
 from Products
@@ -881,7 +874,7 @@ where ProductName = 'Eagle FS-3 Mountain Bike';
 1 row in set (0.00 sec)
 
 
- describe Employees;
+describe Employees;
 +------------------+-------------+------+-----+---------+-------+
 | Field            | Type        | Null | Key | Default | Extra |
 +------------------+-------------+------+-----+---------+-------+
@@ -916,7 +909,6 @@ limit 5;
 select EmployeeID,EmpFirstName,EmpLastName,EmpBirthDate  from Employees
 where EmpBirthDate is NULL;
 Empty set (0.00 sec)
-
 
 select VendName,VendCity
 from Vendors
@@ -963,12 +955,14 @@ AND EndDate >= CAST('2012-10-01' As DATE);
 |               46 |       1400.00 | 2012-10-28 | 2012-11-05 |
 +------------------+---------------+------------+------------+
 23 rows in set (0.01 sec)
+```
 
 ### Wildcard Filtering
-* Use LIKE and NOT LIKE in WHERE clause
-* Use ```%``` to match all strings
+* Use ```LIKE``` and ```NOT LIKE``` in ```WHERE``` clause
+* Use ```%``` to match strings
 * Use underscore ```_``` to match a single character
 
+```
 select ProductNumber,ProductName
 from Products
 where ProductName like 'Eagle%';
@@ -1014,9 +1008,10 @@ where ProductName not like '%Bike%' and ProductName not like '%Helmet%';
 31 rows in set (0.01 sec)
 ```
 
-Regex Filtering
-- Use REGEXP in WHERE clause
+### Regex Filtering
+* Use ```REGEXP``` keyword in ```WHERE``` clause
 
+```
 Meta-characters
 ---------------
 \\f	Form feed
@@ -1049,6 +1044,11 @@ Repetition Metacharacters
 {n,}	No less than a specified number of matches
 {n,m}	Range of matches (m not to exceed 255)
 
+```
+
+```
+// Examples
+
 SELECT prod_name
 FROM products
 WHERE prod_name REGEXP '1000'
@@ -1073,8 +1073,9 @@ SELECT prod_name
 FROM products
 WHERE prod_name REGEXP '^[0-9\\.]'
 ORDER BY prod_name;
+```
 
-Query Functions
+## Query Functions
 - Query functions are keywords used to manipulate values within columns
 for output purposes.
 
@@ -1534,7 +1535,7 @@ FROM employee_tbl e INNER JOIN employee_pay_tbl p
 WHERE e.emp_id = p.emp_id
 GROUP BY city, zip WITH ROLLUP;
 
-Multiple Table Queries
+## Multiple Table Queries
 - To understand how to extract data from multiple tables, it's useful to
 understand set operations
 
