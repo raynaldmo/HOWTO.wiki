@@ -1081,25 +1081,26 @@ ORDER BY prod_name;
 ```
 
 ## Query Functions
-- Query functions are keywords used to manipulate values within columns
+* Query functions are keywords used to manipulate values within columns  
 for output purposes.
+* A function is a command normally used in conjunction with a column name  
+or expression that processes the incoming data to produce a result
 
-- A function is a command normally used in conjunction with a column name or
-expression that processes the incoming data to produce a result
-Aggregate Functions
-- Aggregate functions operate on a set of rows to calculate and return a
-single value.
-
-- Use aggregate functions to summarize data
-
+### Aggregate Functions
+* Aggregate functions operate on a set of rows to calculate and return a  
+single value
+* Use aggregate functions to summarize data
+```
 COUNT() Returns the number of rows in a column
 SUM()	  Returns the sum of a column’s values
 AVG()	  Returns a column’s average value
 MAX()	  Returns a column’s highest value
 MIN()	  Returns a column’s lowest value
+```
+#### ```COUNT()```, ```SUM()``` and ```AVG()```
 
-- Show the total number of employees that live in Washington state
-
+* Show the total number of employees that live in Washington state
+````
 SELECT COUNT(*) as TotalWashingtonEmployees  # count(*) counts null values too
 FROM Employees
 WHERE EmpState = 'WA'
@@ -1109,22 +1110,24 @@ WHERE EmpState = 'WA'
 |                        7 |
 +--------------------------+
 1 row in set (0.00 sec)
+```
 
+* Use ```DISTINCT``` option to retrieve all the non-Null values, eliminate duplicates  
+and count the values that remain
 
-- use DISTINCT option to retrieve all the non-Null values, eliminate duplicates,
-and count the values that remain.
+* Show count of unique states customers live in
 
-# Show count of unique states customers live in
-
+```
 SELECT COUNT(DISTINCT CustState) AS NumberOfKnownStates FROM Customers;
 +---------------------+
 | NumberOfKnownStates |
 +---------------------+
 |                  4  |
 +---------------------+
+```
 
-# How much is our current inventory worth?
-
+* How much is our current inventory worth?
+```
 SELECT SUM(RetailPrice * QuantityOnHand) AS TotalInventoryValue
 FROM Products;
 +---------------------+
@@ -1133,9 +1136,10 @@ FROM Products;
 |            85685.00 |
 +---------------------+
 1 row in set (0.00 sec)
+```
 
-# What is the average item total for order 64 ?
-
+* What is the average item total for order 64 ?
+```
 SELECT AVG(QuotedPrice * QuantityOrdered) AS AverageItemTotal
 FROM Order_Details
 WHERE OrderNumber = 64;
@@ -1146,10 +1150,10 @@ WHERE OrderNumber = 64;
 +------------------+
 1 row in set (0.00 sec)
 
-
-- Use MAX() aggregate function to find largest value
-- MAX() function can process any type of data, and the value it returns depends
-on the data it processes.
+#### ```MAX()```
+* Use ```MAX()``` aggregate function to find largest value
+* ```MAX()``` function can process any type of data, and the value it returns depends  
+on the data it processes
 
 1. Character strings
 The value that MAX returns is based on the collating sequence/character set used
@@ -1228,6 +1232,7 @@ LIMIT 3
 |           3 |                      8 |    11912.45 |
 +-------------+------------------------+-------------+
 3 rows in set (0.00 sec)
+
 Text Functions
  Text-Manipulation
 -----------------
@@ -1541,7 +1546,7 @@ WHERE e.emp_id = p.emp_id
 GROUP BY city, zip WITH ROLLUP;
 
 ## Multiple Table Queries
-- To understand how to extract data from multiple tables, it's useful to
+* To understand how to extract data from multiple tables, it's useful to  
 understand set operations
 
 The three most common set operations are:
@@ -1723,6 +1728,10 @@ WHERE t2.i2 IS NULL;
 4. Self joins
 Inner Join
 - Inner Join syntax
+
+SELECT table1.col1, table2.col2...
+FROM table1 JOIN table2
+USING (col1, [col2],..);
 
 SELECT table1.col1, table2.col2...
 FROM table1 JOIN table2
