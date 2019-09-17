@@ -654,8 +654,8 @@ LIMIT [x], y // x is optional skip number
 ```
 
 ### Basic Retrieval
-* A _**value expression**_ is a column reference, a literal value, or an
-expression
+* A _**value expression**_ is a column reference, a literal value, an
+arithmetic expression or value created by a _**Query Function**_
 ```
 describe Products;
 +--------------------+---------------+------+-----+---------+-------+
@@ -680,7 +680,9 @@ select ProductNumber,ProductName,RetailPrice,QuantityOnHand from Products;
 |             5 | Dog Ear Helmet Mount Mirrors          |        7.45 |             12 |
 |             6 | Viscount Mountain Bike                |      635.00 |              5 |
 
+```
 
+```
 describe Product_Vendors;
 +----------------+---------------+------+-----+---------+-------+
 | Field          | Type          | Null | Key | Default | Extra |
@@ -755,14 +757,13 @@ where OrderNumber=500;
 +-------------+---------------+-----------------+-------------+------------+
 ```
 
-* In the above example  QuantityOrdered*QuotedPrice is a _**value expression**_  
-(or just expression)
+* In the above example ```QuantityOrdered*QuotedPrice``` is a _**value expression**_  
 
 ### Sorting Data
 * Sort by using ```ORDER BY``` clause with ```ASC``` or ```DESC``` keyword
 * By default sorting is case insensitive
 * Use ```BINARY``` keyword for ASCII sorting behavior where uppercase comes before lowercase
-* i.e ```ORDER BY BINARY```
+  * i.e ```ORDER BY BINARY```
 
 ```
 select ProductNumber,ProductName
@@ -872,8 +873,9 @@ where ProductName = 'Eagle FS-3 Mountain Bike';
 |             2 | Eagle FS-3 Mountain Bike |     1800.00 |              8 |
 +---------------+--------------------------+-------------+----------------+
 1 row in set (0.00 sec)
+```
 
-
+```
 describe Employees;
 +------------------+-------------+------+-----+---------+-------+
 | Field            | Type        | Null | Key | Default | Extra |
@@ -909,7 +911,9 @@ limit 5;
 select EmployeeID,EmpFirstName,EmpLastName,EmpBirthDate  from Employees
 where EmpBirthDate is NULL;
 Empty set (0.00 sec)
+```
 
+```
 select VendName,VendCity
 from Vendors
 where VendCity in ('Ballard','Bellevue','Redmond');
@@ -935,8 +939,9 @@ select VendName,VendWebPage from Vendors where VendWebPage is not NULL;
 | Armadillo Brand        | #http://www.DilloBikes.com/#    |
 +------------------------+---------------------------------+
 6 rows in set (0.00 sec)
+```
 
-
+```
 SELECT EngagementNumber, ContractPrice, StartDate, EndDate
 FROM Engagements
 WHERE StartDate <= CAST('2012-10-31' As DATE)
