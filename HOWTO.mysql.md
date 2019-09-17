@@ -37,7 +37,22 @@ Table of Contents
          * [Tables](#tables)  
          * [Storage Engines](#storage-engines)  
          * [Data Types](#data-types)  
-      * [Integrity Constraints](#integrity-constraints) 
+      * [Integrity Constraints](#integrity-constraints)  
+      * [Queries (DQL)](#queries-dql)  
+         * [Basic Retrieval](#basic-retrieval)  
+         * [Sorting Data](#sorting-data)  
+         * [Filtering Data](#filtering-data)  
+            * [Comparison](#comparison)  
+            * [BETWEEN (Range)](#between-range)  
+            * [IN (Membership)](#in-membership)  
+            * [LIKE (Pattern Match)](#like-pattern-match)  
+            * [IS NULL](#is-null)  
+         * [Wildcard Filtering](#wildcard-filtering)  
+         * [Regex Filtering](#regex-filtering)  
+      * [Query Functions](#query-functions)  
+         * [Aggregate Functions](#aggregate-functions)  
+            * [COUNT(), SUM() and AVG()](#count-sum-and-avg)  
+            * [MAX()](#max)  
 # MySQL
 
 ## MySQL Administration
