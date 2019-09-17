@@ -1633,7 +1633,7 @@ WHERE e.emp_id = p.emp_id
 GROUP BY city, zip WITH ROLLUP;
 
 ## Multiple Table Queries
-* To understand how to extract data from multiple tables, _**it's useful to  **_
+* To understand how to extract data from multiple tables, _**it's useful to**_  
 _**understand set operations**_
 * The three most common _**set operations**_ are
   * **Intersection**
