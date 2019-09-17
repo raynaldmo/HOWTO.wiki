@@ -1095,6 +1095,77 @@ WHERE prod_name REGEXP '^[0-9\\.]'
 ORDER BY prod_name;
 ```
 
+### Aliases
+* Aliases give you a shorthand way of expressing a column, expression,    
+table, or function name
+* Use ```AS``` keyword to denote an alias
+
+#### Column Aliases
+* Rename CustFirstName and CustLastName
+
+```
+SELECT CustFirstName AS "First Name", CustLastName AS "Last Name" 
+FROM customers limit 3;
++------------+-----------+
+| First Name | Last Name |
++------------+-----------+
+| Suzanne    | Viescas   |
+| William    | Thompson  |
+| Gary       | Hallmark  |
++------------+-----------+
+```
+
+* 'AS' keyword is optional - the above query could also be written as
+```
+SELECT CustFirstName "First Name", CustLastName "Last Name" 
+FROM customers limit 3;
+```
+* Rename RetailPrice*QuantityOnHand calculation as TotalValue 
+
+```
+SELECT ProductNumber,ProductName,RetailPrice*QuantityOnHand AS TotalValue 
+FROM Products WHERE ProductNumber=25;
++---------------+-------------------+------------+
+| ProductNumber | ProductName       | TotalValue |
++---------------+-------------------+------------+
+|            25 | King Cobra Helmet |    4170.00 |
++---------------+-------------------+------------+
+```
+* Column aliases _can't_ be used in ```WHERE```, ```USING``` or ```ON``` clauses but _can_ be
+used in ```ORDER BY```, ```HAVING``` and ```GROUP BY``` clauses
+
+### Table Aliases
+* Use an alias as a shorthand for a table name
+* As with column name alias the 'AS' keyword is optional
+```
+SELECT e.EmployeeID AS id, e.EmpCity as City, e.EmpState AS State 
+FROM Employees AS e ORDER BY e.EmpState LIMIT 3;
++-----+-------------+-------+
+| id  | City        | State |
++-----+-------------+-------+
+| 705 | San Antonio | TX    |
+| 708 | Bellevue    | WA    |
+| 703 | Tacoma      | WA    |
++-----+-------------+-------+
+```
+* Check if any employees have the same last name
+* Table alias is required here in order to distinguish between two instances  
+of the same table
+* (Uses ```INNER JOIN```)
+```
+SELECT e1.EmployeeID,e1.EmpFirstName,e1.EmpLastName 
+FROM Employees e1, Employees e2 
+WHERE (e1.EmpLastName = e2.EmpLastName) AND (e1.EmployeeID != e2.EmployeeID);
++-----+--------------+-------------+
+| id  | EmpFirstName | EmpLastName |
++-----+--------------+-------------+
+| 707 | Kathryn      | Patterson   |
+| 706 | David        | Viescas     |
+| 704 | Carol        | Viescas     |
+| 701 | Ann          | Patterson   |
++-----+--------------+-------------+
+```
+
 ## Query Functions
 * Query functions are keywords used to manipulate values within columns  
 for output purposes.
