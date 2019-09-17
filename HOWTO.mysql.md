@@ -759,7 +759,10 @@ where OrderNumber=500;
 (or just expression)
 
 Sorting Data
-- Sort by using ORDER BY clause
+- Sort by using ORDER BY clause with ASC or DESC keyword
+* By default sorting is case insensitive
+* Use BINARY keyword for ASCII sorting behavior where uppercase comes before lowercase
+* ORDER BY BINARY
 
 select ProductNumber,ProductName
     -> from Products
@@ -784,8 +787,8 @@ Filtering Data
 - SELECT query rows are filtered using the WHERE clause
 
 - The SQL Standard defines 18 predicates (operator classes)
-The five basic ones are: Comparison, BETWEEN, IN, LIKE, and IS NULL.
-
+The basic ones are: Comparison, BETWEEN, IN, LIKE, NOT and IS NULL.
+Also can combine operators with AND (&&), OR (||) , NOT (!) and XOR
 1. Comparison
 
 - Use one of the six comparison operators to compare one value expression to
@@ -802,6 +805,8 @@ another value expression.
 <= less than or equal to
 
 >=  greater than or equal to
+
+* Can use BINARY keyword in string comparisons
 
 2. BETWEEN (Range)
 
