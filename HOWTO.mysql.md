@@ -1100,7 +1100,7 @@ MIN()	  Returns a column’s lowest value
 #### ```COUNT()```, ```SUM()``` and ```AVG()```
 
 * Show the total number of employees that live in Washington state
-````
+```
 SELECT COUNT(*) as TotalWashingtonEmployees  # count(*) counts null values too
 FROM Employees
 WHERE EmpState = 'WA'
