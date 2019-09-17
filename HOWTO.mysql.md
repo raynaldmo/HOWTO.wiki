@@ -1652,11 +1652,11 @@ _**understand set operations**_
     * “List the names and addresses for both staff and students.”
 
 * To implement the above set operations in SQL, ```SELECT``` is used 
-with ```INNTER JOIN```, ```OUTER JOIN``` or ```UNION``` clause
+with ```INNER JOIN```, ```OUTER JOIN``` or ```UNION``` clause
 
-* For set Intersection use INNER JOIN clause
-* For set Difference use OUTER JOIN clause
-* For set Union use UNION clause
+* For set _**Intersection**_ use ```INNER JOIN``` clause
+* For set _**Difference**_ use ```OUTER JOIN``` clause
+* For set _**Union**_ use ```UNION``` clause
 
 ### Query Joins
 - A join combines two or more tables to retrieve data from multiple tables.
