@@ -1638,17 +1638,17 @@ _**understand set operations**_
 * The three most common _**set operations**_ are
   * **Intersection**
   * Used to find the common elements in two or more different sets
-    * “List all students and the classes for which they are currently enrolled.”
-    * “Show recipes that contain both lamb and rice.”
-    * “Show me the customers who ordered both bicycles and helmets.”
+    * “List all students _**and**_ the classes for which they are currently enrolled.”
+    * “Show recipes that contain both lamb _**and**_ rice.”
+    * “Show me the customers who ordered both bicycles _**and**_ helmets.”
   * **Difference**
   * Used to find items that are in one set but not another
-    * “Show recipes that contain lamb but do not contain rice.”
-    * “Show customers who ordered a bicycle but not a helmet.”
+    * “Show recipes that contain lamb but _**not**_ contain rice.”
+    * “Show customers who ordered a bicycle but _**not**_ a helmet.”
   * **Union**
   * Used to combine two or more similar sets
-    * “Show me all the recipes that contain either lamb or rice.”
-    * “Show customers who ordered either a bicycle or a helmet.”
+    * “Show me all the recipes that contain either lamb _**or**_ rice.”
+    * “Show customers who ordered either a bicycle _**or**_ a helmet.”
     * “List the names and addresses for both staff and students.”
 
 * To implement the above set operations in SQL, ```SELECT``` is used 
