@@ -260,7 +260,7 @@ _uniquely identify every row in a table_
 
 * _**Foreign Keys(s)**_ in a table is/are column(s) in one table that contains  
 the primary key value from another table
-  * Foreign keys are used for data integrity 
+  * _**Foreign keys are used for data integrity**_ 
 
 * Table _**Join**_ is a mechanism used to associate tables when query-ing data  
 from tables
@@ -552,7 +552,6 @@ _**referential integrity**_
   * **Foreign Key**
     * A Foreign Key is a column in one table that contains the Primary Key value  
       from another table
-    * _**This linkage defines the relationship between the tables**_
     * A Foreign Key establishes a parent-child relationship between two or more  
       tables
     * Each child table's Foreign Key is the parent table's Primary Key
@@ -2704,57 +2703,53 @@ group by o.CustomerID,Year desc,Month;
 +------------+------+-------+------------+
 160 rows in set (0.01 sec)
 
-Indexes
-- Indexes are the primary means to speed up access (queries) to data in tables
+## Indexes
+* Indexes are the primary means to speed up access (queries) to data in tables
+* An index is a pointer to data in a table
+  * Similar to an index in the back of a book
 
-- An index is a pointer to data in a table. An index in a database is similar
-to an index in the back of a book.
+* When a database does not use an index, it is performing what is typically  
+called a _**full table scan**_
+* An index is implicitly created for the PRIMARY KEY in a table
 
-- When a database does not use an index, it is performing what is typically
-called a full table scan,
+### Index Types
+* MySQL can create several types of indexes
+  * Regular (non-unique) ```INDEX```
+    * This provides indexing benefits but permits duplicates
+  * ```UNIQUE INDEX```
+    * This prohibits duplicate values for a single-column index
+  * ```FULLTEXT INDEX```
+    * Used for performing full-text searches
+    * This index type is supported only for _**MyISAM **_tables and  
+      as of MySQL 5.6.4, _**InnoDB**_ tables
+  * ```SPATIAL INDEX```
+    * These can be used only with _**MyISAM**_ tables containing spatial values
+  * ```HASH INDEX``` 
+    * This is the default index type for MEMORY tables
 
-- An index is implicitly created for the PRIMARY KEY in a table
-Index Types
-MySQL can create several types of indexes:
+#### Add Index
+* To add an index, use ```CREATE INDEX``` or ```ALTER TABLE``` or ```CREATE TABLE``` command
 
--  UNIQUE index. This prohibits duplicate values for a single-column index,
-and duplicate combinations of values for a multiple-column (composite) index.
-
-- Regular (nonunique) INDEX. This gives you indexing benefits but permits
-duplicates.
-
-- FULLTEXT index, used for performing full-text searches. This index type is
-supported only for MyISAM tables (or, as of MySQL 5.6.4, InnoDB).
-
-- SPATIAL index. These can be used only with MyISAM tables containing spatial
-values.
-
-- A HASH index. This is the default index type for MEMORY tables
-Add Index
-- To add an index, use CREATE INDEX or ALTER TABLE or CREATE TABLE command
-
-1. Create Index
-(index_name is NOT optional)
-
+* Create Index
+```
 CREATE INDEX index_name ON tbl_name (index_columns);
 CREATE UNIQUE INDEX index_name ON tbl_name (index_columns);
 CREATE FULLTEXT INDEX index_name ON tbl_name (index_columns);
 CREATE SPATIAL INDEX index_name ON tbl_name (index_columns);
+```
 
-2. Alter Table
-(index_name is optional)
-
+* Alter Table - index_name is optional
+```
 ALTER TABLE tbl_name ADD INDEX [index_name] (index_columns);
 ALTER TABLE tbl_name ADD UNIQUE [index_name] (index_columns);
 ALTER TABLE tbl_name ADD PRIMARY KEY (index_columns);
 ALTER TABLE tbl_name ADD FULLTEXT [index_name] (index_columns);
 ALTER TABLE tbl_name ADD SPATIAL [index_name] (index_columns);
+```
 
-3. Create Table
-(index_name is optional)
-
-- At end of column definitions
-
+* Create Table - index_name is optional
+```
+// Add at end of column definitions
 CREATE TABLE tbl_name
 (
   ... column definitions ...
@@ -2765,36 +2760,38 @@ CREATE TABLE tbl_name
   SPATIAL index_name (index_columns),
   ...
 );
+```
 
-- Use PRIMARY KEY or UNIQUE keyword in column definition
-
+* Use PRIMARY KEY or UNIQUE keyword in column definition
+```
 CREATE TABLE tbl_name
 (
   CustomerID int(11) not null PRIMARY KEY,
   CustEmail varchar(40) null UNIQUE
   ...
 );
+```
 
-Drop Index
+#### Drop Index
+```
 DROP INDEX index_name ON tbl_name;
 DROP INDEX `PRIMARY` ON tbl_name;
 ALTER TABLE tbl_name DROP INDEX index_name;
 ALTER TABLE tbl_name DROP PRIMARY KEY;
-Index Tips
-- Column cardinality is the uniqueness of the column's data
-High cardinality means very unique (e.g. id numbers).
-Low cardinality means not very unique (e.g. first and last names)
+```
 
-Index these columns:
+### Index Tips
+* _**Column cardinality**_ is the uniqueness of the column's data
+* High cardinality means very unique - e.g. id numbers
+* Low cardinality means not very unique - e.g. first and last names
+* Index these columns
+  * Column(s) that appear frequently in WHERE clauses
+  * Column(s) used for table joins
+  * Column(s) that appear frequently in ORDER BY or GROUP BY clauses
+  * Columns with high number of unique values - high cardinality
+  * Foreign key columns
 
-- Column(s) that appear frequently in WHERE clauses
-- Column(s) used for table joins
-- Column(s) that appear frequently in ORDER BY or GROUP BY clauses
-- Columns with high number of unique values (high cardinality)
-- Foreign key columns
-
-Don't Index these columns:
-
-- Columns in which most values are NULL
-- Columns that have a lot of non-unique values (low cardinality)
+* Don't index these columns
+  * Columns in which most values are NULL
+  * Columns that have a lot of non-unique values - low cardinality
 
