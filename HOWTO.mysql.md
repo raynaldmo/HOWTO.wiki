@@ -623,6 +623,278 @@ new value
   whether within the database or on a front-end application
 * The check constraint is a way of providing another protective layer for the data
 
+## DML Commands
+* Data Manipulation Commands include ```INSERT```, ```UPDATE``` and ```DELETE``` commands
+
+### ```INSERT``` command
+* Use ```INSERT``` command to add row(s) to a database table
+* Two main versions of INSERT statement
+  * Use ```VALUES``` keyword
+  * Use ```SELECT``` clause to load row(s) of data into target table
+
+* Use ```VALUES``` keyword to insert data
+  * All column names must be specified
+* Note: If ```PRIMARY KEY``` is set to auto-increment, it can omitted when  
+inserting new rows
+```
+INSERT INTO table (column, ...)
+    VALUES ( values [, values... ])
+```
+* Add new employee to Employees table
+```
+INSERT INTO Employees
+   (EmpFirstName, EmpLastName,
+   EmpStreetAddress, EmpCity, EmpState,
+   EmpZipCode, EmpAreaCode, EmpPhoneNumber)
+VALUES ('Susan', 'Metters',
+   '16547 NE 132nd St', 'Woodinville', 'WA',
+   '98072', 425, '555-7825');
+```
+* Add multiple employees to Employees table
+```
+INSERT INTO Employees
+   (EmpFirstName, EmpLastName,
+   EmpStreetAddress, EmpCity, EmpState,
+   EmpZipCode, EmpAreaCode, EmpPhoneNumber)
+VALUES (1011, 'Alaina', 'Hallmark', 'Route 2, Box 203B',
+   'Woodinville', 'WA', '98072', 425, '555-2631'),
+  (1012, 'Liz', 'Keyser', '13920 S.E. 40th Street',
+   'Bellevue', 'WA', '98006', 425, '555-2556');
+```
+
+* Use ```SELECT``` clause to insert data
+```
+INSERT INTO table (column, ...) SELECT clause
+```
+
+* Add customer David Smith to Employee table
+```
+INSERT INTO Employees
+   (EmpFirstName, EmpLastName, EmpStreetAddress,
+      EmpCity, EmpState, EmpZipCode,
+      EmpAreaCode, EmpPhoneNumber)
+   SELECT c.CustFirstName,
+      c.CustLastName,
+      c.CustStreetAddress,
+      c.CustCity,
+      c.CustState, Customers.CustZipCode,
+      c.CustAreaCode,
+      c.CustPhoneNumber
+   FROM Customers as c
+   WHERE (c.CustFirstName = 'David')
+   AND (c.CustLastName = 'Smith');
+```
+
+* Add new product 'Hot Dog Spinner', retail price = $895, category 'Bike'
+```
+INSERT INTO Products
+(ProductName, RetailPrice, CategoryID)
+SELECT 'Hot Dog Spinner' AS ProductName,
+895 AS RetailPrice, CategoryID
+FROM Categories
+WHERE CategoryDescription = 'Bikes'
+```
+
+* Archive all orders and order details for orders placed before January 1, 2013.
+  * Step 1 - Archive data from Orders table
+```
+INSERT INTO Orders_Archive
+   SELECT OrderNumber, OrderDate, ShipDate,
+      CustomerID, EmployeeID, OrderTotal
+   FROM Orders
+   WHERE OrderDate < '2013-01-01';
+```
+  * Step 2 - Archive data from Order_Details table  
+    (note use of subquery in WHERE clause
+```
+INSERT INTO Order_Details_Archive
+   SELECT OrderNumber, ProductNumber,
+      QuotedPrice, QuantityOrdered
+   FROM Order_Details
+   WHERE Order_Details.OrderNumber IN
+      (SELECT OrderNumber
+       FROM Orders
+       WHERE Orders.OrderDate < '2013-01-01');
+```
+### ```UPDATE``` command
+* Use ```UPDATE``` command to change the values in one or more columns  
+and in one or more rows
+* You can put only the target table after the ```UPDATE``` keyword, so if other  
+tables are needed subquery must be used that returns the columns
+needed to link back to the target table
+
+* Syntax
+```
+UPDATE table            # only target table is allowed (no JOINs)
+SET column=value, ...
+[WHERE clause]
+[LIMIT n]
+```
+
+* Increase retail price by 4 percent for clothing products (category 3)
+```
+UPDATE Products
+SET RetailPrice = RetailPrice * 1.04
+WHERE CategoryID = 3;
+```
+
+* Same as above but more meaningful filter using subquery
+```
+UPDATE Products
+SET RetailPrice = RetailPrice * 1.04
+WHERE CategoryID =
+  (select CategoryID
+    from Categories
+    where CategoryDescription like 'Cloth%');
+```
+
+* Update OrderTotals column to Orders table
+```
+UPDATE Orders
+SET OrderTotal =
+   (SELECT SUM(QuantityOrdered * QuotedPrice)
+   FROM Order_Details
+   WHERE Order_Details.OrderNumber =
+   Orders.OrderNumber);
+```
+
+* Reduce the quoted price by 2 percent for orders shipped more than  
+30 days after the order date
+
+* Step 1 - Find all orders shipped more than 30 days after order date
+```
+select o.OrderNumber,ProductNumber,QuotedPrice,(QuotedPrice * 0.98) as DiscountPrice,
+OrderDate,ShipDate
+from Orders as o join Order_Details as od
+on (o.OrderNumber = od.OrderNumber)
+where datediff(ShipDate ,OrderDate) > 30;
++-------------+---------------+-------------+---------------+------------+------------+
+| OrderNumber | ProductNumber | QuotedPrice | DiscountPrice | OrderDate  | ShipDate   |
++-------------+---------------+-------------+---------------+------------+------------+
+|         291 |             1 |     1140.00 |     1117.2000 | 2012-10-28 | 2012-12-01 |
+|         291 |            14 |      133.00 |      130.3400 | 2012-10-28 | 2012-12-01 |
+|         291 |            30 |       41.00 |       40.1800 | 2012-10-28 | 2012-12-01 |
+....
+
+|         904 |            17 |       45.00 |       44.1000 | 2013-02-22 | 2013-03-27 |
+|         904 |            30 |       45.00 |       44.1000 | 2013-02-22 | 2013-03-27 |
+|         904 |            38 |      166.00 |      162.6800 | 2013-02-22 | 2013-03-27 |
++-------------+---------------+-------------+---------------+------------+------------+
+29 rows in set (0.00 sec)
+```
+
+* Step 2 - Check list of order numbers
+```
+select OrderNumber from Orders
+where datediff(ShipDate,OrderDate) > 30;
++-------------+
+| OrderNumber |
++-------------+
+|         291 |
+|         371 |
+|         387 |
+|         571 |
+|         796 |
+|         871 |
+|         904 |
++-------------+
+7 rows in set (0.00 sec)
+```
+
+* Step 3 - Perform UPDATE
+```
+update Order_Details
+set QuotedPrice = QuotedPrice * 0.98
+where OrderNumber in
+  (select OrderNumber from Orders
+    where datediff(ShipDate,OrderDate) > 30);
+
+Query OK, 29 rows affected, 6 warnings (0.04 sec)
+Rows matched: 29  Changed: 29  Warnings: 6
+```
+
+* Step 4 - Check results
+```
+select o.OrderNumber,ProductNumber,QuotedPrice,OrderDate,ShipDate
+from Orders as o join Order_Details as od
+on (o.OrderNumber = od.OrderNumber)
+where datediff(ShipDate ,OrderDate) > 30;
++-------------+---------------+-------------+------------+------------+
+| OrderNumber | ProductNumber | QuotedPrice | OrderDate  | ShipDate   |
++-------------+---------------+-------------+------------+------------+
+|         291 |             1 |     1117.20 | 2012-10-28 | 2012-12-01 |
+|         291 |            14 |      130.34 | 2012-10-28 | 2012-12-01 |
+|         291 |            30 |       40.18 | 2012-10-28 | 2012-12-01 |
+...
+
+|         904 |            17 |       44.10 | 2013-02-22 | 2013-03-27 |
+|         904 |            30 |       44.10 | 2013-02-22 | 2013-03-27 |
+|         904 |            38 |      162.68 | 2013-02-22 | 2013-03-27 |
++-------------+---------------+-------------+------------+------------+
+29 rows in set (0.01 sec)
+```
+
+Delete
+- Use DELETE command to delete row(s) to database table
+
+- Syntax
+
+DELETE FROM table [WHERE clause]
+
+# Delete orders that have a zero order total.
+
+Step 1: List orders that meet criteria
+
+select * from orders where OrderTotal = 0;
++-------------+------------+------------+------------+------------+------------+
+| OrderNumber | OrderDate  | ShipDate   | CustomerID | EmployeeID | OrderTotal |
++-------------+------------+------------+------------+------------+------------+
+|         198 | 2012-10-07 | 2012-10-09 |       1002 |        703 |       0.00 |
+|         216 | 2012-10-11 | 2012-10-11 |       1016 |        707 |       0.00 |
+|         305 | 2012-10-31 | 2012-11-04 |       1013 |        708 |       0.00 |
+...
+
+|         689 | 2013-01-14 | 2013-01-15 |       1015 |        705 |       0.00 |
+|         753 | 2013-01-27 | 2013-01-29 |       1013 |        701 |       0.00 |
+|         816 | 2013-02-08 | 2013-02-11 |       1011 |        701 |       0.00 |
++-------------+------------+------------+------------+------------+------------+
+11 rows in set (0.00 sec)
+
+
+Step 2: Perform delete
+
+delete from orders where OrderTotal = 0
+Query OK, 11 rows affected (0.02 sec)
+
+
+Step 3: Verify
+
+select * from Orders where OrderTotal = 0;
+Empty set (0.00 sec)
+
+
+# Delete all orders that have no items ordered
+
+DELETE FROM Orders
+WHERE OrderNumber NOT IN
+  (SELECT OrderNumber
+    FROM Order_Details);
+
+
+# Delete customers who haven’t placed an order
+
+DELETE FROM Customers
+WHERE CustomerID NOT IN
+  (SELECT CustomerID
+    FROM Orders);
+
+# Delete vendors who do not provide any products
+
+DELETE FROM Vendors
+WHERE VendorID NOT IN
+  (SELECT VendorID
+    FROM Product_Vendors);
+
 ## Queries (DQL)
 * **Note:** Databases used in query examples is from book _SQL Queries for Mere Mortals_  
 sales database
