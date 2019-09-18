@@ -696,7 +696,7 @@ WHERE CategoryDescription = 'Bikes'
 ```
 
 * Archive all orders and order details for orders placed before January 1, 2013.
-  * Step 1 - Archive data from Orders table
+* Step 1 - Archive data from Orders table
 ```
 INSERT INTO Orders_Archive
    SELECT OrderNumber, OrderDate, ShipDate,
@@ -704,7 +704,7 @@ INSERT INTO Orders_Archive
    FROM Orders
    WHERE OrderDate < '2013-01-01';
 ```
-  * Step 2 - Archive data from Order_Details table  
+* Step 2 - Archive data from Order_Details table  
     (note use of subquery in WHERE clause
 ```
 INSERT INTO Order_Details_Archive
