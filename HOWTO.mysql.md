@@ -834,18 +834,17 @@ where datediff(ShipDate ,OrderDate) > 30;
 29 rows in set (0.01 sec)
 ```
 
-Delete
-- Use DELETE command to delete row(s) to database table
-
-- Syntax
-
+### ```DELETE``` command
+* Use ``DELETE``` command to delete row(s) to database table
+* Syntax
+```
 DELETE FROM table [WHERE clause]
+```
 
-# Delete orders that have a zero order total.
-
-Step 1: List orders that meet criteria
-
-select * from orders where OrderTotal = 0;
+* Delete orders that have a zero order total
+* Step 1 - List orders that meet criteria
+```
+SELECT * FROM orders WHERE OrderTotal = 0;
 +-------------+------------+------------+------------+------------+------------+
 | OrderNumber | OrderDate  | ShipDate   | CustomerID | EmployeeID | OrderTotal |
 +-------------+------------+------------+------------+------------+------------+
@@ -859,41 +858,43 @@ select * from orders where OrderTotal = 0;
 |         816 | 2013-02-08 | 2013-02-11 |       1011 |        701 |       0.00 |
 +-------------+------------+------------+------------+------------+------------+
 11 rows in set (0.00 sec)
+```
 
-
-Step 2: Perform delete
-
-delete from orders where OrderTotal = 0
+* Step 2 - Perform delete
+```
+DELETE FROM orders WHERE OrderTotal = 0
 Query OK, 11 rows affected (0.02 sec)
+```
 
-
-Step 3: Verify
-
-select * from Orders where OrderTotal = 0;
+* Step 3 - Verify
+```
+SELECT * FROM Orders WHERE OrderTotal = 0;
 Empty set (0.00 sec)
+```
 
-
-# Delete all orders that have no items ordered
-
+* Delete all orders that have no items ordered
+```
 DELETE FROM Orders
 WHERE OrderNumber NOT IN
   (SELECT OrderNumber
     FROM Order_Details);
+```
 
-
-# Delete customers who haven’t placed an order
-
+* Delete customers who haven’t placed an order
+```
 DELETE FROM Customers
 WHERE CustomerID NOT IN
   (SELECT CustomerID
     FROM Orders);
+```
 
-# Delete vendors who do not provide any products
-
+* Delete vendors who do not provide any products
+```
 DELETE FROM Vendors
 WHERE VendorID NOT IN
   (SELECT VendorID
     FROM Product_Vendors);
+```
 
 ## Queries (DQL)
 * **Note:** Databases used in query examples is from book _SQL Queries for Mere Mortals_  
