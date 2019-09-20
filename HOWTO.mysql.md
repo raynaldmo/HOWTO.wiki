@@ -1036,7 +1036,7 @@ describe Product_Vendors;
 | DaysToDeliver  | smallint(6)   | YES  |     | 0       |       |
 +----------------+---------------+------+-----+---------+-------+
 
-select distinct vendorid from Product_Vendors;
+select DISTINCT vendorid from Product_Vendors;
 +----------+
 | vendorid |
 +----------+
@@ -1526,9 +1526,26 @@ WHERE EmpState = 'WA'
 1 row in set (0.00 sec)
 ```
 
-* Use ```DISTINCT``` option to retrieve all the non-Null values, eliminate duplicates  
-and count the values that remain
+* Use ```DISTINCT``` clause to remove rows that have identical values in the column(s)  
+selected for output in the query
 
+* Show customers who have placed at least one order
+* Using ```DISTINCT``` causes the customer name to appear only once though customer may  
+have placed multiple orders
+```
+SELECT DISTINCT c.CustomerID,CustFirstName,CustLastName 
+FROM customers c 
+JOIN orders on c.CustomerID = orders.CustomerID;        
++------------+---------------+--------------+
+| CustomerID | CustFirstName | CustLastName |
++------------+---------------+--------------+
+|       1001 | Suzanne       | Viescas      |
+|       1002 | William       | Thompson     |
+|       1003 | Gary          | Hallmark     |
+|       1004 | Robert        | Brown        |
+|       1005 | Dean          | McCrae       |
+
+```
 * Show count of unique states customers live in
 
 ```
@@ -1762,14 +1779,10 @@ FROM employee_tbl AS e, employee_pay_tbl AS p
 WHERE e.emp_id = p.emp_id
 ORDER BY last_name;
 
-Grouping Data
-- Grouping data is the process of combining columns with duplicate values
-in a logical order.
-- Arranges identical data into groups
-- Use GROUP BY clause to group data
-
-- The GROUP BY clause is primarily used with aggregate SQL functions,
-such as COUNT(), SUM(), AVG(), MAX(), MIN().
+## Grouping Data
+* The ```GROUP BY`` clause sorts data into groups for the purpose of aggregation
+* ``GROUP BY``` is primarily used with aggregate SQL functions
+  * ```COUNT(), SUM(), AVG(), MAX(), MIN()```
 
 - For GROUP BY output to be useful columns and expressions in the
 SELECT statement should be included the GROUP BY clause, with the exception of
@@ -1987,9 +2000,9 @@ with ```INNER JOIN```, ```OUTER JOIN``` or ```UNION``` clause
 * For set _**Union**_ use ```UNION``` clause
 
 ### Query Joins
-- A join combines two or more tables to retrieve data from multiple tables.
-Tables are joined by matching rows that have the same column values.
-The column values are normally PRIMARY and FOREIGN key values;
+* A _**Join**_ combines two or more tables to retrieve data from multiple tables
+* Tables are joined by matching rows that have the same column values
+* The column values are normally PRIMARY and FOREIGN key values
 
 - A join that combines each row of each table with each row in every other
 table to produce all possible combinations is known as the “cartesian product.”
