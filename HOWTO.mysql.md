@@ -2009,15 +2009,6 @@ SELECT VendorID, COUNT(*) AS Products FROM Product_Vendors GROUP BY VendorID WIT
 11 rows in set (0.00 sec)
 ```
 
-* Show average pay rate and salary for each city - with ```ROLLUP```
-```
-SELECT city, zip, AVG(pay_rate), ROUND(AVG(salary),2)
-FROM employee_tbl e 
-INNER JOIN employee_pay_tbl p
-WHERE e.emp_id = p.emp_id
-GROUP BY city, zip WITH ROLLUP;
-```
-
 ## Multiple Table Queries
 * To understand how to extract data from multiple tables, _**it's useful to**_  
 _**understand set operations**_
