@@ -1793,7 +1793,7 @@ exception of aggregate columns
 * List vendors and the number of products they sell
 ```
 SELECT v.VendorID,VendName, COUNT(pv.VendorID) AS Products
-from Vendors AS v 
+FROM Vendors AS v 
 JOIN Product_Vendors AS pv on (v.VendorID = pv.VendorID)
 GROUP BY v.VendorID,v.VendName;
 +----------+------------------------+----------+
@@ -1815,7 +1815,7 @@ GROUP BY v.VendorID,v.VendName;
 * Show all orders and the grand total of each order
 ```
 SELECT o.OrderNumber,o.OrderDate,SUM(od.QuotedPrice*od.QuantityOrdered) as OrderTotal
-from Orders as o 
+FROM Orders as o 
 JOIN Order_Details as od on (o.OrderNumber = od.OrderNumber)
 GROUP BY o.OrderNumber,o.OrderDate;
 +-------------+------------+------------+
@@ -1962,24 +1962,61 @@ HAVING SUM(od.QuantityOrdered * od.QuotedPrice) > 1000000;
 ```
 
 ### Group Rollup
-- The ROLLUP expression is used to get subtotals, or what is commonly referred
-to as super-aggregate rows, along with a grand total row.
+* The ```ROLLUP``` clause is used to get an aggregate total
+* Adding a ```WITH ROLLUP``` to GROUP BY _**will add a row**_ at the end of the query  
+result set
+  * A NULL value will be displayed for each non-aggregate column
+  * A grand total will be displayed for the aggregate column
 
-- With the ROLLUP expression, for every change in the LAST column
-provided for the grouping set, an additional row is inserted into the
-result set with a NULL value for that column and the subtotal of the
-values in the set. Additionally, a row is inserted at the end of the
-result set with NULL values for each of the group columns and a grand total
-for the aggregate information.
+* Show number of products from each vendor - _without_ ```ROLLUP```
+```
+SELECT VendorID, COUNT(*) AS Products FROM Product_Vendors GROUP BY VendorID;
++----------+----------+
+| VendorID | Products |
++----------+----------+
+|        1 |        3 |
+|        2 |        6 |
+|        3 |        5 |
+|        4 |        3 |
+|        5 |        1 |
+|        6 |       22 |
+|        7 |        9 |
+|        8 |        5 |
+|        9 |       30 |
+|       10 |        6 |
++----------+----------+
+10 rows in set (0.00 sec)
+```
 
-SELECT vend_id, COUNT(*) AS num_prods
-FROM products
-GROUP BY vend_id WITH ROLLUP;
+* Show number of products from each vendor - _with_ ```ROLLUP```
+```
+SELECT VendorID, COUNT(*) AS Products FROM Product_Vendors GROUP BY VendorID WITH ROLLUP;
++----------+----------+
+| VendorID | Products |
++----------+----------+
+|        1 |        3 |
+|        2 |        6 |
+|        3 |        5 |
+|        4 |        3 |
+|        5 |        1 |
+|        6 |       22 |
+|        7 |        9 |
+|        8 |        5 |
+|        9 |       30 |
+|       10 |        6 |
+|     NULL |       90 |  <==== Total product count
++----------+----------+
+11 rows in set (0.00 sec)
+```
 
+* Show average pay rate and salary for each city - with ```ROLLUP```
+```
 SELECT city, zip, AVG(pay_rate), ROUND(AVG(salary),2)
-FROM employee_tbl e INNER JOIN employee_pay_tbl p
+FROM employee_tbl e 
+INNER JOIN employee_pay_tbl p
 WHERE e.emp_id = p.emp_id
 GROUP BY city, zip WITH ROLLUP;
+```
 
 ## Multiple Table Queries
 * To understand how to extract data from multiple tables, _**it's useful to**_  
