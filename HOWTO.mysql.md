@@ -1780,9 +1780,9 @@ WHERE e.emp_id = p.emp_id
 ORDER BY last_name;
 
 ## Grouping Data
-* The ```GROUP BY`` clause groups rows of data into a single row 
+* The ```GROUP BY``` clause groups rows of data into a single row 
 * The rows are grouped by specified column(s)
-* ``GROUP BY``` is almost always used with an aggregate function - 
+* ```GROUP BY``` is almost always used with an aggregate function - 
 ```COUNT(), SUM(), AVG(), MAX(), MIN()```
 * _**The aggregate functions operate on the grouped row of data**_
   * For example the ```COUNT()``` function shows how many rows are in a group
@@ -1940,15 +1940,13 @@ HAVING TotalOrders >= 40;
 8 rows in set (0.00 sec)
 ```
 
-# Show states on the west coast of U.S. where the total of the orders is greater
+* Show states on the west coast of U.S. where the total of the orders is greater  
 than $800k
-
-SELECT c.CustState,
-   SUM(od.QuantityOrdered *
-   od.QuotedPrice) AS SumOfOrders
-FROM (Customers as c
-   INNER JOIN Orders as o
-   ON c.CustomerID = o.CustomerID)
+```
+SELECT c.CustState, SUM(od.QuantityOrdered * od.QuotedPrice) AS SumOfOrders
+FROM Customers as c
+INNER JOIN Orders as o
+ON c.CustomerID = o.CustomerID)
 INNER JOIN Order_Details as od
 ON o.OrderNumber = od.OrderNumber
 WHERE c.CustState IN ('WA', 'OR', 'CA')
@@ -1961,8 +1959,9 @@ HAVING SUM(od.QuantityOrdered * od.QuotedPrice) > 1000000;
 | WA        |  1724744.87 |
 +-----------+-------------+
 2 rows in set (0.01 sec)
+```
 
-Group Rollup
+### Group Rollup
 - The ROLLUP expression is used to get subtotals, or what is commonly referred
 to as super-aggregate rows, along with a grand total row.
 
