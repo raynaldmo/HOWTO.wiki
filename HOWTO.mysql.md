@@ -1530,8 +1530,8 @@ WHERE EmpState = 'WA'
 selected for output in the query
 
 * Show customers who have placed at least one order
-* Using ```DISTINCT``` causes the customer name to appear only once though customer may  
-have placed multiple orders
+  * Using ```DISTINCT``` causes the customer name to appear only once though customer may  
+    have placed multiple orders
 ```
 SELECT DISTINCT c.CustomerID,CustFirstName,CustLastName 
 FROM customers c 
@@ -1780,19 +1780,22 @@ WHERE e.emp_id = p.emp_id
 ORDER BY last_name;
 
 ## Grouping Data
-* The ```GROUP BY`` clause sorts data into groups for the purpose of aggregation
-* ``GROUP BY``` is primarily used with aggregate SQL functions
-  * ```COUNT(), SUM(), AVG(), MAX(), MIN()```
+* The ```GROUP BY`` clause groups rows of data into a single row 
+* The rows are grouped by specified column(s)
+* ``GROUP BY``` is almost always used with an aggregate function - 
+```COUNT(), SUM(), AVG(), MAX(), MIN()```
+* _**The aggregate functions operate on the grouped row of data**_
+  * For example the ```COUNT()``` function shows how many rows are in a group
+* For ```GROUP BY``` output to be useful columns and expressions in the  
+```SELECT``` statement should be included in the ```GROUP BY``` clause with the  
+exception of aggregate columns
 
-- For GROUP BY output to be useful columns and expressions in the
-SELECT statement should be included the GROUP BY clause, with the exception of
-aggregate columns .
-
-# List vendors and the number of products they sell
-
-select v.VendorID,VendName,count(pv.VendorID) as Products
-from Vendors as v join Product_Vendors as pv on (v.VendorID = pv.VendorID)
-group by v.VendorID,v.VendName;
+* List vendors and the number of products they sell
+```
+SELECT v.VendorID,VendName, COUNT(pv.VendorID) AS Products
+from Vendors AS v 
+JOIN Product_Vendors AS pv on (v.VendorID = pv.VendorID)
+GROUP BY v.VendorID,v.VendName;
 +----------+------------------------+----------+
 | VendorID | VendName               | Products |
 +----------+------------------------+----------+
@@ -1808,13 +1811,13 @@ group by v.VendorID,v.VendName;
 |       10 | Armadillo Brand        |        6 |
 +----------+------------------------+----------+
 10 rows in set (0.00 sec)
-
-
-# Show all orders and the grand total of each order
-
-select o.OrderNumber,o.OrderDate,sum(od.QuotedPrice*od.QuantityOrdered) as OrderTotal
-from Orders as o join Order_Details as od on (o.OrderNumber = od.OrderNumber)
-group by o.OrderNumber,o.OrderDate;
+```
+* Show all orders and the grand total of each order
+```
+SELECT o.OrderNumber,o.OrderDate,SUM(od.QuotedPrice*od.QuantityOrdered) as OrderTotal
+from Orders as o 
+JOIN Order_Details as od on (o.OrderNumber = od.OrderNumber)
+GROUP BY o.OrderNumber,o.OrderDate;
 +-------------+------------+------------+
 | OrderNumber | OrderDate  | OrderTotal |
 +-------------+------------+------------+
@@ -1829,13 +1832,13 @@ group by o.OrderNumber,o.OrderDate;
 |         944 | 2013-02-28 |    7768.90 |
 +-------------+------------+------------+
 933 rows in set (0.02 sec)
+```
 
-
-# Show each customer and order date the customer full name and the total cost
+* Show each customer full name and order date and the total cost  
 of items ordered on each date
-
+```
 SELECT concat(c.CustFirstName, ' ', c.CustLastName) AS CustFullName,
-o.OrderDate, sum(od.QuotedPrice*od.QuantityOrdered) AS TotalCost
+o.OrderDate, SUM(od.QuotedPrice*od.QuantityOrdered) AS TotalCost
 FROM (Customers as c INNER JOIN Orders as o ON (c.CustomerID = o.CustomerID))
 INNER JOIN Order_Details as od ON (o.OrderNumber = od.OrderNumber)
 GROUP BY c.CustFirstName, c.CustLastName, o.OrderDate;
@@ -1856,12 +1859,14 @@ GROUP BY c.CustFirstName, c.CustLastName, o.OrderDate;
 | Zachary Ehrlich  | 2013-02-28 |   7395.75 |
 +------------------+------------+-----------+
 847 rows in set (0.04 sec)
+```
 
-# Show customer(s), order number and order date of orders >= 20K;
-
+* Show customer(s), order number and order date of orders >= 20K;
+```
 SELECT concat(c.CustFirstName, ' ', c.CustLastName) AS CustFullName,
 o.OrderNumber,o.OrderDate, sum(od.QuotedPrice*od.QuantityOrdered) AS TotalCost
-FROM (Customers as c INNER JOIN Orders as o ON (c.CustomerID = o.CustomerID))
+FROM (Customers as c 
+INNER JOIN Orders as o ON (c.CustomerID = o.CustomerID))
 INNER JOIN Order_Details as od ON (o.OrderNumber = od.OrderNumber)
 GROUP BY c.CustFirstName, c.CustLastName, o.OrderNumber, o.OrderDate
 HAVING TotalCost > 20000
@@ -1873,13 +1878,14 @@ ORDER BY c.CustLastName;
 | Manuela Seidel |         165 | 2012-10-02 |  21674.63 |
 +----------------+-------------+------------+-----------+
 2 rows in set (0.04 sec)
+```
 
-
-# Display for each product the product name and the total sales
-
-select p.ProductName,sum(od.QuotedPrice*od.QuantityOrdered) as TotalSales
-from Products as p join Order_Details as od on (p.ProductNumber = od.ProductNumber)
-group by p.ProductName;
+* Display for each product the product name and the total sales
+```
+SELECT p.ProductName,sum(od.QuotedPrice*od.QuantityOrdered) as TotalSales
+FROM Products as p 
+JOIN Order_Details as od on (p.ProductNumber = od.ProductNumber)
+GROUP BY p.ProductName;
 +---------------------------------------+------------+
 | ProductName                           | TotalSales |
 +---------------------------------------+------------+
@@ -1894,28 +1900,31 @@ group by p.ProductName;
 | X-Pro All Weather Tires               |    6911.04 |
 +---------------------------------------+------------+
 38 rows in set (0.04 sec)
-Filtering Grouped Data
-- The HAVING clause, when used in conjunction with the GROUP BY clause in a
-SELECT statement, tells GROUP BY which groups to include in the output.
-HAVING is to GROUP BY as WHERE is to SELECT.
+```
 
-- The following is the syntax of the SELECT statement with the
-HAVING clause:
+### Filtering Grouped Data
+* The ```HAVING``` clause is used in conjunction with the ```GROUP BY``` clause  
+and is used to filter ```GROUP BY``` output
+* ```HAVING``` is to ```GROUP BY``` as ```WHERE``` is to ```SELECT```
 
+* Syntax
+```
 SELECT col1, col2
 FROM table1, table2
 WHERE CONDITIONS
 GROUP BY col1, col2
 HAVING CONDITIONS
 ORDER BY col1, col2
+```
 
-
-# List all customers that have 40 or more orders
-
-select c.CustomerID,c.CustFirstName,c.CustLastName,count(o.CustomerID) as
-TotalOrders from Customers as c join Orders as o on(c.CustomerID = o.CustomerID)
-group by c.CustomerID
-having TotalOrders >= 40;
+* List all customers that have 40 or more orders
+```
+SELECT c.CustomerID,c.CustFirstName,c.CustLastName,count(o.CustomerID) as
+TotalOrders 
+FROM Customers as c 
+JOIN Orders as o on(c.CustomerID = o.CustomerID)
+GROUP BY c.CustomerID
+HAVING TotalOrders >= 40;
 +------------+---------------+--------------+-------------+
 | CustomerID | CustFirstName | CustLastName | TotalOrders |
 +------------+---------------+--------------+-------------+
@@ -1929,7 +1938,7 @@ having TotalOrders >= 40;
 |       1025 | Maria         | Patterson    |          41 |
 +------------+---------------+--------------+-------------+
 8 rows in set (0.00 sec)
-
+```
 
 # Show states on the west coast of U.S. where the total of the orders is greater
 than $800k
