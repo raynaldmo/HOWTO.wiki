@@ -1970,7 +1970,9 @@ result set
 
 * Show number of products from each vendor - _without_ ```ROLLUP```
 ```
-SELECT VendorID, COUNT(*) AS Products FROM Product_Vendors GROUP BY VendorID;
+SELECT VendorID, COUNT(*) AS Products 
+FROM Product_Vendors 
+GROUP BY VendorID;
 +----------+----------+
 | VendorID | Products |
 +----------+----------+
@@ -1990,7 +1992,9 @@ SELECT VendorID, COUNT(*) AS Products FROM Product_Vendors GROUP BY VendorID;
 
 * Show number of products from each vendor - _with_ ```ROLLUP```
 ```
-SELECT VendorID, COUNT(*) AS Products FROM Product_Vendors GROUP BY VendorID WITH ROLLUP;
+SELECT VendorID, COUNT(*) AS Products 
+FROM Product_Vendors 
+GROUP BY VendorID WITH ROLLUP;
 +----------+----------+
 | VendorID | Products |
 +----------+----------+
