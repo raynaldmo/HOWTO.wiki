@@ -2041,14 +2041,13 @@ with ```INNER JOIN```, ```OUTER JOIN``` or ```UNION``` clause
 
 ### Query Joins
 * A _**Join**_ combines two or more tables to retrieve data from multiple tables
-* Tables are joined by matching rows that have the same column values
-* The column values are normally PRIMARY and FOREIGN key values
+* _**Tables are joined by matching rows that have the same column values**_
+* The column values are normally ```PRIMARY and FOREIGN key``` values
+* A _**Join**_ that combines each row of each table with each row in every other
+table to produce all possible combinations is known as the “cartesian product”
 
-- A join that combines each row of each table with each row in every other
-table to produce all possible combinations is known as the “cartesian product.”
-
-- Given these two tables
-
+* Given these two tables
+```
 Table t1:     Table t2:
 +----+----+   +----+----+
 | i1 | c1 |   | i2 | c2 |
@@ -2057,12 +2056,12 @@ Table t1:     Table t2:
 |  2 | b  |   |  3 | b  |
 |  3 | c  |   |  4 | a  |
 +----+----+   +----+----+
-
-- The following SELECT will produce 9 rows of results.
-- Each row of t1 is joined with each row of t2 and since there is no filter
-condition (i.e. where clause) all rows (3 x 3) are displayed
+```
+* The below SELECT will produce 9 rows of results.
+* Each row of t1 is joined with each row of t2 and since there is no filter  
+condition - no ```WHERE``` clause,  all rows (3 x 3) are displayed  
 (cartesian product)
-
+```
 SELECT * FROM t1 JOIN t2;
 
 +----+----+----+----+
@@ -2078,25 +2077,18 @@ SELECT * FROM t1 JOIN t2;
 |  2 | b  |  4 | a  |
 |  3 | c  |  4 | a  |
 +----+----+----+----+
+```
 
-Join Types
-- There are essentially three JOIN types
-
-1. Inner Join - used to find the common items in two or more tables
-(SET INTERSECTION)
-
-// Example problems solved using INNER JOIN
-"Show customers and employees who live in the same city.” (JOIN on the city name.)
-
-“List customers and the entertainers they booked.” (JOIN on the engagement number.)
-
-“Find agents and entertainers who live in the same ZIP Code.” (JOIN on the ZIP Code.)
-
-“Show students and their teachers who have the same first name.” (JOIN on the first name.)
-
-“Find bowlers who are on the same team.” (JOIN on the team ID.)
-
-“Display all the ingredients for recipes that contain carrots.” (JOIN on the ingredient ID.)
+#### Join Types
+* There are essentially _**three**_ JOIN types
+* **INNER JOIN**
+  * _SET INTERSECTION_
+  * Used to find the common items in two or more tables
+  * Example problems solved using INNER JOIN
+    * "Show customers and employees who live in the same city” (JOIN on the city name)
+    * “List customers and the entertainers they booked” (JOIN on the engagement number)
+    * “Show students and their teachers who have the same first name.” (JOIN on the first name)
+    * “Display all the ingredients for recipes that contain carrots.” (JOIN on the ingredient ID)
 
 2. Outer Join - used to find items that are in one table but not
 another.
@@ -2184,7 +2176,10 @@ WHERE t2.i2 IS NULL;
 (OUTER JOIN on the recipe ID.)
 
 
-3. Union - use this to combine two or more similar sets (tables):
+* _**UNION**_
+  * Allows you to combine the output of more than one ```SELECT``` statement
+
+* Show customers who ordered either a bicycle _**or**_ a helmet
 
 
 4. Self joins
