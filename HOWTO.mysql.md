@@ -2090,9 +2090,9 @@ SELECT * FROM t1 JOIN t2;
     * “Show students and their teachers who have the same first name.” (JOIN on the first name)
     * “Display all the ingredients for recipes that contain carrots.” (JOIN on the ingredient ID)
 
-* Outer Join - used to find items that are in one table but not
-another.
-(SET DIFFERENCE)
+* _**OUTER JOIN**_
+  * _SET DIFFERENCE_
+  * Used to find items that are in one table but not another
 
 An inner join shows only rows where a match can be found in both tables.
 An outer join shows matches, too, but can also show rows in one table that
