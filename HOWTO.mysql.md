@@ -2033,10 +2033,10 @@ _**understand set operations**_
     * “List the names and addresses for both staff and students.”
 
 * To implement the above set operations in SQL, ```SELECT``` is used 
-with ```INNER JOIN```, ```OUTER JOIN``` or ```UNION``` clause
+with ```INNER JOIN```, ```LEFT JOIN```, ```RIGHT JOIN``` or ```UNION``` clause
 
 * For set _**Intersection**_ use ```INNER JOIN``` clause
-* For set _**Difference**_ use ```OUTER JOIN``` clause
+* For set _**Difference**_ use ```LEFT/RIGHT JOIN``` clause
 * For set _**Union**_ use ```UNION``` clause
 
 ### Query Joins
