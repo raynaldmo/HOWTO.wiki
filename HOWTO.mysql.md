@@ -2157,7 +2157,62 @@ WHERE t2.i2 IS NULL;
 +----+----+
 ```
 
-##### Inner Join Examples
+* _**UNION**_
+  * A ```UNION``` combines table rows whereas a ```JOIN``` combines table columns
+  * Allows you to combine the output of more than one ```SELECT``` statement  
+  * Each SELECT statement in the UNION must produce the same number of output columns  
+    and each corresponding column must be a "comparable" or same data type
+
+##### ```INNER JOIN``` Examples
+* Syntax
+```
+SELECT table1.col1, table2.col2...
+FROM table1 JOIN table2
+USING (col1, [col2],..);
+
+SELECT table1.col1, table2.col2...
+FROM table1 JOIN table2
+ON (table1.colx = table2.colx);
+
+SELECT table1.col1, table2.col2...
+FROM table1, table2
+WHERE table1.colx = table2.colx;
+
+SELECT table1.col1, table2.col2...
+FROM table1, table2 [, table3 ]
+WHERE (table1.colx = table2.colx)
+[ AND (table1.coly = table3.coly )]
+
+SELECT table1.col1, table2.col2, [,table3 ]
+FROM table1 JOIN table2 JOIN [, table3 ]
+WHERE (table1.colx = table2.colx)
+[ AND (table1.coly = table3.coly) ]
+```
+
+* Given these two tables
+```
+Table t1:     Table t2:
++----+----+   +----+----+
+| i1 | c1 |   | i2 | c2 |
++----+----+   +----+----+
+|  1 | a  |   |  2 | c  |
+|  2 | b  |   |  3 | b  |
+|  3 | c  |   |  4 | a  |
++----+----+   +----+----+
+```
+* The following queries are equivalent
+```
+SELECT t1.*, t2.* FROM t1 INNER JOIN t2 WHERE t1.i1 = t2.i2;
+SELECT t1.*, t2.* FROM t1 CROSS JOIN t2 WHERE t1.i1 = t2.i2;
+SELECT t1.*, t2.* FROM t1 JOIN t2 WHERE t1.i1 = t2.i2;
+SELECT t1.*, t2.* FROM t1, t2 WHERE t1.i1 = t2.i2;
++----+----+----+----+
+| i1 | c1 | i2 | c2 |
++----+----+----+----+
+|  2 | b  |  2 | c  |
+|  3 | c  |  3 | b  |
++----+----+----+----+
+```
 
 * Show orders for a particular customer (CustomerID 1001)
 ```
@@ -2347,11 +2402,16 @@ group by ProductNumber;
 38 rows in set (0.00 sec)
 ```
 
-##### Outer Join Examples
+##### ```OUTER JOIN``` Examples
 * Syntax
 ```
 SELECT table1.col1, table2.col2...
 FROM table1 LEFT OUTER JOIN table2
+ON table1.colx = table2.colx
+[WHERE table1.coly is NULL]
+
+SELECT table1.col1, table2.col2...
+FROM table2 RIGHT OUTER JOIN table1
 ON table1.colx = table2.colx
 [WHERE table1.coly is NULL]
 ```
@@ -2372,7 +2432,7 @@ ON table1.colx = table2.colx
 (OUTER JOIN on the recipe ID.)
 
 * List customers with no bookings
-
+```
 select c.CustomerID,c.CustFirstName,c.CustLastName,en.EngagementNumber
 from Customers as c left join Engagements as en on (c.CustomerID = en.CustomerID)
 where en.EngagementNumber is null;
@@ -2383,9 +2443,9 @@ where en.EngagementNumber is null;
 |      10011 | Joyce         | Bonnicksen   |             NULL |
 +------------+---------------+--------------+------------------+
 2 rows in set (0.00 sec)
-
-# Display agents who haven’t booked an entertainer.
-
+```
+* Display agents who haven’t booked an entertainer
+```
 select a.AgentID,a.AgtFirstName,a.AgtLastName,
 en.EngagementNumber,en.EntertainerID
 from Agents as a left outer join Engagements as en on (a.AgentID = en.AgentID)
@@ -2397,84 +2457,13 @@ where en.EngagementNumber is NULL;
 |       9 | Daffy        | Dumbwit     |             NULL |          NULL |
 +---------+--------------+-------------+------------------+---------------+
 1 row in set (0.00 sec)
+```
 
-
-
-
-
-
-* _**UNION**_
-  * Allows you to combine the output of more than one ```SELECT``` statement
-
+##### ```UNION``` Examples
 * Show customers who ordered either a bicycle _**or**_ a helmet
 
-
-4. Self joins
-Inner Join
-- Inner Join syntax
-
-SELECT table1.col1, table2.col2...
-FROM table1 JOIN table2
-USING (col1, [col2],..);
-
-SELECT table1.col1, table2.col2...
-FROM table1 JOIN table2
-ON (table1.colx = table2.colx);
-
-SELECT table1.col1, table2.col2...
-FROM table1, table2
-WHERE table1.colx = table2.colx;
-
-SELECT table1.col1, table2.col2...
-FROM table1, table2 [, table3 ]
-WHERE (table1.colx = table2.colx)
-[ AND (table1.coly = table3.coly )]
-
-SELECT table1.col1, table2.col2, [,table3 ]
-FROM table1 JOIN table2 JOIN [, table3 ]
-WHERE (table1.colx = table2.colx)
-[ AND (table1.coly = table3.coly) ]
-
-- Given these two tables
-
-Table t1:     Table t2:
-+----+----+   +----+----+
-| i1 | c1 |   | i2 | c2 |
-+----+----+   +----+----+
-|  1 | a  |   |  2 | c  |
-|  2 | b  |   |  3 | b  |
-|  3 | c  |   |  4 | a  |
-+----+----+   +----+----+
-
-SELECT t1.*, t2.* FROM t1 INNER JOIN t2 WHERE t1.i1 = t2.i2;
-SELECT t1.*, t2.* FROM t1 CROSS JOIN t2 WHERE t1.i1 = t2.i2;
-SELECT t1.*, t2.* FROM t1 JOIN t2 WHERE t1.i1 = t2.i2;
-SELECT t1.*, t2.* FROM t1, t2 WHERE t1.i1 = t2.i2;
-
-+----+----+----+----+
-| i1 | c1 | i2 | c2 |
-+----+----+----+----+
-|  2 | b  |  2 | c  |
-|  3 | c  |  3 | b  |
-+----+----+----+----+
-
-
-Union
-- A UNION lets you select the rows from two or more similar result sets and
-combine them into a single result set
-
-- A UNION interleaves the rows from one result set with the rows from another
-result set. You define each result set by writing a SELECT statement that can
-include not only a complex JOIN in the FROM clause but also WHERE, HAVING,
-and GROUP BY clauses. You then link them with the UNION keyword.
-
-- Each SELECT statements in the UNION must produce the same number of output
-columns and each corresponding column must be a "comparable" or same data type
-
-- A UNION combines table rows whereas a JOIN combines table columns
-
-# Generate mailing list of customers and vendors
-
+* Generate mailing list of customers and vendors
+```
 SELECT concat(c.CustLastName, ' ', c.CustFirstName) AS MailingName,
 c.CustStreetAddress as Address, c.CustCity as City, c.CustState as State,
 c.CustZipCode as ZipCode
@@ -2490,9 +2479,10 @@ order by MailingName;
 | Abolrous Sam           | 611 Alpine Drive            | Palm Springs | CA    | 92263   |
 | Armadillo Brand        | 12330 Side Road Lane        | Dallas       | TX    | 75137   |
 | Big Sky Mountain Bikes | Glacier Bay South           | Anchorage    | AK    | 99209   |
+```
 
-# Generate list of vendors with products < 20.00 combined with vendors 1,6,10
-
+* Generate list of vendors with products < 20.00 combined with vendors 1,6,10
+```
 select VendorID,ProductNumber,WholesalePrice,'Price < 20' as Filter
 from Product_Vendors where WholesalePrice <= 20.00
 union
@@ -2514,9 +2504,10 @@ where VendorID in (1,6,10)  order by VendorID;
 |       10 |            22 |          63.55 | VendorID   |
 +----------+---------------+----------------+------------+
 57 rows in set (0.01 sec)
+```
 
-# Multiple where clause version of above
-
+* Multiple where clause version of above
+```
 select VendorID,ProductNumber,WholesalePrice
 from Product_Vendors
 where WholesalePrice <= 20.00 or VendorID in (1,6,10)
@@ -2529,9 +2520,10 @@ order by VendorID;
 |        1 |            12 |          14.51 |
 
 .....
+```
 
-# Show count of Customers, Employees, Products and Vendors
-
+* Show count of Customers, Employees, Products and Vendors
+```
 SELECT 'Customers' TYPE, COUNT(*) as Count FROM Customers
 UNION
 SELECT 'Employees' TYPE, COUNT(*) as Count FROM Employees
@@ -2549,9 +2541,10 @@ ORDER BY 2
 | Products  |    40 |
 +-----------+-------+
 4 rows in set (0.00 sec)
+```
 
-# Display a combined list of customers and entertainers
-
+* Display a combined list of customers and entertainers
+```
 select concat(c.CustFirstName,' ',c.CustLastName) as Name,'Customer' as Type
 from Customers as c
 union
@@ -2564,10 +2557,10 @@ order by Name;
 | Carol Peacock Trio       | Entertainer |
 | Carol Viescas            | Customer    |
 | Caroline Coie Cuartet    | Entertainer |
-
+```
 ....
 
-Self Join
+#### Self Join
 - Self joins are useful when all the data you want to retrieve resides
 in one table, but you must somehow compare records in the table to other
 records in the table.
