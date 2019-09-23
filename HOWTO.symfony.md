@@ -224,7 +224,7 @@ Updating database schema...
 Database schema updated successfully! "1" query was executed
 ```
 * Implement Controller methods to save/load data to/from database
-* **Doctrine Entity Manager** is the _**Service**_ that saves to and queries databases
+* Doctrine ```Entity Manager``` is the _**Service**_ that saves to and queries databases
 
 
 #### Update database table
@@ -452,21 +452,21 @@ findOneBy([colum1_name => value, colunn2_name => value, ...])
 findBy([colum1_name => value, column2_name => value, ...])
 ```
 * If these methods aren't sufficient custom queries can be written
-* Custom queries are put in their own repository file   
-```src/AppBundle/Entity/<Entity_Name>Repository.php```
+* _**Custom queries**_ are put in their own repository file   
+  * e.g. ```src/AppBundle/Entity/<Entity_Name>Repository.php```
 * DQL is similar to SQL syntax but you work with classes instead of tables
+* Use ```Entity Manager``` ```createQuery()``` method
 * Example DQL
 ```
-
 class CategoryRepository extends EntityRepository
 {
-    public function findAllOrdered()
-    {
-        $dql = 'SELECT cat FROM AppBundle\Entity\Category cat';
-        $query = $this->getEntityManager()->createQuery($dql);
-        // returns an array of category objects
-        return $query->execute();
-    }
+    $dql = 'SELECT cat FROM AppBundle\Entity\Category cat ORDER BY cat.name DESC ';
+    $query = $this->getEntityManager()->createQuery($dql);
+
+    // show SQL
+    // var_dump($query->getSQL()); die();
+
+    return $query->execute();  
 }
 
 ```
