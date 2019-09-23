@@ -2024,7 +2024,7 @@ _**understand set operations**_
     * “Show me the customers who ordered both bicycles _**and**_ helmets.”
   * **Difference**
   * Used to find items that are in one set but not another
-    * “Show recipes that contain lamb but _**not**_ contain rice.”
+    * “Show recipes that contain lamb but _**not**_ rice.”
     * “Show customers who ordered a bicycle but _**not**_ a helmet.”
   * **Union**
   * Used to combine two or more similar sets
@@ -2083,7 +2083,7 @@ SELECT * FROM t1 JOIN t2;
 * There are essentially _**three**_ JOIN types
 * **INNER JOIN**
   * _SET INTERSECTION_
-  * Used to find the common items in two or more tables
+  * Used to _**find the common items**_ in two or more tables
   * Example problems solved using INNER JOIN
     * "Show customers and employees who live in the same city” (JOIN on the city name)
     * “List customers and the entertainers they booked” (JOIN on the engagement number)
@@ -2092,23 +2092,20 @@ SELECT * FROM t1 JOIN t2;
 
 * _**OUTER JOIN**_
   * _SET DIFFERENCE_
-  * Used to find items that are in one table but not another
+  * Used to _**find items that are in one table but not another**_
+  * An ```INNER JOIN``` shows only rows where a match can be found in both tables
+  * An OUTER JOIN also shows matches but can also show rows in one table that  
+    have no match in the other table
+  * Columns in rows where there is no match are shown as NULL
 
-An inner join shows only rows where a match can be found in both tables.
-An outer join shows matches, too, but can also show rows in one table that
-have no match in the other table.
+* Two kinds of outer joins are ```LEFT JOIN``` and ```RIGHT JOIN```
+  * ```LEFT JOIN``` identifies rows in the left table that are not matched by the  
+    right table
+  * i.e.  “Which values are missing?”
+  * ```RIGHT JOIN``` is the same except that the roles of the tables are reversed
 
-Columns in rows where there is no match are shown as NULL.
-
-Two kinds of outer joins are LEFT and RIGHT joins.
-
-LEFT JOIN identifies rows in the left table that are not matched by the right
-table.
-
-i.e.  “Which values are missing?”
-
-RIGHT JOIN is the same except that the roles of the tables are reversed.
-
+* Example
+```
 Table t1:     Table t2:
 +----+----+   +----+----+
 | i1 | c1 |   | i2 | c2 |
@@ -2127,15 +2124,17 @@ SELECT t1.*, t2.* FROM t1 LEFT JOIN t2 ON t1.i1 = t2.i2;
 |  2 | b  |    2 | c    |
 |  3 | c  |    3 | b    |
 +----+----+------+------+
+```
 
-A RIGHT JOIN is like a LEFT JOIN with the roles of the tables reversed.
-These two statements are equivalent:
-
+* A RIGHT JOIN is like a LEFT JOIN with the roles of the tables reversed
+* These two statements are equivalent
+```
 SELECT t1.*, t2.* FROM t1 LEFT JOIN t2 ON t1.i1 = t2.i2;
 SELECT t1.*, t2.* FROM t2 RIGHT JOIN t1 ON t1.i1 = t2.i2;
+```
 
-- To find UN-MATCHED rows in t2 based on key values i1 and i2
-
+* Find un-matched rows in t2 based on key values i1 and i2
+```
 SELECT t1.*, t2.* FROM t1 LEFT JOIN t2 ON t1.i1 = t2.i2
 WHERE t2.i2 IS NULL;
 
@@ -2144,9 +2143,10 @@ WHERE t2.i2 IS NULL;
 +----+----+------+------+
 |  1 | a  | NULL | NULL |
 +----+----+------+------+
+```
 
-- Or simply
-
+*  Or simply
+```
 SELECT t1.* FROM t1 LEFT JOIN t2 ON t1.i1 = t2.i2
 WHERE t2.i2 IS NULL;
 
@@ -2155,25 +2155,252 @@ WHERE t2.i2 IS NULL;
 +----+----+
 |  1 | a  |
 +----+----+
+```
 
-// Example problems solved using OUTER JOIN
-“Show me customers who do not live in the same city as any employees.”
-(OUTER JOIN on the city name.)
+##### Inner Join Examples
 
-“List customers and the entertainers they did not book.”
-(OUTER JOIN on the engagement number.)
+* Show orders for a particular customer (CustomerID 1001)
+```
+SELECT c.CustomerID, c.CustFirstName, c.CustLastName, o.OrderNumber,
+o.OrderDate, od.ProductNumber, p.ProductName
+FROM  Customers c, Orders o, Order_Details od, Products p
+WHERE c.CustomerID = o.CustomerID
+AND
+o.OrderNumber = od.OrderNumber
+AND
+od.ProductNumber = p.ProductNumber
+AND
+c.CustomerID = 1001
+ORDER BY o.OrderDate DESC;
 
-“Find agents who are not in the same ZIP Code as any entertainer.”
-(OUTER JOIN on the ZIP Code.)
++------------+---------------+--------------+-------------+------------+
+| CustomerID | CustFirstName | CustLastName | OrderNumber | OrderDate  | ...
++------------+---------------+--------------+-------------+------------+
+|       1001 | Suzanne       | Viescas      |         931 | 2013-02-27 |
+|       1001 | Suzanne       | Viescas      |         931 | 2013-02-27 |
+|       1001 | Suzanne       | Viescas      |         898 | 2013-02-21 |
+```
 
-“Show students who do not have the same first name as any teachers.”
+* Show order information for a particular order (OrderNumber 931)
+```
+select o.OrderNumber, o.OrderDate, c.CustomerID, c.CustFirstName,
+c.CustLastName, od.ProductNumber, p.ProductName
+from Customers c, Orders o, Order_Details as od, Products p
+where o.OrderNumber = od.OrderNumber
+and
+o.CustomerID = c.CustomerID
+and
+od.ProductNumber = p.ProductNumber
+and
+o.OrderNumber = 931;
+
++-------------+------------+------------+---------------+--------------+ ...
+| OrderNumber | OrderDate  | CustomerID | CustFirstName | CustLastName | ...
++-------------+------------+------------+---------------+--------------+ ...
+|         931 | 2013-02-27 |       1001 | Suzanne       | Viescas      | ...
+|         931 | 2013-02-27 |       1001 | Suzanne       | Viescas      | ...
++-------------+------------+------------+---------------+--------------+ ...
+```
+
+* Show orders for a particular date
+```
+select distinct o.OrderNumber, o.OrderDate, c.CustomerID,
+c.CustFirstName, c.CustLastName, od.ProductNumber, p.ProductName
+from Customers c, Orders o, Order_Details as od, Products p
+where o.OrderNumber = od.OrderNumber
+and o.CustomerID = c.CustomerID
+and od.ProductNumber = p.ProductNumber
+and year(o.OrderDate) = 2012
+and month(o.OrderDate) = 9
+order by day(o.OrderDate), c.CustomerID;
++-------------+------------+------------+---------------+--------------+---------------+
+| OrderNumber | OrderDate  | CustomerID | CustFirstName | CustLastName | ProductNumber |
++-------------+------------+------------+---------------+--------------+---------------+
+|           7 | 2012-09-01 |       1001 | Suzanne       | Viescas      |            27 |
+|           2 | 2012-09-01 |       1001 | Suzanne       | Viescas      |            27 |
+|           2 | 2012-09-01 |       1001 | Suzanne       | Viescas      |            40 |
+|           7 | 2012-09-01 |       1001 | Suzanne       | Viescas      |            14 |
+|           3 | 2012-09-01 |       1002 | William       | Thompson     |            21 |
+|           3 | 2012-09-01 |       1002 | William       | Thompson     |             6 |
+|           3 | 2012-09-01 |       1002 | William       | Thompson     |            26 |
+|           3 | 2012-09-01 |       1002 | William       | Thompson     |            11 |
+|           3 | 2012-09-01 |       1002 | William       | Thompson     |            31 |
+|           3 | 2012-09-01 |       1002 | William       | Thompson     |            16 |
+|           3 | 2012-09-01 |       1002 | William       | Thompson     |            36 |
+|           3 | 2012-09-01 |       1002 | William       | Thompson     |             1 |
+```
+
+* Display all orders, the products in each order, and the amount owed  
+for each product, in order number sequence.
+```
+select o.OrderNumber,o.OrderDate,p.ProductName,od.QuantityOrdered as Qty,
+QuotedPrice as Price,(od.QuotedPrice * od.QuantityOrdered) as Total
+from Orders o, Order_Details od, Products p
+where o.OrderNumber = od.OrderNumber
+and
+od.ProductNumber = p.ProductNumber
+order by o.OrderNumber limit 10;
+
++-------------+------------+-----------------------------------+------+---------+---------+
+| OrderNumber | OrderDate  | ProductName                       | Qty  | Price   | Total   |
++-------------+------------+-----------------------------------+------+---------+---------+
+|           1 | 2012-09-01 | Trek 9000 Mountain Bike           |    2 | 1200.00 | 2400.00 |
+|           1 | 2012-09-01 | Viscount Mountain Bike            |    3 |  635.00 | 1905.00 |
+|           1 | 2012-09-01 | GT RTS-2 Mountain Bike            |    4 | 1650.00 | 6600.00 |
+|           1 | 2012-09-01 | ProFormance ATB All-Terrain Pedal |    1 |   28.00 |   28.00 |
+|           1 | 2012-09-01 | Dog Ear Aero-Flow Floor Pump      |    3 |   55.00 |  165.00 |
+|           1 | 2012-09-01 | Glide-O-Matic Cycling Helmet      |    5 |  121.25 |  606.25 |
+|           1 | 2012-09-01 | Ultimate Export 2G Car Rack       |    6 |  174.60 | 1047.60 |
+|           2 | 2012-09-01 | X-Pro All Weather Tires           |    4 |   24.00 |   96.00 |
+|           2 | 2012-09-01 | Ultimate Export 2G Car Rack       |    4 |  180.00 |  720.00 |
+|           3 | 2012-09-01 | Trek 9000 Mountain Bike           |    5 | 1164.00 | 5820.00 |
++-------------+------------+-----------------------------------+------+---------+---------+
+10 rows in set (0.00 sec)
+```
+
+* Show monthly order totals
+```
+select Year(OrderDate) as Year, Month(OrderDate) as Month, count(*) as Orders
+from Orders
+group by Year, Month
+order by Year desc, Month asc;
+
++------+-------+--------+
+| Year | Month | Orders |
++------+-------+--------+
+| 2013 |     1 |    185 |
+| 2013 |     2 |    161 |
+| 2012 |     9 |    163 |
+| 2012 |    10 |    147 |
+| 2012 |    11 |    145 |
+| 2012 |    12 |    143 |
++------+-------+--------+
+6 rows in set (0.00 sec)
+```
+
+* List employees and the customers for whom they booked an order
+```
+select e.EmployeeID, e.EmpLastName, o.OrderNumber, o.CustomerID, c.CustLastName
+from Employees as e, Orders as o, Customers as c
+where e.EmployeeID = o.EmployeeID
+and o.CustomerID = c.CustomerID
+order by e.EmpLastName,c.CustomerID;
+
++------------+-------------+-------------+------------+--------------+
+| EmployeeID | EmpLastName | OrderNumber | CustomerID | CustLastName |
++------------+-------------+-------------+------------+--------------+
+|        703 | Berg        |         154 |       1001 | Viescas      |
+|        703 | Berg        |           2 |       1001 | Viescas      |
+|        703 | Berg        |         107 |       1001 | Viescas      |
+
+...
+
+|        706 | Viescas     |         632 |       1001 | Viescas      |
+|        706 | Viescas     |         444 |       1002 | Thompson     |
+|        704 | Viescas     |         924 |       1002 | Thompson     |
+|        706 | Viescas     |         942 |       1002 | Thompson     |
++------------+-------------+-------------+------------+--------------+
+```
+
+* Show vendors and the products they supply us
+```
+select v.VendorID,v.VendName,pv.ProductNumber
+from Vendors as v JOIN Product_Vendors as pv
+on v.VendorID = pv.VendorID
+order by v.VendName;
+
++----------+------------------------+---------------+
+| VendorID | VendName               | ProductNumber |
++----------+------------------------+---------------+
+|       10 | Armadillo Brand        |            22 |
+|       10 | Armadillo Brand        |            25 |
+|       10 | Armadillo Brand        |            30 |
+
+...
+
+|        2 | Viscount               |            18 |
+|        2 | Viscount               |            19 |
+|        2 | Viscount               |            37 |
++----------+------------------------+---------------+
+90 rows in set (0.00 sec)
+```
+
+* Show products and quantity ordered
+```
+select ProductNumber,ProductName,count(ProductNumber) as Ordered
+from Products join Order_Details using (ProductNumber)
+group by ProductNumber;
+
++---------------+---------------------------------------+---------+
+| ProductNumber | ProductName                           | Ordered |
++---------------+---------------------------------------+---------+
+|             1 | Trek 9000 Mountain Bike               |     527 |
+|             2 | Eagle FS-3 Mountain Bike              |      19 |
+|             3 | Dog Ear Cyclecomputer                 |      12 |
+
+...
+
+|            38 | Cycle-Doc Pro Repair Stand            |     114 |
+|            39 | Road Warrior Hitch Pack               |     109 |
+|            40 | Ultimate Export 2G Car Rack           |     102 |
++---------------+---------------------------------------+---------+
+38 rows in set (0.00 sec)
+```
+
+##### Outer Join Examples
+* Syntax
+```
+SELECT table1.col1, table2.col2...
+FROM table1 LEFT OUTER JOIN table2
+ON table1.colx = table2.colx
+[WHERE table1.coly is NULL]
+```
+
+* Show customers who do not live in the same city as any employees  
+(OUTER JOIN on the city name)
+
+* List customers and the entertainers they did not book  
+(OUTER JOIN on the engagement number)
+
+* Find agents who are not in the same ZIP Code as any entertainer
+(OUTER JOIN on the ZIP Code)
+
+* Show students who do not have the same first name as any teachers
 (OUTER JOIN on the first name.)
 
-“Find bowlers who have an average of 150 or higher who have never bowled a game below 125.”
-(OUTER JOIN on the bowler ID from two different tables.)
-
-“Display all the ingredients for recipes that do not have carrots.”
+* Display all the ingredients for recipes that do not have carrots
 (OUTER JOIN on the recipe ID.)
+
+* List customers with no bookings
+
+select c.CustomerID,c.CustFirstName,c.CustLastName,en.EngagementNumber
+from Customers as c left join Engagements as en on (c.CustomerID = en.CustomerID)
+where en.EngagementNumber is null;
++------------+---------------+--------------+------------------+
+| CustomerID | CustFirstName | CustLastName | EngagementNumber |
++------------+---------------+--------------+------------------+
+|      10008 | Darren        | Gehring      |             NULL |
+|      10011 | Joyce         | Bonnicksen   |             NULL |
++------------+---------------+--------------+------------------+
+2 rows in set (0.00 sec)
+
+# Display agents who haven’t booked an entertainer.
+
+select a.AgentID,a.AgtFirstName,a.AgtLastName,
+en.EngagementNumber,en.EntertainerID
+from Agents as a left outer join Engagements as en on (a.AgentID = en.AgentID)
+where en.EngagementNumber is NULL;
+
++---------+--------------+-------------+------------------+---------------+
+| AgentID | AgtFirstName | AgtLastName | EngagementNumber | EntertainerID |
++---------+--------------+-------------+------------------+---------------+
+|       9 | Daffy        | Dumbwit     |             NULL |          NULL |
++---------+--------------+-------------+------------------+---------------+
+1 row in set (0.00 sec)
+
+
+
+
 
 
 * _**UNION**_
@@ -2231,269 +2458,7 @@ SELECT t1.*, t2.* FROM t1, t2 WHERE t1.i1 = t2.i2;
 |  3 | c  |  3 | b  |
 +----+----+----+----+
 
-// Examples
 
-# Show Ingredient List for Irish Stew
-
-select r.RecipeID,r.RecipeTitle,i.IngredientName
-from Recipes as r join Recipe_Ingredients as ri join Ingredients as i
-where (r.RecipeID = ri.RecipeID)
-and (ri.IngredientID = i.IngredientID)
-and (RecipeTitle = 'Irish Stew');
-+----------+-------------+----------------+
-| RecipeID | RecipeTitle | IngredientName |
-+----------+-------------+----------------+
-|        1 | Irish Stew  | Beef           |
-|        1 | Irish Stew  | Onion          |
-|        1 | Irish Stew  | Potato         |
-|        1 | Irish Stew  | Carrot         |
-|        1 | Irish Stew  | Water          |
-|        1 | Irish Stew  | Guinness Beer  |
-+----------+-------------+----------------+
-6 rows in set (0.00 sec)
-
-# Show Main course or Dessert recipes
-
-select r.RecipeTitle,rc.RecipeClassDescription as Category
-from Recipes as r join Recipe_Classes as rc
-where (r.RecipeClassID = rc.RecipeClassID)
-and rc.RecipeClassDescription in ('Main Course','Dessert');
-+-------------------------------------------------------+-------------+
-| RecipeTitle                                           | Category    |
-+-------------------------------------------------------+-------------+
-| Irish Stew                                            | Main course |
-| Fettuccini Alfredo                                    | Main course |
-| Pollo Picoso                                          | Main course |
-| Roast Beef                                            | Main course |
-| Huachinango Veracruzana (Red Snapper, Veracruz style) | Main course |
-| Tourtière (French-Canadian Pork Pie)                  | Main course |
-| Salmon Filets in Parchment Paper                      | Main course |
-| Trifle                                                | Dessert     |
-| Coupe Colonel                                         | Dessert     |
-+-------------------------------------------------------+-------------+
-
-
-# Show orders for a particular customer (CustomerID 1001)
-
-select c.CustomerID, c.CustFirstName, c.CustLastName, o.OrderNumber,
-o.OrderDate, od.ProductNumber, p.ProductName
-from Customers c, Orders o, Order_Details as od, Products p
-where c.CustomerID = o.CustomerID
-and
-o.OrderNumber = od.OrderNumber
-and
-od.ProductNumber = p.ProductNumber
-and
-c.CustomerID = 1001
-order by o.OrderDate desc;
-
-+------------+---------------+--------------+-------------+------------+
-| CustomerID | CustFirstName | CustLastName | OrderNumber | OrderDate  | ...
-+------------+---------------+--------------+-------------+------------+
-|       1001 | Suzanne       | Viescas      |         931 | 2013-02-27 |
-|       1001 | Suzanne       | Viescas      |         931 | 2013-02-27 |
-|       1001 | Suzanne       | Viescas      |         898 | 2013-02-21 |
-
-
-# Show order information for a particular order (OrderNumber 931)
-
-select o.OrderNumber, o.OrderDate, c.CustomerID, c.CustFirstName,
-c.CustLastName, od.ProductNumber, p.ProductName
-from Customers c, Orders o, Order_Details as od, Products p
-where o.OrderNumber = od.OrderNumber
-and
-o.CustomerID = c.CustomerID
-and
-od.ProductNumber = p.ProductNumber
-and
-o.OrderNumber = 931;
-
-+-------------+------------+------------+---------------+--------------+ ...
-| OrderNumber | OrderDate  | CustomerID | CustFirstName | CustLastName | ...
-+-------------+------------+------------+---------------+--------------+ ...
-|         931 | 2013-02-27 |       1001 | Suzanne       | Viescas      | ...
-|         931 | 2013-02-27 |       1001 | Suzanne       | Viescas      | ...
-+-------------+------------+------------+---------------+--------------+ ...
-
-
-# Show orders for a particular date
-
-select distinct o.OrderNumber, o.OrderDate, c.CustomerID,
-c.CustFirstName, c.CustLastName, od.ProductNumber, p.ProductName
-from Customers c, Orders o, Order_Details as od, Products p
-where o.OrderNumber = od.OrderNumber
-and o.CustomerID = c.CustomerID
-and od.ProductNumber = p.ProductNumber
-and year(o.OrderDate) = 2012
-and month(o.OrderDate) = 9
-order by day(o.OrderDate), c.CustomerID;
-+-------------+------------+------------+---------------+--------------+---------------+
-| OrderNumber | OrderDate  | CustomerID | CustFirstName | CustLastName | ProductNumber |
-+-------------+------------+------------+---------------+--------------+---------------+
-|           7 | 2012-09-01 |       1001 | Suzanne       | Viescas      |            27 |
-|           2 | 2012-09-01 |       1001 | Suzanne       | Viescas      |            27 |
-|           2 | 2012-09-01 |       1001 | Suzanne       | Viescas      |            40 |
-|           7 | 2012-09-01 |       1001 | Suzanne       | Viescas      |            14 |
-|           3 | 2012-09-01 |       1002 | William       | Thompson     |            21 |
-|           3 | 2012-09-01 |       1002 | William       | Thompson     |             6 |
-|           3 | 2012-09-01 |       1002 | William       | Thompson     |            26 |
-|           3 | 2012-09-01 |       1002 | William       | Thompson     |            11 |
-|           3 | 2012-09-01 |       1002 | William       | Thompson     |            31 |
-|           3 | 2012-09-01 |       1002 | William       | Thompson     |            16 |
-|           3 | 2012-09-01 |       1002 | William       | Thompson     |            36 |
-|           3 | 2012-09-01 |       1002 | William       | Thompson     |             1 |
-
-
-# Display all orders, the products in each order, and the amount owed
-for each product, in order number sequence.
-
-select o.OrderNumber,o.OrderDate,p.ProductName,od.QuantityOrdered as Qty,
-QuotedPrice as Price,(od.QuotedPrice * od.QuantityOrdered) as Total
-from Orders o, Order_Details od, Products p
-where o.OrderNumber = od.OrderNumber
-and
-od.ProductNumber = p.ProductNumber
-order by o.OrderNumber limit 10;
-
-+-------------+------------+-----------------------------------+------+---------+---------+
-| OrderNumber | OrderDate  | ProductName                       | Qty  | Price   | Total   |
-+-------------+------------+-----------------------------------+------+---------+---------+
-|           1 | 2012-09-01 | Trek 9000 Mountain Bike           |    2 | 1200.00 | 2400.00 |
-|           1 | 2012-09-01 | Viscount Mountain Bike            |    3 |  635.00 | 1905.00 |
-|           1 | 2012-09-01 | GT RTS-2 Mountain Bike            |    4 | 1650.00 | 6600.00 |
-|           1 | 2012-09-01 | ProFormance ATB All-Terrain Pedal |    1 |   28.00 |   28.00 |
-|           1 | 2012-09-01 | Dog Ear Aero-Flow Floor Pump      |    3 |   55.00 |  165.00 |
-|           1 | 2012-09-01 | Glide-O-Matic Cycling Helmet      |    5 |  121.25 |  606.25 |
-|           1 | 2012-09-01 | Ultimate Export 2G Car Rack       |    6 |  174.60 | 1047.60 |
-|           2 | 2012-09-01 | X-Pro All Weather Tires           |    4 |   24.00 |   96.00 |
-|           2 | 2012-09-01 | Ultimate Export 2G Car Rack       |    4 |  180.00 |  720.00 |
-|           3 | 2012-09-01 | Trek 9000 Mountain Bike           |    5 | 1164.00 | 5820.00 |
-+-------------+------------+-----------------------------------+------+---------+---------+
-10 rows in set (0.00 sec)
-
-
-# Show monthly order totals
-
-select Year(OrderDate) as Year, Month(OrderDate) as Month, count(*) as Orders
-from Orders
-group by Year, Month
-order by Year desc, Month asc;
-
-  +------+-------+--------+
-| Year | Month | Orders |
-+------+-------+--------+
-| 2013 |     1 |    185 |
-| 2013 |     2 |    161 |
-| 2012 |     9 |    163 |
-| 2012 |    10 |    147 |
-| 2012 |    11 |    145 |
-| 2012 |    12 |    143 |
-+------+-------+--------+
-6 rows in set (0.00 sec)
-
-
-# List employees and the customers for whom they booked an order
-
-select e.EmployeeID, e.EmpLastName, o.OrderNumber, o.CustomerID, c.CustLastName
-from Employees as e, Orders as o, Customers as c
-where e.EmployeeID = o.EmployeeID
-and o.CustomerID = c.CustomerID
-order by e.EmpLastName,c.CustomerID;
-
-+------------+-------------+-------------+------------+--------------+
-| EmployeeID | EmpLastName | OrderNumber | CustomerID | CustLastName |
-+------------+-------------+-------------+------------+--------------+
-|        703 | Berg        |         154 |       1001 | Viescas      |
-|        703 | Berg        |           2 |       1001 | Viescas      |
-|        703 | Berg        |         107 |       1001 | Viescas      |
-
-...
-
-|        706 | Viescas     |         632 |       1001 | Viescas      |
-|        706 | Viescas     |         444 |       1002 | Thompson     |
-|        704 | Viescas     |         924 |       1002 | Thompson     |
-|        706 | Viescas     |         942 |       1002 | Thompson     |
-+------------+-------------+-------------+------------+--------------+
-
-# Show vendors and the products they supply us
-
-select v.VendorID,v.VendName,pv.ProductNumber
-from Vendors as v JOIN Product_Vendors as pv
-on v.VendorID = pv.VendorID
-order by v.VendName;
-
-+----------+------------------------+---------------+
-| VendorID | VendName               | ProductNumber |
-+----------+------------------------+---------------+
-|       10 | Armadillo Brand        |            22 |
-|       10 | Armadillo Brand        |            25 |
-|       10 | Armadillo Brand        |            30 |
-
-...
-
-|        2 | Viscount               |            18 |
-|        2 | Viscount               |            19 |
-|        2 | Viscount               |            37 |
-+----------+------------------------+---------------+
-90 rows in set (0.00 sec)
-
-
-# Show products and quantity ordered
-
-select ProductNumber,ProductName,count(ProductNumber) as Ordered
-from Products join Order_Details using (ProductNumber)
-group by ProductNumber;
-
-+---------------+---------------------------------------+---------+
-| ProductNumber | ProductName                           | Ordered |
-+---------------+---------------------------------------+---------+
-|             1 | Trek 9000 Mountain Bike               |     527 |
-|             2 | Eagle FS-3 Mountain Bike              |      19 |
-|             3 | Dog Ear Cyclecomputer                 |      12 |
-
-...
-
-|            38 | Cycle-Doc Pro Repair Stand            |     114 |
-|            39 | Road Warrior Hitch Pack               |     109 |
-|            40 | Ultimate Export 2G Car Rack           |     102 |
-+---------------+---------------------------------------+---------+
-38 rows in set (0.00 sec)
-
-
-Outer Join
-- Outer Join syntax
-
-SELECT table1.col1, table2.col2...
-FROM table1 LEFT OUTER JOIN table2
-ON table1.colx = table2.colx
-[WHERE table1.coly is NULL]
-
-# List customers with no bookings
-
-select c.CustomerID,c.CustFirstName,c.CustLastName,en.EngagementNumber
-from Customers as c left join Engagements as en on (c.CustomerID = en.CustomerID)
-where en.EngagementNumber is null;
-+------------+---------------+--------------+------------------+
-| CustomerID | CustFirstName | CustLastName | EngagementNumber |
-+------------+---------------+--------------+------------------+
-|      10008 | Darren        | Gehring      |             NULL |
-|      10011 | Joyce         | Bonnicksen   |             NULL |
-+------------+---------------+--------------+------------------+
-2 rows in set (0.00 sec)
-
-# Display agents who haven’t booked an entertainer.
-
-select a.AgentID,a.AgtFirstName,a.AgtLastName,
-en.EngagementNumber,en.EntertainerID
-from Agents as a left outer join Engagements as en on (a.AgentID = en.AgentID)
-where en.EngagementNumber is NULL;
-
-+---------+--------------+-------------+------------------+---------------+
-| AgentID | AgtFirstName | AgtLastName | EngagementNumber | EntertainerID |
-+---------+--------------+-------------+------------------+---------------+
-|       9 | Daffy        | Dumbwit     |             NULL |          NULL |
-+---------+--------------+-------------+------------------+---------------+
-1 row in set (0.00 sec)
 Union
 - A UNION lets you select the rows from two or more similar result sets and
 combine them into a single result set
