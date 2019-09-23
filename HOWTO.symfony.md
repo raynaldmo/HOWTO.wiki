@@ -378,12 +378,12 @@ public function __construct() {
     $this->notes = new ArrayCollection();
   }
 ```
-* Whenever you have a relation: start by figuring out which entity should have  
-the **_Foreign key_** column and then add the ```ManyToOne``` relationship there first  
-This is the only side of the relationship that is _required_ 
-  * It's called the **_"Owning"_** side
-* Mapping the other side - the ```OneToMany``` inverse side - is always _optional_
-* Update GenusController
+* When you have a table relationship 
+  * Figure out which entity/table should have the **_Foreign key_** column 
+  * Add the ```ManyToOne``` annotation to the related property/table
+    * This is the only side of the relationship that is _required_ 
+    * It's called the **_"Owning"_** side
+  * Mapping the other side - the ```OneToMany``` inverse side - is always _optional_
 
 #### Order By with a OneToMany
 * Using ```$genus->getNotes()``` shortcut gives few query options but we can control 
