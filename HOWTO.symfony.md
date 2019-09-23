@@ -184,8 +184,8 @@ bin/console debug:container --parameter=kernel.debug
 ```
 
 ### Doctrine
-* See https://www.doctrine-project.org/projects.html
-* See https://symfony.com/doc/3.4/doctrine.html#learn-more
+* See https://www.doctrine-project.org/projects.html and  
+https://symfony.com/doc/3.4/doctrine.html#learn-more
 
 * ```Doctrine Database Abstraction Layer```  and  
 ```Doctrine Object Relational Mapper (ORM)``` is used to access databases
@@ -194,57 +194,46 @@ bin/console debug:container --parameter=kernel.debug
   * Each **_column in the table maps to a class property_**
 * An **_Entity_** is a class that holds data 
 * Doctrine maps the class to a database table
+* Class files are put in ```src/AppBundle/Entity```
 
 #### Using Doctrine
-* Create database table by creating a class
-* ```bin/console``` commands will create database and tables
-* Create src/AppBundle/Entity/Genus.php
-  * Use PhpStorm code generation to generate annotations
-
-### 02 Database Config and Automatic Table Creation
-* Installed console auto-completion
-  * (https://github.com/bamarni/symfony-console-autocomplete)
-* Specify database credentials in ```app/config/parameters.yml```
-* Create file ```src/AppBundle/Entity/Genus.php```
-* Create database and table(s)
+* Specify database name and credentials in ```app/config/parameters.yml```
+* Create database
 ```
-# Create database
 bin/console doctrine:database:create
-Created database aqua_note for connection named default
 ```
+* Create class file ```src/AppBundle/Entity/Genus.php```
+  * Use PhpStorm code generation to generate annotations
+  * ```Genus.php``` will map to database table ```genus```
+
+* Create database table
 ```
 # Show SQL command to create table
 bin/console doctrine:schema:update --dump-sql
 CREATE TABLE genus (id INT AUTO_INCREMENT NOT NULL, name VARCHAR(255) NOT NULL, PRIMARY KEY(id)) DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE = InnoDB;
-```
-```
+
 # Create table
 bin/console doctrine:schema:update --force
 Updating database schema...
 Database schema updated successfully! "1" query was executed
 ```
-### 03 Insert New Objects
-* Add method ```GenusController:newAction()``` and path ```genus/new ``` to insert data
-* **Doctrine Entity Manager** is the _service_ that saves to and queries databases
-* Run SQL query from console
-```
-bin/console doctrine:query:sql "select * from genus"
-```
+* Implement Controller methods to save/load data to/from database
+* **Doctrine Entity Manager** is the _**Service**_ that saves to and queries databases
 
-### 04 Adding More Columns
-* Add remaining fields/colums to ```src/AppBundle/Entity/Genus.php```
-* Update genus table to include new columns
+
+#### Update database table
+* Add more fields to ```src/AppBundle/Entity/Genus.php```
+* Update genus table to add new fields as columns in ```genus``` table
 ```
 bin/console doctrine:schema:update --dump-sql
 ALTER TABLE genus ADD sub_family VARCHAR(255) NOT NULL, ADD species_count INT NOT NULL, ADD fun_fact VARCHAR(255) NOT NULL;
 ```
-
 * Normally you would run ```bin/console doctrine:schema:update --force```  
 to update database tables but in a production environment this could break 
 things if for example tables are re-named or data types are modified
 * Use ```DoctrineMigrationsBundle``` instead
 
-### 05 Database Migrations
+### Database Migrations
 * See https://symfony.com/doc/1.3/bundles/DoctrineMigrationsBundle/index.html
 * Install the bundle
 ```
@@ -259,31 +248,21 @@ bin/console | grep migrations
   doctrine:migrations:execute             Execute a single migration version up or down manually.
 ...
 ```
-* Migration workflow
-  * Add code that would affect database and/or database table(s)
-  * **_Don't_** run ```bin/console doctrine:schema:update --force```
-  * Run ```bin/console doctrine:migrations:diff```
-    * This creates a ```Versionxxxx.php file``` in ```app/DoctrineMigrations```
-  * View file and check if ok
-  * Run ```bin/console doctrine:migrations:migrate``` to execute migration
+#### Migration Workflow
+* Add code that would affect database and/or database table(s)
+* **_Don't_** run ```bin/console doctrine:schema:update --force```
+* Run ```bin/console doctrine:migrations:diff```
+  * This creates a ```Versionxxxx.php file``` in ```app/DoctrineMigrations```
+* View file and check if ok
+* Run ```bin/console doctrine:migrations:migrate``` to execute migration
   
- ### 06 Query for a List
- * Add ```GenusController:listAction()``` method to list all ```Genuses```
- 
- ### 07 Entities, Twig and the Magic dot Syntax
- * Add ```app/Resources/views/genus/list.html.twig``` to display ```Genus``` list
- 
-### 08 Link List and Show pages also add 404 page
-* Update ```GenusController:showAction()``` and and list.html.twig to show  
-individual Genus content
-* Add ```error404.html.twig``` custom 404 error page - this will be seen on prod  
-environment though. Also added page for 500 Server errors
 
-### 09 Fixtures: Dummy Data Rocks
+### Data Fixtures
 * Use ```DoctrineFixturesBundle``` and ```nelmio/alice``` library
-* See https://symfony.com/doc/master/bundles/DoctrineFixturesBundle/index.html
-* See https://github.com/nelmio/alice
-* See https://github.com/fzaninotto/Faker
+* See 
+  * https://symfony.com/doc/master/bundles/DoctrineFixturesBundle/index.html
+  * https://github.com/nelmio/alice
+  * https://github.com/fzaninotto/Faker
 ```
 composer require --dev doctrine/doctrine-fixtures-bundle
 composer require --dev nelmio/alice:2.1.4
@@ -293,21 +272,15 @@ composer require --dev nelmio/alice:2.1.4
 ```
 bin/console doctrine:fixtures:load --append
 ```
-### 10 Fixtures with Alice
+#### Fixtures with Alice
 * Add ```AppBundle/DataFixtures/ORM/fixtures.yml``` to use Alice
 
-### 11 Custom Alice Faker Function
+#### Custom Alice Faker Function
 * In ```fixtures.yml``` and ```LoadFixtures.php``` add support for  
 **_custom Faker formatter_** to customize Genus names
 * In ```fixtures.yml``` change ```name: name<()>``` to ```name: genus<()>```
 
-### 12 Custom Queries
-* Add new genus table column isPublished (is_published)
-* Update genus table with ```bin/console doctrine:migrations:migrate```
-* Add ```AppBundle/Repository/GenusRepository.php``` and update 
-```GenusController:listAction``` with ```findAllPublishedOrderedBySize()```
-
-### Notes
+### Queries with Doctrine
 * Use one of the following **_Repository_** methods to fetch objects
 ```
 find()
@@ -320,7 +293,6 @@ findBy([colum1_name => value, column2_name => value, ...])
 * See https://symfony.com/doc/3.4/doctrine.html#doctrine-queries for more  
 complex queries
 
-### End "Symfony 3: Doctrine and the Database" course
 
 ### Start "Mastering Doctrine Relationships in Symfony 3" course
 
