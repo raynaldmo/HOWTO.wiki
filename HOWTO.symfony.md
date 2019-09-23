@@ -55,7 +55,7 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 
 ### Controllers
 * Creating a page in Symfony involves two steps -
-  * Define a route - **_configuration that says what the URL is_**
+  * Define a route - **_configuration that specifies the URL_**
   * Define controller that handles the route - **_function that builds the page_**
 
 ### Routes
