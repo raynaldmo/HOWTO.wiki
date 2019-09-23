@@ -51,6 +51,12 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 * app/ - Holds configuration, templates 
 * web/ - Holds publicly accessible files (html, css, js, images etc.)
 
+## Debugging
+* [The Easiest Way To Debug A Symfony Application in PhpStorm](https://medium.com/@ahmetmertsevinc/the-easiest-way-to-debug-a-symfony-application-in-phpstorm-25d609e374a7)
+
+## Symfony Console Autocomplete
+* https://github.com/bamarni/symfony-console-autocomplete
+
 ## Symfony Fundamentals
 
 ### Controllers
@@ -294,18 +300,14 @@ findBy([colum1_name => value, column2_name => value, ...])
 complex queries
 
 
-### Start "Mastering Doctrine Relationships in Symfony 3" course
-
+### Doctrine Relationships
 * See https://symfony.com/doc/3.4/doctrine/associations.html
-
-### 01 Create Genus Note
-* **_Goal is to replace hard-coded notes for each Genus type_**
-* Create skeleton GenusNote Entity - will eventually map to genus_note table  
+* Create skeleton ```GenusNote Entity``` - will eventually map to genus_note table  
 database
 ```
 bin/console doctrine:generate:entity AppBundle:GenusNote
 ```
-* Add genus_note table to aqua_note database
+* Add genus_note table to database
 ```
 bin/console doctrine:migrations:diff
 bin/console doctrine:migrations:migrate
@@ -316,13 +318,11 @@ bin/console doctrine:migrations:migrate
 ```
 bin/console doctrine:fixtures:load --append
 ```
-### 02 ManytoOne Relationships
-* Analyze relationship between tables. Is it **_ManytoOne_** or **_ManytoMany_** ?
+#### ManytoOne Relationships
+* Analyze relationship between tables
+  * Is the relationship **_ManytoOne_** or **_ManytoMany_** ?
 * For genus and genus_note it's ManyToOne
 * One genus can have MANY notes and many notes point to ONE genus
-* Add ```genus``` property with ```ManyToOne``` **_ORM annotation_**  to ```GenusNote``` entity
-
-### 03 Saving a Relationship
 * Add genus property along with **_ManyToOne annotation_** in ```GenusNote``` class  
 * In the end (after database is updated) this will have the effect of adding  
 ```genus_id``` and **_foreign key constraint_** in ```genus_note``` table
@@ -338,7 +338,7 @@ bin/console doctrine:migrations:diff
 bin/console doctrine:migrations:migrate 
 ```
 
-### 04 Join Column and Relations in Fixtures
+#### Join Column Annotation
 * By default we can save a genus note without a corresponding genus 
   * **_For integrity we should prevent this_**
 * Add ```JoinColumn``` annotation to ```genus``` property in ```GenusNote```
@@ -346,19 +346,19 @@ bin/console doctrine:migrations:migrate
 @ORM\JoinColumn(nullable=false)
 ```
 * Drop genus_note table
-* Re-create genus_note table, update fixtures.yml to add genus_id when creating
-a genus_note
-* Load new set of genus notes each with a genus_id
+* Re-create genus_note table, update ```fixtures.yml``` to add ```genus_id```  
+when creating a genus_note
+* Load new set of genus notes each with a ```genus_id```
 ```
 bin/console doctrine:fixtures:load --append
 ```
 
-### 05 Controller Magic: Param Conversion
+#### Param Conversion
 * Use "Param Conversion" for ```GenusController:getNotesAction()``` method
 * See https://symfony.com/doc/master/bundles/SensioFrameworkExtraBundle/annotations/converters.html
 
 
-### 06 OneToMany: Inverse Side of the Relation
+#### OneToMany: Inverse Side of the Relation
 * In ```GenusController:getNotesAction``` method we have a genus object but how do  
 we get the related notes for the object ?
 * Using SQL and given we have the genus object (and id) we would do this
@@ -376,7 +376,6 @@ public function __construct() {
     $this->notes = new ArrayCollection();
   }
 ```
-#### Note
 * Whenever you have a relation: start by figuring out which entity should have  
 the **_Foreign key_** column and then add the ```ManyToOne``` relationship there first  
 This is the only side of the relationship that is _required_ 
@@ -384,39 +383,28 @@ This is the only side of the relationship that is _required_
 * Mapping the other side - the ```OneToMany``` inverse side - is always _optional_
 * Update GenusController
 
-### 07 Order By with a OneToMany
+#### Order By with a OneToMany
 * Using ```$genus->getNotes()``` shortcut gives few query options but we can control 
 the order of the notes returned
 * In ```Genus``` class add ```@ORM\OrderBy({"createdAt" = "DESC"})``` annotation  
 to ```$notes``` property
 
-### 08 Tricks with ArrayCollection
+#### Tricks with ArrayCollection
 * In ```GenusController:showAction``` use ```ArrayCollection``` ```filter``` function  
 to get notes < 3 months old
 * Loading all objects though will incur a performance hit if hundreds/thousands  
 millions of records exist
 * Solution is to use a custom query - See below
 
-### 09 Querying on a Relationship
+#### Querying on a Relationship
 * Implement custom query ```findAllRecentNotesForGenus``` in ```GenusNoteRepository```
 
-### 10 Query across  a JOIN
+#### Query across a JOIN
 * Implement custom query ```findAllPublishedOrderedByRecentlyActive``` in ```GenusNoteRepository```
 
 
 
-### End "Mastering Doctrine Relationships in Symfony 3" course
-
-## Debugging
-* [The Easiest Way To Debug A Symfony Application in PhpStorm](https://medium.com/@ahmetmertsevinc/the-easiest-way-to-debug-a-symfony-application-in-phpstorm-25d609e374a7)
-
-## Symfony Console Autocomplete
-* https://github.com/bamarni/symfony-console-autocomplete
-
-
-#### More Symfony things to learn
-* Talking to a Database
-* Using Forms
-* Setting up Security
-* Handling API Input and Validation
-* Understanding Event Listeners
+### Using Forms
+### Security
+### APIs
+###  Event Listeners
