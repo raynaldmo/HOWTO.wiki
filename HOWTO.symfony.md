@@ -301,6 +301,8 @@ complex queries
 
 
 ### Doctrine Relationships
+* Abstraction layer that deals with defining database table relationships
+  * i.e How are the tables _**JOIN-ed**_
 * See https://symfony.com/doc/3.4/doctrine/associations.html
 * Create skeleton ```GenusNote Entity``` - will eventually map to genus_note table  
 database
