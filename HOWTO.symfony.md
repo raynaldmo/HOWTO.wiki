@@ -287,7 +287,7 @@ bin/console doctrine:fixtures:load --append
 * In ```fixtures.yml``` change ```name: name<()>``` to ```name: genus<()>```
 
 ### Queries with Doctrine
-* Use one of the following **_Repository_** methods to fetch objects
+* Use one of the following ```EntityRepository``` methods to fetch objects
 ```
 find()
 findOneById()        // dynamic method using table column name
@@ -399,12 +399,46 @@ millions of records exist
 * Solution is to use a custom query - See below
 
 #### Querying on a Relationship
+* Use ```EntityRepository``` ```createQueryBuilder``` method
 * Implement custom query ```findAllRecentNotesForGenus``` in ```GenusNoteRepository```
+```
+class GenusNoteRepository extends EntityRepository
+{
+
+  /**
+   * @param \AppBundle\Entity\Genus $genus
+   * @return Genus array
+   */
+  public function findAllRecentNotesForGenus(Genus $genus) {
+    return $this->createQueryBuilder('genus_note')
+      ->andWhere('genus_note.genus = :genus')
+      ->setParameter('genus', $genus)
+      ->andWhere('genus_note.createdAt > :recentDate')
+      ->setParameter('recentDate', new \DateTime('-3 months'))
+      ->getQuery()
+      ->execute();
+  }
+
+}
+
+```
 
 #### Query across a JOIN
-* Implement custom query ```findAllPublishedOrderedByRecentlyActive``` in ```GenusNoteRepository```
-
-
+* Use ```EntityRepository``` ```createQueryBuilder``` method
+* Implement custom query ```findAllPublishedOrderedByRecentlyActive``` in ```GenusRepository```
+```
+  /**
+   * @return \AppBundle\Entity\Genus array
+   */
+  public function findAllPublishedOrderedByRecentlyActive() {
+    return $this->createQueryBuilder('genus')
+      ->andWhere('genus.isPublished = :isPublished')
+      ->setParameter('isPublished', TRUE)
+      ->leftJoin('genus.notes', 'genus_note')
+      ->getQuery()
+      ->execute();
+  }
+```
 
 ### Using Forms
 ### Security
