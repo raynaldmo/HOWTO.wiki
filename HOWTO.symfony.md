@@ -440,6 +440,40 @@ class GenusNoteRepository extends EntityRepository
   }
 ```
 
+### Doctrine Data Query Language (DQL)
+* See [Doctrine Query Language](https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/dql-doctrine-query-language.html)
+* Doctrine ```EntityRepository``` comes with _**built-in**_ methods to fetch objects
+```
+find()
+findOneById()        // dynamic method using table column name
+findOneByName()      // ditto
+findAll()
+findOneBy([colum1_name => value, colunn2_name => value, ...])
+findBy([colum1_name => value, column2_name => value, ...])
+```
+* If these methods aren't sufficient custom queries can be written
+* Custom queries are put in their own repository file   
+```src/AppBundle/Entity/<Entity_Name>Repository.php```
+* DQL is similar to SQL syntax but you work with classes instead of tables
+* Example DQL
+```
+
+class CategoryRepository extends EntityRepository
+{
+    public function findAllOrdered()
+    {
+        $dql = 'SELECT cat FROM AppBundle\Entity\Category cat';
+        $query = $this->getEntityManager()->createQuery($dql);
+        // returns an array of category objects
+        return $query->execute();
+    }
+}
+
+```
+
+
+
+
 ### Using Forms
 ### Security
 ### APIs
