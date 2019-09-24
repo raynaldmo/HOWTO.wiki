@@ -439,14 +439,8 @@ class GenusNoteRepository extends EntityRepository
       ->execute();
   }
 ```
-### Doctrine Queries
-* Three ways to do custom database queries
-  * Doctrine Data Query Language (DQL)
-  * Query Builder
-  * Raw SQL
 
-#### Doctrine Data Query Language (DQL)
-* See [Doctrine Query Language](https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/dql-doctrine-query-language.html)
+### Doctrine Queries
 * Doctrine ```EntityRepository``` comes with _**built-in**_ methods to fetch objects
 ```
 find()
@@ -456,9 +450,17 @@ findAll()
 findOneBy([colum1_name => value, colunn2_name => value, ...])
 findBy([colum1_name => value, column2_name => value, ...])
 ```
-* If these methods aren't sufficient custom queries can be written
+* If these methods aren't sufficient, custom queries can be written
 * _**Custom queries**_ are put in their own repository file   
   * e.g. ```src/AppBundle/Entity/<Entity_Name>Repository.php```
+
+* Three ways to do custom queries
+  * Use Doctrine Data Query Language (DQL)
+  * Use Query Builder
+  * Use Raw SQL
+
+#### Doctrine Data Query Language (DQL)
+* See [Doctrine Query Language](https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/dql-doctrine-query-language.html)
 * DQL is similar to SQL syntax but you work with classes instead of tables
 * Use  ```EntityRepository``` ```createQuery()``` method
 ```
@@ -494,6 +496,7 @@ class CategoryRepository extends EntityRepository {
 * For _**Filtering**_ use ```andWhere()``` method
 * To avoid ambiguity don't use ```orWhere()``` or ```where()``` methods
 
+#### Raw SQL
 
 
 ### Using Forms
