@@ -439,8 +439,13 @@ class GenusNoteRepository extends EntityRepository
       ->execute();
   }
 ```
+### Doctrine Queries
+* Three options for database queries
+  * Doctrine Data Query Language (DQL)
+  * Query Builder
+  * Raw SQL
 
-### Doctrine Data Query Language (DQL)
+#### Doctrine Data Query Language (DQL)
 * See [Doctrine Query Language](https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/dql-doctrine-query-language.html)
 * Doctrine ```EntityRepository``` comes with _**built-in**_ methods to fetch objects
 ```
@@ -455,8 +460,7 @@ findBy([colum1_name => value, column2_name => value, ...])
 * _**Custom queries**_ are put in their own repository file   
   * e.g. ```src/AppBundle/Entity/<Entity_Name>Repository.php```
 * DQL is similar to SQL syntax but you work with classes instead of tables
-* Use ```Entity Manager``` ```createQuery()``` method
-* Example DQL
+* Use  ```EntityRepository``` ```createQuery()``` method
 ```
 class CategoryRepository extends EntityRepository
 {
@@ -470,7 +474,25 @@ class CategoryRepository extends EntityRepository
 }
 
 ```
+#### Query Builder
+* Use  ```EntityRepository``` ```createQueryBuilder()``` method
+```
+class CategoryRepository extends EntityRepository {
 
+  public function findAllOrdered() {
+    $qb = $this->createQueryBuilder('cat')
+      ->addOrderBy('cat.name', 'DESC');
+    $query = $qb->getQuery();
+
+    // show DQL
+    // var_dump($query->getDQL()); die();
+    return $query->execute();
+  }
+
+}
+```
+* For _**Filtering**_ use ```andWhere()``` method
+* To avoid ambiguity don't use ```orWhere()``` or ```where()``` methods
 
 
 
