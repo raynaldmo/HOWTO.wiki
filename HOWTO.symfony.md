@@ -440,7 +440,7 @@ class GenusNoteRepository extends EntityRepository
   }
 ```
 ### Doctrine Queries
-* Three options for database queries
+* Three ways to do custom database queries
   * Doctrine Data Query Language (DQL)
   * Query Builder
   * Raw SQL
