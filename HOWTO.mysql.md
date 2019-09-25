@@ -60,11 +60,11 @@ Table of Contents
          * [Aggregate Functions](#aggregate-functions)  
             * [COUNT(), SUM() and AVG()](#count-sum-and-avg)  
             * [MAX()](#max)  
-   * [What was the largest line item total for order 100 ?](#what-was-the-largest-line-item-total-for-order-100-)  
-   * [What was the smallest line item total for order 100 ?](#what-was-the-smallest-line-item-total-for-order-100-)  
-   * [How many different products were ordered on order number 100,](#how-many-different-products-were-ordered-on-order-number-100)  
-   * [Get total value of all orders, tabulate by OrderNumber](#get-total-value-of-all-orders-tabulate-by-ordernumber)  
-      * [Date and Time Manipulation](#date-and-time-manipulation)  
+            * [MIN()](#min)  
+         * [Text Functions](#text-functions)  
+         * [Numeric Functions](#numeric-functions)  
+         * [Type Conversion](#type-conversion)  
+         * [Date Functions](#date-functions)  
       * [Grouping Data](#grouping-data)  
          * [Filtering Grouped Data](#filtering-grouped-data)  
          * [Group Rollup](#group-rollup)  
@@ -75,7 +75,6 @@ Table of Contents
                * [OUTER JOIN Examples](#outer-join-examples)  
                * [UNION Examples](#union-examples)  
             * [Self Join](#self-join)  
-
 
 # MySQL
 
