@@ -501,6 +501,8 @@ class CategoryRepository extends EntityRepository {
 * For _**Filtering**_ use ```andWhere()``` method
 * To avoid ambiguity don't use ```orWhere()``` or ```where()``` methods
 ```
+class CategoryRepository extends EntityRepository {
+
  public function search($term) {
     $qb =  $this->createQueryBuilder('cat')
       ->andWhere('cat.name LIKE :searchTerm OR cat.iconKey LIKE :searchTerm');
@@ -511,11 +513,16 @@ class CategoryRepository extends EntityRepository {
     $sql = $query->getSQL();
     // var_dump($sql); die();
 
+    // returns an array of category objects
     return $query->execute();
+  }
 }
 ```
-* JOIN example
+* ```JOIN``` example
+* Note that adding addSelect() may help in reducing number of queries involving a ```JOIN```
 ```
+class CategoryRepository extends EntityRepository {
+
  public function searchAll($term) {
     // Search category, icon and fortune itself
     $qb =  $this->createQueryBuilder('cat')
@@ -524,6 +531,7 @@ class CategoryRepository extends EntityRepository {
           OR fc.fortune LIKE :searchTerm'
       )
       ->innerJoin('cat.fortuneCookies', 'fc')
+      ->addSelect('fc')
       ->setParameter('searchTerm', '%'. $term . '%');
 
     $query = $qb->getQuery();
@@ -532,10 +540,11 @@ class CategoryRepository extends EntityRepository {
     $sql = $query->getSQL();
     // var_dump($sql); die();
 
+    // returns an array of category objects
     return $query->execute();
 
   }
-
+}
 ```
 
 #### Raw SQL
