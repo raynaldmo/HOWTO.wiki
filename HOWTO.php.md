@@ -3957,6 +3957,7 @@ and work with databases
   <title>Basic Form</title>
 </head>
 <body>
+<!-- Same file will process form -->
 <form action="<?php echo $_SERVER['PHP_SELF']?>" method="post">
   <p>Username</p>
   <input type="text" name="username">
@@ -3967,6 +3968,7 @@ and work with databases
 </form>
 
 <?php
+// Same file will process the form
 if (isset($_POST['submit'])) {
   $username = $_POST['username'];
   $email = $_POST['email'];
@@ -3980,6 +3982,7 @@ if (isset($_POST['submit'])) {
 
 </html>
 ```
+* [How To Retrieve HTML Form Data With PHP](https://www.ostraining.com/blog/coding/retrieve-html-form-data-with-php/)
 
 ## Packagist and Composer
 * Packagist is a PHP code repository
