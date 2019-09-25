@@ -193,9 +193,11 @@ bin/console debug:container --parameter=kernel.debug
 * See https://www.doctrine-project.org/projects.html and  
 https://symfony.com/doc/3.4/doctrine.html#learn-more
 
-* ```Doctrine Database Abstraction Layer```  and  
+* ```Doctrine Database Abstraction Layer (DBAL)```  and  
 ```Doctrine Object Relational Mapper (ORM)``` is used to access databases
-* Using ```Doctrine ORM```
+* Doctrine DBAL is basically a wrapper around_** PHP Data Objects**_ - PDO
+  * Can be used completely independent of the Doctrine ORM
+* Doctrine ORM
   * Each **_database table maps to a class_**
   * Each **_column in the table maps to a class property_**
 * An **_Entity_** is a class that holds data 
@@ -519,7 +521,7 @@ class CategoryRepository extends EntityRepository {
 }
 ```
 * ```JOIN``` example
-* Note that adding addSelect() may help in reducing number of queries involving a ```JOIN```
+* Note that adding ```addSelect()``` may help in reducing number of queries involving a ```JOIN```
 ```
 class CategoryRepository extends EntityRepository {
 
@@ -546,9 +548,57 @@ class CategoryRepository extends EntityRepository {
   }
 }
 ```
+* Use ```select()``` to select specific fields
+```
+class FortuneCookieRepository extends EntityRepository
+{
+
+  public function countNumberPrintedForCategory(Category $category) {
+    $qb = $this->createQueryBuilder('fc')
+      ->andWhere('fc.category = :category')
+      ->setParameter('category', $category)
+      ->join('fc.category', 'cat')
+      ->select(
+        'SUM(fc.numberPrinted) as fortunesPrinted,
+            AVG(fc.numberPrinted) fortunesAverage, cat.name'
+        );
+
+    $query = $qb->getQuery();
+
+    $sql = $query->getSQL();
+
+    // returns associate array
+    return $query->getOneOrNullResult();
+  }
+}
+```
 
 #### Raw SQL
+* See [Data Retrieval And Manipulation](https://www.doctrine-project.org/projects/doctrine-dbal/en/2.9/reference/data-retrieval-and-manipulation.html)
 
+* Example
+```
+class FortuneCookieRepository extends EntityRepository
+{
+    public function countNumberPrintedForCategory(Category $category) {
+        $conn = $this->getEntityManager()
+            ->getConnection();
+
+        $sql = '
+            SELECT SUM(fc.numberPrinted) as fortunesPrinted, AVG(fc.numberPrinted) as fortunesAverage, cat.name
+            FROM fortune_cookie fc
+            INNER JOIN category cat ON cat.id = fc.category_id
+            WHERE fc.category_id = :category
+            ';
+        $stmt = $conn->prepare($sql);
+        $stmt->execute(array('category' => $category->getId()));
+
+        // returns associative array
+        return $stmt->fetch();
+    }
+}
+
+```
 
 ### Using Forms
 ### Security
