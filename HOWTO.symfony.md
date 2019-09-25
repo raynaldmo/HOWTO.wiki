@@ -380,10 +380,11 @@ public function __construct() {
 ```
 * When you have a table relationship 
   * Figure out which entity/table should have the **_Foreign key_** column 
-  * Add the ```ManyToOne``` annotation to the related property/table
+  * Add the ```ManyToOne``` _**annotation**_ to the related property/table
     * This is the only side of the relationship that is _required_ 
     * It's called the **_"Owning"_** side
   * Mapping the other side - the ```OneToMany``` inverse side - is always _optional_
+    * Add the ```OneToMany``` _**annotation**_ if ``JOIN`` queries will be needed
 
 #### Order By with a OneToMany
 * Using ```$genus->getNotes()``` shortcut gives few query options but we can control 
@@ -472,6 +473,7 @@ class CategoryRepository extends EntityRepository
     // show SQL
     // var_dump($query->getSQL()); die();
 
+    // returns array of category objects
     return $query->execute();  
 }
 
@@ -488,6 +490,9 @@ class CategoryRepository extends EntityRepository {
 
     // show DQL
     // var_dump($query->getDQL()); die();
+
+    // show SQL
+    // var_dump($query->getSQL()); die();
     return $query->execute();
   }
 
@@ -495,6 +500,43 @@ class CategoryRepository extends EntityRepository {
 ```
 * For _**Filtering**_ use ```andWhere()``` method
 * To avoid ambiguity don't use ```orWhere()``` or ```where()``` methods
+```
+ public function search($term) {
+    $qb =  $this->createQueryBuilder('cat')
+      ->andWhere('cat.name LIKE :searchTerm OR cat.iconKey LIKE :searchTerm');
+    $query = $qb->getQuery();
+    $query->setParameter('searchTerm', '%'. $term . '%');
+
+    // show SQL
+    $sql = $query->getSQL();
+    // var_dump($sql); die();
+
+    return $query->execute();
+}
+```
+* JOIN example
+```
+ public function searchAll($term) {
+    // Search category, icon and fortune itself
+    $qb =  $this->createQueryBuilder('cat')
+      ->andWhere('cat.name LIKE :searchTerm 
+          OR cat.iconKey LIKE :searchTerm
+          OR fc.fortune LIKE :searchTerm'
+      )
+      ->innerJoin('cat.fortuneCookies', 'fc')
+      ->setParameter('searchTerm', '%'. $term . '%');
+
+    $query = $qb->getQuery();
+
+    // show SQL
+    $sql = $query->getSQL();
+    // var_dump($sql); die();
+
+    return $query->execute();
+
+  }
+
+```
 
 #### Raw SQL
 
