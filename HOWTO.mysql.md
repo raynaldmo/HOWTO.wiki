@@ -1554,19 +1554,16 @@ WHERE OrderNumber = 64;
 * Use ```MAX()``` aggregate function to find largest value
 * ```MAX()``` function can process any type of data, and the value it returns depends  
 on the data it processes
+  *  Character strings
+    * MAX() returns the value based on the collating sequence/character set used
+  * Numbers
+    * MAX() returns the largest number
+  * DATETIME
+    * MAX() evaluates dates and times in chronological order and returns the most  
+      recent (or latest) date or time.
 
-1. Character strings
-The value that MAX returns is based on the collating sequence/character set used
-
-2. Numbers
-MAX() returns the largest number.
-
-3. DATETIME
-MAX() evaluates dates and times in chronological order and returns the most
-recent (or latest) date or time.
-
-# What was the largest line item total for order 100 ?
-
+* What was the largest line item total for order 100 ?
+```
 SELECT MAX(QuotedPrice * QuantityOrdered) AS LargestItemTotal
 FROM Order_Details
 WHERE OrderNumber = 100;
@@ -1576,15 +1573,14 @@ WHERE OrderNumber = 100;
 |          3300.00 |
 +------------------+
 1 row in set (0.00 sec
+```
+#### ```MIN()```
+* Use ```MIN()``` aggregate function to find smallest value
+* Like ```MAX()```, ```MIN()``` can process any type of data, and the value it returns 
+depends on the data it processes
 
-
-- Use MIN() aggregate function to find smallest value
-- Like MAX(), MIN() can process any type of data, and the value it returns depends
-on the data it processes.
-
-
-# What was the smallest line item total for order 100 ?
-
+* What was the smallest line item total for order 100 ?
+```
 SELECT MIN(QuotedPrice * QuantityOrdered) AS LargestItemTotal
 FROM Order_Details
 WHERE OrderNumber = 100;
@@ -1594,16 +1590,15 @@ WHERE OrderNumber = 100;
 |            39.00 |
 +------------------+
 1 row in set (0.00 sec)
+```
 
+* When selecting other columns along with aggregate function to get useful 
+output, group the results - using ```GROUP BY``` or filter the result - using ```WHERE``` clause
 
-- When selecting other columns along with aggregate function,
-to get useful output group the results (using GROUP BY) or filter
-the result (using WHERE clause).
-
-# How many different products were ordered on order number 100,
+* How many different products were ordered on order number 100,
 and what was the total cost of that order ?
-(filter with WHERE clause)
-
+(filter with ```WHERE``` clause)
+```
 SELECT OrderNumber,COUNT(DISTINCT ProductNumber) AS TotalProductsPurchased,
 SUM(QuotedPrice * QuantityOrdered) AS OrderAmount
 FROM Order_Details
@@ -1614,11 +1609,10 @@ WHERE OrderNumber = 100;
 |         100 |                      5 |     3844.68 |
 +-------------+------------------------+-------------+
 1 row in set (0.00 sec)
+```
 
-
-# Get total value of all orders, tabulate by OrderNumber
-(group results)
-
+* Get total value of all orders, tabulate by OrderNumber - group results
+```
 SELECT OrderNumber,COUNT(DISTINCT ProductNumber) AS TotalProductsPurchased,
 SUM(QuotedPrice * QuantityOrdered) AS OrderAmount
 FROM Order_Details
@@ -1632,10 +1626,12 @@ LIMIT 3
 |           3 |                      8 |    11912.45 |
 +-------------+------------------------+-------------+
 3 rows in set (0.00 sec)
+```
 
-Text Functions
+### Text Functions
+```
  Text-Manipulation
------------------
+------------------
 Left()      Returns characters from left of string
 Length()    Returns the length of a string
 Locate()    Finds a substring within a string
@@ -1647,7 +1643,9 @@ Soundex()   Returns a string’s SOUNDEX value
 SubString() Returns characters from within a string
 Upper()     Converts string to uppercase
 Concat()    Concatenate strings
-
+```
+* Examples
+```
 SELECT vend_name, UPPER(vend_name) AS vend_name_upcase
 FROM vendors
 ORDER BY vend_name;
@@ -1666,11 +1664,12 @@ SELECT CONCAT(last_name,', ', first_name) Name,
        SUBSTR(emp_id,4,2),'-',
        SUBSTR(emp_id,6,4)) AS Id
 FROM employee_tbl;
+```
 
-
-Numeric Functions
+### Numeric Functions
+```
 Numeric Manipulation
-----------------------
+--------------------
 Function	Description
 Abs()   Returns a number’s absolute value
 Cos()   Returns the trigonometric cosine of a specified angle
@@ -1681,21 +1680,29 @@ Rand()  Returns a random number
 Sin()   Returns the trigonometric sine of a specified angle
 Sqrt()  Returns the square root of a specified number
 Tan()   Returns the trigonometric tangent of a specified angle
+```
 
-Type Conversion
+### Type Conversion
+```
 Type Conversion Functions
 --------------------------
 Cast(expression as type)
 Convert(expression, type)
+```
 
-- type can be:
+* Type can be:
+```
 BINARY[(N)], CHAR[(N)], DATE, DATETIME, DECIMAL[(M[,D])]
 SIGNED [INTEGER], TIME, UNSIGNED [INTEGER]
-
+```
+* Example
+```
 SELECT emp_id, CAST(emp_id as unsigned)
 FROM employee_tbl;
+```
 
-Date Functions
+### Date Functions
+```
 Date Types
 -----------
 
@@ -1704,7 +1711,8 @@ TIME        hh:mm:ss (06:00:00)
 DATETIME    YYYY-MM-DD hh:mm:ss (2001-01-01 01:00:00)
 TIMESTAMP   YYYY-MM-DD hh:mm:ss (2001-01-01 01:00:00)
 YEAR(sz)    YYYY or YY
-
+```
+```
 Date and Time Manipulation
 --------------------------
 AddDate()     Add to a date (days, weeks, and so on)
@@ -1724,7 +1732,9 @@ Now()         Returns the current date and time
 Second()      Returns the second portion of a time
 Time()        Returns the time portion of a date time
 Year()        Returns the year portion of a date
-
+```
+* Examples
+```
 SELECT cust_id, order_num
 FROM orders
 WHERE order_date = '2005-09-01';   # May not always work b/c time is not
@@ -1746,6 +1756,7 @@ salary,pay_rate
 FROM employee_tbl AS e, employee_pay_tbl AS p
 WHERE e.emp_id = p.emp_id
 ORDER BY last_name;
+```
 
 ## Grouping Data
 * The ```GROUP BY``` clause groups rows of data into a single row 
