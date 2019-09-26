@@ -136,6 +136,7 @@ bin/console debug:router
 * Example wildcard route: ```@Route("/genus/{genusName}")```  
 
 ## Services
+* See [Service Container](https://symfony.com/doc/3.4/service_container.html)
 * Symfony comes with lots of objects that perform some functionality
   * Access database
   * Send mail
@@ -146,15 +147,27 @@ bin/console debug:router
 * In Symfony **_all_** functionality is done by a service
 * Symfony implements a **_Service Container_** to keep track of services
   * Each service is accessed via a key in the **_Service Container_**
+* Services are registered with the _**Service Container**_ in ```services.yml``` 
+* Services are configured in ```config.yml```
 
-### Listing and Using Services
+### Listing Services
 * List Services
   * ```php bin/console debug:container```
 * List Services for logging
   * ```php bin/console debug:container log```
+  * Use the above syntax to determine the _**Service**_ class name
+
+### Creating a Service
+* Create class in file src/AppBundle/Service/ServiceClassName.php
+* If class requires a service from the _**Service Container**_, pass in service
+object via class constructor - _Dependency Injection_
+* Implement class methods as necessary
+
+### Autowiring
+* See https://symfony.com/doc/3.4/service_container/3.3-di-changes.html
 
 ## Bundles
-* A bundle is a Symfony plugin - its main job is to add services  
+* A bundle is a Symfony plugin - its main job is to add _**Services**_  
   to the **_Service Container_**
 * All functionality in a Symfony application comes from **_Bundles_**
 * Sample Bundles
