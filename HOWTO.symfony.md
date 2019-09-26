@@ -597,8 +597,10 @@ class FortuneCookieRepository extends EntityRepository
         return $stmt->fetch();
     }
 }
-
 ```
+#### Doctrine Filter
+* See https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html
+
 
 ### Using Forms
 ### Security
