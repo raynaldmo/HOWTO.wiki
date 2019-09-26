@@ -1401,11 +1401,11 @@ $e = new A;
 
 function f1($obj) {
     // ($obj) = ($e) = <id>
-    $obj->foo = 2;
+    $obj->val = 2;
 }
 
 f1($e);
-echo $e->foo."\n";  // 2
+echo $e->val . "\n";  // 2
 ```
 
 #### Converting to object
