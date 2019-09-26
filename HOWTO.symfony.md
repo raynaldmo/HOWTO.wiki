@@ -148,6 +148,8 @@ bin/console debug:router
 * Symfony implements a **_Service Container_** to keep track of services
   * Each service is accessed via a key in the **_Service Container_**
 * Services are registered with the _**Service Container**_ in ```services.yml``` 
+  * NOTE: Beginning with Symfony 3.3 services are configured differently and ```services.yml```
+    features some additional options
 * Services are configured in ```config.yml```
 
 ### Listing Services
@@ -155,7 +157,7 @@ bin/console debug:router
   * ```php bin/console debug:container```
 * List Services for logging
   * ```php bin/console debug:container log```
-  * Use the above syntax to determine the _**Service**_ class name
+  * Use the above command syntax to determine the _**Service**_ class name
 
 ### Creating a Service
 * Create class in file src/AppBundle/Service/ServiceClassName.php
@@ -207,7 +209,7 @@ object via class constructor - _Dependency Injection_
   on each request
 * Use ```DoctrineCacheBundle``` for caching
 * Check via **_composer_** that ```doctrine/doctrine-cache-bundle``` is installed
-* Add ```new DoctrineCacheBundle()``` to app/AppKernel.php
+* Add ```new DoctrineCacheBundle()``` to ```app/AppKernel.php```
 
 ### Configure cache service
 * Dump configuration
