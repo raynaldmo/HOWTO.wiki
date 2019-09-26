@@ -929,6 +929,8 @@ Tyrone
 ```
 
 #### Array copy by value
+* Arrays by default are copied by value
+* Use reference operator ```&``` to copy array by reference
 ```
 // Ex1
 $arr1 = [2, 'array' => ['one', 'two', 'three'] ];
@@ -1364,7 +1366,7 @@ array(3) {
 
 
 ### Object Type 
-_**TBD**_
+[Classes and Objects](https://www.php.net/manual/en/language.oop5.php)
 
 #### Creating objects
 
@@ -1372,15 +1374,43 @@ _**TBD**_
 
 #### Object Iteration
 
-#### Object copy by value
+#### Object copy 
+* Objects are always copied and passed by reference
 
-#### Object copy by reference
+```
+// Ex1
+class A {
+    public $val = 1;
+}  
+
+$a = new A;
+$b = $a;     // $a and $b are copies of the same identifier
+             // ($a) = ($b) = <id>
+$b->foo = 2;
+echo $a->val . "\n";  // 2
+
+$c = new A;
+$d = &$c;    // $c and $d are references
+             // ($c,$d) = <id>
+
+$d->foo = 2;
+echo $c->val . "\n";  // 2
+
+
+$e = new A;
+
+function f1($obj) {
+    // ($obj) = ($e) = <id>
+    $obj->foo = 2;
+}
+
+f1($e);
+echo $e->foo."\n";  // 2
+```
 
 #### Converting to object
 
 #### Convert array to object
-
-* For more See PHP OOP section
 
 ### Resource Type
 * A resource type variable is a special variable holding a reference to an  
@@ -1847,7 +1877,9 @@ function doubler(&$val) {
 $x = 4;
 doubler($x);
 echo "\$x is $x";  // $x is 8
+```
 
+```
 // Ex2
 function wrap_in_html_tag(&$text, $tag = 'strong') {
     $text = "<$tag>$text</$tag>";
@@ -1857,6 +1889,58 @@ $text = 'I am a man';
 echo $text;                // 'I am a man'
 wrap_in_html_tag($text);
 echo $text;                // '<strong>I am a man</strong>';
+```
+
+```
+// Ex3
+// Arrays like scalars are passed by value - use ```&``` operator to pass by reference
+function update(array $arr) {
+ $arr[0] = 1;
+ $arr[] = 'four';
+}
+
+function update2(array &$arr) {
+ $arr[0] = 1;
+ $arr[] = 'four';
+}
+
+$arr = ['one', 2, 3];
+
+var_dump($arr);
+array(3) {
+  [0] =>
+  string(3) "one"
+  [1] =>
+  int(2)
+  [2] =>
+  int(3)
+}
+
+update($arr);
+
+var_dump($arr);
+array(3) {
+  [0] =>
+  string(3) "one"
+  [1] =>
+  int(2)
+  [2] =>
+  int(3)
+}
+
+update2($arr);
+
+var_dump($arr);
+array(4) {
+  [0] =>
+  int(1)
+  [1] =>
+  int(2)
+  [2] =>
+  int(3)
+  [3] =>
+  string(4) "four"
+}
 ```
 
 * Default parameters
@@ -2558,7 +2642,7 @@ Utils::redirect('http://www.phpenthusiast.com');
 ```
 // Ex1
 // array type in a function
-// note array keyword proceeding argument $arg
+// note array keyword preceeding argument $arg
 function f(array $arg) {
     // ...
 }
