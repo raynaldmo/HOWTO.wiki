@@ -116,14 +116,14 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 ## Symfony Console Autocomplete
 * https://github.com/bamarni/symfony-console-autocomplete
 
-## Symfony Fundamentals
+# Symfony Fundamentals
 
-### Controllers
+## Controllers
 * Creating a page in Symfony involves two steps -
   * Define a route - **_configuration that specifies the URL_**
   * Define controller that handles the route - **_function that builds the page_**
 
-### Routes
+## Routes
 * In ```dev``` environment routes are loaded from ```app/config/routing_dev.yml```
 * In all environments main routes are loaded from ```app/config/routing.yml```
 * Third-party _**Bundles**_ can add routes
@@ -131,10 +131,10 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 ```
 bin/console debug:router
 ```
-#### Routing Wildcards
+### Routing Wildcards
 * Example wildcard route: ```@Route("/genus/{genusName}")```  
 
-### Services
+## Services
 * Symfony comes with lots of objects that perform some functionality
   * Access database
   * Send mail
@@ -146,13 +146,13 @@ bin/console debug:router
 * Symfony implements a **_Service Container_** to keep track of services
   * Each service is accessed via a key in the **_Service Container_**
 
-#### Listing and Using Services
+### Listing and Using Services
 * List Services
   * ```php bin/console debug:container```
 * List Services for logging
   * ```php bin/console debug:container log```
 
-### Bundles
+## Bundles
 * A bundle is a Symfony plugin - its main job is to add services  
   to the **_Service Container_**
 * All functionality in a Symfony application comes from **_Bundles_**
@@ -162,24 +162,24 @@ bin/console debug:router
   * ```DoctrineBundle```
 * Bundles are _registered_ in ```app/AppKernel.php```
 
-### Twig Templates
+## Twig Templates
 * Twig templates reside in ```app/Resources/views```
   
-### Loading CSS and Javascript Assets
+## Loading CSS and Javascript Assets
 * ```web/``` directory is web server document root and **_are publicly accessible_**
 * Files outside of ```web/``` are **_not_** publicly accessible
 * Use ```{{ asset('..') }}``` function load css, javascript and images
 
-###  Generating URLs
+##  Generating URLs
 * When creating links to other pages, instead of _hardcoding_ URLs in templates,  
   use the Twig ```path()``` function in templates
 * If link URL needs to change, can just change in the controller - no need to  
   change in any templates 
   
-### Configuration
+## Configuration
 * Services are configured in ```app/config/config.yml```
 
-#### Configuration Commands
+### Configuration Commands
 ```
 # list all bundles
 ./bin/console debug: config
@@ -188,21 +188,21 @@ bin/console debug:router
 ./bin/console debug: config twig
 ```
 
-#### Example - Add a Cache Service
+### Example - Add a Cache Service
 * Goal: Add a cache service so we can use to avoid processing markdown 
   on each request
 * Use ```DoctrineCacheBundle``` for caching
 * Check via **_composer_** that ```doctrine/doctrine-cache-bundle``` is installed
 * Add ```new DoctrineCacheBundle()``` to app/AppKernel.php
 
-#### Configure cache service
+### Configure cache service
 * Dump configuration
   * ```./bin/console debug:config doctrine_cache```
 * Add ```doctrine_cache``` key in ```app/config/config.yml```
 * Update GenusController:showAction() to use ```doctrine_cache.providers.my_markdown_cache```
 * Cached output lives in ```var/cache/dev/doctrine/cache/file_system```
 
-###  Environments
+##  Environments
 * In Symfony, an **_Environment_** is a set of configuration
   * database credentials
   * logging configuration
@@ -212,25 +212,23 @@ bin/console debug:router
 * For dev environment ```web/app_dev.php``` is run
 * For prod environment ```web/app.php``` is run
 
-#### config_dev.yml and config_prod.yml
+### config_dev.yml and config_prod.yml
 * For dev environment (when ```app_dev.php``` is run), Symfony loads ```config_dev.yml```
 * For prod environment (when ```app.php``` is run), Symfony loads ```config_prod.yml```
 * Use FirePHP Browser extension to see log messages in Dev Tools -> Console
 
-
-
-### Parameters - Variables of Configuration
+## Parameters - Variables of Configuration
 * **_Parameters have the syntax:_** ```%parameter_name%```
 * Global parameters can be set in ```app/config/parameters.yml```
 * Parameters can also be set in individual ```app/config/*.yml``` files
 
-#### Show parameters
+### Show parameters
 ```
 bin/console debug:container --parameters
 bin/console debug:container --parameter=kernel.debug
 ```
 
-#### parameters.yml and %kernel.*%
+### parameters.yml and %kernel.*%
 * ```app/config/parameters.yml``` holds **_machine specific_** parameters
   * Database credentials
   * Mailer config
@@ -241,14 +239,14 @@ bin/console debug:container --parameter=kernel.debug
 * ```app/config/parameters.yml.dist```  serves as a template for ```parameters.yml```
   and should be committed to git repo
   
-### Caching
+## Caching
 * Clear caches
 ```
 ./bin/console cache:clear --env=dev
 ./bin/console cache:clear --env=prod
 ```
 
-### Doctrine
+## Doctrine
 * See https://www.doctrine-project.org/projects.html and  
 https://symfony.com/doc/3.4/doctrine.html#learn-more
 
@@ -263,7 +261,7 @@ https://symfony.com/doc/3.4/doctrine.html#learn-more
 * Doctrine maps the class to a database table
 * Class files are put in ```src/AppBundle/Entity```
 
-#### Using Doctrine
+### Using Doctrine
 * Specify database name and credentials in ```app/config/parameters.yml```
 * Create database
 ```
@@ -288,7 +286,7 @@ Database schema updated successfully! "1" query was executed
 * Doctrine ```Entity Manager``` is the _**Service**_ that saves to and queries databases
 
 
-#### Update database table
+### Update database table
 * Add more fields to ```src/AppBundle/Entity/Genus.php```
 * Update genus table to add new fields as columns in ```genus``` table
 ```
@@ -300,7 +298,7 @@ to update database tables but in a production environment this could break
 things if for example tables are re-named or data types are modified
 * Use ```DoctrineMigrationsBundle``` instead
 
-### Database Migrations
+## Database Migrations
 * See https://symfony.com/doc/1.3/bundles/DoctrineMigrationsBundle/index.html
 * Install the bundle
 ```
@@ -315,7 +313,7 @@ bin/console | grep migrations
   doctrine:migrations:execute             Execute a single migration version up or down manually.
 ...
 ```
-#### Migration Workflow
+### Migration Workflow
 * Add code that would affect database and/or database table(s)
 * **_Don't_** run ```bin/console doctrine:schema:update --force```
 * Run ```bin/console doctrine:migrations:diff```
@@ -324,7 +322,7 @@ bin/console | grep migrations
 * Run ```bin/console doctrine:migrations:migrate``` to execute migration
   
 
-### Data Fixtures
+## Data Fixtures
 * Use ```DoctrineFixturesBundle``` and ```nelmio/alice``` library
 * See 
   * https://symfony.com/doc/master/bundles/DoctrineFixturesBundle/index.html
@@ -339,15 +337,15 @@ composer require --dev nelmio/alice:2.1.4
 ```
 bin/console doctrine:fixtures:load --append
 ```
-#### Fixtures with Alice
+### Fixtures with Alice
 * Add ```AppBundle/DataFixtures/ORM/fixtures.yml``` to use Alice
 
-#### Custom Alice Faker Function
+### Custom Alice Faker Function
 * In ```fixtures.yml``` and ```LoadFixtures.php``` add support for  
 **_custom Faker formatter_** to customize Genus names
 * In ```fixtures.yml``` change ```name: name<()>``` to ```name: genus<()>```
 
-### Queries with Doctrine
+## Queries with Doctrine
 * Use one of the following ```EntityRepository``` methods to fetch objects
 ```
 find()
@@ -361,7 +359,7 @@ findBy([colum1_name => value, column2_name => value, ...])
 complex queries
 
 
-### Doctrine Relationships
+## Doctrine Relationships
 * Abstraction layer that deals with defining database table relationships
   * i.e How are the tables _**JOIN-ed**_
 * See https://symfony.com/doc/3.4/doctrine/associations.html
@@ -381,7 +379,7 @@ bin/console doctrine:migrations:migrate
 ```
 bin/console doctrine:fixtures:load --append
 ```
-#### ManytoOne Relationships
+### ManytoOne Relationships
 * Analyze relationship between tables
   * Is the relationship **_ManytoOne_** or **_ManytoMany_** ?
 * For genus and genus_note it's ManyToOne
@@ -401,7 +399,7 @@ bin/console doctrine:migrations:diff
 bin/console doctrine:migrations:migrate 
 ```
 
-#### Join Column Annotation
+### Join Column Annotation
 * By default we can save a genus note without a corresponding genus 
   * **_For integrity we should prevent this_**
 * Add ```JoinColumn``` annotation to ```genus``` property in ```GenusNote```
@@ -416,12 +414,11 @@ when creating a genus_note
 bin/console doctrine:fixtures:load --append
 ```
 
-#### Param Conversion
+### Param Conversion
 * Use "Param Conversion" for ```GenusController:getNotesAction()``` method
 * See https://symfony.com/doc/master/bundles/SensioFrameworkExtraBundle/annotations/converters.html
 
-
-#### OneToMany: Inverse Side of the Relation
+### OneToMany: Inverse Side of the Relation
 * In ```GenusController:getNotesAction``` method we have a genus object but how do  
 we get the related notes for the object ?
 * Using SQL and given we have the genus object (and id) we would do this
@@ -447,20 +444,20 @@ public function __construct() {
   * Mapping the other side - the ```OneToMany``` inverse side - is always _optional_
     * Add the ```OneToMany``` _**annotation**_ if ``JOIN`` queries will be needed
 
-#### Order By with a OneToMany
+### Order By with a OneToMany
 * Using ```$genus->getNotes()``` shortcut gives few query options but we can control 
 the order of the notes returned
 * In ```Genus``` class add ```@ORM\OrderBy({"createdAt" = "DESC"})``` annotation  
 to ```$notes``` property
 
-#### Tricks with ArrayCollection
+### Tricks with ArrayCollection
 * In ```GenusController:showAction``` use ```ArrayCollection``` ```filter``` function  
 to get notes < 3 months old
 * Loading all objects though will incur a performance hit if hundreds/thousands  
 millions of records exist
 * Solution is to use a custom query - See below
 
-#### Querying on a Relationship
+### Querying on a Relationship
 * Use ```EntityRepository``` ```createQueryBuilder``` method
 * Implement custom query ```findAllRecentNotesForGenus``` in ```GenusNoteRepository```
 ```
@@ -485,7 +482,7 @@ class GenusNoteRepository extends EntityRepository
 
 ```
 
-#### Query across a JOIN
+### Query across a JOIN
 * Use ```EntityRepository``` ```createQueryBuilder``` method
 * Implement custom query ```findAllPublishedOrderedByRecentlyActive``` in ```GenusRepository```
 ```
@@ -502,7 +499,7 @@ class GenusNoteRepository extends EntityRepository
   }
 ```
 
-### Doctrine Queries
+## Doctrine Queries
 * Doctrine ```EntityRepository``` comes with _**built-in**_ methods to fetch objects
 ```
 find()
@@ -521,7 +518,7 @@ findBy([colum1_name => value, column2_name => value, ...])
   * Use Query Builder
   * Use Raw SQL
 
-#### Doctrine Data Query Language (DQL)
+### Doctrine Data Query Language (DQL)
 * See [Doctrine Query Language](https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/dql-doctrine-query-language.html)
 * DQL is similar to SQL syntax but you work with classes instead of tables
 * Use  ```EntityRepository``` ```createQuery()``` method
@@ -539,7 +536,7 @@ class CategoryRepository extends EntityRepository
 }
 
 ```
-#### Query Builder
+### Query Builder
 * Use  ```EntityRepository``` ```createQueryBuilder()``` method
 ```
 class CategoryRepository extends EntityRepository {
@@ -632,7 +629,7 @@ class FortuneCookieRepository extends EntityRepository
 }
 ```
 
-#### Raw SQL
+### Raw SQL
 * See [Data Retrieval And Manipulation](https://www.doctrine-project.org/projects/doctrine-dbal/en/2.9/reference/data-retrieval-and-manipulation.html)
 
 * Example
@@ -657,11 +654,11 @@ class FortuneCookieRepository extends EntityRepository
     }
 }
 ```
-#### Doctrine Filter
+### Doctrine Filter
 * See https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html
 
 
-### Using Forms
-### Security
-### APIs
-###  Event Listeners
+## Using Forms
+## Security
+## APIs
+##  Event Listeners
