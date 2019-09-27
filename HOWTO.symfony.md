@@ -117,7 +117,7 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 ## Symfony Console Autocomplete
 * https://github.com/bamarni/symfony-console-autocomplete
 
-# Symfony 3 Projects
+## Symfony 3 Training
 * https://bitbucket.org/raynaldmo/symfony-3-training
 * https://bitbucket.org/raynaldmo/symfony-doctrine-queries/
 
