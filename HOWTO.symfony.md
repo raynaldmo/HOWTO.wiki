@@ -117,6 +117,10 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 ## Symfony Console Autocomplete
 * https://github.com/bamarni/symfony-console-autocomplete
 
+# Symfony 3 Projects
+* https://bitbucket.org/raynaldmo/symfony-3-training
+* https://bitbucket.org/raynaldmo/symfony-doctrine-queries/
+
 # Symfony Fundamentals
 
 ## Controllers
@@ -164,6 +168,7 @@ bin/console debug:router
 * If class requires a service from the _**Service Container**_, pass in service
 object via class constructor - _Dependency Injection_
 * Implement class methods as necessary
+* 
 
 ### Autowiring
 * See https://symfony.com/doc/3.4/service_container/3.3-di-changes.html
@@ -179,6 +184,7 @@ object via class constructor - _Dependency Injection_
 * Bundles are _registered_ in ```app/AppKernel.php```
 
 ## Twig Templates
+* See [Creating and Using Templates](https://symfony.com/doc/3.4/templating.html)
 * Twig templates reside in ```app/Resources/views```
   
 ## Loading CSS and Javascript Assets
