@@ -95,9 +95,9 @@ Press Ctrl-C to quit.
 ```
 ## Launch Site
 * Check system for running Symfony
-  * Go to localhost:<port>/config.php
+  * Go to ```localhost:<port>/config.php```
 * Launch site
-  * Go to localhost:<port>
+  * Go to ```localhost:<port>```
 
 ## Symfony Console ```bin/console```
 * Use Symfony Console (CLI) to debug and show configuration, routes, services etc
