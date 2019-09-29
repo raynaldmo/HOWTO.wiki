@@ -580,6 +580,12 @@ _**referential integrity**_
     * Each child table's Foreign Key is the parent table's Primary Key
 ```
 // Example 1
+CREATE TABLE users (
+  id      INTEGER UNSIGNED  NOT NULL  AUTO_INCREMENT,
+  name    VARCHAR(50)       NOT NULL,
+  email   VARCHAR(50)       NOT NULL, 
+  PRIMARY KEY (id)
+) ENGINE=InnoDB
 
 CREATE TABLE posts (
   post_id       INTEGER UNSIGNED  NOT NULL  AUTO_INCREMENT,
@@ -587,14 +593,14 @@ CREATE TABLE posts (
   post_text     TEXT              NOT NULL,
   post_date     TIMESTAMP         DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (post_id)
-) ENGINE=MyISAM
+) ENGINE=InnoDB
 
 CREATE TABLE comments(
   post_id       INTEGER UNSIGNED  NOT NULL,
   user_id       INTEGER UNSIGNED  NOT NULL,
   post_comment  VARCHAR(255)      NOT NULL,
   comment_date  TIMESTAMP         DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES users(user_id),
+  FOREIGN KEY (user_id) REFERENCES users(id),
   FOREIGN KEY (post_id) REFERENCES posts (post_id)
 ) ENGINE=InnoDB
 
