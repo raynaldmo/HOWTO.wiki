@@ -79,7 +79,7 @@ raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note $ pwd
 raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note $ symfony new aqua_note
 ```
 
-## Start Web server and Launch site
+## Start Web server
 ```
 raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note $ pwd
 /Users/raynald/PhpStormProjects/aqua_note  
@@ -92,8 +92,12 @@ PHP 7.0.20 Development Server started at Tue Sep  3 09:35:26 2019
 Listening on http://127.0.0.1:8000
 Document root is /Users/raynald/PhpStormProjects/aqua_note/web
 Press Ctrl-C to quit.
-
 ```
+## Launch Site
+* Check system for running Symfony
+  * Go to localhost:<port>/config.php
+* Launch site
+  * Go to localhost:<port>
 
 ## Symfony Console ```bin/console```
 * Use Symfony Console (CLI) to debug and show configuration, routes, services etc
