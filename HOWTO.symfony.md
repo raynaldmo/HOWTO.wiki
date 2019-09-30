@@ -686,7 +686,8 @@ class FortuneCookieRepository extends EntityRepository
 * See https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html
 
 ## Forms
-* See https://symfony.com/doc/3.4/forms.html and https://symfony.com/doc/3.4/reference/forms/types.html
+* [Forms](https://symfony.com/doc/3.4/forms.html)
+* [Form Types Reference](https://symfony.com/doc/3.4/reference/forms/types.html)
 * Forms are built by ```form.factory``` Service
 * Add forms in ```src/AppBundle/Form```
 ### Form Theming
