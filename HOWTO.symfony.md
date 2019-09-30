@@ -752,8 +752,8 @@ rules into JavaScript
 ...
 ```
 ### Server Side Validation
-* Validation isn't in Form code - instead validation is added to the class that  
-is bound to the form
+* Validation isn't directly done in form code - instead validation is added to the  
+class that is bound to the form
 * When the form is submitted, it automatically reads the validation rules and uses them
 * Validation rules are called _**Constraints**_
 * Validation is added with _**Annotations**_
