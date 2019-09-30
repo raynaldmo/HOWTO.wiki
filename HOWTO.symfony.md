@@ -538,7 +538,7 @@ findOneBy([colum1_name => value, colunn2_name => value, ...])
 findBy([colum1_name => value, column2_name => value, ...])
 ```
 * If these methods aren't sufficient, custom queries can be written
-* _**Custom queries**_ are put in their own repository file   
+* _**Custom queries**_ should be put in their own repository file _(Best Practice)_   
   * e.g. ```src/AppBundle/Entity/<Entity_Name>Repository.php```
 
 * _**Three ways to do custom queries**_
@@ -686,9 +686,10 @@ class FortuneCookieRepository extends EntityRepository
 * See https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html
 
 ## Forms
-* [Forms](https://symfony.com/doc/3.4/forms.html)
-* [Form Types Reference](https://symfony.com/doc/3.4/reference/forms/types.html)
-* Forms are built by ```form.factory``` Service
+* References
+  * [Forms](https://symfony.com/doc/3.4/forms.html)
+  * [Form Types Reference](https://symfony.com/doc/3.4/reference/forms/types.html)
+  * Forms are built by ```form.factory``` Service
 * Add forms in ```src/AppBundle/Form```
 ### Form Theming
 * If using Bootstrap add ```form_themes``` key to twig configuration in ```config.yml```
@@ -719,6 +720,11 @@ twig:
  {% endfor %}
  ...
 ```
+### Form Date Field/Date Picker
+* Some browsers (e.g. Safari) don't support HTML5 date field ```<input type="date" ...>```
+* For best UI experience best to use JavaScript based date picker
+* If using Bootstrap use [bootstrap-datepicker](https://bootstrap-datepicker.readthedocs.io/en/latest/)
+
 ## Security
 ## APIs
 ##  Event Listeners
