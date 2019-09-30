@@ -541,7 +541,7 @@ findBy([colum1_name => value, column2_name => value, ...])
 * _**Custom queries**_ are put in their own repository file   
   * e.g. ```src/AppBundle/Entity/<Entity_Name>Repository.php```
 
-* Three ways to do custom queries
+* _**Three ways to do custom queries**_
   * Use Doctrine Data Query Language (DQL)
   * Use Query Builder
   * Use Raw SQL
