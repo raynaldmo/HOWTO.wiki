@@ -125,6 +125,9 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 * https://bitbucket.org/raynaldmo/symfony-3-training
 * https://bitbucket.org/raynaldmo/symfony-doctrine-queries/
 
+## Symfony Based CMS
+* See https://symfony-cms.net/
+
 # Symfony Fundamentals
 
 ## Controllers
@@ -168,11 +171,11 @@ bin/console debug:router
   * Use the above command syntax to determine the _**Service**_ class name
 
 ### Creating a Service
-* Create class in file src/AppBundle/Service/ServiceClassName.php
+* Create class in file ```src/AppBundle/Service/ServiceClassName.php```
 * If class requires a service from the _**Service Container**_, pass in service
 object via class constructor - _Dependency Injection_
 * Implement class methods as necessary
-* 
+* Add service definition in ```services.yml```
 
 ### Autowiring
 * See https://symfony.com/doc/3.4/service_container/3.3-di-changes.html
@@ -309,8 +312,7 @@ Updating database schema...
 Database schema updated successfully! "1" query was executed
 ```
 * Implement Controller methods to save/load data to/from database
-* Doctrine ```Entity Manager``` is the _**Service**_ that saves to and queries databases
-
+* Doctrine ```Entity Manager``` is the _**Service**_ that saves to and queries a database
 
 ### Update database table
 * Add more fields to ```src/AppBundle/Entity/Genus.php```
@@ -683,10 +685,39 @@ class FortuneCookieRepository extends EntityRepository
 ### Doctrine Filter
 * See https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html
 
-
 ## Forms
-
-
+* See https://symfony.com/doc/3.4/forms.html and https://symfony.com/doc/3.4/reference/forms/types.html
+* Forms are built by ```form.factory``` Service
+* Add forms in ```src/AppBundle/Form```
+### Form Theming
+* If using Bootstrap add ```form_themes``` key to twig configuration in ```config.yml```
+```
+# Twig Configuration
+twig:
+...
+    form_themes:
+      - bootstrap_3_layout.html.twig
+...
+```
+### Form Re-direction and Status Message
+* Example
+```
+ // Controller code
+ // Add message
+ ...
+ $this->addFlash('success', 'Genus ' . $genus->getName . ' created.');
+ return $this->redirectToRoute('admin_genus_list');
+ ...
+ // base.html.twig
+ // Display message
+ ...
+ {% for msg in app.session.flashBag.get('success') %}
+    <div class="alert alert-success">
+      {{ msg }}
+    </div>
+ {% endfor %}
+ ...
+```
 ## Security
 ## APIs
 ##  Event Listeners
