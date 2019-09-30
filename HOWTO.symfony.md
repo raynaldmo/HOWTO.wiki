@@ -689,8 +689,12 @@ class FortuneCookieRepository extends EntityRepository
 * References
   * [Forms](https://symfony.com/doc/3.4/forms.html)
   * [Form Types Reference](https://symfony.com/doc/3.4/reference/forms/types.html)
-  * Forms are built by ```form.factory``` Service
+  * [How to Control the Rendering of a Form](https://symfony.com/doc/3.4/form/rendering.html#twig-template-function-reference)
+  * [How to Customize Form Rendering](https://symfony.com/doc/3.4/form/form_customization.html)
+  * [Twig Template Form Function and Variable Reference](https://symfony.com/doc/3.4/reference/forms/twig_reference.html)
+* Forms are built by ```form.factory``` Service
 * Add forms in ```src/AppBundle/Form```
+
 ### Form Theming
 * If using Bootstrap add ```form_themes``` key to twig configuration in ```config.yml```
 ```
@@ -724,6 +728,35 @@ twig:
 * Some browsers (e.g. Safari) don't support HTML5 date field ```<input type="date" ...>```
 * For best UI experience best to use JavaScript based date picker
 * If using Bootstrap use [bootstrap-datepicker](https://bootstrap-datepicker.readthedocs.io/en/latest/)
+
+### Form Validation
+* Reference
+  * [Validation](https://symfony.com/doc/3.4/validation.html)
+
+#### Client side/HTML5 Validation
+* By default Symfony will add ```required='required'``` to all form fields - this enables  
+HTML5 validation at browser/client end
+* It's normally desirable to disable client side form validation and perform it server  
+side
+* One option is to use Symfony bundle ```JsFormValidatorBundle``` - dumps your server-side  
+rules into JavaScript
+* Excerpt to disable client side validation - _one way to accomplish this_
+```
+...
+->add('save', SubmitType::class, [
+        'attr' => [
+          'class' => 'btn btn-primary',
+          'formnovalidate' => TRUE,
+        ]
+      ]);
+...
+```
+###$ Server Side Validation
+* Validation isn't in Form code - instead validation is added to the class that  
+is bound to the form
+* When the form is submitted, it automatically reads the validation rules and uses them
+* Validation rules are called _**Constraints**_
+* Validation is added with _**Annotations**_
 
 ## Security
 ## APIs
