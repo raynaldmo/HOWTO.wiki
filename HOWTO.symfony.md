@@ -730,7 +730,7 @@ twig:
 * If using Bootstrap use [bootstrap-datepicker](https://bootstrap-datepicker.readthedocs.io/en/latest/)
 
 ### Form Validation
-* Reference
+* References
   * [Validation](https://symfony.com/doc/3.4/validation.html)
 
 #### Client side/HTML5 Validation
@@ -751,7 +751,7 @@ rules into JavaScript
       ]);
 ...
 ```
-###$ Server Side Validation
+### Server Side Validation
 * Validation isn't in Form code - instead validation is added to the class that  
 is bound to the form
 * When the form is submitted, it automatically reads the validation rules and uses them
