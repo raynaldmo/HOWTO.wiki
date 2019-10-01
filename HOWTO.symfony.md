@@ -751,7 +751,7 @@ rules into JavaScript
       ]);
 ...
 ```
-### Server Side Validation
+#### Server Side Validation
 * Validation isn't directly done in form code - instead validation is added to the  
 class that is bound to the form
 * When the form is submitted, it automatically reads the validation rules and uses them
