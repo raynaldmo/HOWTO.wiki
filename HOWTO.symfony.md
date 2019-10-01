@@ -758,7 +758,7 @@ class that is bound to the form
 * Validation rules are called _**Constraints**_
 * Validation is added with _**Annotations**_
 
-### Best Practices/Tips
+### Best Practice/Tips
 * When form is directly bound to an _**Entity**_ class form handling is easy
 * If needed form does not directly map to an _**Entity**_ class  
 (perhaps it has a few extra fields or is a combination of fields from several _**Entities**_  
