@@ -758,6 +758,18 @@ class that is bound to the form
 * Validation rules are called _**Constraints**_
 * Validation is added with _**Annotations**_
 
+### Best Practices/Tips
+* When form is directly bound to an _**Entity**_ class form handling is easy
+* If needed form does not directly map to an _**Entity**_ class  
+(perhaps it has a few extra fields or is a combination of fields from several _**Entities**_  
+* Take these steps -
+  * _**Don't**_ bind form to Entity class
+  * Create a new class (inside ```src/AppBundle/Form directory```) i.e ```SomeClassModel```
+  * Add all needed properties for the form in ```SomeClassModel```
+  * Bind the class to your form and add all Validation rules like normal
+   * After form submission, ```$form->getData()``` will return ```SomeClassModel``` object
+   * Write code to extract Entity related data and write to database etc.
+
 ## Security
 ## APIs
 ##  Event Listeners
