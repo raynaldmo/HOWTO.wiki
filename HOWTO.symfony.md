@@ -134,12 +134,15 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 ## Symfony Console Autocomplete
 * https://github.com/bamarni/symfony-console-autocomplete
 
-## Symfony 3 Training
+# Symfony 3 Training
 * https://bitbucket.org/raynaldmo/symfony-3-training
 * https://bitbucket.org/raynaldmo/symfony-doctrine-queries/
 
-## Symfony Based CMS
+# Symfony Based CMSes
 * See https://symfony-cms.net/
+
+# Symfony Best Practices/Demo
+[Symfony Best Practices/Demo](https://symfony.com/doc/3.4/best_practices/index.html)
 
 # Symfony Fundamentals
 
