@@ -142,7 +142,7 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 * See https://symfony-cms.net/
 
 # Symfony Best Practices/Demo
-[Symfony Best Practices/Demo](https://symfony.com/doc/3.4/best_practices/index.html)
+* [Symfony 3 Best Practices/Demo](https://symfony.com/doc/3.4/best_practices/index.html)
 
 # Symfony Fundamentals
 
