@@ -128,8 +128,9 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 * app/ - Holds configuration, templates 
 * web/ - Holds publicly accessible files (html, css, js, images etc.)
 
-## Debugging
+## PhpStorm 
 * [The Easiest Way To Debug A Symfony Application in PhpStorm](https://medium.com/@ahmetmertsevinc/the-easiest-way-to-debug-a-symfony-application-in-phpstorm-25d609e374a7)
+* [Beginner's Guide to PhpStorm - Tips & Tricks](http://www.ifdattic.com/beginners-guide-to-phpstorm-tips-tricks/)
 
 ## Symfony Console Autocomplete
 * https://github.com/bamarni/symfony-console-autocomplete
