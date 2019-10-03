@@ -799,6 +799,7 @@ class that is bound to the form
   * Login forms
   * Social Media Authentication
   * APIs
+
 ### Authorization
 * Authorization is concerned with user permissions
 
