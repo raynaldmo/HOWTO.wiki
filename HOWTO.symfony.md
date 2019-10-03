@@ -144,6 +144,10 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 # Symfony Best Practices/Demo
 * [Symfony 3 Best Practices/Demo](https://symfony.com/doc/3.4/best_practices/index.html)
 
+# Symfony Coding Standards
+* [Coding Standards](https://symfony.com/doc/3.4/contributing/code/standards.html)
+* [PHP Coding Standards Fixer](https://cs.symfony.com/)
+
 # Symfony Fundamentals
 
 ## Controllers
@@ -787,5 +791,26 @@ class that is bound to the form
    * Write code to extract Entity related data and write to database etc.
 
 ## Security
+* Security has two big parts: _**Authentication**_ and _**Authorization**_
+
+### Authentication 
+* Authentication asks "Who are you?"
+* Ways to authenticate
+  * Login forms
+  * Social Media Authentication
+  * APIs
+### Authorization
+* Authorization is concerned with user permissions
+
+### FOSUserBundle
+* This Bundle is useful for managing users as it provides
+  * A User Entity
+  * Login form, registration and reset password functionality
+  * Routes and Controllers
+* It _**does not**_ provide any special security system
+
+
+
+  
 ## APIs
 ##  Event Listeners
