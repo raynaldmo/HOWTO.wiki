@@ -794,7 +794,7 @@ class that is bound to the form
 ## Security
 * References
   * [Security](https://symfony.com/doc/3.4/security.html)
-  * [How to Build a Traditional Login Form](https://symfony.com/doc/3.4/security/form_login_setup.html)
+
 * Security has two big parts: _**Authentication**_ and _**Authorization**_
 * Security and authentication is configured in ```security.yml```
 
@@ -816,8 +816,10 @@ class that is bound to the form
   * Options
     * HTTP basic authentication ```http_basic```
     * Login form - ```form_login```
+      * [How to Build a Traditional Login Form](https://symfony.com/doc/3.4/security/form_login_setup.html)
     * OAuth
     * Custom authentication provider (_**Guard**_ and others)
+      * [How to Create a Custom Authentication System with Guard](https://symfony.com/doc/3.4/security/guard_authentication.html)
 * Configure how users are loaded - _**User Provider**_
   * Use Symfony user provider ```memory```, ```entity```, ```ldap```, ```chain```
   * Use custom _**User Provider**_
