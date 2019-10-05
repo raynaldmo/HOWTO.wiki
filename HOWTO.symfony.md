@@ -821,13 +821,13 @@ class that is bound to the form
     * Custom authentication provider (_**Guard**_ and others)
       * [How to Create a Custom Authentication System with Guard](https://symfony.com/doc/3.4/security/guard_authentication.html)
 * Configure how users are loaded - _**User Provider**_
+  * [Security User Providers](https://symfony.com/doc/current/security/user_provider.html)
   * Use Symfony user provider ```memory```, ```entity```, ```ldap```, ```chain```
   * Use custom _**User Provider**_
 
 * Configure how user password is encoded
 
 #### Authorization
-
 
 
 
