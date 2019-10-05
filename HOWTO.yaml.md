@@ -2,7 +2,7 @@
 * YAML is a _**file format for describing data**_
 * It's intended to take complex data structures and represent them in a human readable way
 * Easy for programming languages to parse into their native data structures
-  * Ex: PHP YAML parser converts YAML to arrays
+  * Ex: _PHP YAML parser converts YAML to arrays_
 
 ### Why YAML ?
 * Easy to read, no opening/closing tags
