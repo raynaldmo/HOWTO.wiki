@@ -3713,45 +3713,57 @@ try {
 ```
 
 ## Error Reporting
-Configuration
-- Display errors in browser
-(Can also set in php.ini file)
-
+### Configuration
+* Display errors in browser - Can also set in php.ini file
+```
 ini_set('display_errors', '0'); // don't show errors in browser
 ini_set('display_errors', '1'); // show errors in browser
-
-- Set error level
+```
+* Set error level
+```
 error_reporting(E_ALL);             // report all errors
 error_reporting(0);                 // report no errors
 error_reporting(E_ALL & ~E_NOTICE); // suppress notices
+```
 
-- Suppress errors with @ symbol
+* Suppress errors with ```@``` symbol
+```
 @f1();
 $res = @f2($a, $b, $c)
+```
 
-- Triggering an error - use trigger_error() function
+* Triggering an error - use ```trigger_error()``` function
+```
 $message = 'An event of interest occurred';
 trigger_error($message, E_USER_NOTICE);
 trigger_error($message, E_USER_WARNING);
 trigger_error($message, E_USER_ERROR);
+```
 
-- Define custom error handler
+* Define custom error handler
+```
 function error_handler($e_number, $e_message, $e_file, $e_line, $e_vars) {
   ....
 }
 set_error_handler('error_handler');
-Logging
-- Logging errors
+```
+
+### Logging
+* Configuration
+```
 ini_set('log_errors', '1'); // always log
 ini_set('log_errors', '0'); // don't log
-
-- Use error_log() function to log errors
+```
+* Use ```error_log()``` function to log errors
+```
 $message = 'An error occurred';
 error_log( $message, 0);                    // log message to /var/log/syslog
 error_log( $message, 3,  /var/tmp/log.txt); // log message to file
 error_log ($message, 1, $contact_email);    // Send email.
+```
 
-// Example - custom error handler
+* Example - custom error handler
+```
 $debug = 1;
 $admin_path = './';
 define ('APPLOG', '/app_log.txt');
@@ -3797,6 +3809,7 @@ function error_handler($errno, $errstr, $errfile, $errline, $errcontext) {
   }
 }
 set_error_handler('report_errors');
+```
 
 ## Preserving State
 - Browser/client requests to a web server are independent of any previous requests.
