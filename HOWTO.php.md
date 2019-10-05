@@ -3812,83 +3812,79 @@ set_error_handler('report_errors');
 ```
 
 ## Preserving State
-- Browser/client requests to a web server are independent of any previous requests.
-When a Web server receives a request to run a PHP script, the server loads
-the script into its memory, runs it, then removes all trace of it from memory.
+* Browser/client requests to a web server _**are independent of any previous requests**_
+* When a Web server receives a request to run a PHP script, the server loads 
+the script into its memory, runs it, then removes all trace of it from memory
+* In many applications though (shopping cart, user management. ) there is a need  
+to preserve the current state of a user's interaction with an application from  
+one request to the next
 
-- In many applications though (shopping cart, user management. ) there is a need
-to preserve the current state of a user's interaction with an application from
-one request to the next.
+* There's basically _**four**_ ways to preserve application state between browser requests
+  * Use hidden fields in forms
+  * Query strings - _store small amount of data in URL_
+  * Cookies - _store larger amount of data in browser_
+  * Sessions - _securely store even larger amount of data on server_
+    * Data is stored in file or database on server
 
-- Four ways to preserve application state between browser requests
-1. Use hidden fields in forms
-
-2. Query strings (store small amount of data in URL)
-
-3. Cookies (store larger amount of data in browser)
-
-4. Sessions (store even larger amount of data on server - securely)
-Data is stored in file or database on server
-Form Hidden Fields
+### Form Hidden Fields
+* Each time script is run, update ```value``` to keep state
+```
 <form action="file.php" method="get">
   ....
   <input type="hidden" id="action" name="action" value="xxx">
   ...
 </form>
-
-- Each type script is run update value to keep state
+```
 
 ### Query Strings
-- Query string in URL appears after ? and  consists of name=value pairs separated by &
-
-// Example
+* Query string in URL appears after ```?``` and consists of ```name=value``` pairs separated by ```&```
+```
 https://www.example.com/page1.php?name=Fred&status=Active
+```
+* Get method in form will populate form variables as query string in URL
+  * The entire query string will be visible in browser address bar
 
-- Get method in form will populate form variables as query string in URL
-(the entire query string will be visible in browser address bar)
-
-- Query string/URL can also be put in links
-
+* Query string/URL can also be put in links
+````
 // Ex1
 <a href="page1.php?name=Ray&status=Active>Status</a>
-
+```
+```
 // Ex2
 // index.php
 $name = 'Ray';
 $status = 'Active';
 $qs = "name=$name&status=$status";
 echo '<p><a href="info.php?' . $qs . '">Info</a></p>';
+....
 
 // info.php
 // get $name and $status variables
 $name = $_GET['name'];
 $status = $_GET['status'];
-
-- By this mechanism data/state is passed from index.php script to info.php script.
-
+```
+* Using this mechanism data/state is passed from ```index.php``` script to ```info.php``` script
+```
 // Ex3
-* If a variable is present in the query string of a URL, even if it has no
-value assigned to it, it is set in the appropriate Superglobal array.
-Thus:
-
+// If a variable is present in the query string of a URL, even if it has no
+value assigned to it, it is set in the appropriate Superglobal array
+...
 http://www.example.com/set.php?status=&search=president
-
+...
 sets $_GET['search'] to president and $_GET['status'] to the empty string
-
-- Only certain characters can appear in a query string (e.g. no spaces)
-Use urlencode() to encode each variable or use http_build_query($arr);
+```
+* Only certain characters can appear in a query string - e.g. no spaces
+* Use ```urlencode()``` to encode each variable or use ```http_build_query()```
 
 ### Cookies
-- Cookies are a mechanism for storing data (small text strings) in a browser
-- Server tells browser to store (set) cookies via HTTP header
-- Browser sends cookies (in HTTP header) for each server request. This enables
-a web app to recognize requests from the same user/browser
+* Cookies are a _**mechanism for storing data (small text strings) in a browser**_
+* Server tells browser to store (set) cookies via HTTP header
+* Browser sends cookies (in HTTP header) for each server request
+* This enables a web app to recognize requests from the same user/browser
 
-- setcookie() is used to set cookie in browser and must be called before any
-output is sent to the browser.
-
-- Syntax
-
+* ```setcookie()``` is used to set cookie in browser and must be called before any  
+output is sent to the browser
+```
 setcookie(name, value, expires, path, destination, secure, httpOnly);
 
 name      // name of cookie
@@ -3899,20 +3895,24 @@ domain    // domain name (www.example.com) browser sends cookie to
 secure    // if set, only send cookie if https connection
 httpOnly  // if set, cookie is only accessible via http
           // e.g. cannot access cookie via JavaScript
-
+```
+```
 // Ex1
 setcookie('fontSize', 3, time() + 60*60*24, '/', 'www.example.com', false, true);
-
+```
+```
 // Ex2
 setcookie('fontSize', 3); // cookie lasts until browser is closed
+```
 
-- Access cookie via $_COOKIE[] superglobal array
+* Access cookie via ```$_COOKIE[]``` superglobal array
+  * Always validate and/or filter cookie before using
+```
 print_r($_COOKIE);
 echo $_COOKIE['fontSize']; // 3
+```
 
-- Always validate and/or filter cookie before using
-
-- Delete cookie
+* Delete cookie
 setcookie('fontSize', '', time() - 3600); // set expires to time in past
 
 // Ex3 - user login/logout
