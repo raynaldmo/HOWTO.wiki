@@ -792,7 +792,11 @@ class that is bound to the form
    * Write code to extract Entity related data and write to database etc.
 
 ## Security
+* References
+  * [Security](https://symfony.com/doc/3.4/security.html)
+  * [How to Build a Traditional Login Form](https://symfony.com/doc/3.4/security/form_login_setup.html)
 * Security has two big parts: _**Authentication**_ and _**Authorization**_
+* Security and authentication is configured in ```security.yml```
 
 ### Authentication 
 * Authentication asks "Who are you?"
@@ -803,6 +807,27 @@ class that is bound to the form
 
 ### Authorization
 * Authorization is concerned with user permissions
+
+### Security Setup
+* All configuration is done in ```security.yml```
+
+#### Authentication
+* Configure how users will authenticate (i.e login)
+  * Options
+    * HTTP basic authentication
+    * Login form
+    * OAuth
+    * Custom authentication provider (_**Guard**_ and others)
+* Configure how users are loaded - _**User Provider**_
+  * Use Symfony user provider ```memory```, ```entity```, ```ldap```, ```chain```
+  * Use custom _**User Provider**_
+
+* Configure how user password is encoded
+
+#### Authorization
+
+
+
 
 ### FOSUserBundle
 * This Bundle is useful for managing users as it provides
