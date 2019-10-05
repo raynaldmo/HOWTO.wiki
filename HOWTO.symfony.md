@@ -814,8 +814,8 @@ class that is bound to the form
 #### Authentication
 * Configure how users will authenticate (i.e login)
   * Options
-    * HTTP basic authentication
-    * Login form
+    * HTTP basic authentication ```http_basic```
+    * Login form - ```form_login```
     * OAuth
     * Custom authentication provider (_**Guard**_ and others)
 * Configure how users are loaded - _**User Provider**_
@@ -834,7 +834,7 @@ class that is bound to the form
   * A User Entity
   * Login form, registration and reset password functionality
   * Routes and Controllers
-* It _**does not**_ provide any special security system
+* It _**does not**_ handle security
 
 
 
