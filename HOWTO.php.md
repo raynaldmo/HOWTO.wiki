@@ -3889,7 +3889,7 @@ setcookie(name, value, expires, path, destination, secure, httpOnly);
 
 name      // name of cookie
 value     // value of cookie
-expires   // time that cookie should expire
+expires   // time that cookie should expire - unix timestamp
 path      // path that browser should send cookie to
 domain    // domain name (www.example.com) browser sends cookie to
 secure    // if set, only send cookie if https connection
@@ -3906,30 +3906,34 @@ setcookie('fontSize', 3); // cookie lasts until browser is closed
 ```
 
 * Access cookie via ```$_COOKIE[]``` superglobal array
-  * Always validate and/or filter cookie before using
+* Always validate and/or filter cookie before using
 ```
 print_r($_COOKIE);
 echo $_COOKIE['fontSize']; // 3
 ```
 
 * Delete cookie
+```
 setcookie('fontSize', '', time() - 3600); // set expires to time in past
-
+```
+```
 // Ex3 - user login/logout
-....
+...
 if (loginOk) {
   $user_name = $_GET['user_name']);
   // filter/validate $user_name
+  // ...
   setcookie('user_name', $user_name);
-  ....
+  //....
 }
-
-(Access cookie)
 ...
+// Access cookie
+// ...
 if (!isset($_COOKIE['user_name'])) {
   // user not logged in, redirect to login page
 }
-...
+// ...
+```
 
 ### Sessions
 * Much like setting a cookie, starting a session will enable a web app to  
@@ -3950,7 +3954,7 @@ $_SESSION['visits']++;
 print 'You have visited this site '. $_SESSION['visits'] .' times.';
 ```
 * To destroy a session, use ```session_destroy()```
-  * Also delete ```PHPSESSID``` cookie and clears ```$_SESSION[]``` superglobal array
+  * Also deletes ```PHPSESSID``` cookie and clears ```$_SESSION[]``` superglobal array
 ```
 ...
 if(isset($_COOKIE[session_name()])) {
