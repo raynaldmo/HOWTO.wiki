@@ -3,6 +3,7 @@
 * It's intended to take complex data structures and represent them in a human readable way
 * Easy for programming languages to parse into their native data structures
   * Ex: _PHP YAML parser converts YAML to arrays_
+* YAML files are typically used for configuration
 
 ### Why YAML ?
 * Easy to read, no opening/closing tags
