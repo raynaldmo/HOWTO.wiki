@@ -3845,7 +3845,7 @@ https://www.example.com/page1.php?name=Fred&status=Active
   * The entire query string will be visible in browser address bar
 
 * Query string/URL can also be put in links
-````
+```
 // Ex1
 <a href="page1.php?name=Ray&status=Active>Status</a>
 ```
@@ -3932,15 +3932,15 @@ if (!isset($_COOKIE['user_name'])) {
 ...
 
 ### Sessions
-- Much like setting a cookie, starting a session will enable the web app to
+* Much like setting a cookie, starting a session will enable a web app to  
 recognize subsequent requests from the same user/web browser
 
-- Session data is stored in flat files in the server’s /tmp directory by default.
-(Session data can also be stored in a database or memcache.)
+* Session data is stored in flat files in the server’s /tmp directory by default
+  * Session data can also be stored in a database or memcache
 
-- To start a session, call session_start() and populate $_SESSION[] superglobal
-array.
-
+* To start a session, call ```session_start()``` and populate ```$_SESSION[]``` superglobal
+array
+```
 // Ex1
 session_start();
 if (! isset($_SESSION['visits'])) {
@@ -3948,16 +3948,17 @@ if (! isset($_SESSION['visits'])) {
 }
 $_SESSION['visits']++;
 print 'You have visited this site '. $_SESSION['visits'] .' times.';
-
-- To destroy a session, use session_destroy(). Also delete PHPSESSID cookie
-and clear $_SESSION[] superglobal array.
-
+```
+* To destroy a session, use ```session_destroy()```
+  * Also delete ```PHPSESSID``` cookie and clears ```$_SESSION[]``` superglobal array
+```
 ...
 if(isset($_COOKIE[session_name()])) {
   setcookie(session_name(), '', time() - 3600, '/');
 }
 $_SESSION = array();
 session_destroy();
+```
 
 ## Security
 ### Data Validation
