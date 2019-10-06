@@ -3966,33 +3966,43 @@ session_destroy();
 
 ## Security
 ### Data Validation
+* **_TODO_** - data validation routines
 
 ### Cross-Site Scripting (XSS)
-- Malicious code (html or JavaScript) is entered by user in a form or URL and
-re-displayed in a browser.
-
-- Or malicious code is retrieved via AJAX
-
-- Solution : Use the following functions to convert hml tags to entities or
+* Malicious code (html or JavaScript) is entered by user in a form or URL and
+re-displayed in a browser
+* Or malicious code is retrieved via AJAX
+* Solution -
+* Use the following functions to convert html tags to entities or  
 strip tags altogether before sending to browser
-
-- htmlentities($string), htmlspecialchars($string), striptags($string)
+```
+htmlentities($string)
+htmlspecialchars($string)
+striptags($string)
+```
 
 ### SQL Injection
-- User/hacker enters form or url data that results in database access on server
-
-- Potential exists that entered data can be used to add, delete or change
+* User/hacker enters form or url data that results in database access on server
+* Potential exists that entered data can be used to add, delete or change  
 database data
+```
+// Example
+// User enters the following data in a form
+User name: jsmith' or 1=1; --
+Password: blank
+...
 
-// Example - user login form
+// Extract values from $_POST[] superglobal array
+$username = "jsmith' or 1=1; --";  // -- is a comment in an SQL statement
+$passwd = 'blank';
+...
+
+// Query database with the following
 $sql = "select * from users ";
 $sql .= "where username = '${username}' ";
 $sql .= "and password='${passwd}'";
 
-// Values from $_POST
-$username = "jsmith' or 1=1; --";  // -- is a comment in sql statement
-$passwd = 'blank';
-
+...
 echo $sql;
 // select * from users where username='jsmith' or 1=1; --' and password='blank'
 
