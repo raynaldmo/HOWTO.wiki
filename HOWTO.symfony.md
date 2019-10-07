@@ -819,16 +819,20 @@ class that is bound to the form
       * [How to Build a Traditional Login Form](https://symfony.com/doc/3.4/security/form_login_setup.html)
     * OAuth
     * Custom authentication provider (_**Guard**_ and others)
-      * [How to Create a Custom Authentication System with Guard](https://symfony.com/doc/3.4/security/guard_authentication.html)
+      * [How to Create a Custom Authentication System with Guard]
+(https://symfony.com/doc/3.4/security/guard_authentication.html)
 * Configure how users are loaded - _**User Provider**_
   * [Security User Providers](https://symfony.com/doc/current/security/user_provider.html)
   * Use Symfony user provider ```memory```, ```entity```, ```ldap```, ```chain```
   * Use custom _**User Provider**_
 
 * Configure how user password is encoded
+  * Symfony comes with built-in ```security.password_encode``` service that encoded passwords
+
+### Tips
+* [Show/Hide Password (JQuery)](https://codepen.io/Sohail05/pen/yOpeBm)
 
 #### Authorization
-
 
 
 ### FOSUserBundle
@@ -836,7 +840,7 @@ class that is bound to the form
   * A User Entity
   * Login form, registration and reset password functionality
   * Routes and Controllers
-* It _**does not**_ handle security
+* It _**does not**_ however handle security
 
 
 
