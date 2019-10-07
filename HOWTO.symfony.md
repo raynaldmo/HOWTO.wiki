@@ -807,6 +807,7 @@ class that is bound to the form
 
 ### Authorization
 * Authorization is concerned with user permissions
+  * i.e once a user is logged in what pages and our web site resources can he/she use
 
 ### Security Setup
 * All configuration is done in ```security.yml```
@@ -833,7 +834,10 @@ class that is bound to the form
 * [Show/Hide Password (JQuery)](https://codepen.io/Sohail05/pen/yOpeBm)
 
 #### Authorization
-
+* There's two main ways implement _**Authorization**_
+  * Access Control
+    * Use ```access_control``` key and Roles in ```security.yml```
+  * Allow/deny access directly in _**Controller**_
 
 ### FOSUserBundle
 * This Bundle is useful for managing users as it provides
