@@ -72,8 +72,26 @@ Table of Contents
       * [Event Listeners](#event-listeners)  
 
 # Symfony
-## Resources
+* [Symfony - GitHub](https://github.com/symfony)
+* [Symfony Standard Edition](https://github.com/symfony/symfony-standard)
+
+# Symfony 3 Training
+* https://bitbucket.org/raynaldmo/symfony-3-training
+* https://bitbucket.org/raynaldmo/symfony-doctrine-queries/
+
+# Symfony Based CMSes
+* See https://symfony-cms.net/
+
+# Symfony Best Practices/Demo
+* [Symfony 3 Best Practices/Demo](https://symfony.com/doc/3.4/best_practices/index.html)
+
+# Symfony Coding Standards
+* [Coding Standards](https://symfony.com/doc/3.4/contributing/code/standards.html)
+* [PHP Coding Standards Fixer](https://cs.symfony.com/)
+
+* Resources
 * [Symfony versus Flat PHP](https://symfony.com/doc/3.4/introduction/from_flat_php_to_symfony.html)
+
 
 ## Install Symfony Installer
 ```
@@ -135,19 +153,7 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 ## Symfony Console Autocomplete
 * https://github.com/bamarni/symfony-console-autocomplete
 
-# Symfony 3 Training
-* https://bitbucket.org/raynaldmo/symfony-3-training
-* https://bitbucket.org/raynaldmo/symfony-doctrine-queries/
 
-# Symfony Based CMSes
-* See https://symfony-cms.net/
-
-# Symfony Best Practices/Demo
-* [Symfony 3 Best Practices/Demo](https://symfony.com/doc/3.4/best_practices/index.html)
-
-# Symfony Coding Standards
-* [Coding Standards](https://symfony.com/doc/3.4/contributing/code/standards.html)
-* [PHP Coding Standards Fixer](https://cs.symfony.com/)
 
 # Symfony Fundamentals
 
