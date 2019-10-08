@@ -753,6 +753,7 @@ twig:
 ### Form Validation
 * References
   * [Validation](https://symfony.com/doc/3.4/validation.html)
+  * [Validation Groups](https://symfony.com/doc/3.4/validation/groups.html)
 
 #### Client side/HTML5 Validation
 * By default Symfony will add ```required='required'``` to all form fields - this enables  
@@ -836,6 +837,7 @@ class that is bound to the form
 * References
   * [Denying Access, Roles and other Authorization](https://symfony.com/doc/3.4/security.html#denying-access-roles-and-other-authorization)
   * [How Does the Security access_control Work?](https://symfony.com/doc/3.4/security/access_control.html)
+  * [Use Voters to Check User Permissions](https://symfony.com/doc/3.4/security/voters.html)
 * There's two main ways implement _**Authorization**_
   * Access Control
     * Use ```access_control``` key and Roles in ```security.yml```
