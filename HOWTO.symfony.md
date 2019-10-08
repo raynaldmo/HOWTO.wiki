@@ -794,7 +794,7 @@ class that is bound to the form
 ## Security
 * References
   * [Security](https://symfony.com/doc/3.4/security.html)
-
+  * [Security Configuration Reference ](https://symfony.com/doc/3.4/reference/configuration/security.html)
 * Security has two big parts: _**Authentication**_ and _**Authorization**_
 * Security and authentication is configured in ```security.yml```
 
@@ -833,11 +833,17 @@ class that is bound to the form
 * [Show/Hide Password (JQuery)](https://codepen.io/Sohail05/pen/yOpeBm)
 
 #### Authorization
-* [Denying Access, Roles and other Authorization](https://symfony.com/doc/3.4/security.html#denying-access-roles-and-other-authorization)
+* References
+  * [Denying Access, Roles and other Authorization](https://symfony.com/doc/3.4/security.html#denying-access-roles-and-other-authorization)
+  * [How Does the Security access_control Work?](https://symfony.com/doc/3.4/security/access_control.html)
 * There's two main ways implement _**Authorization**_
   * Access Control
     * Use ```access_control``` key and Roles in ```security.yml```
   * Allow/deny access directly in _**Controllers**_
+    * [How to Secure any Service or Method in your Application](https://symfony.com/doc/3.4/security/securing_services.html)
+* Assign user _**Roles**_ to help implement authorization policy
+  * [Hierarchical Roles](https://symfony.com/doc/3.4/security.html#hierarchical-roles)
+
 
 ### FOSUserBundle
 * This Bundle is useful for managing users as it provides
