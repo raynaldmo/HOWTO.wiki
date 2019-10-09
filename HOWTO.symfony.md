@@ -213,7 +213,13 @@ object via class constructor - _Dependency Injection_
 * Add service definition in ```services.yml```
 
 ### Autowiring
-* See https://symfony.com/doc/3.4/service_container/3.3-di-changes.html
+* References
+  *  https://symfony.com/doc/3.4/service_container/3.3-di-changes.html
+* _**Autowiring**_ allows you to manage services in the container with _minimal_ configuration
+  * Reads the _type-hints_ in constructors (or other methods) and automatically 
+    passes the correct services to each method
+* Symfony 3.3 made enhancements to _**Autowiring**_
+
 
 ## Bundles
 * A bundle is a Symfony plugin - its main job is to add _**Services**_  
