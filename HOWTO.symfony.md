@@ -126,7 +126,7 @@ raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note $ pwd
 /Users/raynald/PhpStormProjects/aqua_note  
 
 ## Start built-in PHP web server
-raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note $ php bin/console server:run 
+raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note $ php bin/console server:run localhost:8000
 ```  
 ```
 PHP 7.0.20 Development Server started at Tue Sep  3 09:35:26 2019
