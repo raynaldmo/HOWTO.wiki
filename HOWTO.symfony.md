@@ -219,7 +219,7 @@ object via class constructor - _Dependency Injection_
 * Symfony 3.3 made enhancements to _**Autowiring**_ and other Service  
 configuration changes
 * _**Symfony needs to know the class name and arguments of every Service**_
-* Before Symfony 3.3 every service had to be added to ```services.yml`` 
+* Before Symfony 3.3 every service had to be added to ```services.yml``` 
   * Service tags and arguments also had to be defined
 * With Symfony 3.3  a lot of this is automated
 * Instead of explicitly configuring services, only configure what you need
