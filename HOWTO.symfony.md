@@ -200,7 +200,8 @@ bin/console debug:router
 
 ### Listing Services
 * List Services
-  * ```php bin/console debug:container```
+  * ```bin/console debug:container```
+  * ```bin/console debug:container --types  # get service id to class mapping
 * List Services for logging
   * ```php bin/console debug:container log```
   * Use the above command syntax to determine the _**Service**_ class name
@@ -212,14 +213,49 @@ object via class constructor - _Dependency Injection_
 * Implement class methods as necessary
 * Add service definition in ```services.yml```
 
-### Autowiring
+### Symfony 3.3 Service Configuration Changes
 * References
-  *  https://symfony.com/doc/3.4/service_container/3.3-di-changes.html
-* _**Autowiring**_ allows you to manage services in the container with _minimal_ configuration
-  * Reads the _type-hints_ in constructors (or other methods) and automatically 
-    passes the correct services to each method
-* Symfony 3.3 made enhancements to _**Autowiring**_
+  *  [Symfony 3.3 DI Container Changes ](https://symfony.com/doc/3.4/service_container/3.3-di-changes.html)
+* Symfony 3.3 made enhancements to _**Autowiring**_ and other Service  
+configuration changes
 
+#### Autowiring
+* _**Autowiring**_ allows you to manage services in the _**Service Container**_ 
+with _minimal_ configuration
+  * Reads the _type-hints_ in constructors (or other methods) and automatically 
+    passes the correct service to each method
+  * _**Eliminates the need to explicitly specify Service arguments**_
+* Autowiring is configured in ```services.yml```
+
+#### Autoconfigure
+* New feature in Symfony version 3.3+
+* When a service is autoconfigured, it means that Symfony will automatically  
+tag it when possible
+```
+# Example - autoconfigure can automatically tag services implementing a Twig extension
+tags:
+    - { name: twig.extension }
+```
+* Autoconfigure doesn't work for all tags
+  * Doesn't work for ```doctrine.event_subscriber``` or ```form.type_extension``` tags
+
+#### Controllers are Registered as Services
+* Configuring controllers as ```private``` _**Service**_ is best practice
+* Setting the service as private means ```$this->get(ServiceClassName)``` will no longer work
+* If a controller needs a service use _**Dependency Injection**_ 
+  * Add the type-hinted service class name directly in the controller method
+```
+// Example
+// MarkdownTransformer is service class name
+class GenusController extends Controller
+{
+    public function showAction(Genus $genus, MarkdownTransformer $markdownTransformer)
+    {
+      // ...
+    }
+}
+
+```
 
 ## Bundles
 * A bundle is a Symfony plugin - its main job is to add _**Services**_  
