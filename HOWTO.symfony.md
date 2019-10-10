@@ -190,7 +190,7 @@ bin/console debug:router
   * Return JSON response
   * etc.
 * These objects are called **_Services_**
-* In Symfony **_all_** functionality is done by a service
+* _**In Symfony all functionality is done by a Service**_
 * Symfony implements a **_Service Container_** to keep track of services
   * Each service is accessed via a key in the **_Service Container_**
 * Services are registered with the _**Service Container**_ in ```services.yml``` 
