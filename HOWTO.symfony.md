@@ -163,6 +163,29 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 ## Symfony Console Autocomplete
 * https://github.com/bamarni/symfony-console-autocomplete
 
+# Symfony Upgrades
+### 2.x to 3.x
+
+### 3.x to 3.x
+* Update ```symfony/symfony``` package in ```composer.json```
+```
+diff --git a/composer.json b/composer.json
+index 56f7327..bb1995d 100644
+--- a/composer.json
++++ b/composer.json
+@@ -15,12 +15,12 @@
+     },
+     "require": {
+         "php": ">=5.5.9",
+-        "symfony/symfony": "3.1.*",
++        "symfony/symfony": "3.3.*",
+```
+* then run ```composer update```
+
+
+### 3.x to 4.x
+* Update to 3.4 first
+
 # Symfony Fundamentals
 
 ## Controllers
