@@ -164,10 +164,54 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 * https://github.com/bamarni/symfony-console-autocomplete
 
 # Symfony Upgrades
-### 2.x to 3.x
+### 2.x to 3.0.x
+* References
+  * [How to Upgrade to Symfony 2.8](https://symfonycasts.com/screencast/symfony3-upgrade/upgrade-2.8)
+  * [UPGRADE FROM 2.x to 3.0](https://github.com/symfony/symfony/blob/2.8/UPGRADE-3.0.md)
+* Upgrade to 2.8.x first then to 3.0
+* 2.8.x and 3.0 have the same features
+
+#### Upgrade 2.x to 2.8.x
+* Update ```symfony/symfony``` package version in ```composer.json```
+```
+diff --git a/composer.json b/composer.json
+index 4a51738..224928d 100644
+--- a/composer.json
++++ b/composer.json
+@@ -8,7 +8,7 @@
+     },
+     "require": {
+         "php": ">=5.3.3",
+-        "symfony/symfony": "2.6.*",
++        "symfony/symfony": "2.8.*",
+         "doctrine/orm": "~2.2,>=2.2.3",
+         "doctrine/doctrine-bundle": "~1.2",
+         "twig/extensions": "~1.0",
+```
+* Run ```composer update symfony/symfony --with-dependencies```
+* Makes changes to conform to new Symfony 3.0 directory structure
+
+#### Upgrade 2.8.x to 3.0.x
+* Update ```symfony/symfony``` package version in ```composer.json```
+```
+diff --git a/composer.json b/composer.json
+index 4a51738..224928d 100644
+--- a/composer.json
++++ b/composer.json
+@@ -8,7 +8,7 @@
+     },
+     "require": {
+         "php": ">=5.3.3",
+-        "symfony/symfony": "2.6.*",
++        "symfony/symfony": "2.8.*",
+         "doctrine/orm": "~2.2,>=2.2.3",
+         "doctrine/doctrine-bundle": "~1.2",
+         "twig/extensions": "~1.0",
+```
+* Run ```composer update symfony/symfony --with-dependencies``
 
 ### 3.x to 3.x
-* Update ```symfony/symfony``` package in ```composer.json```
+* Update ```symfony/symfony``` package version in ```composer.json```
 ```
 diff --git a/composer.json b/composer.json
 index 56f7327..bb1995d 100644
@@ -180,7 +224,7 @@ index 56f7327..bb1995d 100644
 -        "symfony/symfony": "3.1.*",
 +        "symfony/symfony": "3.3.*",
 ```
-* then run ```composer update```
+* then run ```composer update symfony/symfony --with-dependencies```
 
 
 ### 3.x to 4.x
