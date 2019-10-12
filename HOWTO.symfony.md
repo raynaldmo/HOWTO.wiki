@@ -198,11 +198,6 @@ index 4a51738..224928d 100644
 
 #### Upgrade 2.8.x to 3.0.x
 * Update ```symfony/symfony``` package version in ```composer.json``` to 3.0.*
-* Run ```composer update``` to update all packages
-* If update fails, check ```requires``` section in [Packagist symfony/framework-standard-edition](https://packagist.org/packages/symfony/framework-standard-edition)  
-for version you're upgrading to for correct symfony library versions
-* Update third-party libraries and bundles that are generating deprecated code warnings
-* Run Unit and Functional tests to check application works as expected
 ```
 diff --git a/composer.json b/composer.json
 index 4a51738..224928d 100644
@@ -218,6 +213,11 @@ index 4a51738..224928d 100644
          "doctrine/doctrine-bundle": "~1.2",
          "twig/extensions": "~1.0",
 ```
+* Run ```composer update``` to update all packages
+* If update fails, check ```requires``` section in [Packagist symfony/framework-standard-edition](https://packagist.org/packages/symfony/framework-standard-edition)  
+for version you're upgrading to for correct symfony library versions
+* Update third-party libraries and bundles that are generating deprecated code warnings
+* Run Unit and Functional tests to check application works as expected
 * Run ```composer update symfony/symfony --with-dependencies```
 
 ### 3.x to 3.x
@@ -235,7 +235,6 @@ index 56f7327..bb1995d 100644
 +        "symfony/symfony": "3.3.*",
 ```
 * Run ```composer update symfony/symfony --with-dependencies```
-* _**Fix Deprecated code warnings**_
 
 ### 3.x to 4.x
 * Update to 3.4 first
