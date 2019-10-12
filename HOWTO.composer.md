@@ -25,6 +25,13 @@ composer require vendor/package
 # Update package(s) to newer version
 # Modify composer.json with new version(s)
 composer update # updates composer.lock file
+
+# Install package globally
+composer global require vendor/package
+
+# Show globally installed packages
+composer global show
+
 ```
 ## PSR-4
 [PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)  
