@@ -215,9 +215,10 @@ index 4a51738..224928d 100644
 ```
 * Run ```composer update``` to update all packages
 * If update fails, check ```requires``` section in [Packagist symfony/framework-standard-edition](https://packagist.org/packages/symfony/framework-standard-edition)  
-for version you're upgrading to for correct symfony library versions
+for version you're upgrading to for correct symfony and other library versions
 * Also check [Symfony Standard Edition distribution](https://github.com/symfony/symfony-standard)  
-```composer.json``` etc. in version you're upgrading to
+```composer.json``` etc. in version you're upgrading to for correct symfony and other  
+library versions
 * Update third-party libraries and bundles that are generating deprecated code warnings
 * Run Unit and Functional tests to check application works as expected
 * Run ```composer update symfony/symfony --with-dependencies```
