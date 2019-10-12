@@ -169,7 +169,8 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 * References
   * [How to Upgrade to Symfony 2.8](https://symfonycasts.com/screencast/symfony3-upgrade/upgrade-2.8)
   * [UPGRADE FROM 2.x to 3.0](https://github.com/symfony/symfony/blob/2.8/UPGRADE-3.0.md)
-* Upgrade to 2.8.x first then to 3.0
+  * [Symfony Doctrine Queries](https://bitbucket.org/raynaldmo/symfony-doctrine-queries/src/master/)
+* Upgrade to 2.8.x first then to 3.0.x
 * 2.8.x and 3.0 have the same features
 
 #### Upgrade 2.x to 2.8.x
@@ -193,14 +194,15 @@ index 4a51738..224928d 100644
 * Makes changes to conform to new Symfony 3.0 directory structure
 * Fix Deprecated code warnings from own code
 * Update third-party libraries and bundles that are generating deprecated code warnings
+* Run Unit and Functional tests to check application works as expected
+
+#### Upgrade 2.8.x to 3.0.x
 * Update ```symfony/symfony``` package version in ```composer.json``` to 3.0.*
 * Run ```composer update``` to update all packages
 * If update fails, check ```requires``` section in [Packagist symfony/framework-standard-edition](https://packagist.org/packages/symfony/framework-standard-edition)  
 for version you're upgrading to for correct symfony library versions
+* Update third-party libraries and bundles that are generating deprecated code warnings
 * Run Unit and Functional tests to check application works as expected
-
-#### Upgrade 2.8.x to 3.0.x
-* Update ```symfony/symfony``` package version in ```composer.json``` 
 ```
 diff --git a/composer.json b/composer.json
 index 4a51738..224928d 100644
@@ -210,8 +212,8 @@ index 4a51738..224928d 100644
      },
      "require": {
          "php": ">=5.3.3",
--        "symfony/symfony": "2.6.*",
-+        "symfony/symfony": "2.8.*",
+-        "symfony/symfony": "2.8.*",
++        "symfony/symfony": "3.0.*",
          "doctrine/orm": "~2.2,>=2.2.3",
          "doctrine/doctrine-bundle": "~1.2",
          "twig/extensions": "~1.0",
