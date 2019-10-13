@@ -214,9 +214,35 @@ mysql> flush privileges;
 ```
 
 ### Importing Data
+* Load ```.sql``` file
 ```
-# Load table data from (tab delimited) file
-mysql> LOAD DATA LOCAL INFILE '/path/file.txt' INTO TABLE table_name;
+$ cat music.sql
+DROP DATABASE IF EXISTS music;
+CREATE DATABASE music;
+USE music;
+
+CREATE TABLE album (
+  artist_id SMALLINT(5) NOT NULL DEFAULT 0,
+  album_id SMALLINT(4) NOT NULL DEFAULT 0,
+  album_name CHAR(128) DEFAULT NULL,
+  PRIMARY KEY  (artist_id,album_id)
+);
+...
+```
+
+```
+mysql> source <full-path>/music.sql
+
+# This syntax works too
+mysql> \. <full-path>/music.sql
+```
+
+* Load table data from CSV file
+```
+mysql> CREATE DATABASE food;
+mysql> use food;
+mysql> CREATE TABLE details (id smallint(5), name CHAR(80), category CHAR(32), PRIMARY_KEY(id));
+mysql> LOAD DATA LOCAL INFILE '<full-path>/<file_name>.csv' INTO TABLE details FIELDS TERMINATED BY ',';
 ```
 
 ### Exporting Data
@@ -864,7 +890,7 @@ where datediff(ShipDate ,OrderDate) > 30;
 ```
 
 ### ```DELETE``` command
-* Use ``DELETE``` command to delete row(s) to database table
+* Use ```DELETE``` command to delete row(s) to database table
 * Syntax
 ```
 DELETE FROM table [WHERE clause]
