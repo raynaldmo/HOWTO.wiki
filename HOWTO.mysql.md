@@ -1809,7 +1809,7 @@ ORDER BY last_name;
 ```COUNT(), SUM(), AVG(), MAX(), MIN()```
 * _**The aggregate functions operate on the grouped row of data**_
   * For example the ```COUNT()``` function shows how many rows are in a group
-* For ```GROUP BY``` output to be useful columns and expressions in the  
+* For ```GROUP BY``` output to be useful, columns and expressions in the  
 ```SELECT``` statement should be included in the ```GROUP BY``` clause with the  
 exception of aggregate columns
 
