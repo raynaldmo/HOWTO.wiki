@@ -98,7 +98,19 @@ mysqladmin -u root -p ping
 mysqladmin -u root -p version
 
 # create database
-$ mysqladmin -u root -p create databasename
+$ mysqladmin -u root -p create database_name
+```
+## Dumping and Restoring a Database
+### Dump database to SQL dump file
+* Use ```mysqldump``` command
+
+```
+$ mysqldump -u test -p --result-file=<file_name>.sql <database_name>
+```
+### Load data from SQL dump file
+* Use ```mysql``` command
+```
+$ mysql -u test -p < <file_name>.sql
 ```
 
 ## MySQL Monitor (CLI)
@@ -214,7 +226,7 @@ mysql> flush privileges;
 ```
 
 ### Importing Data
-* Load ```.sql``` file
+* Load data from SQL dump file
 ```
 $ cat music.sql
 DROP DATABASE IF EXISTS music;
@@ -246,13 +258,14 @@ mysql> LOAD DATA LOCAL INFILE '<full-path>/<file_name>.csv' INTO TABLE details F
 ```
 
 ### Exporting Data
+* Export tables as CSV file from shell
 ```
-# export tables as CSV file 
-# from shell
-$ echo "select * from vendors" | mysql -B -uroot -p crashcourse | sed s/\\t/,/g
-vendors.csv
+$ echo "SELECT * from details" | mysql -B -utest -p test | sed s/\\t/,/g details.csv
 ```
-
+* Export tables as CSV file from MySQL cli
+```
+mysql> SELECT * from details FROM food INTO OUTFILE 'details.csv' FIELDS TERMINATED BY ',';
+```
 ### Common Commands
 ```
 # show version
