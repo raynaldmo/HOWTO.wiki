@@ -39,6 +39,7 @@ composer global show
 
 ### References
 [Composer - Git repo](https://github.com/composer/getcomposer.org)  
+[24 Tips for Using Composer Efficiently](https://blog.martinhujer.cz/17-tips-for-using-composer-efficiently/)
 
 ## Drupal Composer
 ### Version patterns
