@@ -442,12 +442,13 @@ bin/console debug:container --parameter=kernel.debug
 ```
 
 ## Doctrine
-* See https://www.doctrine-project.org/projects.html and  
-https://symfony.com/doc/3.4/doctrine.html#learn-more
+* References
+  * [Doctrine Projects](https://www.doctrine-project.org/projects.html)
+  * [Databases and the Doctrine ORM](https://symfony.com/doc/3.4/doctrine.html#learn-more)
 
 * ```Doctrine Database Abstraction Layer (DBAL)```  and  
 ```Doctrine Object Relational Mapper (ORM)``` is used to access databases
-* Doctrine DBAL is basically a wrapper around_** PHP Data Objects**_ - PDO
+* Doctrine DBAL is basically a wrapper around _**PHP Data Objects**_ (_PDO_)
   * Can be used completely independent of the Doctrine ORM
 * Doctrine ORM
   * Each **_database table maps to a class_**
