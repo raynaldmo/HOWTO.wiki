@@ -84,6 +84,7 @@ Table of Contents
 # Symfony
 
 ## Resources
+* [Symfony](https://symfony.com/)
 * [Symfony - GitHub](https://github.com/symfony)
 * [Symfony Standard Edition](https://github.com/symfony/symfony-standard)
 * [Symfony versus Flat PHP](https://symfony.com/doc/3.4/introduction/from_flat_php_to_symfony.html)
@@ -115,9 +116,9 @@ raynald@Raynalds-iMac ~ $ sudo chmod a+x /usr/local/bin/symfony
  
 ## Install Symfony
 ```
-raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note $ pwd
-/Users/raynald/PhpStormProjects/aqua_note  
-raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note $ symfony new aqua_note
+raynald@Raynalds-iMac ~/PhpStormProject $ pwd
+/Users/raynald/PhpStormProjects 
+raynald@Raynalds-iMac ~/PhpStormProjects $ symfony new aqua_note 3.4.0
 ```
 
 ## Start Web server
