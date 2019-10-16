@@ -466,6 +466,7 @@ bin/console doctrine:database:create
 * Create class file ```src/AppBundle/Entity/Genus.php```
   * Use PhpStorm code generation to generate annotations
   * ```Genus.php``` will map to database table ```genus```
+* Alternately use ```bin/console doctrine:generate:entity``` command to create Entity class
 
 * Create database table
 ```
@@ -494,11 +495,12 @@ things if for example tables are re-named or data types are modified
 * Use ```DoctrineMigrationsBundle``` instead
 
 ## Database Migrations
-* See https://symfony.com/doc/1.3/bundles/DoctrineMigrationsBundle/index.html
+* References
+  * [DoctrineMigrationsBundle](https://symfony.com/doc/1.3/bundles/DoctrineMigrationsBundle/index.html)
 * Install the bundle
 ```
- composer require doctrine/doctrine-migrations-bundle
- ```
+composer require doctrine/doctrine-migrations-bundle
+```
 * Add bundle to AppKernel.php
 * ```DoctrineMigrationsBundle``` adds a service but also add a bunch of
 console commands
