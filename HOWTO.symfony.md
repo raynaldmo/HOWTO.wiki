@@ -543,18 +543,26 @@ bin/console doctrine:fixtures:load --append
 * In ```fixtures.yml``` change ```name: name<()>``` to ```name: genus<()>```
 
 ## Queries with Doctrine
+* References
+  * [Querying for Objects](https://symfony.com/doc/3.4/doctrine.html#doctrine-queries)
 * Use one of the following ```EntityRepository``` methods to fetch objects
 ```
+// Finds an entity by its primary key / identifier
 find()
-findOneById()        // dynamic method using table column name
-findOneByName()      // ditto
-findAll()
-findOneBy([colum1_name => value, colunn2_name => value, ...])
-findBy([colum1_name => value, column2_name => value, ...])
-```
-* See https://symfony.com/doc/3.4/doctrine.html#doctrine-queries for more  
-complex queries
 
+// Finds all entities in the repository
+findAll()
+
+// Finds a single entity by a set of criteria
+findOneBy([colum1_name => value, colunn2_name => value, ...])
+
+// Finds entities by a set of criteria.
+findBy([colum1_name => value, column2_name => value, ...])
+
+// Dynamic method names to find a single entity based on a column value
+findOneById()        
+findOneByName()
+```
 
 ## Doctrine Relationships
 * Abstraction layer that deals with defining database table relationships
