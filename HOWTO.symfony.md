@@ -568,7 +568,7 @@ findOneByName()
 * If these methods aren't sufficient, custom queries can be written
 * _**Custom queries**_ should be put in their own repository file _(Best Practice)_   
   * e.g. ```src/AppBundle/Entity/<Entity_Name>Repository.php```
-
+* See [How to Create custom Repository Classes](https://symfony.com/doc/3.4/doctrine/repository.html)
 * _**Three ways to do custom queries**_
   * Use Doctrine Data Query Language (DQL)
   * Use Query Builder
