@@ -542,10 +542,11 @@ bin/console doctrine:fixtures:load --append
 **_custom Faker formatter_** to customize Genus names
 * In ```fixtures.yml``` change ```name: name<()>``` to ```name: genus<()>```
 
-## Queries with Doctrine
+## Doctrine Queries
 * References
   * [Querying for Objects](https://symfony.com/doc/3.4/doctrine.html#doctrine-queries)
-* Use one of the following ```EntityRepository``` methods to fetch objects
+
+* Doctrine ```EntityRepository``` comes with _**built-in**_ methods to fetch objects
 ```
 // Finds an entity by its primary key / identifier
 find()
@@ -564,156 +565,6 @@ findOneById()
 findOneByName()
 ```
 
-## Doctrine Relationships
-* Abstraction layer that deals with defining database table relationships
-  * i.e How are the tables _**JOIN-ed**_
-* See https://symfony.com/doc/3.4/doctrine/associations.html
-* Create skeleton ```GenusNote Entity``` - will eventually map to genus_note table  
-database
-```
-bin/console doctrine:generate:entity AppBundle:GenusNote
-```
-* Add genus_note table to database
-```
-bin/console doctrine:migrations:diff
-bin/console doctrine:migrations:migrate
-```
-
-* Update fixtures.yml file
-* Add dummy data to genus_note table
-```
-bin/console doctrine:fixtures:load --append
-```
-### ManytoOne Relationships
-* Analyze relationship between tables
-  * Is the relationship **_ManytoOne_** or **_ManytoMany_** ?
-* For genus and genus_note it's ManyToOne
-* One genus can have MANY notes and many notes point to ONE genus
-* Add genus property along with **_ManyToOne annotation_** in ```GenusNote``` class  
-* In the end (after database is updated) this will have the effect of adding  
-```genus_id``` and **_foreign key constraint_** in ```genus_note``` table
-```
-/**
-   * @ORM\ManyToOne(targetEntity="AppBundle\Entity\Genus")
-   */
-  private $genus;
-```
-* Update database
-```
-bin/console doctrine:migrations:diff 
-bin/console doctrine:migrations:migrate 
-```
-
-### Join Column Annotation
-* By default we can save a genus note without a corresponding genus 
-  * **_For integrity we should prevent this_**
-* Add ```JoinColumn``` annotation to ```genus``` property in ```GenusNote```
-```
-@ORM\JoinColumn(nullable=false)
-```
-* Drop genus_note table
-* Re-create genus_note table, update ```fixtures.yml``` to add ```genus_id```  
-when creating a genus_note
-* Load new set of genus notes each with a ```genus_id```
-```
-bin/console doctrine:fixtures:load --append
-```
-
-### Param Conversion
-* Use "Param Conversion" for ```GenusController:getNotesAction()``` method
-* See https://symfony.com/doc/master/bundles/SensioFrameworkExtraBundle/annotations/converters.html
-
-### OneToMany: Inverse Side of the Relation
-* In ```GenusController:getNotesAction``` method we have a genus object but how do  
-we get the related notes for the object ?
-* Using SQL and given we have the genus object (and id) we would do this
-```
-select * from genus_note where genus_id = <genus id>;
-```
-* Let's do it though in a more 'elegant' way
-* Implement some Doctrine "sugar"
-* We would like to be able to do ```$genusNote->getGenus()``` to access a ```genus``` from  
-a ```genus note``` object and ```$genus->getGenusNote()``` to acess notes from a ```genus```
-* Add ```$notes``` property and ```OneToMany``` annotation to Genus class
-* Add ```Genus``` constructor
-```
-public function __construct() {
-    $this->notes = new ArrayCollection();
-  }
-```
-* When you have a table relationship 
-  * Figure out which entity/table should have the **_Foreign key_** column 
-  * Add the ```ManyToOne``` _**annotation**_ to the related property/table
-    * This is the only side of the relationship that is _required_ 
-    * It's called the **_"Owning"_** side
-  * Mapping the other side - the ```OneToMany``` inverse side - is always _optional_
-    * Add the ```OneToMany``` _**annotation**_ if ``JOIN`` queries will be needed
-
-### Order By with a OneToMany
-* Using ```$genus->getNotes()``` shortcut gives few query options but we can control 
-the order of the notes returned
-* In ```Genus``` class add ```@ORM\OrderBy({"createdAt" = "DESC"})``` annotation  
-to ```$notes``` property
-
-### Tricks with ArrayCollection
-* In ```GenusController:showAction``` use ```ArrayCollection``` ```filter``` function  
-to get notes < 3 months old
-* Loading all objects though will incur a performance hit if hundreds/thousands  
-millions of records exist
-* Solution is to use a custom query - See below
-
-### Querying on a Relationship
-* Use ```EntityRepository``` ```createQueryBuilder``` method
-* Implement custom query ```findAllRecentNotesForGenus``` in ```GenusNoteRepository```
-```
-class GenusNoteRepository extends EntityRepository
-{
-
-  /**
-   * @param \AppBundle\Entity\Genus $genus
-   * @return Genus array
-   */
-  public function findAllRecentNotesForGenus(Genus $genus) {
-    return $this->createQueryBuilder('genus_note')
-      ->andWhere('genus_note.genus = :genus')
-      ->setParameter('genus', $genus)
-      ->andWhere('genus_note.createdAt > :recentDate')
-      ->setParameter('recentDate', new \DateTime('-3 months'))
-      ->getQuery()
-      ->execute();
-  }
-
-}
-
-```
-
-### Query across a JOIN
-* Use ```EntityRepository``` ```createQueryBuilder``` method
-* Implement custom query ```findAllPublishedOrderedByRecentlyActive``` in ```GenusRepository```
-```
-  /**
-   * @return \AppBundle\Entity\Genus array
-   */
-  public function findAllPublishedOrderedByRecentlyActive() {
-    return $this->createQueryBuilder('genus')
-      ->andWhere('genus.isPublished = :isPublished')
-      ->setParameter('isPublished', TRUE)
-      ->leftJoin('genus.notes', 'genus_note')
-      ->getQuery()
-      ->execute();
-  }
-```
-
-## Doctrine Queries
-* Doctrine ```EntityRepository``` comes with _**built-in**_ methods to fetch objects
-```
-find()
-findOneById()        // dynamic method using table column name
-findOneByName()      // ditto
-findAll()
-findOneBy([colum1_name => value, colunn2_name => value, ...])
-findBy([colum1_name => value, column2_name => value, ...])
-```
 * If these methods aren't sufficient, custom queries can be written
 * _**Custom queries**_ should be put in their own repository file _(Best Practice)_   
   * e.g. ```src/AppBundle/Entity/<Entity_Name>Repository.php```
@@ -861,6 +712,148 @@ class FortuneCookieRepository extends EntityRepository
 ```
 ### Doctrine Filter
 * See https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html
+
+## Doctrine Relationships
+* Abstraction layer that deals with defining database table relationships
+  * i.e How are the tables _**JOIN-ed**_
+* See https://symfony.com/doc/3.4/doctrine/associations.html
+* Create skeleton ```GenusNote Entity``` - will eventually map to genus_note table  
+database
+```
+bin/console doctrine:generate:entity AppBundle:GenusNote
+```
+* Add genus_note table to database
+```
+bin/console doctrine:migrations:diff
+bin/console doctrine:migrations:migrate
+```
+
+* Update fixtures.yml file
+* Add dummy data to genus_note table
+```
+bin/console doctrine:fixtures:load --append
+```
+### ManytoOne Relationships
+* Analyze relationship between tables
+  * Is the relationship **_ManytoOne_** or **_ManytoMany_** ?
+* For genus and genus_note it's ManyToOne
+* One genus can have MANY notes and many notes point to ONE genus
+* Add genus property along with **_ManyToOne annotation_** in ```GenusNote``` class  
+* In the end (after database is updated) this will have the effect of adding  
+```genus_id``` and **_foreign key constraint_** in ```genus_note``` table
+```
+/**
+   * @ORM\ManyToOne(targetEntity="AppBundle\Entity\Genus")
+   */
+  private $genus;
+```
+* Update database
+```
+bin/console doctrine:migrations:diff 
+bin/console doctrine:migrations:migrate 
+```
+
+### Join Column Annotation
+* By default we can save a genus note without a corresponding genus 
+  * **_For integrity we should prevent this_**
+* Add ```JoinColumn``` annotation to ```genus``` property in ```GenusNote```
+```
+@ORM\JoinColumn(nullable=false)
+```
+* Drop genus_note table
+* Re-create genus_note table, update ```fixtures.yml``` to add ```genus_id```  
+when creating a genus_note
+* Load new set of genus notes each with a ```genus_id```
+```
+bin/console doctrine:fixtures:load --append
+```
+
+### Param Conversion
+* Use "Param Conversion" for ```GenusController:getNotesAction()``` method
+* See https://symfony.com/doc/master/bundles/SensioFrameworkExtraBundle/annotations/converters.html
+
+### OneToMany: Inverse Side of the Relation
+* In ```GenusController:getNotesAction``` method we have a genus object but how do  
+we get the related notes for the object ?
+* Using SQL and given we have the genus object (and id) we would do this
+```
+select * from genus_note where genus_id = <genus id>;
+```
+* Let's do it though in a more 'elegant' way
+* Implement some Doctrine "sugar"
+* We would like to be able to do ```$genusNote->getGenus()``` to access a ```genus``` from  
+a ```genus note``` object and ```$genus->getGenusNote()``` to acess notes from a ```genus```
+* Add ```$notes``` property and ```OneToMany``` annotation to Genus class
+* Add ```Genus``` constructor
+```
+public function __construct() {
+    $this->notes = new ArrayCollection();
+  }
+```
+* When you have a table relationship 
+  * Figure out which entity/table should have the **_Foreign key_** column 
+  * Add the ```ManyToOne``` _**annotation**_ to the related property/table
+    * This is the only side of the relationship that is _required_ 
+    * It's called the **_"Owning"_** side
+  * Mapping the other side - the ```OneToMany``` inverse side - is always _optional_
+    * Add the ```OneToMany``` _**annotation**_ if ``JOIN`` queries will be needed
+
+### Order By with a OneToMany
+* Using ```$genus->getNotes()``` shortcut gives few query options but we can control 
+the order of the notes returned
+* In ```Genus``` class add ```@ORM\OrderBy({"createdAt" = "DESC"})``` annotation  
+to ```$notes``` property
+
+### Tricks with ArrayCollection
+* In ```GenusController:showAction``` use ```ArrayCollection``` ```filter``` function  
+to get notes < 3 months old
+* Loading all objects though will incur a performance hit if hundreds/thousands  
+millions of records exist
+* Solution is to use a custom query - See below
+
+### Querying on a Relationship
+* Use ```EntityRepository``` ```createQueryBuilder``` method
+* Implement custom query ```findAllRecentNotesForGenus``` in ```GenusNoteRepository```
+```
+class GenusNoteRepository extends EntityRepository
+{
+
+  /**
+   * @param \AppBundle\Entity\Genus $genus
+   * @return Genus array
+   */
+  public function findAllRecentNotesForGenus(Genus $genus) {
+    return $this->createQueryBuilder('genus_note')
+      ->andWhere('genus_note.genus = :genus')
+      ->setParameter('genus', $genus)
+      ->andWhere('genus_note.createdAt > :recentDate')
+      ->setParameter('recentDate', new \DateTime('-3 months'))
+      ->getQuery()
+      ->execute();
+  }
+
+}
+
+```
+
+### Query across a JOIN
+* Use ```EntityRepository``` ```createQueryBuilder``` method
+* Implement custom query ```findAllPublishedOrderedByRecentlyActive``` in ```GenusRepository```
+```
+  /**
+   * @return \AppBundle\Entity\Genus array
+   */
+  public function findAllPublishedOrderedByRecentlyActive() {
+    return $this->createQueryBuilder('genus')
+      ->andWhere('genus.isPublished = :isPublished')
+      ->setParameter('isPublished', TRUE)
+      ->leftJoin('genus.notes', 'genus_note')
+      ->getQuery()
+      ->execute();
+  }
+```
+
+
 
 ## Forms
 * References
