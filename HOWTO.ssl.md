@@ -7,7 +7,7 @@
     * Proves that the server you're connecting to is who it claims to be.
     * SSL/TLS Certificates are used to establish trust between client and server
   * Encrypts all data
-    * Once connection is trusted, alls data between the server and client/user is encrypted
+    * Once connection is trusted, all data between the server and client/user is encrypted
 
 ### Encryption
 * Data encoding/encryption is done with a key
