@@ -1,3 +1,8 @@
+# Resources
+* [How to Use Git with WordPress](https://www.dreamhost.com/blog/using-git-wordpress/) 
+* [Improving WordPress Code With Modern PHP](https://www.smashingmagazine.com/2019/02/wordpress-modern-php/)
+* [Timber - Twig for WordPress](https://wordpress.org/plugins/timber-library/#description)
+
 # WordPress Development Course List
 * [OSTraining WordPress Theme Courses](https://www.ostraining.com/wordpress-classes/themes/)
 * [OSTraining WordPress Development Classes](https://www.ostraining.com/wordpress-classes/plugin-development/)
