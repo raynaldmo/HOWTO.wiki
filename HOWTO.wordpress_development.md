@@ -16,7 +16,8 @@
 ###  Database
 * Connect to database
 ```
-$ mysql -h 192.168.95.100 -P 4006 -u root -p
+mysql -h <remote host> -P <remote port> -u root -p
+mysql -h 192.168.95.100 -P 4006 -u root -p
 ```
 # WordPress Theme Development
 ## Resources
