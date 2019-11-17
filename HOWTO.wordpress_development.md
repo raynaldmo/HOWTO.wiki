@@ -18,4 +18,7 @@
 ```
 $ mysql -h 192.168.95.100 -P 4006 -u root -p
 ```
-# WordPress Themes
+# WordPress Theme Development
+## Resources
+* [Theme Handbook](https://developer.wordpress.org/themes/)
+* [What Template Am I Using - Plugin](https://wordpress.org/plugins/what-template-am-i-using/)
