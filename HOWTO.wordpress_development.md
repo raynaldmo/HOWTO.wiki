@@ -25,4 +25,5 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 # WordPress Theme Development
 ## Resources
 * [Theme Handbook](https://developer.wordpress.org/themes/)
+* [Template Tags](https://developer.wordpress.org/themes/references/list-of-template-tags/)
 * [What Template Am I Using - Plugin](https://wordpress.org/plugins/what-template-am-i-using/)
