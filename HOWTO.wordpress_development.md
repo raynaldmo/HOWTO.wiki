@@ -23,6 +23,10 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 ### Debugging
 * [How to Debug with PhpStorm and Local by Flywheel](https://www.hardworkingnerd.com/how-to-debug-with-phpstorm-and-local-by-flywheel/)
 
+# WordPress Development
+## Resources
+* [Code Reference](https://developer.wordpress.org/reference/)
+
 # WordPress Theme Development
 ## Resources
 * [Theme Handbook](https://developer.wordpress.org/themes/)
