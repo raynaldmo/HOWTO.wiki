@@ -1,4 +1,4 @@
-### VirtualBox
+## VirtualBox
 See this site https://www.youtube.com/watch?v=7pQIIQ-mY90  for instructions for 
 - installing VirtualBox on MAC
 - install and configure CentOS VM
@@ -58,3 +58,20 @@ apachectl restart
 # restart apache
 systemctl restart httpd.service
 ```
+
+### Google Chrome
+1. Got instructions from this webpage:
+http://www.tecmint.com/install-google-chrome-on-redhat-centos-fedora-linux/
+
+2. Here the last few lines of output after running install_chrome.sh script.
+
+Google Chrome 29.0.1547.65 and Fedora 15 libraries installed successfully.
+Please run the browser via the 'google-chrome' command as a non-root user.
+
+To update Google Chrome, run "yum update google-chrome-stable" or
+simply re-run this script with "./install_chrome.sh".
+To uninstall Google Chrome and its dependencies added by this script,
+run "yum remove google-chrome-stable chrome-deps" or "./install_chrome.sh -u".
+
+3. For CentOS 7 got instructions from this page:
+http://www.cyberciti.biz/faq/howto-install-google-chrome-on-redhat-rhel-fedora-centos-linux/
