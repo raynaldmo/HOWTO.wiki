@@ -38,14 +38,14 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 ## Local server to Local server
 ### Method 1
 * This method does not use Git  
-**On local server 1**
-* Export site using Local by Flywheel GUI
-  * This will create {site_name}.zip export file
-    * Export file contains, source files, media files and database 
-* Upload file to Google Drive
-**On local server 2**
-* Download export file from Google Drive
-* Import file using Local by Flywheel GUI
+* **On local server 1**
+  * Export site using Local by Flywheel GUI
+    * This will create {site_name}.zip export file
+      * Export file contains, source files, media files and database 
+  * Upload file to Google Drive
+* **On local server 2**
+  * Download export file from Google Drive
+  * Import file using Local by Flywheel GUI
 
 ### Method 2
 * This method uses Git
