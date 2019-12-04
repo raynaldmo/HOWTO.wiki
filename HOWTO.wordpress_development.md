@@ -37,7 +37,8 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 # Site Migration
 ## Local server to Local server
 ### Method 1
-* This method does not use Git  
+* This method does not use Git
+* Uses Local by Flywheel site export/import functionality
 * **On local server 1**
   * Export site using Local by Flywheel GUI
     * This will create {site_name}.zip export file
