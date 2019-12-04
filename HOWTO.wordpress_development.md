@@ -33,3 +33,18 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [Template Tags](https://developer.wordpress.org/themes/references/list-of-template-tags/)
 * [Designing Themes for Public Release](https://codex.wordpress.org/Designing_Themes_for_Public_Release)
 * [What Template Am I Using - Plugin](https://wordpress.org/plugins/what-template-am-i-using/)
+
+# Site Migration
+## Local server to Local server
+### Method 1
+* This method does not use Git
+1. On local server 1
+  * Export site using Local by Flywheel GUI
+    * This will create {site_name}.zip export file
+  * Upload file to Google Drive
+2. On local server 2
+  * Download export file from Google Drive
+  * Import file using Local by Flywheel GUI
+
+### Method 2
+* This method uses Git
