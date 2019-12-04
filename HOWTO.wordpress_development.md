@@ -4,6 +4,7 @@
 * [Timber - Twig for WordPress](https://wordpress.org/plugins/timber-library/#description)
 * [WPShout - WordPress Development](https://wpshout.com/)
 * [How to Use Git for WordPress Development](https://premium.wpmudev.org/blog/git-for-wordpress-development/)
+* [WP MVC - An MVC Framework for WordPress](http://wpmvc.org/)
 
 # WordPress Development Course List
 * [OSTraining WordPress Theme Courses](https://www.ostraining.com/wordpress-classes/themes/)
