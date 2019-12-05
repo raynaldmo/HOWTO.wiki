@@ -23,13 +23,16 @@ http://www.tecmint.com/enable-rpmforge-repository/
 
 ## CentOS 7
 ### Resources
-[SELinux In CentOS/RHEL 7](https://www.rootusers.com/how-to-enable-or-disable-selinux-in-centos-rhel-7/)  
-[How To Use Systemctl to Manage Systemd Services and Units](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units)  
-[How To Set Up a Firewall Using FirewallD on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-using-firewalld-on-centos-7)  
-[How To Install Linux, Apache, MySQL, PHP (LAMP) stack On CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7#prerequisites)  
-[How To Set Up Apache Virtual Hosts on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-centos-7)  
-[How To Upgrade to PHP 7 on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-upgrade-to-php-7-on-centos-7)  
-[Install and Configure mod_rewrite for Apache on CentOS 7](https://devops.profitbricks.com/tutorials/install-and-configure-mod_rewrite-for-apache-on-centos-7/)  
+* [SELinux In CentOS/RHEL 7](https://www.rootusers.com/how-to-enable-or-disable-selinux-in-centos-rhel-7/)  
+* [How To Use Systemctl to Manage Systemd Services and Units](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units)  
+* [How To Set Up a Firewall Using FirewallD on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-using-firewalld-on-centos-7)  
+* [How To Install Linux, Apache, MySQL, PHP (LAMP) stack On CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7#prerequisites)  
+* [How To Set Up Apache Virtual Hosts on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-centos-7)  
+* [Install and Configure mod_rewrite for Apache on CentOS 7](https://devops.profitbricks.com/tutorials/install-and-configure-mod_rewrite-for-apache-on-centos-7/)  
+
+### PHP 7
+* [How To Upgrade to PHP 7 on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-upgrade-to-php-7-on-centos-7) 
+* [How to Install PHP 7.3 in CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-upgrade-to-php-7-on-centos-7)  )
 
 ### PHP 7 extensions (for Drupal 8)
 ```bash
