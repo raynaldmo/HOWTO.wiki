@@ -33,6 +33,7 @@ http://www.tecmint.com/enable-rpmforge-repository/
 ### PHP 7
 * [How To Upgrade to PHP 7 on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-upgrade-to-php-7-on-centos-7) 
 * [How to Install PHP 7.3 in CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-upgrade-to-php-7-on-centos-7)  )
+* [How To Install PHP 7, 7.2 & 7.3 On CentOS 7](https://phoenixnap.com/kb/install-php-7-on-centos)
 
 ### PHP 7 extensions (for Drupal 8)
 ```bash
