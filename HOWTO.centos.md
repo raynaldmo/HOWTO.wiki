@@ -27,6 +27,7 @@ http://www.tecmint.com/enable-rpmforge-repository/
 * [How To Use Systemctl to Manage Systemd Services and Units](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units)  
 * [How To Set Up a Firewall Using FirewallD on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-firewall-using-firewalld-on-centos-7)  
 * [How To Install Linux, Apache, MySQL, PHP (LAMP) stack On CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-centos-7#prerequisites)  
+* [How To Install the Apache Web Server on CentOS 7 and Virtual Hosts](https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-centos-7)
 * [How To Set Up Apache Virtual Hosts on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-set-up-apache-virtual-hosts-on-centos-7)  
 * [Install and Configure mod_rewrite for Apache on CentOS 7](https://devops.profitbricks.com/tutorials/install-and-configure-mod_rewrite-for-apache-on-centos-7/)  
 
