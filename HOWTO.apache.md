@@ -1,4 +1,6 @@
 # Installation
+## Resources
+* [Apache HTTP Server Version 2.4 Documentation](http://httpd.apache.org/docs/2.4/)
 
 ## apachectl
 * [apachectl - Apache HTTP Server Control Interface](https://httpd.apache.org/docs/2.4/programs/apachectl.html)
