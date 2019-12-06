@@ -1,4 +1,9 @@
-# Virtual Hosts
+# Installation
+
+## apachectl
+* [apachectl - Apache HTTP Server Control Interface](https://httpd.apache.org/docs/2.4/programs/apachectl.html)
+
+## Virtual Hosts
 Copied from https://serversforhackers.com/configuring-apache-virtual-hosts
 
 If you're using Apache for your development server, knowing how to configure
