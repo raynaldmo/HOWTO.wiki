@@ -4,6 +4,8 @@
 * [Timber - Twig for WordPress](https://wordpress.org/plugins/timber-library/#description)
 * [WPShout - WordPress Development](https://wpshout.com/)
 * [How to Use Git for WordPress Development](https://premium.wpmudev.org/blog/git-for-wordpress-development/)
+* [Keeping WordPress Under Version Control with Git](https://stevegrunwell.com/blog/keeping-wordpress-under-version-control-with-git/)
+* [No More Cowboy Coding: Improving Your WordPress Workflow](https://premium.wpmudev.org/blog/improve-wordpress-development-workflow-local-server/#)
 * [WP MVC - An MVC Framework for WordPress](http://wpmvc.org/)
 
 # WordPress Development Course List
