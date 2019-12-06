@@ -42,7 +42,9 @@ yum install php70u php70u-opcache php70u-mbstring php70u-xml php70u-pear php70u-
 yum install php70u-json php70u-gd
 ```
 
-### Apache
+## Apache
+### Permissions
+* [What's the best way of handling permissions for Apache 2 /var/www directory](https://serverfault.com/questions/6895/whats-the-best-way-of-handling-permissions-for-apache-2s-user-www-data-in-var)
 ```bash
 # configure apache as user/group for web site document dir
 chown -R apache:apache /var/www/example.com
