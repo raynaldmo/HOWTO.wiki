@@ -57,4 +57,10 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 ## Local server to Production server
 ### Initial Deploy
 * Use All-in-One WP Migration plugin to export db, files, content, media
+* Dont like this method as it overwrites default site built by Bluehost
+
+* Second option
+* Generate database dump
+* Create tarball for media files
+* Use SSH and git to transfer source files
 *
