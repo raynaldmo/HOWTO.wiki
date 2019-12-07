@@ -53,3 +53,8 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 
 ### Method 2
 * This method uses Git
+
+## Local server to Production server
+### Initial Deploy
+* Use All-in-One WP Migration plugin to export db, files, content, media
+*
