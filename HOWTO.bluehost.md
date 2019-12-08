@@ -1,6 +1,8 @@
 # Resources
 * [cPanel Documentation](https://documentation.cpanel.net/)
-* [Directory Privacy](https://documentation.cpanel.net/display/84Docs/Directory+Privacy#)
+* [cPanel Git Version Control](https://documentation.cpanel.net/display/72Docs/Git+Version+Control)
+* [cPanel Directory Privacy](https://documentation.cpanel.net/display/84Docs/Directory+Privacy#)
+* [cPanel Guide to Git](https://documentation.cpanel.net/display/CKB/Guide+to+Git)
 
 # SSH access
 * From local machine
