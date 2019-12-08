@@ -1,7 +1,9 @@
 # Resources
-## Bluehost
 * [cPanel Documentation](https://documentation.cpanel.net/)
 * [Directory Privacy](https://documentation.cpanel.net/display/84Docs/Directory+Privacy#)
+
+# SSH access
+*
 
 # Site Migration
 ## Local server to Local server
