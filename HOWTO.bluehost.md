@@ -3,7 +3,26 @@
 * [Directory Privacy](https://documentation.cpanel.net/display/84Docs/Directory+Privacy#)
 
 # SSH access
-*
+* From local machine
+  * Attempt to ssh into server
+```
+ssh -p 2222 user_namer@server_ip_address
+[enter my.bluehost.com account password]
+```
+* If not authorized, contact Bluehost tech support to enable access - via chat
+* Check that ssh works
+
+## Enable password-less SSH access
+* From local machine
+  * Generate SSH keys
+    * See [How To Set Up SSH Keys on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-centos7)
+* Login to my.bluehost.com
+* Navigate to Advanced -> SSH
+  * Click "Manage SSH Keys"
+  * Click "Import Key"
+  * Paste in public key
+  * Click "Import"
+* Password-less SSH access should now be enabled.
 
 # Site Migration
 ## Local server to Local server
