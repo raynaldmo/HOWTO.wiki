@@ -24,6 +24,39 @@ ssh -p 2222 user_namer@server_ip_address
   * Click "Import"
 * Password-less SSH access should now be enabled.
 
+# Workflow
+## Site Creation
+* Create bitbucket remote repo
+* On server
+  * Create vanilla site (enable coming soon)
+  * Disable core , plugin, theme auto update
+  * Create local git repo on server
+    * Only themes and plugins should be in GIT - no core code
+  * Export database and add to git
+  * Push to remote repo
+* On local machine
+  * Pull code from remote repo
+  * Create site
+  * Import database
+  * Configure site, add themes, plugins, custom code etc.
+## Initial Deploy
+
+
+* Use All-in-One WP Migration plugin to export db, files, content, media
+to copy prod to local
+
+## Updating site content
+
+## Adding released theme and plugins
+
+## Copy prod site to local
+
+## Backups
+
+* Options use git or use staging site ?
+* Only use Git for custom themes and plugins ?
+* Let bluehost auto update core and released themes/plugins
+
 # Site Migration
 ## Local server to Local server
 ### Method 1
