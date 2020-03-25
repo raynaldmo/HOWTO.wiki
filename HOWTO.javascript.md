@@ -100,19 +100,17 @@ if (message) {  // message is automatically converted to Boolean type
 }
 
 ### Number Type
-- Number type uses IEEE-754 format to represent both integers and floating
-point values.
-(represented as 64-bit floating point)
-
-- Because of rounding errors avoid testing for specific floating point values
-
+* Number type uses IEEE-754 format to represent both integers and floating
+point values (represented as 64-bit floating point)
+* Because of rounding errors avoid testing for specific floating point values
+```
 var a = 0.1;
 var b = 0.2;
 
 if ( (a + b) == 0.3 ) { // avoid testing for specific floating point value
   //
 }
-
+```
 - To test if a variable is a Number, use isNaN() function
 
 isNaN(1);       // false
@@ -222,7 +220,8 @@ a;                // 0
 4. NaN
 5. null
 6. undefined
-Operators
+
+## Operators
 1. ++, -- increment/decrement operators
 
 - Works with any data type (number, string, boolean, object)
