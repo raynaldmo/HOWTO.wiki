@@ -32,21 +32,19 @@ modified
 
 ## Data Types
 * In JavaScript all datatypes are objects or have an object representation
-
-- Five simple (primitive) data types
-
+* JavaScript has Five simple _**primitive**_ data types
 1. Undefined
 2. Null
 3. String (UTF-16)
 4. Number
 5. Boolean
 
-- Two reference types
+* JavaScript has Two reference types
 1. Object
 2. Array
 
-- Because of loose typing, there needs to be a way to determine data type
-Use typeof operator to determine a variable's type.
+* Because of _loose typing_, there needs to be a way to determine data type
+  * Use ```typeof``` operator to determine a variable's type
 
 var u = undefined;
 var n = null;
@@ -65,7 +63,7 @@ typeof o;     // 'object'
 typeof a;     // 'object'
 
 ## Primitive Types
-Undefined Type
+### Undefined Type
 - Undefined is a JS data type with single/special value of undefined
 
 var x;
@@ -74,7 +72,8 @@ var z = undefined;
 typeof x == 'undefined';  // true, x never assigned a value
 typeof y == 'undefined';  // true, y never declared
 typeof z == 'undefined';  // true, z set to undefined
-Null Type
+
+### Null Type
 - Null type has only one value, null
 - null usually represents an empty object pointer
 - When defining a variable meant to hold an object but value hasn't been
@@ -83,7 +82,8 @@ assigned, set it to null
 var obj = null;
 typeof obj;   // 'object';
 typeof null;  // 'object';
-Boolean Type
+
+### Boolean Type
 - Boolean type has two values, true or false
 
 var on_off = true;
@@ -98,7 +98,8 @@ var bool = Boolean(message);  // bool == true;
 if (message) {  // message is automatically converted to Boolean type
   //
 }
-Number Type
+
+### Number Type
 - Number type uses IEEE-754 format to represent both integers and floating
 point values.
 (represented as 64-bit floating point)
@@ -135,7 +136,8 @@ var str = '70';
 typeof str;             // 'string'
 var num = +str;
 typeof num == 'number'; // true
-String Type
+
+### String Type
 - A string in JavaScript is a sequence of zero or more 16-bit unicode (UTF-16)
 characters/values
 
@@ -161,7 +163,8 @@ string representation
 
 var age = 54;
 age.toString(); '54';
-Type Conversion
+
+### Type Conversion
 - Every time an operator or a statement expects a value of a certain type
 but a different type is give, JS does automatic type conversion
 
@@ -209,3 +212,91 @@ var a = 0 || "4";
 a;                // "4"
 var b = 0 && "4";
 a;                // 0
+
+### Falsy Values
+* In JavaScript the following values are considered to be false
+
+1. false
+2. 0
+3. ""   // empty string
+4. NaN
+5. null
+6. undefined
+Operators
+1. ++, -- increment/decrement operators
+
+- Works with any data type (number, string, boolean, object)
+
+- Non-numeric operand is converted to a number. If operand is an object,
+define valueOf() function for custom handling;
+
+// Example
+var obj = {x : 1, valueOf : function() { this.x++; return x;} };
+++obj;  // 2
+++obj;  // 3
+
+2. +, - unary operator
+
+- Performs numeric conversion
+
+// Example
+var s = '01';
++s;     // 1, same as parseInt(s) or Number(s);
+-s;     // -1
+
+3. !, &&, || operators
+
+a. Logical NOT (!)
+- Can be applied to any type. Always returns a Boolean value
+
+// Examples
+!false      // true
+!"blue"     // true
+!0          // true
+!NaN        // true
+!""         // true
+!12345      // false
+!{}         // false
+
+- Use to convert a value to its Boolean equivalent
+
+// Examples
+var b = !!"blue";   // typeof b == 'boolean', b == true
+var b = !!0;        // typeof b == 'boolean', b == false
+var b = !!NaN;      // typeof b == 'boolean', b == false
+var b = !!"";       // typeof b == 'boolean', b == false
+var b = !!12345;    // typeof b == 'boolean', b == true
+
+b. Logical AND (&&)
+- Can be used with any operand type
+
+- Used as 'short circuit' operator
+If first value determines result, second value is never evaluated
+
+// Examples
+var found = false;
+var res = found && undeclaredVariable;  // res == false
+
+var found = true;
+var res = found && undeclaredVariable;  // throws reference error
+
+var res = "" && {};   // res == "" (null string)
+var res = {} && "";   // res == "" (null string)
+
+var res = "I am a string" && {};    // res == {}
+var res = {} && "I am a string";    // res == "I am a string"
+
+
+c. Logical OR (||)
+- Also used as 'short-circuit' operator
+If first operand evaluated to true, second operand is not evaluated
+
+// Example
+var someObj;
+
+// Assign obj to empty object if someObj is null of undefined
+// someObj must be declared, otherwise reference error is thrown
+var obj = someObj || {};  // obj == {}
+
+var someObj = { x : 1 };
+var obj = someObj || {};  // obj == { x : 1 }
