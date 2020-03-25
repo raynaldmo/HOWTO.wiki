@@ -6,7 +6,13 @@
 3. Browser Object Model (BOM)
 
 1. ECMAScript/ECM-262 describes the JavaScript language
-* syntax, data types, statements, keywords, reserved words, operators, objects
+* syntax
+* data types
+* statements
+* keywords
+* reserved words
+* operators
+* objects
 
 2. DOM
 * DOM is an API for manipulating web page contents
@@ -57,7 +63,8 @@ typeof num;   // 'number'
 typeof b;     // 'boolean'
 typeof o;     // 'object'
 typeof a;     // 'object'
-Primitive Types
+
+## Primitive Types
 Undefined Type
 - Undefined is a JS data type with single/special value of undefined
 
