@@ -33,19 +33,19 @@ modified
 ## Data Types
 * In JavaScript all datatypes are objects or have an object representation
 * JavaScript has Five simple _**primitive**_ data types
-1. Undefined
-2. Null
-3. String (UTF-16)
-4. Number
-5. Boolean
+  * Undefined
+  * Null
+  * String (UTF-16)
+  * Number
+  * Boolean
 
 * JavaScript has Two reference types
-1. Object
-2. Array
+  * Object
+  * Array
 
 * Because of _loose typing_, there needs to be a way to determine data type
-  * Use ```typeof``` operator to determine a variable's type
-
+* Use ```typeof``` operator to determine a variable's type
+```
 var u = undefined;
 var n = null;
 var s = 'fruit';
@@ -61,6 +61,7 @@ typeof num;   // 'number'
 typeof b;     // 'boolean'
 typeof o;     // 'object'
 typeof a;     // 'object'
+```
 
 ## Primitive Types
 ### Undefined Type
