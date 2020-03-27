@@ -72,6 +72,7 @@ another value
 ```
 const name = 'Ray';
 name = 'Roy;  // Uncaught TypeError: Assignment to constant variable
+```
 
 ### ```let``` keyword
 * Use ```let`` keyword to declare a variable that might be reassigned to
@@ -90,19 +91,73 @@ num2      // 100
   * Global scope
   * Local scope
 
+#### Global Scope
+* Any variable declared outside of a block (or function) is said to have global scope
+* This means it is accessible everywhere in a program
 
+#### Local Scope
+* A new feature added by ES6 is that _blocks_ can be used to create local scope for a variable
+* Variable _**must**_ be declared using ```let``` or ```const```
+
+```
+let x = 100;  // global variable x
+
+// Define block scope using curly braces
+// x is a new variable with local scope
+{ let x = 200; console.log(x); }  // 200
+console.log(x)                    // 100
+```
+
+* If ```let``` or ```const``` isn't used inside block scope, variable has global scope
+```
+let x = 100;  // global variable x
+
+// x refers to global variable x
+{ x = 200; console.log(x) };  // 200
+console.log(x);               // 200
+```
 
 ### ```let``` vs ```var`` keyword
 * Previous to JavaScript ES6, variables were declared using the keyword ```var```
+* Once a variable is declared using ```let``` it can't re-declare using ```var``` and
+vice-versa
+```
+let x = 100;
+let x = 100;   // ok
+var x = 100;   // Uncaught SyntaxError: Identifier 'x' has already been declared
+const x = 100; // Uncaught SyntaxError: Identifier 'x' has already been declared
+
+var z = 100;
+var z = 100; // ok
+let z = 100; // Uncaught SyntaxError: Identifier 'z' has already been declared
+
 * Variables declared using ```let``` (and ```const```) have _**block scope**_ whereas
-variables declared using ```var``` don't
+variables declared using ```var``` have global scope
 
 ```
+// ex 1
+let s = 'string 1';   // global variable s
+// global variable s1
+{ var s1 = 'string 2'; console.log(s1); }  // 'string 2'
 
+// Access global variable s
+console.log(s);                            // 'string 1'
+// Access global variable s1
+console.log(s1);                           // 'string 2'
+
+// ex 2
+let s = 'string 1';   // global variable s
+// local variable s1
+{ let s1 = 'string 2'; console.log(s1); }  // 'string 2'
+
+// Access global variable s
+console.log(s);                            // 'string 1'
+// global variable s1 doesn't exist
+console.log(s1);                           // Uncaught ReferenceError: s1 is not defined
 ```
 
-
-
+### Strict Mode
+* _TBD_
 
 * Reference values are _**copied by reference**_
 ```
