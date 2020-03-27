@@ -31,74 +31,140 @@ modified
   * custom objects such as XMLHttpRequest object (used for AJAX)
 
 ## Data Types
-* In JavaScript all datatypes are objects or have an object representation
-* JavaScript has Five simple _**primitive**_ data types
+* In JavaScript all data types are objects or have an object representation
+* JavaScript has six  _**primitive**_ data types
   * Undefined
   * Null
   * String (UTF-16)
   * Number
   * Boolean
+  * Symbol
 
-* JavaScript has Two reference types
-  * Object
-  * Array
+* Any value that isn’t one of the primitive data types is an object
+* These include arrays, functions and object literals
 
 * Because of _loose typing_, there needs to be a way to determine data type
-* Use ```typeof``` operator to determine a variable's type
-```
-var u = undefined;
-var n = null;
-var s = 'fruit';
-var num = 100;
-var b = true;
-var o = { x : 1 };
-var a = [1, 'orange', { x : 1 }];
+* Use ```typeof``` operator to determine a data type
 
-typeof u;     // 'undefined'
-typeof n;     // 'object'
-typeof s;     // 'string'
-typeof num;   // 'number'
-typeof b;     // 'boolean'
-typeof o;     // 'object'
-typeof a;     // 'object'
 ```
+typeof undefined;    // 'undefined'
+typeof null;         // 'object'
+typeof 'fruit';      // 'string'
+typeof 100;          // 'number'
+typeof true;         // 'boolean'
+typeof { x: 1, s: 'orange' };          // 'object'
+typeof [ 1, 'two', { o: 'object' } ] ; // 'object'
+```
+
+## Variables
+* Variables are used to store values and must be declared before they can be used
+* Variables are declared with ```let```  (or older ```var```) or ```const``` keyword
+* Variables may contain two different types of data
+  * Primitive value (Number, String, Boolean, Symbol, Undefined, Null)
+  * Reference value (Object)
+
+* Primitive values are simple atomic pieces of data, while reference values are
+objects that may be made up of multiple values
+
+### ```const``` keyword
+* Use ```const`` keyword to declare a variable that won't be reassigned to
+another value
+```
+const name = 'Ray';
+name = 'Roy;  // Uncaught TypeError: Assignment to constant variable
+
+### ```let``` keyword
+* Use ```let`` keyword to declare a variable that might be reassigned to
+another value
+* Primitive values are _**copied by value**_
+```
+let num1 = 100;
+let num2 = num1;
+num1++    // 101
+num2      // 100
+```
+
+### Variable Scope
+* _**Scope**_ refers to where a variable is accessible by a program
+* There are basically two variable scopes 
+  * Global scope
+  * Local scope
+
+
+
+### ```let``` vs ```var`` keyword
+* Previous to JavaScript ES6, variables were declared using the keyword ```var```
+* Variables declared using ```let``` (and ```const```) have _**block scope**_ whereas
+variables declared using ```var``` don't
+
+```
+
+```
+
+
+
+
+* Reference values are _**copied by reference**_
+```
+var obj = { x : 100 };
+var obj1 = obj;
+obj.x = 100;
+obj1.x    // 100
+```
+
+- All variables (including primitive variables) can be treated as an object
+
+// Example
+// 4000.32 primitive value (number) is treated as object
+// JavaScript converts primitive value to object (Number)
+
+(4000.32).toLocaleString()  // '4,000.32'
+
+
 
 ## Primitive Types
 ### Undefined Type
-- Undefined is a JS data type with single/special value of undefined
+* Undefined is a JS data type with single/special value of ```undefined```
 
+```
 var x;
 // var y;
 var z = undefined;
 typeof x == 'undefined';  // true, x never assigned a value
 typeof y == 'undefined';  // true, y never declared
 typeof z == 'undefined';  // true, z set to undefined
+```
 
 ### Null Type
-- Null type has only one value, null
-- null usually represents an empty object pointer
-- When defining a variable meant to hold an object but value hasn't been
+* Null type has only one value, ```null```
+* null usually represents an empty object pointer
+* When defining a variable meant to hold an object but value hasn't been
 assigned, set it to null
 
+```
 var obj = null;
 typeof obj;   // 'object';
 typeof null;  // 'object';
+```
 
 ### Boolean Type
-- Boolean type has two values, true or false
-
+* Boolean type has two values, ```true``` or ```false```
+```
 var on_off = true;
+```
 
-- Cast to Boolean
-
+#### Cast to Boolean
+```
 var message = 'I am a message';
 var bool = Boolean(message);  // bool == true;
+```
 
-- Type conversion
-
+#### Type conversion to Boolean
+```
 if (message) {  // message is automatically converted to Boolean type
   //
 }
+```
 
 ### Number Type
 * Number type uses IEEE-754 format to represent both integers and floating
@@ -112,15 +178,18 @@ if ( (a + b) == 0.3 ) { // avoid testing for specific floating point value
   //
 }
 ```
-- To test if a variable is a Number, use isNaN() function
 
+* To test if a variable is a Number, use ```isNaN()``` function
+```
 isNaN(1);       // false
 isNaN('blue');  // true
 isNaN('1');     // false
+```
 
-- Use Number(), parseInt(), parseFloat() to convert non-numeric values
-into numbers;
+* Use ```Number()```, ```parseInt()```, ```parseFloat()``` to convert non-numeric values
+into numbers
 
+```
 var x = parseInt('1');
 console.log(x);   // 1
 typeof x;         // 'number'
@@ -128,16 +197,19 @@ typeof x;         // 'number'
 var n = parseInt('not a number');
 n;          // NaN
 isNaN(n);   // true
+```
 
-- Unary + operator can also do string to number conversion
+* Unary ```+``` operator can also do string to number conversion
 
+```
 var str = '70';
 typeof str;             // 'string'
 var num = +str;
 typeof num == 'number'; // true
+```
 
 ### String Type
-- A string in JavaScript is a sequence of zero or more 16-bit unicode (UTF-16)
+* A string in JavaScript is a sequence of zero or more 16-bit unicode (UTF-16)
 characters/values
 
 - Length of a string is number of 16-bit values
@@ -162,6 +234,8 @@ string representation
 
 var age = 54;
 age.toString(); '54';
+
+
 
 ### Type Conversion
 - Every time an operator or a statement expects a value of a certain type
