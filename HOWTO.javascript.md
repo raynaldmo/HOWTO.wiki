@@ -67,7 +67,7 @@ typeof [ 1, 'two', { o: 'object' } ] ; // 'object'
 objects that may be made up of multiple values
 
 ### ```const``` keyword
-* Use ```const`` keyword to declare a variable that won't be reassigned to
+* Use ```const``` keyword to declare a variable that won't be reassigned to
 another value
 ```
 const name = 'Ray';
