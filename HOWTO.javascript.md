@@ -282,7 +282,7 @@ characters/values
 let s = 'fruit';
 
 // Use length property to determine string length
-// Note that s is can be treated as an object though it's defined as
+// Note that s can be treated as an object though it's defined as
 // a primitive type - a string literal
 s.length;   // 5
 
@@ -291,8 +291,7 @@ s.length;   // 5
 s['length'];  // 5
 ```
 
-* Strings are _**immutable**_
-* Once a string is created, its value can't be changed
+* Strings are _**immutable**_ - Once a string is created, its value can't be changed
 * To change a string, the original value is destroyed and a new string is
 created
 
@@ -345,6 +344,9 @@ string representation
 let age = 54;
 age.toString();   // '54'
 ```
+
+### Template Literals
+
 
 ### Type Conversion
 - Every time an operator or a statement expects a value of a certain type
