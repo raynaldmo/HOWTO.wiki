@@ -83,6 +83,25 @@ let num1 = 100;
 let num2 = num1;
 num1++    // 101
 num2      // 100
+
+```
+* Reference values are _**copied by reference**_
+```
+var obj = { x : 100 };
+var obj1 = obj;
+obj.x = 100;
+obj1.x    // 100
+```
+
+* Note that all variables (including primitive variables) can be treated as an object
+* This means _**both Primitive data types and Reference types (objects) have properties and methods**_
+
+```
+// ex 1
+// 4000.32 primitive value (number) is treated as object
+// JavaScript converts primitive value to object (Number)
+
+(4000.32).toLocaleString()  // '4,000.32'
 ```
 
 ### Variable Scope
@@ -158,25 +177,13 @@ console.log(s);                      // 'string 1'
 console.log(s1);                     // Uncaught ReferenceError: s1 is not defined
 ```
 
-### Strict Mode
+### Variable Naming
+* Variable names can start with any upper or lower-case letter
+an underscore, _, or dollar character, $ and are case sensitive
+* Variables can also contain numbers, but cannot start with them
+
+### Strict Mode and Variables
 * _TBD_
-
-* Reference values are _**copied by reference**_
-```
-var obj = { x : 100 };
-var obj1 = obj;
-obj.x = 100;
-obj1.x    // 100
-```
-
-- All variables (including primitive variables) can be treated as an object
-
-// Example
-// 4000.32 primitive value (number) is treated as object
-// JavaScript converts primitive value to object (Number)
-
-(4000.32).toLocaleString()  // '4,000.32'
-
 
 
 ## Primitive Types
@@ -268,31 +275,76 @@ typeof num == 'number'; // true
 ### String Type
 * A string in JavaScript is a sequence of zero or more 16-bit unicode (UTF-16)
 characters/values
+* Length of a string is number of 16-bit values
 
-- Length of a string is number of 16-bit values
+```
+// ex 1
+let s = 'fruit';
 
-var s = 'fruit';
+// Use length property to determine string length
+// Note that s is can be treated as an object though it's defined as
+// a primitive type - a string literal
 s.length;   // 5
 
-- Strings are immutable. Once a string is created, its value can't be
-changed.
+// ex 2
+// Properties can also be accessed using square bracket notation
+s['length'];  // 5
+```
 
-- To change a string, the original value is destroyed and a new string is
+* Strings are _**immutable**_
+* Once a string is created, its value can't be changed
+* To change a string, the original value is destroyed and a new string is
 created
 
-var s = "This is a string";
+```
+// ex 1
+// Create string literal
+let s = "This is a string";
 
 // Original string, s, is destroyed and new string, s, is created to hold
 // contents
 s += "... add more";
+```
 
-- Use toString() method to convert numbers, booleans, objects to
+* Strings can be created using single quotes ```'``` or double quotes ```"```
+```
+// ex 1
+const cStr = 'It is a string';
+const cStr1 = "It's a string";
+const cStr2 = 'It\'s a string';
+```
+
+* The backslash ```\``` is used to escape special characters in strings
+  * Single quote marks ```\'```
+  * Double quote marks ```\"``` 
+  * End of line ```\n``` 
+  * Carriage return ```\r``` 
+  * Tab ```\t```
+  * Backlash ```\\```
+
+```
+// ex 2     
+const bs = 'This is a backslash \\'
+console.log(bs);  // "This is a backslash \"
+```
+
+* Strings can also be created using the ```String()``` constructor but returns
+an object
+```
+// ex 1
+let sObject = new String('This is a string');
+typeof sObject;                 // object
+console.log(sObject.valueOf()); // 'This is a string'
+```
+
+* Use toString() method to convert numbers, booleans, objects to
 string representation
 
-var age = 54;
-age.toString(); '54';
-
-
+```
+// ex 1
+let age = 54;
+age.toString();   // '54'
+```
 
 ### Type Conversion
 - Every time an operator or a statement expects a value of a certain type
