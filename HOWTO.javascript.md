@@ -96,7 +96,8 @@ num2      // 100
 * This means it is accessible everywhere in a program
 
 #### Local Scope
-* A new feature added by ES6 is that _blocks_ can be used to create local scope for a variable
+* A new feature added by ES6 is that _blocks_ can be used to create local scope 
+for a variable
 * Variable _**must**_ be declared using ```let``` or ```const```
 
 ```
@@ -132,8 +133,8 @@ var z = 100; // ok
 let z = 100; // Uncaught SyntaxError: Identifier 'z' has already been declared
 ```
 
-* Variables declared using ```let``` (and ```const```) have _**block scope**_ whereas
-variables declared using ```var``` have global scope
+* Variables declared using ```let``` (and ```const```) have _**block scope**_ 
+whereas variables declared using ```var``` (or no keyword) have global scope
 
 ```
 // ex 1
@@ -152,9 +153,9 @@ let s = 'string 1';   // global variable s
 { let s1 = 'string 2'; console.log(s1); }  // 'string 2'
 
 // Access global variable s
-console.log(s);                            // 'string 1'
+console.log(s);                      // 'string 1'
 // global variable s1 doesn't exist
-console.log(s1);                           // Uncaught ReferenceError: s1 is not defined
+console.log(s1);                     // Uncaught ReferenceError: s1 is not defined
 ```
 
 ### Strict Mode
