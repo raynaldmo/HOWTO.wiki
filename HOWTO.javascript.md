@@ -359,7 +359,7 @@ name.concat(' Williams');
 
 ### Template Literals
 * _**Template literals**_ are a special types of string that were introduced in ES6
-* Template literals use the backtick character ```````
+* Template literals use the backtick character ```bash````bash
 
 
 
