@@ -345,7 +345,22 @@ let age = 54;
 age.toString();   // '54'
 ```
 
+#### Common Properties and Methods
+```
+let name = 'Ray';
+name.length
+name.toUpperCase()
+name.toLowerCase()
+name.charAt('y')
+name.indexOf('a');
+name.lastIndexOf('a');
+name.concat(' Williams');
+```
+
 ### Template Literals
+* _**Template literals**_ are a special types of string that were introduced in ES6
+* Template literals use the backtick character ```````
+
 
 
 ### Type Conversion
