@@ -524,7 +524,8 @@ var b = !!12345;    // typeof b == 'boolean', b == true
 ##### Logical AND (&&)
 * Can be used with any operand type
 * _**Used as 'short circuit' operator**_
-  * If first value determines result, second value is never evaluated
+* If first value determines result, second value is never evaluated
+
 ```
 let found = false;
 let res = found && undeclaredVariable;  // res == false
@@ -537,7 +538,7 @@ res = {} && "";   // res == "" (null string)
 
 res = "I am a string" && {};    // res == {}
 res = {} && "I am a string";    // res == "I am a string"
-
+```
 
 ##### Logical OR (||)
 * Also can be used as 'short-circuit' operator
