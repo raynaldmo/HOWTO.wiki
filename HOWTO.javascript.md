@@ -188,119 +188,7 @@ an underscore, _, or dollar character, $ and are case sensitive
 ### Strict Mode and Variables
 * _TBD_
 
-
 ## Primitive Types
-### Undefined Type
-* Undefined is a JS data type with single/special value of ```undefined```
-
-```
-var x;
-// var y;
-var z = undefined;
-typeof x == 'undefined';  // true, x never assigned a value
-typeof y == 'undefined';  // true, y never declared
-typeof z == 'undefined';  // true, z set to undefined
-```
-
-### Null Type
-* Null type has only one value, ```null```
-* null usually represents an empty object pointer
-* When defining a variable meant to hold an object but value hasn't been
-assigned, set it to null
-
-```
-var obj = null;
-typeof obj;   // 'object';
-typeof null;  // 'object';
-```
-
-### Boolean Type
-* Boolean type has two values, ```true``` or ```false```
-```
-var on_off = true;
-```
-
-#### Cast to Boolean
-```
-var message = 'I am a message';
-var bool = Boolean(message);  // bool == true;
-```
-
-#### Type conversion to Boolean
-```
-if (message) {  // message is automatically converted to Boolean type
-  //
-}
-```
-
-### Number Type
-* Number type uses IEEE-754 format to represent both integers and floating
-point values (represented as 64-bit floating point)
-* JavaScript doesn't distinguish between integers and floating point numbers
-```
-let i = 42;
-let f = 3.14159
-
-typeof i;  // number
-typeof f;  // number
-```
-* Use ```isNaN()``` method to test if variable is a number
-```
-isNaN(1);       // false
-isNaN('blue');  // true
-isNaN('1');     // false
-isNaN(3.14159); // false
-```
-* Use ```Number.isInteger()``` method to test for integer
-```
-Number.isInteger(100);    // true
-Number.isInteger(100.0);  // true
-Number.isInteger(100.1);  // false
-```
-
-* Numbers can also be created using the ```Number()``` constructor but returns
-an object
-```
-// ex 1
-let nObj = new Number(100);
-typeof nObj;                       // object
-console.log(nObj.valueOf());       // 100
-Number.isInteger(nObj.valueOf());  // true
-```
-* Because of rounding errors avoid testing for specific floating point values
-```
-let a = 0.1;
-let b = 0.2;
-
-if ( (a + b) == 0.3 ) { // avoid testing for specific floating point value
-  console.log('equal');
-} else {
-  console.log('not equal');
-}
-// not equal
-```
-
-* Use ```Number()```, ```parseInt()```, ```parseFloat()``` to convert non-numeric values
-into numbers
-
-```
-let x = parseInt('1');
-console.log(x);   // 1
-typeof x;         // 'number'
-
-let n = parseInt('not a number');
-n;          // NaN
-isNaN(n);   // true
-```
-
-* Unary ```+``` operator can also do string to number conversion
-
-```
-let str = '70';
-typeof str;             // 'string'
-let num = +str;
-typeof num == 'number'; // true
-```
 
 ### String Type
 * A string in JavaScript is a sequence of zero or more 16-bit unicode (UTF-16)
@@ -423,6 +311,240 @@ const A = Symbol.for('shared symbol');
 const B = Symbol.for('shared symbol');
 ```
 
+### Number Type
+* Number type uses IEEE-754 format to represent both integers and floating
+point values (represented as 64-bit floating point)
+* JavaScript doesn't distinguish between integers and floating point numbers
+```
+let i = 42;
+let f = 3.14159;
+
+typeof i;  // number
+typeof f;  // number
+```
+#### Infinity
+* ```Infinity``` _**is a special error value**_ representing any number that is too big
+for JavaScript to deal with
+* The biggest number allowed is ```1.7976931348623157e+308```
+```
+console.log(1e308);  // 1e+308
+console.log(2e308);  // Infinity
+console.log(4/0);    // Infinity
+```
+
+#### NaN
+* ```NaN``` _**is a special error value**_ that is short for "Not a Number"
+* It's used when an operation is attempted and the result isn’t numerical
+```
+console.log('hello * 5');  // NaN
+```
+
+* Use ```isNaN()``` method to test if variable is a number
+```
+isNaN(1);       // false
+isNaN('blue');  // true
+isNaN('1');     // false
+isNaN(3.14159); // false
+```
+
+* Use ```Number.isFinite()``` method to test for a number
+```
+Number.isFinite(100);    // true
+Number.isFinite(1/0);    // false
+Number.isFinite(NaN);    // false
+Number.isFinite(100.0);  // true
+```
+
+* Use ```Number.isInteger()``` method to test for an integer
+
+* Numbers can also be created using the ```Number()``` constructor but returns
+an object
+```
+// ex 1
+let nObj = new Number(100);
+typeof nObj;                       // object
+console.log(nObj.valueOf());       // 100
+Number.isInteger(nObj.valueOf());  // true
+```
+* Because of rounding errors avoid testing for specific floating point values
+```
+let a = 0.1;
+let b = 0.2;
+
+if ( (a + b) == 0.3 ) { // avoid testing for specific floating point value
+  console.log('equal');
+} else {
+  console.log('not equal');
+}
+// not equal
+```
+
+* Use ```parseInt()```, ```parseFloat()``` or ```Number()``` to convert non-numeric values
+into numbers
+
+```
+let x = parseInt('1 is a number');
+console.log(x);   // 1
+typeof x;         // 'number'
+
+let n = parseInt('not a number');
+n;          // NaN
+isNaN(n);   // true
+
+let n = Number('42');
+n;  // 42
+
+```
+* Unary ```+``` operator can also do string to number conversion
+
+```
+let str = '70';
+typeof str;             // 'string'
+let num = +str;
+typeof num == 'number'; // true
+```
+
+### Boolean Type
+* Boolean type has two values, ```true``` or ```false```
+```
+let on_off = true;
+```
+
+#### Cast to Boolean
+```
+let message = 'I am a message';
+let bool = Boolean(message);  // bool == true;
+```
+
+#### Type conversion to Boolean
+```
+if (message) {  // message is automatically converted to Boolean type
+  //
+}
+```
+
+### Undefined Type
+* Undefined is a JavaScript data type with single/special value of ```undefined```
+
+```
+let x;
+// let y;
+let z = undefined;
+typeof x == 'undefined';  // true, x never assigned a value
+typeof y == 'undefined';  // true, y never declared
+typeof z == 'undefined';  // true, z set to undefined
+```
+
+### Null Type
+* Null type has only one value, ```null```
+* null usually represents an empty object pointer
+* When defining a variable meant to hold an object but value hasn't been
+assigned, set it to null
+
+```
+var obj = null;
+typeof obj;   // 'object';
+typeof null;  // 'object';
+```
+
+### Falsy Values
+* In JavaScript the following values are considered to be _**false**_
+  * false
+  * 0
+  * ""   // empty string
+  * NaN
+  * null
+  * undefined
+
+## Operators
+### ```++, --``` increment/decrement operators
+* Works with any data type (Number, String, Boolean, Object)
+* _**Non-numeric operand is converted to a number or NaN**_
+* If operand is an object, define valueOf() function for custom handling
+```
+// ex 1
+let str = '1';
+++str;    // 2
+str = '1 is a number';
+++str;   // NaN
+
+// ex 2
+let b = false;
+++b;    // 1
+--b;    // 0
+--b;    // -1
+
+// ex 3
+let obj = {x : 1, valueOf : function() { this.x++; return x;} };
+++obj;  // 2
+++obj;  // 3
+```
+
+### ```+, -``` unary operator
+* Performs numeric (_string to number_) conversion
+```
+// ex 1
+let s = '01';
++s;     // 1, same as parseInt(s) or Number(s);
+-s;     // -1
+```
+
+### ```!, &&, ||``` operators
+
+#### Logical NOT (!)
+* Can be applied to any type. Always returns a Boolean value
+```
+!false      // true
+!"blue"     // false
+!0          // true
+!NaN        // true
+!""         // true
+!12345      // false
+!{}         // false
+```
+* Use to convert a value to its Boolean equivalent
+```
+var b = !!"blue";   // typeof b == 'boolean', b == true
+var b = !!0;        // typeof b == 'boolean', b == false
+var b = !!NaN;      // typeof b == 'boolean', b == false
+var b = !!"";       // typeof b == 'boolean', b == false
+var b = !!12345;    // typeof b == 'boolean', b == true
+```
+
+b. Logical AND (&&)
+- Can be used with any operand type
+
+- Used as 'short circuit' operator
+If first value determines result, second value is never evaluated
+
+// Examples
+var found = false;
+var res = found && undeclaredVariable;  // res == false
+
+var found = true;
+var res = found && undeclaredVariable;  // throws reference error
+
+var res = "" && {};   // res == "" (null string)
+var res = {} && "";   // res == "" (null string)
+
+var res = "I am a string" && {};    // res == {}
+var res = {} && "I am a string";    // res == "I am a string"
+
+
+c. Logical OR (||)
+- Also used as 'short-circuit' operator
+If first operand evaluated to true, second operand is not evaluated
+
+// Example
+var someObj;
+
+// Assign obj to empty object if someObj is null of undefined
+// someObj must be declared, otherwise reference error is thrown
+var obj = someObj || {};  // obj == {}
+
+var someObj = { x : 1 };
+var obj = someObj || {};  // obj == { x : 1 }
+
 ### Type Conversion
 - Every time an operator or a statement expects a value of a certain type
 but a different type is give, JS does automatic type conversion
@@ -472,91 +594,5 @@ a;                // "4"
 var b = 0 && "4";
 a;                // 0
 
-### Falsy Values
-* In JavaScript the following values are considered to be false
-
-1. false
-2. 0
-3. ""   // empty string
-4. NaN
-5. null
-6. undefined
-
-## Operators
-1. ++, -- increment/decrement operators
-
-- Works with any data type (number, string, boolean, object)
-
-- Non-numeric operand is converted to a number. If operand is an object,
-define valueOf() function for custom handling;
-
-// Example
-var obj = {x : 1, valueOf : function() { this.x++; return x;} };
-++obj;  // 2
-++obj;  // 3
-
-2. +, - unary operator
-
-- Performs numeric conversion
-
-// Example
-var s = '01';
-+s;     // 1, same as parseInt(s) or Number(s);
--s;     // -1
-
-3. !, &&, || operators
-
-a. Logical NOT (!)
-- Can be applied to any type. Always returns a Boolean value
-
-// Examples
-!false      // true
-!"blue"     // true
-!0          // true
-!NaN        // true
-!""         // true
-!12345      // false
-!{}         // false
-
-- Use to convert a value to its Boolean equivalent
-
-// Examples
-var b = !!"blue";   // typeof b == 'boolean', b == true
-var b = !!0;        // typeof b == 'boolean', b == false
-var b = !!NaN;      // typeof b == 'boolean', b == false
-var b = !!"";       // typeof b == 'boolean', b == false
-var b = !!12345;    // typeof b == 'boolean', b == true
-
-b. Logical AND (&&)
-- Can be used with any operand type
-
-- Used as 'short circuit' operator
-If first value determines result, second value is never evaluated
-
-// Examples
-var found = false;
-var res = found && undeclaredVariable;  // res == false
-
-var found = true;
-var res = found && undeclaredVariable;  // throws reference error
-
-var res = "" && {};   // res == "" (null string)
-var res = {} && "";   // res == "" (null string)
-
-var res = "I am a string" && {};    // res == {}
-var res = {} && "I am a string";    // res == "I am a string"
 
 
-c. Logical OR (||)
-- Also used as 'short-circuit' operator
-If first operand evaluated to true, second operand is not evaluated
-
-// Example
-var someObj;
-
-// Assign obj to empty object if someObj is null of undefined
-// someObj must be declared, otherwise reference error is thrown
-var obj = someObj || {};  // obj == {}
-
-var someObj = { x : 1 };
-var obj = someObj || {};  // obj == { x : 1 }
