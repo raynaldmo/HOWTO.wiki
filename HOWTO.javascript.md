@@ -348,10 +348,10 @@ age.toString();   // '54'
 #### Common Properties and Methods
 ```
 let name = 'Ray';
-name.length
-name.toUpperCase()
-name.toLowerCase()
-name.charAt('y')
+name.length;
+name.toUpperCase();
+name.toLowerCase();
+name.charAt('y');
 name.indexOf('a');
 name.lastIndexOf('a');
 name.concat(' Williams');
@@ -359,9 +359,18 @@ name.concat(' Williams');
 
 ### Template Literals
 * _**Template literals**_ are a special types of string that were introduced in ES6
-* Template literals use the backtick character ```bash````bash
+* Template literals use the back-tick character `
+```
+`It's a template literal!`
+```
+* Use of Template literals allows _**interpolation**_ in strings
+```
+const name = `me`
+let s = `Hello it's ${name}!`  // Hello it's me!
 
-
+// Hello it's me - it's been such a long, long time
+s = s.concat(` - it's been such a long, long time`);
+```
 
 ### Type Conversion
 - Every time an operator or a statement expects a value of a certain type
