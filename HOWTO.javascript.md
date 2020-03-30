@@ -40,8 +40,11 @@ modified
   * Boolean
   * Symbol
 
-* Any value that isn’t one of the primitive data types is an object
-* These include arrays, functions and object literals
+* _**Any value that isn’t one of the primitive data types is an object**_
+  * This includes 
+    * arrays
+    * object literals
+    * functions
 
 * Because of _loose typing_, there needs to be a way to determine data type
 * Use ```typeof``` operator to determine a data type
@@ -233,32 +236,59 @@ if (message) {  // message is automatically converted to Boolean type
 ### Number Type
 * Number type uses IEEE-754 format to represent both integers and floating
 point values (represented as 64-bit floating point)
-* Because of rounding errors avoid testing for specific floating point values
+* JavaScript doesn't distinguish between integers and floating point numbers
 ```
-var a = 0.1;
-var b = 0.2;
+let i = 42;
+let f = 3.14159
 
-if ( (a + b) == 0.3 ) { // avoid testing for specific floating point value
-  //
-}
+typeof i;  // number
+typeof f;  // number
 ```
-
-* To test if a variable is a Number, use ```isNaN()``` function
+* Use ```isNaN()``` method to test if variable is a number
 ```
 isNaN(1);       // false
 isNaN('blue');  // true
 isNaN('1');     // false
+isNaN(3.14159); // false
+```
+* Use ```Number.isInteger()``` method to test for integer
+```
+Number.isInteger(100);    // true
+Number.isInteger(100.0);  // true
+Number.isInteger(100.1);  // false
+```
+
+* Numbers can also be created using the ```Number()``` constructor but returns
+an object
+```
+// ex 1
+let nObj = new Number(100);
+typeof nObj;                       // object
+console.log(nObj.valueOf());       // 100
+Number.isInteger(nObj.valueOf());  // true
+```
+* Because of rounding errors avoid testing for specific floating point values
+```
+let a = 0.1;
+let b = 0.2;
+
+if ( (a + b) == 0.3 ) { // avoid testing for specific floating point value
+  console.log('equal');
+} else {
+  console.log('not equal');
+}
+// not equal
 ```
 
 * Use ```Number()```, ```parseInt()```, ```parseFloat()``` to convert non-numeric values
 into numbers
 
 ```
-var x = parseInt('1');
+let x = parseInt('1');
 console.log(x);   // 1
 typeof x;         // 'number'
 
-var n = parseInt('not a number');
+let n = parseInt('not a number');
 n;          // NaN
 isNaN(n);   // true
 ```
@@ -266,9 +296,9 @@ isNaN(n);   // true
 * Unary ```+``` operator can also do string to number conversion
 
 ```
-var str = '70';
+let str = '70';
 typeof str;             // 'string'
-var num = +str;
+let num = +str;
 typeof num == 'number'; // true
 ```
 
@@ -370,6 +400,27 @@ let s = `Hello it's ${name}!`  // Hello it's me!
 
 // Hello it's me - it's been such a long, long time
 s = s.concat(` - it's been such a long, long time`);
+```
+
+### Symbols
+* Symbols were introduced as a new primitive value in ES6
+* Symbols can be used to create unique values - helps to avoid naming collisions
+* The main use case for symbols is as object property keys
+* Use Symbol() constructor / function to create a symbol
+```
+// ex 1
+const uniqueId = Symbol();
+uniqueId; //   Symbol
+
+// ex 2
+// Declare Symbol with description
+const uniqueId1 = Symbol('This is uniqueId1');
+uniqueId1; // Symbol('This is uniqueId1')
+```
+* Two variables can point to the same symbol using the ```for()``` method
+```
+const A = Symbol.for('shared symbol');
+const B = Symbol.for('shared symbol');
 ```
 
 ### Type Conversion
