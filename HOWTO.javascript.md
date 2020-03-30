@@ -33,12 +33,12 @@ modified
 ## Data Types
 * In JavaScript all data types are objects or have an object representation
 * JavaScript has six  _**primitive**_ data types
-  * Undefined
-  * Null
   * String (UTF-16)
+  * Symbol
   * Number
   * Boolean
-  * Symbol
+  * Undefined
+  * Null
 
 * _**Any value that isn’t one of the primitive data types is an object**_
   * This includes 
@@ -254,13 +254,22 @@ typeof sObject;                 // object
 console.log(sObject.valueOf()); // 'This is a string'
 ```
 
-* Use toString() method to convert numbers, booleans, objects to
-string representation
+* Use ```String()``` or ```toString()``` method to convert numbers, booleans, objects to
+a string
+* Also can use string concatenator ```+``` to do string conversion
 
 ```
 // ex 1
 let age = 54;
 age.toString();   // '54'
+
+ageString = String(age); // ageString == '54';
+
+// ex 2
+let status = false;
+String(status);  // "false"
+status = true;
+String(status); // "true"
 ```
 
 #### Common Properties and Methods
@@ -383,19 +392,16 @@ if ( (a + b) == 0.3 ) { // avoid testing for specific floating point value
 into numbers
 
 ```
-let x = parseInt('1 is a number');
-console.log(x);   // 1
+let x = parseInt('1 is a number');  // x == 1
 typeof x;         // 'number'
 
-let n = parseInt('not a number');
-n;          // NaN
+let n = parseInt('not a number'); // n ==  NaN
 isNaN(n);   // true
 
-let n = Number('42');
-n;  // 42
-
+n = Number('42'); // n == 42
+n = Number('this is a string'); // n == NaN
 ```
-* Unary ```+``` operator can also do string to number conversion
+* Unary ```+``` operator can also do _string to number conversion_
 
 ```
 let str = '70';
@@ -410,7 +416,7 @@ typeof num == 'number'; // true
 let on_off = true;
 ```
 
-#### Cast to Boolean
+* To Convert to Boolean type use ```Boolean()``` constructor
 ```
 let message = 'I am a message';
 let bool = Boolean(message);  // bool == true;
@@ -441,6 +447,9 @@ typeof z == 'undefined';  // true, z set to undefined
 * When defining a variable meant to hold an object but value hasn't been
 assigned, set it to null
 
+* In general, values tend to be set to ```undefined``` by JavaScript
+whereas values are usually set to ```null``` manually (explicitly) by the programmer
+
 ```
 var obj = null;
 typeof obj;   // 'object';
@@ -450,14 +459,15 @@ typeof null;  // 'object';
 ### Falsy Values
 * In JavaScript the following values are considered to be _**false**_
   * false
-  * 0
-  * ""   // empty string
+  * 0 or -0
+  * "" or ''  // empty string
+  * ``        // empty template literal
   * NaN
   * null
   * undefined
 
 ## Operators
-### ```++, --``` increment/decrement operators
+#### ```++, --``` increment/decrement operators
 * Works with any data type (Number, String, Boolean, Object)
 * _**Non-numeric operand is converted to a number or NaN**_
 * If operand is an object, define valueOf() function for custom handling
@@ -480,7 +490,7 @@ let obj = {x : 1, valueOf : function() { this.x++; return x;} };
 ++obj;  // 3
 ```
 
-### ```+, -``` unary operator
+#### ```+, -``` unary operator
 * Performs numeric (_string to number_) conversion
 ```
 // ex 1
@@ -489,9 +499,9 @@ let s = '01';
 -s;     // -1
 ```
 
-### ```!, &&, ||``` operators
+#### ```!, &&, ||``` operators
 
-#### Logical NOT (!)
+##### Logical NOT (!)
 * Can be applied to any type. Always returns a Boolean value
 ```
 !false      // true
@@ -511,88 +521,84 @@ var b = !!"";       // typeof b == 'boolean', b == false
 var b = !!12345;    // typeof b == 'boolean', b == true
 ```
 
-b. Logical AND (&&)
-- Can be used with any operand type
+##### Logical AND (&&)
+* Can be used with any operand type
+* _**Used as 'short circuit' operator**_
+  * If first value determines result, second value is never evaluated
+```
+let found = false;
+let res = found && undeclaredVariable;  // res == false
 
-- Used as 'short circuit' operator
-If first value determines result, second value is never evaluated
+found = true;
+res = found && undeclaredVariable;  // throws reference error
 
-// Examples
-var found = false;
-var res = found && undeclaredVariable;  // res == false
+res = "" && {};   // res == "" (null string)
+res = {} && "";   // res == "" (null string)
 
-var found = true;
-var res = found && undeclaredVariable;  // throws reference error
-
-var res = "" && {};   // res == "" (null string)
-var res = {} && "";   // res == "" (null string)
-
-var res = "I am a string" && {};    // res == {}
-var res = {} && "I am a string";    // res == "I am a string"
+res = "I am a string" && {};    // res == {}
+res = {} && "I am a string";    // res == "I am a string"
 
 
-c. Logical OR (||)
-- Also used as 'short-circuit' operator
-If first operand evaluated to true, second operand is not evaluated
+##### Logical OR (||)
+* Also can be used as 'short-circuit' operator
+* If first operand evaluated to true, second operand is not evaluated
+```
+// ex 1
+let someObj;
 
-// Example
-var someObj;
-
-// Assign obj to empty object if someObj is null of undefined
+// Assign obj to empty object if someObj is null or undefined
 // someObj must be declared, otherwise reference error is thrown
-var obj = someObj || {};  // obj == {}
+let obj = someObj || {};  // obj == {}
 
-var someObj = { x : 1 };
+someObj = { x : 1 };
 var obj = someObj || {};  // obj == { x : 1 }
+```
 
-### Type Conversion
-- Every time an operator or a statement expects a value of a certain type
-but a different type is give, JS does automatic type conversion
+### Type Conversion / Coercion
+* When an operator or a statement expects a value of a certain type
+but a different type is given, JavaScript does automatic type conversion
 
-1. + operator
+#### ```+``` operator (string concatenation)
 
-- When one operand is a string and the other is not, the other operand is
+* When one operand is a string and the other is not, the other operand is
 converted to a string and the result is concatenated
 
-- In any other case (neither operand is a string), the operands are converted
-to numbers and the results are added.
+* In any other case (_neither operand is a string_), the operands are converted
+to numbers and the results are added
+```
+let s = "The answer is " + 42;  // "This answer is 42"
+let s1 = 3 + 4 + "5";           // "75"
+let x = 3 + 5;                  // 8
+let y = 1 + true;               // 2
+let z = null + false;           // 0
+z = null + true ;               // 1
+z = undefined + true;           // NaN
 
-// Examples
-var s = "The answer is " + 42;  // "This answer is 42"
-var s1 = 3 + 4 + "5";           // "75"
-var x = 3 + 5;                  // 8
-var y = 1 + true;               // 2
-var z = null + false;           // 0
+#### ``` -, *, /, %, ++, --``` arithmetic operators
+* Non-numeric operands are converted to numbers or NaN
 
-2. -, *, /, %, ++, -- arithmetic operators
-
-- Non-numeric operands are converted to numbers
-
-3. == operator
-
-- Non-numeric operands are converted to numbers
-
-// Examples
+#### ```==``` operator
+* Non-numeric operands are converted to numbers or NaN
+```
 "0" == true;  // converts to 0 == 1, comparison is false
 "3" == 3;     // converts to 3 == 3, comparison is true
+"this is a string" == 3; // converts "this is a string" to NaN, comparison is false
+```
 
-4. <, >, <=, >= relational operators
-
-- Non-numeric operands are converted to numbers
-
-// Examples
+#### ```<, >, <=, >=``` relational operators
+* Non-numeric operands are converted to numbers or NaN
+```
 true < 2;     // converts to 1 < 2, true
 true < null;  // converts to 1 < 0, false
 "3" < 4;      // converts to 3 < 4, true
-
-5. && and || logical operators
-
-- No type conversion is performed
-
-var a = 0 || "4";
-a;                // "4"
-var b = 0 && "4";
-a;                // 0
-
+'this is a string' < 1 // false
+'this is a string' > 1 // false
+```
+#### ```&& , ||``` logical operators
+* _**No type conversion is performed**_
+```
+let a = 0 || "4";  // a ==  "4"
+let b = 0 && "4";  // a == 0
+```
 
 
