@@ -573,6 +573,7 @@ let y = 1 + true;               // 2
 let z = null + false;           // 0
 z = null + true ;               // 1
 z = undefined + true;           // NaN
+```
 
 #### ``` -, *, /, %, ++, --``` arithmetic operators
 * Non-numeric operands are converted to numbers or NaN
@@ -596,6 +597,7 @@ true < null;  // converts to 1 < 0, false
 ```
 #### ```&& , ||``` logical operators
 * _**No type conversion is performed**_
+
 ```
 let a = 0 || "4";  // a ==  "4"
 let b = 0 && "4";  // a == 0
