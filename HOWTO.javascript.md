@@ -356,6 +356,13 @@ isNaN('1');     // false
 isNaN(3.14159); // false
 ```
 
+* Use ```Number.isNaN()``` method to check if a value is NaN
+```
+Number.isNaN(NaN);      // true
+Number.isNaN(5);        // false
+Number.isNaN('blue');   // false
+```
+
 * Use ```Number.isFinite()``` method to test for a number
 ```
 Number.isFinite(100);    // true
@@ -467,7 +474,44 @@ typeof null;  // 'object';
   * ```undefined```
 
 ## Operators
-#### ```++, --``` increment/decrement operators
+### Comparison Operators ```==, ====```
+#### Soft Equality ```==```
+* If data type is non-numeric, it's converted to a numeric value
+* Use ```Number()``` for conversion
+```
+" " == 0;            // true  (strange!)
+" " == "0";          // false
+false == "0";        // true
+"1" == true;         // true
+"2" == true;         // false
+"true" == true;      // false
+null == undefined;   // true
+```
+
+#### Hard / Strict Equality ```===```
+* Tests for equality but only returns true if and only if values are the same data type
+```
+" " === 0;            // false
+" " === "0";          // false
+false === "0";        // false
+"1" === true;         // false
+"2" === true;         // false
+"true" === true;      // false
+null === undefined;   // false
+
+// NaN is the only value in JavaScript that is not equal to itself
+NaN === NaN           // false - this is JavaScript language quirk
+```
+* _**Always use hard equality when testing if two values are equal**_
+
+#### Inequality ```!=, !==```
+* Work in a similar way to the soft and hard equality operators
+
+#### Relational ```<, >, <=, >=``` Operators
+* These operate the same as Soft Equality / Inequality operators so type conversion
+is performed
+
+#### Increment / Decrement Operators ```++, --```
 * Works with any data type (Number, String, Boolean, Object)
 * _**Non-numeric operand is converted to a number or NaN**_
 * If operand is an object, define valueOf() function for custom handling
@@ -490,7 +534,7 @@ let obj = {x : 1, valueOf : function() { this.x++; return x;} };
 ++obj;  // 3
 ```
 
-#### ```+, -``` unary operator
+####  Unary Operator ```+, -```
 * Performs numeric (_string to number_) conversion
 ```
 // ex 1
@@ -499,7 +543,7 @@ let s = '01';
 -s;     // -1
 ```
 
-#### ```!, &&, ||``` operators
+#### Logical Operators ```!, &&, ||```
 
 ##### Logical NOT (!)
 * Can be applied to any type. Always returns a Boolean value
@@ -524,8 +568,8 @@ var b = !!12345;    // typeof b == 'boolean', b == true
 ##### Logical AND (&&)
 * Can be used with any operand type
 * Used as _'short circuit'_ operator
-* If first value evaluated to false, second value is never evaluated
-* If first value evaluated to true, second value is evaluated
+* _If first value evaluates to false, second value is never evaluated_
+* _If first value evaluates to true, second value is evaluated_
 ```
 let found = false;
 let res = found && undeclaredVariable;  // res == false
@@ -543,7 +587,7 @@ res = {} && "I am a string";    // res == "I am a string"
 ##### Logical OR (||)
 * Also can be used as _'short-circuit'_ operator
 * If first operand evaluates to false, second operand is evaluated
-
+* If first operand evaluates to true, second operand is never evaluated
 ```
 // ex 1
 let someObj;
@@ -554,6 +598,14 @@ let obj = someObj || {};  // obj == {}
 
 someObj = { x : 1 };
 var obj = someObj || {};  // obj == { x : 1 }
+```
+
+#### Bitwise Operators ```~, &, | ^```
+* Bitwise operators work with operands as 32-bit integers
+* JavaScript converts values used into a 32-bit integer
+* Operation is performed and result is displayed as decimal value
+```
+// ex TBD
 ```
 
 ### Type Conversion / Coercion
@@ -577,10 +629,10 @@ z = null + true ;               // 1
 z = undefined + true;           // NaN
 ```
 
-#### ``` -, *, /, %, ++, --``` arithmetic operators
+#### Arithmetic ``` -, *, /, %, ++, --``` Operators
 * Non-numeric operands are converted to numbers or NaN
 
-#### ```==``` operator
+#### Comparison Operator ```==``` 
 * Non-numeric operands are converted to numbers or NaN
 ```
 "0" == true;  // converts to 0 == 1, comparison is false
@@ -588,7 +640,7 @@ z = undefined + true;           // NaN
 "this is a string" == 3; // converts "this is a string" to NaN, comparison is false
 ```
 
-#### ```<, >, <=, >=``` relational operators
+#### Relational ```<, >, <=, >=``` Operators
 * Non-numeric operands are converted to numbers or NaN
 ```
 true < 2;     // converts to 1 < 2, true
