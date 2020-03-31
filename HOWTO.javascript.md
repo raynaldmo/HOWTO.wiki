@@ -662,4 +662,58 @@ let a = 0 || "4";  // a ==  "4"
 let b = 0 && "4";  // a == 0
 ```
 
+## Reference Types
+### Arrays
+* An array is an ordered collection of values.
 
+- In JavaScript arrays are a specialized form of JavaScript object.
+Array indexes are really just property names that happen to be integers
+
+- Arrays are a specialized kind of object. The square brackets used to access
+array elements work just like the square brackets used to access object properties.
+
+var obj = {};     // Create a plain object
+obj[1] = "one";   // Index it with an integer
+
+- What is special about arrays is that when you use property names that are
+non-negative integers less than 2^32, the array automatically maintains the
+value of the length property for you.
+
+- Arrays inherit properties from Array.prototype
+
+1. Creating arrays
+
+// Examples
+var empty = [];
+var primes = [2, 3, 5, 7, 11];
+var misc = [ 1.1, true, "a", ];
+var arr = new Array();
+var arr1 = new Array(10);
+
+arr1.length  // 10
+
+2. Adding/Deleting array elements
+
+// Examples
+var arr = [];           // Start with an empty array
+arr.push("zero")        // Add a value at the end.  arr = ["zero"]
+arr.push("one", "two")  // Add two more values.  arr = ["zero", "one", "two"]
+
+var arr = [1,2,3];
+delete arr[1];   // a now has no element at index 1
+1 in arr         // => false: no array index 1 is defined
+arr.length       // => 3: delete does not affect array length
+
+3. Iterating arrays
+
+// Example
+var arr = [1,2,3,4,5];
+// Compute the sum of the array elements
+var sum = 0;
+data.forEach(function(value) { sum += value; });
+sum   // 15
+
+4. Test for array
+
+Array.isArray([])     // true
+Array.isArray({})     // false
