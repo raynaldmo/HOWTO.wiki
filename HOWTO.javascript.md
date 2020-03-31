@@ -664,45 +664,69 @@ let b = 0 && "4";  // a == 0
 
 ## Reference Types
 ### Arrays
-* An array is an ordered collection of values.
+* An array is an ordered collection of values
+* Use square brackets and index to access array elements
+* If an element in an array is empty, ```undefined``` is returned
+#### Creating arrays
+```
+// ex 1
+// Create array literal
+let empty = [];
+empty[0]         // undefined
+empty[42]        // undefined
 
-- In JavaScript arrays are a specialized form of JavaScript object.
-Array indexes are really just property names that happen to be integers
+// ex 2
+const primes = [2, 3, 5, 7, 11];
+primes[0];    // 2
+primes[1];    // 3
+let misc = [ 1.1, true, "a" ];
 
-- Arrays are a specialized kind of object. The square brackets used to access
-array elements work just like the square brackets used to access object properties.
+// ex 3
+// Create array using Array Constructor
+let arr = new Array();
+let arr1 = new Array(10);  // all elements are undefined
+```
 
-var obj = {};     // Create a plain object
+* Arrays inherit methods and properties from Array.prototype
+```
+let arr = [];
+arr.length;      // 0
+arr.push(1,'two', 'three');
+arr.reverse();   // 'three', 'two', 1
+arr.length;      // 3
+
+```
+
+* In JavaScript, arrays are a specialized kind of object
+* Array indexes are really just property names that happen to be integers
+* The square brackets used to access array elements work just like the square brackets 
+used to access object properties
+```
+typeof [];      // object
+typeof Array()  // object
+typeof Array;   // function
+
+let obj = {};
 obj[1] = "one";   // Index it with an integer
-
-- What is special about arrays is that when you use property names that are
+obj.valueOf();    // {1: 'one'}
+```
+* What is special about arrays is that when you use property names that are
 non-negative integers less than 2^32, the array automatically maintains the
 value of the length property for you.
 
-- Arrays inherit properties from Array.prototype
-
-1. Creating arrays
-
-// Examples
-var empty = [];
-var primes = [2, 3, 5, 7, 11];
-var misc = [ 1.1, true, "a", ];
-var arr = new Array();
-var arr1 = new Array(10);
-
-arr1.length  // 10
-
-2. Adding/Deleting array elements
-
-// Examples
-var arr = [];           // Start with an empty array
+#### Adding/Deleting array elements
+```
+// ex 1
+const arr = [];         // Start with an empty array
 arr.push("zero")        // Add a value at the end.  arr = ["zero"]
 arr.push("one", "two")  // Add two more values.  arr = ["zero", "one", "two"]
 
-var arr = [1,2,3];
+// ex 2
+const arr = [1,2,3];
 delete arr[1];   // a now has no element at index 1
 1 in arr         // => false: no array index 1 is defined
 arr.length       // => 3: delete does not affect array length
+```
 
 3. Iterating arrays
 
