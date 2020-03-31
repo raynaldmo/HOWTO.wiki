@@ -474,7 +474,7 @@ typeof null;  // 'object';
   * ```undefined```
 
 ## Operators
-### Comparison Operators ```==, ====```
+### Comparison Operators ```==, ===```
 #### Soft Equality ```==```
 * If data type is non-numeric, it's converted to a numeric value
 * Use ```Number()``` for conversion
