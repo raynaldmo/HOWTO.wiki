@@ -270,6 +270,11 @@ let status = false;
 String(status);  // "false"
 status = true;
 String(status); // "true"
+
+// ex 3
+let age = 54;
+let s = 'My age is ' + age;
+console.log(age);   // 'My age is 54'
 ```
 
 #### Common Properties and Methods
