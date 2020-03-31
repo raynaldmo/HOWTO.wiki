@@ -723,7 +723,15 @@ arr.push("one", "two")  // Add two more values.  arr = ["zero", "one", "two"]
 
 // ex 2
 const arr = [1,2,3];
+arr.length;      // 3
+arr;             // [1, 2, 3]
 delete arr[1];   // a now has no element at index 1
+
+// length is still 3 - deleted value is replaced by undefined
+arr.length;      // 3
+arr[1];          // undefined
+
+// Use in operator to check for value in array
 1 in arr         // => false: no array index 1 is defined
 arr.length       // => 3: delete does not affect array length
 ```
