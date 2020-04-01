@@ -685,6 +685,14 @@ let misc = [ 1.1, true, "a" ];
 // Create array using Array Constructor
 let arr = new Array();
 let arr1 = new Array(10);  // all elements are undefined
+
+// ex 4
+// Multidimensional array
+let arr = [ [0,'zero'], [1,'one'], [2,'two'] ];
+arr[0][0];     // 0
+arr[0][1];     // 'zero'
+arr[2][0];     // 2
+arr[1][1];     // 'one'
 ```
 
 * Arrays inherit methods and properties from ```Array.prototype```
@@ -735,6 +743,8 @@ arr[1];          // undefined
 arr.length       // => 3: delete does not affect array length
 ```
 
+
+
 #### Destructuring Arrays
 * _**Destructuring**_ was introduced in ES6
 * Destructuring an array takes values out of an array and assigns
@@ -761,6 +771,41 @@ arr.join(' & ')   // "1 & two & 3 & four"
 
 // Slice an array
 arr.slice(1,3)   // ['two', 3]
+
+// Array splice
+// Inserts and / or removes array items at a particular position
+arr.splice(3,1, 'number 4');  // [1, 'two', 3, 'number four']
+
+// Remove array item
+arr.splice(3,1);  // [1, 'two', 3]
+
+// Reverse array
+arr.reverse();   // [3, 'two', 1]
+
+// Check for value in Array
+arr.indexOf(1);            // 2
+arr.indexOf('number 4');   // -1
+
+// Check for value in Array - Added in ES6
+arr.includes(1);           // true
+arr.includes('number 4');  // false
+```
+
+#### Iterating arrays
+```
+// ex 1
+// Compute the sum of the array elements
+let arr = [1,2,3,4,5];
+let sum = 0;
+
+data.forEach(function(value) { sum += value; });
+sum   // 15
+```
+
+#### Test for array
+```
+Array.isArray([])     // true
+Array.isArray({})     // false
 ```
 
 #### Spread Operator ```...```
@@ -772,16 +817,3 @@ let arr1 = [ ...arr, ...[ 4,5,6] ];
 arr1;          // [1, 2, 3, 4, 5, 6]
 ```
 
-#### Iterating arrays
-
-// Example
-var arr = [1,2,3,4,5];
-// Compute the sum of the array elements
-var sum = 0;
-data.forEach(function(value) { sum += value; });
-sum   // 15
-
-4. Test for array
-
-Array.isArray([])     // true
-Array.isArray({})     // false
