@@ -687,7 +687,7 @@ let arr = new Array();
 let arr1 = new Array(10);  // all elements are undefined
 ```
 
-* Arrays inherit methods and properties from Array.prototype
+* Arrays inherit methods and properties from ```Array.prototype```
 ```
 let arr = [];
 arr.length;      // 0
@@ -696,7 +696,6 @@ arr.reverse();   // 'three', 'two', 1
 arr.length;      // 3
 
 ```
-
 * In JavaScript, arrays are a specialized kind of object
 * Array indexes are really just property names that happen to be integers
 * The square brackets used to access array elements work just like the square brackets 
@@ -736,7 +735,44 @@ arr[1];          // undefined
 arr.length       // => 3: delete does not affect array length
 ```
 
-3. Iterating arrays
+#### Destructuring Arrays
+* _**Destructuring**_ was introduced in ES6
+* Destructuring an array takes values out of an array and assigns
+them as individual values
+* Works similarly to PHP ```list()``` construct
+
+* Reference [Destructuring Assignment](https://www.sitepoint.com/es6-destructuring-assignment/)
+```
+const [x, s, o] = [1, 'a string', {}];
+typeof x;   // number
+x;          // 1
+typeof s;   // string
+s;          // 'a string'
+typeof o;   // object
+o;          // {}
+```
+#### Array Methods
+```
+let arr = [1, 'two', 3, 'four'];
+
+// Convert array to string
+arr.join();       // '1, two, 3, four'
+arr.join(' & ')   // "1 & two & 3 & four"
+
+// Slice an array
+arr.slice(1,3)   // ['two', 3]
+```
+
+#### Spread Operator ```...```
+* Spread Operator was introduced in ES6
+* Can be used to concatenate arrays
+```
+let arr = [1, 2, 3];
+let arr1 = [ ...arr, ...[ 4,5,6] ];
+arr1;          // [1, 2, 3, 4, 5, 6]
+```
+
+#### Iterating arrays
 
 // Example
 var arr = [1,2,3,4,5];
