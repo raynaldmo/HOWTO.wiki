@@ -817,3 +817,22 @@ let arr1 = [ ...arr, ...[ 4,5,6] ];
 arr1;          // [1, 2, 3, 4, 5, 6]
 ```
 
+### Sets
+* Introduced in ES6
+* The Set object lets you store _**unique**_ values of any type (Primitive or Object)
+* Useful way to keep track of data without having to check for duplication
+* Reference [Set Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
+
+### Maps
+* Introduced in ES6
+* Used to keep a list of key and value pairs
+* Similar to ```hashes``` or ```dictionaries``` in other programming languages
+* Maps are similar to JavaScript objects but have some important differences
+  * Objects are limited to using strings for key values
+    * Maps can use any data type as a key
+  * Use Map size property to efficiently find the number of object key-value pairs
+  * Unlike objects Maps don't use Inheritance (via Prototype Chaining) and are solely 
+    focused on the storage and retrieval of key-value pairs
+  * Object properties can be accessed directly, whereas get() method must 
+    be used to retrieve any value
+* Reference [Map Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
