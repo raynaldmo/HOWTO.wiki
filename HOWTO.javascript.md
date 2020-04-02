@@ -866,100 +866,130 @@ arr1;          // [1, 2, 3, 4, 5, 6]
 
 ## Functions
 * A function is a block of code that is defined once but may be executed,
-or invoked, any number of times.
+or invoked, any number of times
+* In JavaScript functions are ```first class objects```
+  * This means you can set properties and methods on functions (just like other objects)
+* JavaScript functions can be 
+  * Treated as values
+  * Assigned to variables
+  * Stored in properties of objects
+  * Stored as elements of an array
+  * Passed as arguments to functions
+  * Returned from functions
 
-- In JavaScript functions are objects. You can set properties and methods on
-functions (just like other objects)
+* Function definitions can be nested within other functions, and have access to
+any variables that were in scope where the function was defined
+  * This means that JavaScript functions are _**closures**_
+* A _**Constructor**_ is a function (using the ```new``` keyword) that creates objects
 
-- Functions can be assigned to variables and be passed as a parameter
-to other functions
+### Defining Functions
+* Four ways to define a function
+  * Function Declaration
+  * Function Expression
+  * Function Constructor
 
-- Function definitions can be nested within other functions, and have access to
-any variables that were in scope where the function was defined.
-This means that JavaScript functions are closures.
-
-- A constructor is a function (using the new keyword) that creates objects
-
-1. Defining functions
-
-a. Function declaration
-
-// Example 1 - square a number
+#### Function Declaration
+```
+// ex 1 square a number
 function square(x) {
   return x * x;
 }
 
-// Example 2
+// ex 2
 // Compute the distance between Cartesian points (x1,y1) and (x2,y2).
 function distance(x1, y1, x2, y2) {
-    var dx = x2 - x1;
-    var dy = y2 - y1;
+    let dx = x2 - x1;
+    let dy = y2 - y1;
     return Math.sqrt(dx*dx + dy*dy);
 }
 
-// Example 3 - recursive function
+// ex 3 - recursive function
 function factorial(x) {
     if (x <= 1) return 1;
     return x * factorial(x-1);
 }
 
-// Example 4 - nested function
+// ex 4 - nested function
 function hypotenuse(a, b) {
   function square(x) {
     return x *x;
   }
-
   // square() is a closure - it has access to
   // variables a, b when it (square() function) is invoked at a later time
   return Math.sqrt(square(a) + square(b));
 }
 
+// invoke hypotenuse
 hypotenuse(3,4) // 5
+```
 
-b. Function expression
-
-// Example
+#### Function Expression
+* Function is assigned to a variable
+* Function can be _**anonymous function or named function**_
+```
+// ex 1
+// Anonymous function 
 var square = function(x) {
   return x * x;
 };
 
-2. Function invocation
-- Functions can be invoked in four ways : as functions, as methods,
-as constructors, indirectly through their call() and apply methods.
-
-a. as a function
-
-var r = square(100);          // r == 100
-var h = hypotenuse(3, 4);    // h == 5
-
-b. as a method
-
-// Example
-var obj = { x : 100, f : function() { return 2 * this.x; }};
-obj.f();    // 200
-
-c. as a constructor
-
-// Example
-function F(first_name, last_name) {
-  this.name = first_name + ' ' + last_name;
+// ex 2
+// Named function 
+var square = function sq(x) {
+  return x * x;
 }
 
-var obj = new F('Sam', 'Smith');
+```
+#### Function Constructor
+* A function can also be declared using the constructor ```Function()```
+* The body of the function is entered as a string
+* Functions created this way are also created in the global scope, regardless 
+of where they are actually declared
+```
+const square = Function('x', 'return x * x');
+```
+
+###  Invoking a Function
+* Functions can be invoked in four ways
+  * As a function 
+  * As a a method
+  * As a constructor
+  * Indirectly through ```call()``` or ```apply()``` method
+
+#### As a Function
+```
+let r = square(100);         // r == 100
+let h = hypotenuse(3, 4);    // h == 5
+```
+
+#### As a Method
+```
+let obj = { x : 100, f : function() { return 2 * this.x; }};
+obj.f();    // 200
+```
+
+#### As a Constructor using ```new```
+```
+function F(first_name, last_name) {
+  this.name = `${first_name} ${last_name}`;
+}
+
+let obj = new F('Sam', 'Smith');
 obj.name;   // 'Sam Smith'
+```
 
+### Indirectly through ```call()``` or ```apply()``` method
+```
+// ex 1
+let obj1 = { x : 100, f1 : function (x) { console.log(x * this.x); } };
+let obj2 = { x : 200 };
 
-d. indirectly through function call() and apply() methods.
+obj1.f1(2);              // 200
+obj2.f1(2);              // type error, obj2.f1 is not a function
+obj1.f1.call(obj2, 2);   // 400
 
-// Example 1
-var obj1 = { x : 100, f1 : function (x) { console.log(x * this.x); } };
-var obj2 = { x : 200 };
-
-obj1.f1(2)              // 200
-obj2.f1(2)              // type error, obj2.f1 is not a function
-obj1.f1.call(obj2, 2)   // 400
-
-// Example 2 - arguments variable is not true array but use forEach function
+// ex 2
+// arguments variable is not true array but use forEach function
 // on it using call method
 function f(arr) {
   Array.prototype.forEach.call(arguments,function(elem,idx) {
@@ -973,15 +1003,9 @@ Output:
 0 1
 1 2
 2 "three"
+```
 
-- JavaScript functions can be :
 
-1. treated as values
-2. assigned to variables,
-3. stored in properties of objects
-4. stored as elements of an array
-5. passed as arguments to functions
-6. returned from functions
 
 - Argument passing
 
