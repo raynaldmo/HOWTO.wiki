@@ -863,3 +863,155 @@ arr1;          // [1, 2, 3, 4, 5, 6]
   * Object properties can be accessed directly, whereas get() method must 
     be used to retrieve any value
 * Reference [Map Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
+
+## Functions
+* A function is a block of code that is defined once but may be executed,
+or invoked, any number of times.
+
+- In JavaScript functions are objects. You can set properties and methods on
+functions (just like other objects)
+
+- Functions can be assigned to variables and be passed as a parameter
+to other functions
+
+- Function definitions can be nested within other functions, and have access to
+any variables that were in scope where the function was defined.
+This means that JavaScript functions are closures.
+
+- A constructor is a function (using the new keyword) that creates objects
+
+1. Defining functions
+
+a. Function declaration
+
+// Example 1 - square a number
+function square(x) {
+  return x * x;
+}
+
+// Example 2
+// Compute the distance between Cartesian points (x1,y1) and (x2,y2).
+function distance(x1, y1, x2, y2) {
+    var dx = x2 - x1;
+    var dy = y2 - y1;
+    return Math.sqrt(dx*dx + dy*dy);
+}
+
+// Example 3 - recursive function
+function factorial(x) {
+    if (x <= 1) return 1;
+    return x * factorial(x-1);
+}
+
+// Example 4 - nested function
+function hypotenuse(a, b) {
+  function square(x) {
+    return x *x;
+  }
+
+  // square() is a closure - it has access to
+  // variables a, b when it (square() function) is invoked at a later time
+  return Math.sqrt(square(a) + square(b));
+}
+
+hypotenuse(3,4) // 5
+
+b. Function expression
+
+// Example
+var square = function(x) {
+  return x * x;
+};
+
+2. Function invocation
+- Functions can be invoked in four ways : as functions, as methods,
+as constructors, indirectly through their call() and apply methods.
+
+a. as a function
+
+var r = square(100);          // r == 100
+var h = hypotenuse(3, 4);    // h == 5
+
+b. as a method
+
+// Example
+var obj = { x : 100, f : function() { return 2 * this.x; }};
+obj.f();    // 200
+
+c. as a constructor
+
+// Example
+function F(first_name, last_name) {
+  this.name = first_name + ' ' + last_name;
+}
+
+var obj = new F('Sam', 'Smith');
+obj.name;   // 'Sam Smith'
+
+
+d. indirectly through function call() and apply() methods.
+
+// Example 1
+var obj1 = { x : 100, f1 : function (x) { console.log(x * this.x); } };
+var obj2 = { x : 200 };
+
+obj1.f1(2)              // 200
+obj2.f1(2)              // type error, obj2.f1 is not a function
+obj1.f1.call(obj2, 2)   // 400
+
+// Example 2 - arguments variable is not true array but use forEach function
+// on it using call method
+function f(arr) {
+  Array.prototype.forEach.call(arguments,function(elem,idx) {
+      console.log(idx, elem);
+  });
+}
+
+f(1,2,'three');
+
+Output:
+0 1
+1 2
+2 "three"
+
+- JavaScript functions can be :
+
+1. treated as values
+2. assigned to variables,
+3. stored in properties of objects
+4. stored as elements of an array
+5. passed as arguments to functions
+6. returned from functions
+
+- Argument passing
+
+- Pass argument by value means value of variable(s) is/are copied into
+function local variable(s)
+
+// Example
+function f (name) {
+  // name is primitive type, local copy is changed, passed in value is
+  // unchanged
+  name = '';
+}
+
+var name = 'James';
+f(name);
+console.log(name);  // 'James'
+
+- Passing argument by reference means memory location of variable(s) is/are copied
+into function local variable(s)
+
+// Example
+function f(obj) {
+  obj.name = 'Jewel';
+}
+
+var obj = { name : 'Sam' };
+console.log(obj.name);  // 'Sam'
+f(obj);
+console.log(obj.name);  // 'Jewel'
+
+- In JavaScript all function arguments are passed by value. If argument is an
+object (reference variable), the effect is the same as passing by reference since
+JavaScript store objects in heap memory
