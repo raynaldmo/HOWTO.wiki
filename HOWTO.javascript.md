@@ -791,14 +791,41 @@ arr.includes(1);           // true
 arr.includes('number 4');  // false
 ```
 
-#### Iterating arrays
+#### Iterating Arrays
+* Use standard ```for``` loop
+```
+let arr = [1,2,3,4,5];
+for (let i=0, max = arr.length; i < max; i++) {
+  console.log(arr[i]);
+}
+```
+
+* ES6 added the ```for-of``` loop
+```
+let arr = [1,2,3,4,5];
+for (const val of arr) {   // Note that val has local scope
+   console.log(val);
+}
+val;      // Uncaught ReferenceError: val is not defined
+```
+
+* Use ```Array.forEach()``` method
 ```
 // ex 1
-// Compute the sum of the array elements
+// print array values
 let arr = [1,2,3,4,5];
+
+arr.forEach(function(val) {
+  console.log(val)
+)};
+
+// ex 2
+// Compute the sum of the array elements
 let sum = 0;
 
-data.forEach(function(value) { sum += value; });
+arr.forEach(function(val) { 
+  sum += val; }
+);
 sum   // 15
 ```
 
