@@ -868,7 +868,7 @@ arr1;          // [1, 2, 3, 4, 5, 6]
 * A function is a block of code that is defined once but may be executed,
 or invoked, any number of times
 * In JavaScript functions are ```first class objects```
-  * This means you can set properties and methods on functions (just like other objects)
+  * This means you can set properties and methods on functions - just like other objects
 * JavaScript functions can be 
   * Treated as values
   * Assigned to variables
@@ -978,7 +978,7 @@ let obj = new F('Sam', 'Smith');
 obj.name;   // 'Sam Smith'
 ```
 
-### Indirectly through ```call()``` or ```apply()``` method
+#### Indirectly through ```call()``` or ```apply()``` method
 ```
 // ex 1
 let obj1 = { x : 100, f1 : function (x) { console.log(x * this.x); } };
@@ -1005,37 +1005,127 @@ Output:
 2 "three"
 ```
 
+### Argument Passing
+* In JavaScript _**all function arguments are passed by value**_
+* If an argument is an object (reference variable), the effect is the same as 
+passing by reference since JavaScript store objects in heap memory
+* Function _**parameters**_ are set when the function is defined
+* When a function is invoked, it is provided with _**arguments**_
 
-
-- Argument passing
-
-- Pass argument by value means value of variable(s) is/are copied into
+#### Passing an argument by value
+* Passing an argument by value means value of variable(s) is/are copied into
 function local variable(s)
-
-// Example
-function f (name) {
+```
+// ex 1
+function f(name) {    // name is a function parameter
   // name is primitive type, local copy is changed, passed in value is
   // unchanged
-  name = '';
+  name = 'Ray';
 }
 
-var name = 'James';
-f(name);
+let name = 'James';
+f(name);            // name is function argument
 console.log(name);  // 'James'
-
-- Passing argument by reference means memory location of variable(s) is/are copied
+```
+#### Passing an argument by reference
+* Passing an argument by reference means memory location of variable(s) is/are copied
 into function local variable(s)
-
-// Example
+```
+// ex 1
 function f(obj) {
   obj.name = 'Jewel';
 }
 
-var obj = { name : 'Sam' };
+let obj = { name : 'Sam' };
 console.log(obj.name);  // 'Sam'
 f(obj);
 console.log(obj.name);  // 'Jewel'
+```
 
-- In JavaScript all function arguments are passed by value. If argument is an
-object (reference variable), the effect is the same as passing by reference since
-JavaScript store objects in heap memory
+#### ```arguments``` variable
+* Every function has a special variable called ```arguments```
+* ```arguments``` is an _array like_ object that contains every argument passed 
+to the function when it is invoked
+* ```arguments``` has length property but because it's not a true array doesn't have
+normal array methods like ```forEach()``, ```join()``` and ```slice()```
+```
+// ex 1
+function arguments() {
+    return arguments;
+}
+
+let result = arguments('hello', NaN);
+Array.isArray(result);    // false
+typeof result;            // 'object'
+JSON.stringify(result);   // "{"0":"hello","1":null}
+
+result.length             // 2
+result[0];                // 'hello'
+result[1];                // NaN
+```
+
+#### ```rest``` operator ```(...)```
+* Introduced in ES6
+* Use ```rest``` operator to convert function arguments into real array
+```
+// ex 1
+function arguments(...args) {   // rest operator is three dots
+    return args;
+}
+
+let result = arguments('hello', NaN);
+Array.isArray(result);    // true
+typeof result;            // 'object'
+JSON.stringify(result);   // "["hello",null]"
+result[0];                // "hello"
+result[1];                // NaN
+
+// Use for-of loop to dump array values
+for (let val of result) { 
+   console.log(val);
+}
+hello
+NaN
+
+// ex 2
+// Use rest operator in function to accept any number of values
+function mean(...values) {
+  let total = 0;
+
+  for(const val of values) {
+    total += val;
+  }
+  return total/values.length;
+}
+
+// compute mean
+let res = mean(2,8,13,11,4,2);
+res;    // 6.666666666667
+```
+
+#### Default Parameters
+* ES6 introduced a clean way to specify default parameters for a function
+```
+// ex 1
+function printName(name='No name') {  // default value is 'No name'
+  console.log(`I am ${name}`);
+}
+
+printName();         // 'I am No name'
+printName('Ray');    // 'I am Ray'
+
+// ex 2
+// Default parameters should always come after non-default parameters
+
+function discount(price, discount=10) {
+  return price * (100 - discount) / 100;
+}
+
+// 10% discount
+discount(20);      // 18
+
+// 50% discount
+discount(20, 50);  // 10
+```
+
+
