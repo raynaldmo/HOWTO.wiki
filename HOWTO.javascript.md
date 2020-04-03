@@ -1313,7 +1313,18 @@ d = function() {
 * A function that is passed as an argument to another is known as a _**callback**_
 ```
 // ex 1
-function loginUser(email, password, premium = false) {
-
+function checkUser(id, enablePremium, premium = false) {
+  // ...
+  if (typeof enablePremium === 'function') {
+    if (premium === true) {
+      enablePremium(id);
+    }
+  }
 }
+
+function enablePremium(id) {
+   console.log(`User ${id} is premium user`);
+}
+
+checkUser(1, enablePremium, true);  // 'User 1 is premium user'
 ```
