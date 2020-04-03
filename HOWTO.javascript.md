@@ -1001,7 +1001,6 @@ const tax = (salary) => {
 }
 ```
 
-
 ###  Invoking a Function
 * Functions can be invoked in four ways
   * As a function 
@@ -1181,4 +1180,131 @@ discount(20);      // 18
 discount(20, 50);  // 10
 ```
 
+### Function Hoisting
+* JavaScript source is actually compiled but no executable is generated
+* Compiler makes at least two passes through code
+* _**Hoisting**_ is the JavaScript interpreter’s action of moving all variable
+and function declarations to the top of the current scope, 
+regardless of where they are defined
+* _**Function declarations**_ are "hoisted" (moved) to top during compilation
+phase
+  * Means that function don't have to declared / defined before being used
+* _**Function expressions**_ are **not** hoisted
+```
+// ex 1
+// ... more code
+console.log(sum(10,10));  // 20
 
+// ... more code
+function sum(num1, num2) {
+  return num1 + num2;
+}
+
+// ... more code
+
+// code after compilation
+// ... more code
+function sum(num1, num2) {  // function declaration is hoisted
+  return num1 + num2;
+}
+
+// ... more code
+console.log(sum(10,10));    // 20
+```
+```
+// ex 2
+// ... more code
+console.log(sum(10,10));
+
+// ... more code
+var sum = function (num1, num2) {  // function expression is not hoisted
+  return num1 + num2;
+};
+...
+
+// code after compilation
+// ... more code
+var sum;                          // variable is hoisted
+console.log(sum(10,10));          // throws ReferenceError, sum is undefined
+sum = function (num1, num2) {     // function expressions are not hoisted
+  return num1 + num2;
+};
+```
+
+### Variable Hoisting
+* Variables declared with ```var``` are hoisted to top during compile stage
+* Best practice is to use ```const``` and ```let``` to declare variables at the 
+beginning of a block - making hoisting unnecessary
+```
+// ex 1
+// ... more code
+function f() {
+  console.log(a);
+  console.log(b);
+  var a = b;
+  var b = 2;
+  console.log(b);
+  console.log(a);
+}
+// ... more code
+
+// code after compilation
+// ... more code
+function f() {
+  var a;            // variable declaration hoisted to top
+  var b;            // ditto
+  console.log(a);   // 'undefined'
+  console.log(b);   // 'undefined'
+  a = b;
+  b = 2;
+  console.log(b);   // 2
+  console.log(a);   // 'undefined'
+}
+// ... more code
+```
+
+* Function declarations are hoisted/moved to top first, then variables
+```
+// ex 1
+// ... more code
+var a = b();
+var c = d();
+
+// .. more code
+console.log(a);
+console.log(c);
+
+// .. more code
+function b() {  // function declaration
+  return 2;
+}
+
+var d = function() {  // function expression
+  return b();
+}
+// ... more code
+
+// code after compilation
+// ... more code
+function b() {
+  return 2;
+}
+
+// ... more code
+var a;
+var c;
+var d:
+a = b();
+c = d();            // throws ReferenceErr, d is undefined
+console.log(a);     // 2
+console.log(c);     // 'undefined'
+
+d = function() {
+  return b();
+}
+// ... more code
+```
+
+* Best practice to prevent problems due to hoisting
+  * Use function declarations - not function expressions
+  * Define function expressions (and function declarations) before invoking them
