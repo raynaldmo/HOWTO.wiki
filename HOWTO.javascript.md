@@ -1188,7 +1188,7 @@ and function declarations to the top of the current scope,
 regardless of where they are defined
 * _**Function declarations**_ are "hoisted" (moved) to top during compilation
 phase
-  * Means that function don't have to declared / defined before being used
+  * Means that functions don't have to declared / defined before being used
 * _**Function expressions**_ are **not** hoisted
 ```
 // ex 1
@@ -1308,3 +1308,12 @@ d = function() {
 * Best practice to prevent problems due to hoisting
   * Use function declarations - not function expressions
   * Define function expressions (and function declarations) before invoking them
+
+### Callbacks
+* A function that is passed as an argument to another is known as a _**callback**_
+```
+// ex 1
+function loginUser(email, password, premium = false) {
+
+}
+```
