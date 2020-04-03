@@ -42,9 +42,9 @@ modified
 
 * _**Any value that isn’t one of the primitive data types is an object**_
   * This includes 
-    * arrays
-    * object literals
-    * functions
+    * Arrays  ```[]```
+    * Object Literals ```{}```
+    * Functions ```function() {}```
 
 * Because of _loose typing_, there needs to be a way to determine data type
 * Use ```typeof``` operator to determine a data type
@@ -887,6 +887,7 @@ any variables that were in scope where the function was defined
   * Function Declaration
   * Function Expression
   * Function Constructor
+  * Arrow Function
 
 #### Function Declaration
 ```
@@ -948,6 +949,58 @@ of where they are actually declared
 ```
 const square = Function('x', 'return x * x');
 ```
+
+#### Arrow Function (```=>```)
+* Introduced in ES6
+* Arrow function advantages:
+  * Much less verbose than normal function declaration
+  * Single parameter doesn't need parentheses
+  * Single line body doesn't need braces
+  * ```return``` keyword isn’t required if return statement is the only statement body
+* Arrow functions are always anonymous, so if you want to refer to them, 
+you must assign them to a variable
+* Arrow functions are mostly used for short, anonymous functions
+* Function parameters come before the ```=>``` and the main body of the function comes
+after the ```=>```
+```
+// ex 1
+// single parameter, no return keyword needed
+const square = x => x*x; // parameter is x, body is x*x
+
+let res = square(2);
+res;     // 4
+
+// ex 2
+// multiple parameters, no return keyword needed
+const add = (x,y) => x + y;
+
+let res = add(2,3);
+res;    // 5
+
+// ex 3
+// multiple parameters, use explicit return keyword
+const add1 = (x,y) => { let val = x + y; return val; }
+
+let res = add(2,3);
+res;    // 5
+
+// ex 4
+// no parameters - use empty parentheses
+let printName = () => console.log('My name is Ray');
+
+printName();    // 'My name is Ray'
+
+// ex 5
+// Multi-line function require braces and explicit return statement
+const tax = (salary) => {
+  const taxable = salary - 8000;
+  const lowerRate = 0.25 * taxable;
+  taxable = taxable - 20000;
+  const higherRate = 0.4 * taxable;
+  return lowerRate + higherRate;
+}
+```
+
 
 ###  Invoking a Function
 * Functions can be invoked in four ways
