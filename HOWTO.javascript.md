@@ -178,6 +178,14 @@ let s = 'string 1';   // global variable s
 console.log(s);                      // 'string 1'
 // global variable s1 doesn't exist
 console.log(s1);                     // Uncaught ReferenceError: s1 is not defined
+
+// ex 3
+for (var i = 0; i < 10; ++i) {}
+console.log(i); // 10      // i has global scope
+
+// j has local scope
+for (let j = 0; j < 10; ++j) {}
+console.log(j);            // ReferenceError: j is not defined
 ```
 
 ### Variable Naming
@@ -743,8 +751,6 @@ arr[1];          // undefined
 arr.length       // => 3: delete does not affect array length
 ```
 
-
-
 #### Destructuring Arrays
 * _**Destructuring**_ was introduced in ES6
 * Destructuring an array takes values out of an array and assigns
@@ -956,22 +962,26 @@ const square = Function('x', 'return x * x');
   * Much less verbose than normal function declaration
   * Single parameter doesn't need parentheses
   * Single line body doesn't need braces
-  * ```return``` keyword isn’t required if return statement is the only statement body
-* Arrow functions are always anonymous, so if you want to refer to them, 
+  * ```return``` keyword isn’t required if single line body
+* Arrow functions are always _**anonymous**_, so if you want to refer to them, 
 you must assign them to a variable
-* Arrow functions are mostly used for short, anonymous functions
-* Function parameters come before the ```=>``` and the main body of the function comes
+* Arrow functions are _mostly used for short, anonymous functions_
+* Though they provide succinct syntax, Arrow functions don't allow use of:
+  * arguments 
+  * super, or new.target
+and cannot be used as a constructor
+* Function parameters come before the ```=>``` and the main body of the function comes  
 after the ```=>```
 ```
 // ex 1
-// single parameter, no return keyword needed
+// single parameter, value of x*x implicitly returned, no return keyword needed
 const square = x => x*x; // parameter is x, body is x*x
 
 let res = square(2);
 res;     // 4
 
 // ex 2
-// multiple parameters, no return keyword needed
+// multiple parameters, value of x + y implicitly returned, no return keyword needed
 const add = (x,y) => x + y;
 
 let res = add(2,3);
@@ -993,7 +1003,7 @@ printName();    // 'My name is Ray'
 // ex 5
 // Multi-line function require braces and explicit return statement
 const tax = (salary) => {
-  const taxable = salary - 8000;
+  let taxable = salary - 8000;
   const lowerRate = 0.25 * taxable;
   taxable = taxable - 20000;
   const higherRate = 0.4 * taxable;
@@ -1327,4 +1337,44 @@ function enablePremium(id) {
 }
 
 checkUser(1, enablePremium, true);  // 'User 1 is premium user'
+```
+
+#### Sorting Arrays with a Callback
+* Use sort() method with callback to determine sort order
+```
+// ex1
+let arr = [1,3,12,5,23,18,7];
+arr.sort();              // 1,12,18,23,3,5,7
+arr.sort(function(a,b) {
+  return a - b
+});                      // 1,3,5,7,12,18,23         
+
+arr.sort(function(a,b) {
+  return b - a
+});                      // 23,18,12,7,5,3,1
+
+```
+
+#### Array Iterators
+* Arrays have a number of methods that utilize _**callbacks**_ to make them more flexible
+* ```forEach()``
+```
+// Use Arrow function for callback
+colors.forEach( (color,index) =>
+    console.log(`Color at position ${index}  is ${color}`) );
+```
+
+* ```map()```
+```
+// ex 1
+let res = [1,2,3].map( x => 2 * x);
+res;  // [2,4,6]
+
+// ex 2
+let res = ['red','green','blue'].map( color => `<p> ${color.toUpperCase()}</p>` );
+res;    // ['<p>RED</p>', '<p>GREEN</p>', '<p>BLUE</p>']
+
+// ex 3
+let colors = ['red', 'green', 'blue'];
+colors.map((color, index, array) => `${index} is ${color}. ${array.length} items in total.`);
 ```
