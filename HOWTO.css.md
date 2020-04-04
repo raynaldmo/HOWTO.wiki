@@ -152,6 +152,7 @@
 * [Normalize.css](https://necolas.github.io/normalize.css/)  
 * [6 Methods For Vertical Centering With CSS](https://vanseodesign.com/css/vertical-centering/)  
 * [Understanding CSS Layout And The Block Formatting Context](https://www.smashingmagazine.com/2017/12/understanding-css-layout-block-formatting-context/)  
+* [Tools for Web Developers](https://developers.google.com/web/tools)  
 
 ## CSS Topics
 ***
