@@ -1463,3 +1463,201 @@ res;    // ['<p>RED</p>', '<p>GREEN</p>', '<p>BLUE</p>']
 let colors = ['red', 'green', 'blue'];
 colors.map((color, index, array) => `${index} is ${color}. ${array.length} items in total.`);
 ```
+
+## Objects
+* An object is an un-ordered collection of properties / keys values
+* Maps strings (properties / keys) to values
+* Object keys / properties are strings
+```
+// ex1
+let obj = {
+  1 : 'integer can be a key',
+  n : 100,
+  s : 'string',
+  a : [1,2,"three"],
+  o : { x : 1000, f : function() { console.log(this.x) }}
+};
+
+1, n, s, a , o are properties / keys
+obj.1       // 'integer can be key'
+obj.n       // 100
+obj.s       // 'string'
+obj.a[2]    // 'three'
+obj.o.f()   // 1000
+
+for (const p in obj) {
+    console.log(`p = ${p} typeof p = ${typeof p}`);
+}
+
+// All object keys / properties are strings
+p = 1 typeof p = string
+p = n typeof p = string
+p = s typeof p = string
+p = a typeof p = string
+p = o typeof p = string
+
+// Same as above loop without Template Literal
+for (p in obj) {
+    console.log('p = ' + p , 'typeof p = ' + typeof p);
+}
+
+// Print object values
+for (const k in obj) {
+    console.log(obj[k]);
+}
+
+'integer can be key'
+100
+string
+(3) [1, 2, 3]
+{x: 100, f: ƒ}
+```
+
+* In addition to its own set of properties, _**Objects**_ also inherit properties 
+of another object called it's _**Prototype**_
+  * This is known as _**Prototypal Inheritance**_ - See section on JavaScript OOP
+
+* Fundamental operations that can be performed on objects
+  * Create
+  * Query
+  * Set
+  * Delete
+  * Test
+  * Enumerate
+
+### Create Object
+#### Object Literal 
+* Inherits properties from ```Object.prototype```
+```
+// ex 1
+let obj = {};
+const user = { name :  "", registered : false }
+
+// ex 2 
+// Shorthand syntax introduced in ES6
+
+// long way - property and value have same name
+let user = { name: name, email: email };
+
+// short syntax ES6 way
+let user = { name, email };
+```
+#### Use Constructor
+* Use ```new``` keyword
+```
+// ex 1
+const o = new Object();       // built-in constructor
+const a = new Array();        // built-in constructor
+const d = new Date();         // "
+const r = new RegExp("js");   // "
+```
+* Above instances (o, a, d, r) inherit properties and methods from their
+corresponding prototype object
+  * o inherits properties and methods from ```Object.prototype```
+  * a inherits properties and methods from ```Array.prototype``` and ```Object.prototype```
+  * d inherits properties and methods from ```Date.prototype``` and ```Object.prototype```
+
+#### Use ```Object.create()```
+```
+// ex 1
+// Create new object obj using Object.create() parameter as its
+// prototype
+let obj = Object.create( { x : 1, fruit : 'grapes' });
+obj.x;       // 1
+obj.fruit;   // 'grapes'
+
+// ex 2
+const p = { x : 1 };
+const o = Object.create(p);
+p.isPrototypeOf(o)    // true
+
+#### Clone Object
+* Use ```JSON.stringify()``` and ```JSON.parse()```
+```
+// ex 1
+const obj = {
+  n : 100,
+  s: 'string',
+  o : { x : 1, fruit : 'apples', f : function() { console.log('fruit is ' + this.fruit)} }
+};
+
+const obj1 = JSON.parse(JSON.stringify(obj));
+obj.o.fruit         // 'apples'
+obj1.o.fruit        // 'apples'
+
+obj1["o"]["fruit"] = 'oranges';
+obj1.o.fruit        // 'oranges'
+obj.o.fruit         // 'apples', proves obj1 is a clone of obj
+
+obj.o.f()           // 'fruit is apples'
+obj1.o.f()          // throws reference error, technique above doesn't work for functions
+```
+
+### Query/Set Object properties
+* Use dot notation or brackets to access object properties
+  * ```obj.property```    // property used as indentifier
+  * ```obj["property"]``` // property used as string
+
+```
+// Example
+let obj = { x : 1000 }
+obj.x       // 1000
+obj["x"]    // 1000
+```
+#### Computed Properties
+* ES6 introduced the ability to create objects with computed property keys
+
+3. Deleting object properties (use delete keyword)
+
+// Examples
+var obj = { x : 1 };
+delete obj.x;           // ok, returns true
+delete obj.x;           // ok, does nothing
+delete obj.toString();  // does nothing, can't delete inherited method
+
+4. Testing Properties
+- Use in operator or Object.prototype.hasOwnProperty(prop)
+
+// Examples
+var obj = { x : 1 };
+"x" in obj            // returns true
+"y" in obj            // returns false
+"toString" in obj     // returns true, toString() is inherited property
+
+obj.hasOwnProperty("x")         // true
+obj.hasOwnProperty("toString")  // false
+
+- Can also test properties by testing against "undefined"
+
+// Examples
+obj.x !== undefined             // true
+obj.y !== undefined             // false
+obj.toString() !== undefined    // true
+
+5. Enumerating Properties
+- Use for/in loop
+
+// Example 1
+var obj = { x : 1, y : 2, z : 3 };
+for (var p in obj) {
+  if (obj.hasOwnProperty(p)) {
+      console.log(p, obj[p]);
+  }
+}
+
+Output:
+x 1
+y 2
+z 3
+
+// Example 2 - merge properties of objects o1 and o2
+function merge(o1, o2) {
+  for (var p in o2) {
+    if (o2.hasOwnProperty(p)) {
+      o1[p] = o2[p];
+    }
+  }
+  return o1;
+}
+
+
