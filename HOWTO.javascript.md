@@ -1570,6 +1570,7 @@ obj.fruit;   // 'grapes'
 const p = { x : 1 };
 const o = Object.create(p);
 p.isPrototypeOf(o)    // true
+```
 
 #### Clone Object
 * Use ```JSON.stringify()``` and ```JSON.parse()```
@@ -1604,6 +1605,7 @@ let obj = { x : 1000 }
 obj.x       // 1000
 obj["x"]    // 1000
 ```
+
 #### Computed Properties
 * ES6 introduced the ability to create objects with computed property keys
 
