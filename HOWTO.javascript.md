@@ -110,6 +110,9 @@ modified
   * ```screen``` object (provides info about screen resolution)
   * custom objects such as XMLHttpRequest object (used for AJAX)
 
+## References
+[Tools for Web Developers](https://developers.google.com/web/tools)
+
 ## Data Types
 * In JavaScript all data types are objects or have an object representation
 * JavaScript has six  _**primitive**_ data types
@@ -967,6 +970,8 @@ or invoked, any number of times
 any variables that were in scope where the function was defined
   * This means that JavaScript functions are _**closures**_
 * A _**Constructor**_ is a function (using the ```new``` keyword) that creates objects
+* All functions return a value
+  * If this is not explicitly stated, the function will return ```undefined```
 
 ### Defining Functions
 * Four ways to define a function
