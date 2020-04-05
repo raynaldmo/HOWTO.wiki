@@ -1786,14 +1786,17 @@ res;   // "Hello! Name is Ray and I'm 54"
 * All JavaScript functions are implicitly passed
   * arguments array
   * ```this``` object
-* ```this``` contains a reference to the object - usually calling object
+* ```this``` contains a reference to the object (normally the calling object)
 that was in context when a function or method is invoked
 * ```this``` is _**always**_ an object 
   * ```window``` object
   * global object
   * user defined object
-
-// Example 1 - global function
+```
+#### ```this``` in Global Function
+```
+// ex 1
+// global function
 function f() {
   console.log(this === window);
 }
@@ -1801,7 +1804,8 @@ function f() {
 window.f();   // true
 f();          // true
 
-function f() {
+// ex 2
+function f1() {
   // strict mode forces this to be 'undefined' if no 'context' object
   'use strict';
   console.log(this === window);
@@ -1809,48 +1813,73 @@ function f() {
 
 window.f();   // true, window object invoked f()
 f();          // false
+```
 
-// Example 2
+#### ```this``` in Object Method
+```
+// ex 1
 function print_name() {
   console.log(this.name);
 }
 
-var name = "William";
-var obj1 = { name : "Julie", print_name : print_name };
-var obj2 = { name : "Dante", print_name : print_name };
+const name = "William";
+const obj1 = { name : "Julie", print_name : print_name };
+const obj2 = { name : "Dante", print_name : print_name };
 
 print_name();         // 'William'
 obj1.print_name();    // 'Julie' (this == obj1)
 obj2.print_name();    // 'Dante' (this == obj2)
+```
+#### ```this``` Binding Rules
+* There are four rules for determining ```this`` value (or how ```this``` value gets bound)
+* All rules depend on _**call site**_ - the place in code where function gets executed
 
-- There are four rules for determining "this" value (or how "this" value gets bound)
-All rules depend on call site (place in code where function gets executed)
+##### Default Binding Rule
+* This rule has lowest precedence
+* In strict mode, ```this``` ===```undefined```
+* In non-strict mode, ```this``` == ```window``` or ```global``` (node.js)
 
-1. Default binding rule
+```
+// ex 1
+var x = 100;
+function f() { console.log(x);
+function f1() { console.log(this.x);   // this == window }
+function f2() { console.log(window.x); // this == window }
+f();      // 100
+f1():     // 100
+f2():     // 100
+x;        // 100
+this.x    // 100
+window.x  // 100
 
-- This rule has lowest precedence
-- in strict mode, this == undefined
-- non strict mode, this == window or global (node.js)
+// ex 2
+// let and const behave differently
+let x = 100;
+function f() { console.log(x);
+function f1() { console.log(this.x);   // this == window }
+function f2() { console.log(window.x); // this == window }
+f();      // 100
+f1():     // undefined
+f2():     // undefined
+x;        // 100
+this.x    // undefined
+window.x  // undefined
 
-// Example
-var x = 1000;
-function f() { console.log(this.x); }
-f();    // 1000
-
-2. Implicit binding rule
-
-// Example
-var obj = { x : , f : function(x) { this.x = x; } };
+##### Implicit Binding Rule
+```
+// ex 1
+let obj = { x : 1 , f : function(x) { this.x = x; } };
+obj.x         // 1
 obj.f(100);   // inside function f, this == obj
+obj.x;        // 100
 
-3. Explicit binding rule
-- Use Function.prototype.call or Function.prototype.apply methods to force
-"this" binding
-
-- Both call() and apply() take first parameter as "this" value to use in
+##### Explicit Binding Rule
+* Use ```Function.prototype.call()``` or ```Function.prototype.apply()``` methods to force
+```this``` binding
+* Both ```call()``` and ```apply()``` _**take first parameter**_ as ```this``` value to use in
 function
-
-// Example
+```
+// ex 1
 function f(first_name) {
   console.log(first_name + ' ' + this.last_name);
 }
@@ -1860,12 +1889,14 @@ var obj = { last_name : "Smith" };
 
 f('William');         // 'William Jones'
 f.call(obj, 'Sam');   // 'Sam Smith'
+```
 
-
-4. Hard binding
-- Use Function.prototype.bind()
-
-// Example 1
+##### Hard Binding
+* Use ```Function.prototype.bind()```
+* ```Function.prototype.bind()``` lets you specify the object that should 
+be used as ```this``` for all calls to the given function
+```
+// ex 1
 function f(first_name) {
   console.log(first_name + ' ' + this.last_name);
 }
@@ -1883,9 +1914,9 @@ f = function(first_name) {
 f('William');           // 'William Jones'
 f.call(obj1, 'Sam');    // 'Sam Jones'
 
-- Better yet, define and use bind() function
+// Better yet, define and use bind() function
 
-// Example 2
+// ex 2
 function bind(func, o) {
   return function(first_name) {
     func.call(o, first_name); // this is the function "call" site
@@ -1901,8 +1932,9 @@ var f1 = bind(f, obj);
 f1('William');    // 'William Jones'
 f1('Sam');        // 'Sam Jones'
 
-- Create a bind2 function and add to Function.prototype (all functions will
-now inherit bind2 method)
+// ex 3
+// Create a bind2() function and add to Function.prototype (all functions will
+now inherit bind2() method)
 
 if (!Function.prototype.bind2) {
   Function.prototype.bind2 = function(o) {
@@ -1913,7 +1945,6 @@ if (!Function.prototype.bind2) {
   }
 }
 
-// Example 3
 function f(first_name) {
   console.log(first_name + ' ' + this.last_name);
 }
@@ -1921,18 +1952,13 @@ function f(first_name) {
 var obj  = { last_name : "Sanchez" };
 f = f.bind2(f,obj);
 f('Julio');   // Julio Sanchez
+```
 
-- Function.prototype.bind lets you specify the object that should be used
-as "this" for all calls to the given function (in the above example, function f)
-this (determination)
-- Steps in determining "this" value/Precedence rules
-
-1. If function was called with new, "this" refers to the object returned
-
-2. If function was called with call() or apply() methods, "this" is first
-parameter (object) passed in (Explicit Binding)
-
-3. If function called via containing/owning object, "this" is the calling
-object (Implicit Binding)
-
-4. Default : "this" == window or global object (except in strict mode)
+#### How to determine ```this```
+* Steps in determining ```this``` value / Precedence rules
+  * If function was called with ```new```, ```this``` refers to the object returned
+  * If function was called with ```call()``` or ```apply()``` method, 
+    ```this``` is first parameter (object) passed in (_**Explicit Binding**_)
+  * If function called via containing/owning object, ```this``` is the calling 
+    object (_**Implicit Binding**_)
+  * Otherwise, ```this``` == ```window``` or ```global``` object (except in strict mode)
