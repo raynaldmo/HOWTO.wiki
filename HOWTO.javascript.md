@@ -1792,7 +1792,7 @@ that was in context when a function or method is invoked
   * ```window``` object
   * global object
   * user defined object
-```
+
 #### ```this``` in Global Function
 ```
 // ex 1
