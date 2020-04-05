@@ -1657,7 +1657,7 @@ obj[sym2];  // 'Symbol 2'
 ```
 
 ### Deleting Object Properties
-* Use delete keyword
+* Use ```delete``` keyword
 ```
 // ex 1
 const obj = { x : 1 };
