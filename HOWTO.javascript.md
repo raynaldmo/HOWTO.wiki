@@ -1831,7 +1831,7 @@ obj1.print_name();    // 'Julie' (this == obj1)
 obj2.print_name();    // 'Dante' (this == obj2)
 ```
 #### ```this``` Binding Rules
-* There are four rules for determining ```this`` value (or how ```this``` value gets bound)
+* There are four rules for determining ```this``` value (or how ```this``` value gets bound)
 * All rules depend on _**call site**_ - the place in code where function gets executed
 
 ##### Default Binding Rule
@@ -1864,6 +1864,7 @@ f2():     // undefined
 x;        // 100
 this.x    // undefined
 window.x  // undefined
+```
 
 ##### Implicit Binding Rule
 ```
