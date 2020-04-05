@@ -1489,6 +1489,9 @@ colors.map((color, index, array) => `${index} is ${color}. ${array.length} items
 
 ## Objects
 * An _**object**_ is an un-ordered collection of property / key values
+* An object is _**not**_ an ordered list like an ```Array```, ```Set``` or ```Map```
+  * Don't rely on the properties being in a certain order
+  * Properties don’t always appear in the order they were entered
 * Maps strings (properties / keys) to values
 * Object properties / keys are strings
 ```
@@ -1624,6 +1627,7 @@ obj1.o.f()          // throws reference error, technique above doesn't work for 
 
 ```
 // ex 1
+// query property
 let obj = { x : 1000 }
 obj.x       // 1000
 obj["x"]    // 1000
@@ -1712,4 +1716,223 @@ function merge(o1, o2) {
   return o1;
 }
 ```
+* Use Object.keys(), Object.values() and Object.entries() to iterate over
+object keys and values
+```
+// ex 1
+let registered = true;
+const obj = { name: 'Tester', email: 'test@example.com', 
+              status: registered ? true : false
+            };
 
+// enumerate keys
+for (const p of Object.keys(obj)) {
+  console.log(p);   // name, email, status
+}
+
+// enumerate values
+for (const p of Object.values(obj)) {
+  console.log(p);   // 'Tester', 'test@example.com', true
+}
+
+// enumerate keys and values
+for(const [key,val] of Object.entries(obj)) {
+    console.log(`${key}: ${val}`);
+}
+name: Tester
+email: test@example.com
+status: true
+```
+
+### Nested Objects
+* Objects can be nested
+```
+const nbaTeams = {
+teams: [ { city: 'Golden State', teamName : 'Warriors' },
+         { city: 'Chicago', teamName : 'Bulls' }
+       ]
+};
+nbaTeams.teams[0].city;      // 'Golden State'
+nbaTeams.teams[0].teamName;  // 'Warriors'
+
+```
+### Objects as Parameters
+```
+// ex1
+let obj = { greeting: "Hello", name: "Ray", age: 54 };
+
+function greet(obj) {
+    return `${obj.greeting}! Name is ${obj.name} and I'm ${obj.age}`;
+}
+let res = greet(obj);
+res;   // "Hello! Name is Ray and I'm 54"
+
+// ex 2
+function greet({greeting='Hello!', name, age}) {
+    return `${greeting}! Name is ${name} and I'm ${age}`;
+}
+
+// Note that property order can be changed
+res = greet({greeting: "What's up!", age: 54, name: 'Ray'});
+res;   // "What's up! Name is Ray and I'm 54"
+
+// ex 3
+// Use default greeting
+res = greet({name: 'Ray', age: 54});
+res;   // "Hello! Name is Ray and I'm 54"
+```
+
+### ```this``` keyword
+* All JavaScript functions are implicitly passed
+  * arguments array
+  * ```this``` object
+* ```this``` contains a reference to the object - usually calling object
+that was in context when a function or method is invoked
+* ```this``` is _**always**_ an object 
+  * ```window``` object
+  * global object
+  * user defined object
+
+// Example 1 - global function
+function f() {
+  console.log(this === window);
+}
+
+window.f();   // true
+f();          // true
+
+function f() {
+  // strict mode forces this to be 'undefined' if no 'context' object
+  'use strict';
+  console.log(this === window);
+}
+
+window.f();   // true, window object invoked f()
+f();          // false
+
+// Example 2
+function print_name() {
+  console.log(this.name);
+}
+
+var name = "William";
+var obj1 = { name : "Julie", print_name : print_name };
+var obj2 = { name : "Dante", print_name : print_name };
+
+print_name();         // 'William'
+obj1.print_name();    // 'Julie' (this == obj1)
+obj2.print_name();    // 'Dante' (this == obj2)
+
+- There are four rules for determining "this" value (or how "this" value gets bound)
+All rules depend on call site (place in code where function gets executed)
+
+1. Default binding rule
+
+- This rule has lowest precedence
+- in strict mode, this == undefined
+- non strict mode, this == window or global (node.js)
+
+// Example
+var x = 1000;
+function f() { console.log(this.x); }
+f();    // 1000
+
+2. Implicit binding rule
+
+// Example
+var obj = { x : , f : function(x) { this.x = x; } };
+obj.f(100);   // inside function f, this == obj
+
+3. Explicit binding rule
+- Use Function.prototype.call or Function.prototype.apply methods to force
+"this" binding
+
+- Both call() and apply() take first parameter as "this" value to use in
+function
+
+// Example
+function f(first_name) {
+  console.log(first_name + ' ' + this.last_name);
+}
+
+var last_name = 'Jones';
+var obj = { last_name : "Smith" };
+
+f('William');         // 'William Jones'
+f.call(obj, 'Sam');   // 'Sam Smith'
+
+
+4. Hard binding
+- Use Function.prototype.bind()
+
+// Example 1
+function f(first_name) {
+  console.log(first_name + ' ' + this.last_name);
+}
+
+var obj = { last_name : "Jones" };
+var obj1 = { last_name : "Smith" };
+
+var f1 = f;
+f = function(first_name) {
+  // this is present here but not used. instead we force this to be
+  // obj in f1 call
+  f1.call(obj, first_name);   // force last_name to always be 'Jones'
+};
+
+f('William');           // 'William Jones'
+f.call(obj1, 'Sam');    // 'Sam Jones'
+
+- Better yet, define and use bind() function
+
+// Example 2
+function bind(func, o) {
+  return function(first_name) {
+    func.call(o, first_name); // this is the function "call" site
+  }
+}
+
+function f(first_name) {
+  console.log(first_name + ' ' + this.last_name);
+}
+
+var obj  = { last_name : "Jones" };
+var f1 = bind(f, obj);
+f1('William');    // 'William Jones'
+f1('Sam');        // 'Sam Jones'
+
+- Create a bind2 function and add to Function.prototype (all functions will
+now inherit bind2 method)
+
+if (!Function.prototype.bind2) {
+  Function.prototype.bind2 = function(o) {
+    var func = this;  // i.e. the function
+    return function() {
+      return func.apply(o, arguments);
+    }
+  }
+}
+
+// Example 3
+function f(first_name) {
+  console.log(first_name + ' ' + this.last_name);
+}
+
+var obj  = { last_name : "Sanchez" };
+f = f.bind2(f,obj);
+f('Julio');   // Julio Sanchez
+
+- Function.prototype.bind lets you specify the object that should be used
+as "this" for all calls to the given function (in the above example, function f)
+this (determination)
+- Steps in determining "this" value/Precedence rules
+
+1. If function was called with new, "this" refers to the object returned
+
+2. If function was called with call() or apply() methods, "this" is first
+parameter (object) passed in (Explicit Binding)
+
+3. If function called via containing/owning object, "this" is the calling
+object (Implicit Binding)
+
+4. Default : "this" == window or global object (except in strict mode)
