@@ -1988,3 +1988,17 @@ f('Julio');   // Julio Sanchez
   * If function called via containing/owning object, ```this``` is the calling 
     object (_**Implicit Binding**_)
   * Otherwise, ```this``` == ```window``` or ```global``` object (except in strict mode)
+
+### Built-in Objects
+* Arrays, Fuctions and Objects are built-in global JavaScript objects
+* JavaScript has a number of other built-in global objects that can be 
+accessed from anywhere in a program
+
+#### JSON Object
+
+#### Math Object
+
+#### Date Object
+
+#### RegExp Object
+
