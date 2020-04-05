@@ -396,24 +396,47 @@ s = s.concat(` - it's been such a long, long time`);
 ```
 
 ### Symbols
-* Symbols were introduced as a new primitive value in ES6
-* Symbols can be used to create unique values - helps to avoid naming collisions
-* The main use case for symbols is as object property keys
-* Use Symbol() constructor / function to create a symbol
+* Symbols were introduced as a new _**primitive**_ value in ES6
+* Use ```Symbol()``` constructor to create a symbol
+* Every value returned from ```Symbol()`` is unique and immutable
+* The purpose of a Symbol is to guarantee unique identifiers for object properties
+  * This avoids naming collisions
+* Reference [Symbol Type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
 ```
 // ex 1
-const uniqueId = Symbol();
-uniqueId; //   Symbol
+const sym1 = Symbol();
+const sym2 = Symbol();
+sym1;           // Symbol()
+typeof sym1;    // 'symbol'
+
+// create object using symbols
+// below uses Computed Properties syntax
+let obj = { [sym1] : 'Symbol 1', [sym2] : 'Symbol 2' };
+obj;    // {Symbol(): "Symbol 1", Symbol(): "Symbol 2"}
+
+obj[sym1];  // 'Symbol 1'
+obj[sym2];  // 'Symbol 2'
+
+obj.sym1;   // undefined
+obj.sym2;   // undefined
+
+// sym1 and sym2 keys are guaranteed to be unique
+sym1 === sym2;   // false
 
 // ex 2
-// Declare Symbol with description
-const uniqueId1 = Symbol('This is uniqueId1');
-uniqueId1; // Symbol('This is uniqueId1')
+// with non-unique property names, undesired behavior can occur
+// below name value is over-written
+let obj1 = { name: "Name 1", name: "Name 2" };
+obj1;    // {name: "Name 2"}
+
 ```
 * Two variables can point to the same symbol using the ```for()``` method
 ```
-const A = Symbol.for('shared symbol');
-const B = Symbol.for('shared symbol');
+// ex 1
+const sym1 = Symbol.for('shared symbol');
+const sym2 = Symbol.for('shared symbol');
+
+sym1 === sym2  // true
 ```
 
 ### Number Type
@@ -1465,9 +1488,9 @@ colors.map((color, index, array) => `${index} is ${color}. ${array.length} items
 ```
 
 ## Objects
-* An object is an un-ordered collection of properties / keys values
+* An _**object**_ is an un-ordered collection of property / key values
 * Maps strings (properties / keys) to values
-* Object keys / properties are strings
+* Object properties / keys are strings
 ```
 // ex1
 let obj = {
@@ -1486,7 +1509,7 @@ obj.a[2]    // 'three'
 obj.o.f()   // 1000
 
 for (const p in obj) {
-    console.log(`p = ${p} typeof p = ${typeof p}`);
+  console.log(`p = ${p} typeof p = ${typeof p}`);
 }
 
 // All object keys / properties are strings
@@ -1519,8 +1542,7 @@ of another object called it's _**Prototype**_
 
 * Fundamental operations that can be performed on objects
   * Create
-  * Query
-  * Set
+  * Query and Set
   * Delete
   * Test
   * Enumerate
@@ -1535,6 +1557,7 @@ const user = { name :  "", registered : false }
 
 // ex 2 
 // Shorthand syntax introduced in ES6
+// Use when object properties and values have same name
 
 // long way - property and value have same name
 let user = { name: name, email: email };
@@ -1560,8 +1583,8 @@ corresponding prototype object
 #### Use ```Object.create()```
 ```
 // ex 1
-// Create new object obj using Object.create() parameter as its
-// prototype
+// Create new object obj using Object.create()
+//  Object.create() parameter is the created object's prototype
 let obj = Object.create( { x : 1, fruit : 'grapes' });
 obj.x;       // 1
 obj.fruit;   // 'grapes'
@@ -1596,70 +1619,97 @@ obj1.o.f()          // throws reference error, technique above doesn't work for 
 
 ### Query/Set Object properties
 * Use dot notation or brackets to access object properties
-  * ```obj.property```    // property used as indentifier
-  * ```obj["property"]``` // property used as string
+  * ```obj.property```     // property used as identifier
+  * ```obj["property"]```  // property used as string
 
 ```
-// Example
+// ex 1
 let obj = { x : 1000 }
 obj.x       // 1000
 obj["x"]    // 1000
+obj['x']    // 1000
+
+// dynamically set new property
+obj.s = 'This is a string';
+obj;    // {x: 1, s: "This is a string"}
 ```
 
 #### Computed Properties
-* ES6 introduced the ability to create objects with computed property keys
+* ES6 introduced the ability to create objects with computed property values
+* JavaScript code can be placed inside square brackets
+  * Property will be the return value of that code
+* Symbols are often used as a computed property
+```
+// ex 1
+let user = { ['user' + 'Name'] : 'Test'};
+user;    // {userName: "Test"}
 
-3. Deleting object properties (use delete keyword)
+// ex 2
+const sym1 = Symbol();
+const sym2 = Symbol();
 
-// Examples
-var obj = { x : 1 };
+// create object using symbols
+let obj = { [sym1] : 'Symbol 1', [sym2] : 'Symbol 2' };
+obj;    // {Symbol(): "Symbol 1", Symbol(): "Symbol 2"}
+
+obj[sym1];  // 'Symbol 1'
+obj[sym2];  // 'Symbol 2'
+```
+
+### Deleting Object Properties
+* Use delete keyword
+```
+// ex 1
+const obj = { x : 1 };
 delete obj.x;           // ok, returns true
 delete obj.x;           // ok, does nothing
 delete obj.toString();  // does nothing, can't delete inherited method
+```
 
-4. Testing Properties
-- Use in operator or Object.prototype.hasOwnProperty(prop)
-
-// Examples
-var obj = { x : 1 };
+### Testing Object Properties
+* Use ```in``` operator or ```Object.hasOwnProperty()```
+```
+// ex 1
+const obj = { x : 1 };
 "x" in obj            // returns true
 "y" in obj            // returns false
 "toString" in obj     // returns true, toString() is inherited property
 
 obj.hasOwnProperty("x")         // true
 obj.hasOwnProperty("toString")  // false
+```
 
-- Can also test properties by testing against "undefined"
-
-// Examples
+* Can also test properties by testing against ```undefined```
+```
+// ex 1
 obj.x !== undefined             // true
 obj.y !== undefined             // false
 obj.toString() !== undefined    // true
+```
 
-5. Enumerating Properties
-- Use for/in loop
-
-// Example 1
-var obj = { x : 1, y : 2, z : 3 };
-for (var p in obj) {
+### Enumerating Properties
+* Use ```for-in``` loop
+```
+// ex 1
+const obj = { x : 1, y : 2, z : 3 };
+for (const p in obj) {
   if (obj.hasOwnProperty(p)) {
       console.log(p, obj[p]);
   }
 }
-
-Output:
 x 1
 y 2
 z 3
 
-// Example 2 - merge properties of objects o1 and o2
+// ex 2  
+// merge properties of objects o1 and o2
 function merge(o1, o2) {
-  for (var p in o2) {
+  for (const p in o2) {
     if (o2.hasOwnProperty(p)) {
       o1[p] = o2[p];
     }
   }
   return o1;
 }
-
+```
 
