@@ -1873,6 +1873,7 @@ let obj = { x : 1 , f : function(x) { this.x = x; } };
 obj.x         // 1
 obj.f(100);   // inside function f, this == obj
 obj.x;        // 100
+```
 
 ##### Explicit Binding Rule
 * Use ```Function.prototype.call()``` or ```Function.prototype.apply()``` methods to force
