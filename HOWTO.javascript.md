@@ -1,7 +1,9 @@
 Table of Contents  
 =================  
   
+   * [Table of Contents](#table-of-contents)  
    * [JavaScript](#javascript)  
+      * [References](#references)  
       * [Data Types](#data-types)  
       * [Variables](#variables)  
          * [const keyword](#const-keyword)  
@@ -77,6 +79,28 @@ Table of Contents
          * [Callbacks](#callbacks)  
             * [Sorting Arrays with a Callback](#sorting-arrays-with-a-callback)  
             * [Array Iterators](#array-iterators)  
+      * [Objects](#objects)  
+         * [Create Object](#create-object)  
+            * [Object Literal](#object-literal)  
+            * [Use Constructor](#use-constructor)  
+            * [Use Object.create()](#use-objectcreate)  
+            * [Clone Object](#clone-object)  
+         * [Query/Set Object properties](#queryset-object-properties)  
+            * [Computed Properties](#computed-properties)  
+         * [Deleting Object Properties](#deleting-object-properties)  
+         * [Testing Object Properties](#testing-object-properties)  
+         * [Enumerating Properties](#enumerating-properties)  
+         * [Nested Objects](#nested-objects)  
+         * [Objects as Parameters](#objects-as-parameters)  
+         * [this keyword](#this-keyword)  
+            * [this in Global Function](#this-in-global-function)  
+            * [this in Object Method](#this-in-object-method)  
+            * [this Binding Rules](#this-binding-rules)  
+               * [Default Binding Rule](#default-binding-rule)  
+               * [Implicit Binding Rule](#implicit-binding-rule)  
+               * [Explicit Binding Rule](#explicit-binding-rule)  
+               * [Hard Binding](#hard-binding)  
+            * [How to determine this](#how-to-determine-this)  
 
 # JavaScript
 * A complete JavaScript implementation is made up of
