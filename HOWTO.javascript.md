@@ -479,6 +479,7 @@ typeof f;  // number
 for JavaScript to deal with
 * The biggest number allowed is ```1.7976931348623157e+308```
 ```
+typeof Infinity;     // 'number'
 console.log(1e308);  // 1e+308
 console.log(2e308);  // Infinity
 console.log(4/0);    // Infinity
@@ -488,6 +489,7 @@ console.log(4/0);    // Infinity
 * ```NaN``` _**is a special error value**_ that is short for "Not a Number"
 * It's used when an operation is attempted and the result isn’t numerical
 ```
+typeof NaN;                // 'number'
 console.log('hello * 5');  // NaN
 ```
 
@@ -1989,16 +1991,188 @@ f('Julio');   // Julio Sanchez
     object (_**Implicit Binding**_)
   * Otherwise, ```this``` == ```window``` or ```global``` object (except in strict mode)
 
-### Built-in Objects
-* Arrays, Fuctions and Objects are built-in global JavaScript objects
-* JavaScript has a number of other built-in global objects that can be 
-accessed from anywhere in a program
+### Global Object
+* At run-time, the JavaScript interpreter creates an object called the 
+_**global object**_ and assigns properties to it
+* In a browser the global object is ```window``` or ```this```
+* In ```node.js``` global object is ```global``` or ```this```
+* _**Properties and methods**_ of the global object are globally defined symbols available 
+to a JavaScript program
 
-#### JSON Object
+#### Global Variables
+* ```let``` and ```const``` behave differently than ```var```
+```
+// ex 1
+var x  = 100;
+let y = 200;
+const z = 400;
+x;           // 100
+window.x;    // 100
+this.x;      // 100
+y;           // 200
+window.y;    // undefined
+this.y;      // undefined
+z;           // 400
+window.z;    // undefined
+this.z;      // undefined
+```
 
-#### Math Object
+#### Global Object Properties
+* Several _**global properties**_ are automatically created at JavaScript run-time
+* Examples
+  * ```Math```, ```JSON```, ```undefined```, ```Infinity```, ```NaN```
 
-#### Date Object
+##### Math Object
+* ```Math``` object has several properties representing mathematical constants
+* Also has methods that carry out a number of common mathematical operations
+```
+// ex 1
+Math.round(2.75);           // 3
+window.Math.round(2.75)     // 3
+this.Math.round(2.75)       // 3
+```
 
-#### RegExp Object
+##### JSON Object
+* JSON (JavaScript Object Notation) is a data storage format used for 
+data serialization / configuration and data transfer
+* In JavaScript, JSON is a string representation of an object
+* ```JSON``` object has methods for manipulating JSON data
+  * ```JSON.parse()``` takes a string of data in JSON format and returns an object
+  * ```JSON.stringify()``` takes an object and returns a JSON formatted string
+```
+// ex1
+// TBD
 
+// ex2
+// TBD
+```
+
+##### Global Values
+* ```undefined```, ```Infinity``` and ```NaN``` are global values / properties of
+the global object
+```
+// ex1
+typeof undefined;        // 'undefined'
+type window.undefined    // 'undefined'
+typeof this.undefined    // 'undefined'
+
+let u = undefined;
+typeof u;                // 'undefined'
+```
+
+#### Global Object Methods
+* Several _**global methods**_ are automatically created at JavaScript run-time
+* Examples
+  * ```isNaN()```, ```parseInt()```, ```eval()```, ```encodeURI()```
+```
+// ex 1
+parseInt('50 something');          // 50
+window.parseInt('50 something');   // 50
+this.parseInt('50 something');     // 50
+```
+
+#### Constructors
+* Several _**Constructors**_ are automatically created at JavaScript run-time
+* Examples
+  * ```Date()```, ```RegExp()```
+
+##### Date Object / Constructor 
+* Date objects contain information about dates and times
+* Each object represents a single moment in time
+* Consider using [Moment.js](https://momentjs.com/) for managing dates and times in JavaScript
+```
+// ex 1
+const today = new Date();
+today.toDateString();  // "Mon Apr 06 2020"
+today.toString();      // "Mon Apr 06 2020 13:02:26 GMT-0700 (Pacific Daylight Time)"
+
+// ex 2
+const christmas = (new Date(2020, 11, 25)).toDateString(); // "Fri Dec 25 2020"
+
+```
+##### RegExp Object / Constructor
+* A _**Regular Expression**_ (or _**RegExp**_) is a sequence of characters used to match
+text
+* It consists of simple characters or a combination of simple and special characters
+* A common use for _**RegExp**_ is 'find and replace' type operations
+* Creating a Regular Expression
+```
+// ex 1
+// Literal notation
+const re = /ab+c/;          // re is an object
+
+// Use RegExp constructor
+const re1 = RegExp('ab+c'); // re1 is an object
+```
+
+
+
+// Example
+var re = /ab*c/;
+
+- Simple patterns (use for direct matching)
+Simple patterns are constructed of characters for which you want a direct match
+
+// Example
+var re = /abc/;   // matches 'abc' exactly and in that order in a string
+
+- Special characters
+When match requires more than just a direct match, special characters are used
+(also called meta-characters) are used to perform the match
+
+// Example
+// * is a meta-character in the example below and matches 0 or more occurrences
+// of the preceding character
+// The regexp below matches the string 'abc' or the string 'ac'
+var re = /ab*c/;
+
+- Methods for working with RegExp
+
+1. Test
+Search for a match between regexp and string. Returns true or false
+
+regexObj.test(string)
+
+// Example
+var re = /[A-za-z_-]+/;
+re.test('Ray')        // true
+
+2. Split
+Split a string into an array of strings. Returns array of sub-strings
+
+str.split(regexp)
+
+// Example
+var str = "This is a string";
+str.split(/\s/)   // ["This, "is", "a", "string"]
+
+3. Replace
+Replace matched string with replacement string. Returns new string
+
+str.replace(regexp, new_string)
+
+// Example 1
+var str = 'I like oranges';
+str.replace(/oranges/, 'apples')    // 'I like apples'
+
+// Example 2
+// Filter non-alphanumeric characters in user name
+var user_name = 'j;ohnsmith;@%';
+user_name.replace(/\W+/g, '')   // 'johnsmith'
+
+4. Match
+Retrieves matches when matching a string against a regular expression.
+Returns array of matched results or null
+
+str.match(regexp)
+
+// Example
+var str = 'string with 1234 and !#@, mixed in';
+str.match(/[a-z]+/gi)   // ["string", "with", "and", "mixed", "in" ]
+
+5. Exec
+Execute a search for a match in specified string
+Returns result array or null
+
+var re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
+re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jumps"]
