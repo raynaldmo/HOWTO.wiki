@@ -2022,7 +2022,7 @@ this.z;      // undefined
 * Examples
   * ```Math```, ```JSON```, ```undefined```, ```Infinity```, ```NaN```
 
-##### Math Object
+#### Math Object
 * ```Math``` object has several properties representing mathematical constants
 * Also has methods that carry out a number of common mathematical operations
 ```
@@ -2032,7 +2032,7 @@ window.Math.round(2.75)     // 3
 this.Math.round(2.75)       // 3
 ```
 
-##### JSON Object
+#### JSON Object
 * JSON (JavaScript Object Notation) is a data storage format used for 
 data serialization / configuration and data transfer
 * In JavaScript, JSON is a string representation of an object
@@ -2047,7 +2047,7 @@ data serialization / configuration and data transfer
 // TBD
 ```
 
-##### Global Values
+#### Global Values
 * ```undefined```, ```Infinity``` and ```NaN``` are global values / properties of
 the global object
 ```
@@ -2076,7 +2076,7 @@ this.parseInt('50 something');     // 50
 * Examples
   * ```Date()```, ```RegExp()```
 
-##### Date Object / Constructor 
+#### Date Object / Constructor 
 * Date objects contain information about dates and times
 * Each object represents a single moment in time
 * Consider using [Moment.js](https://momentjs.com/) for managing dates and times in JavaScript
@@ -2090,7 +2090,7 @@ today.toString();      // "Mon Apr 06 2020 13:02:26 GMT-0700 (Pacific Daylight T
 const christmas = (new Date(2020, 11, 25)).toDateString(); // "Fri Dec 25 2020"
 
 ```
-##### RegExp Object / Constructor
+#### RegExp Object / Constructor
 * A _**Regular Expression**_ (or _**RegExp**_) is a sequence of characters used to match
 text
 * It consists of simple characters or a combination of simple and special characters
