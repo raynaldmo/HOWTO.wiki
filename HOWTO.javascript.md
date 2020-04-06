@@ -2090,6 +2090,46 @@ today.toString();      // "Mon Apr 06 2020 13:02:26 GMT-0700 (Pacific Daylight T
 const christmas = (new Date(2020, 11, 25)).toDateString(); // "Fri Dec 25 2020"
 
 ```
+* Digital Clock
+```
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Digital Clock</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        #clock {
+            font: bold 24pt sans;
+            background: #ddf;
+            padding: 10px;
+            border: solid black 2px;
+            border-radius: 10px;
+        }
+    </style>
+    <script>
+        console.info(document.compatMode);
+        console.info(document.domain);
+        function displayTime() {
+            'use strict';
+            var elt = document.getElementById("clock");
+            var now = new Date();
+            elt.innerHTML = now.toLocaleTimeString();
+            setTimeout(displayTime, 1000);   
+        }
+        window.onload = displayTime;
+    </script>
+</head>
+
+<body>
+    <h3>Digital Clock</h3>
+    <span id="clock"></span>
+</body>
+
+</html>
+
+```
+
 ### RegExp Object / Constructor
 * A _**Regular Expression**_ (or _**RegExp**_) is a sequence of characters used to match
 strings or text
