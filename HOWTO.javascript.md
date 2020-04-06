@@ -2071,12 +2071,12 @@ window.parseInt('50 something');   // 50
 this.parseInt('50 something');     // 50
 ```
 
-#### Constructors
+### Constructors
 * Several _**Constructors**_ are automatically created at JavaScript run-time
 * Examples
   * ```Date()```, ```RegExp()```
 
-#### Date Object / Constructor 
+### Date Object / Constructor 
 * Date objects contain information about dates and times
 * Each object represents a single moment in time
 * Consider using [Moment.js](https://momentjs.com/) for managing dates and times in JavaScript
@@ -2090,12 +2090,12 @@ today.toString();      // "Mon Apr 06 2020 13:02:26 GMT-0700 (Pacific Daylight T
 const christmas = (new Date(2020, 11, 25)).toDateString(); // "Fri Dec 25 2020"
 
 ```
-#### RegExp Object / Constructor
+### RegExp Object / Constructor
 * A _**Regular Expression**_ (or _**RegExp**_) is a sequence of characters used to match
-text
-* It consists of simple characters or a combination of simple and special characters
-* A common use for _**RegExp**_ is 'find and replace' type operations
-* Creating a Regular Expression
+strings or text
+* RegExp consists of simple characters or a combination of simple and special characters
+
+#### Creating a Regular Expression
 ```
 // ex 1
 // Literal notation
@@ -2104,41 +2104,42 @@ const re = /ab+c/;          // re is an object
 // Use RegExp constructor
 const re1 = RegExp('ab+c'); // re1 is an object
 ```
-
-
-
-// Example
-var re = /ab*c/;
-
-- Simple patterns (use for direct matching)
-Simple patterns are constructed of characters for which you want a direct match
-
-// Example
+* Simple patterns consists of characters for which you want a direct match
+```
+// ex 1
 var re = /abc/;   // matches 'abc' exactly and in that order in a string
-
-- Special characters
-When match requires more than just a direct match, special characters are used
-(also called meta-characters) are used to perform the match
-
-// Example
-// * is a meta-character in the example below and matches 0 or more occurrences
+```
+* When match requires more than just a direct match, special  (or _**meta**_) 
+characters are used to perform the match
+```
+// ex 1
+// * is a meta character in the example below and matches 0 or more occurrences
 // of the preceding character
-// The regexp below matches the string 'abc' or the string 'ac'
-var re = /ab*c/;
+// The RegExp below matches the string 'abc' or the string 'ac'
+const re = /ab*c/;
+```
 
-- Methods for working with RegExp
-
-1. Test
-Search for a match between regexp and string. Returns true or false
-
-regexObj.test(string)
-
-// Example
-var re = /[A-za-z_-]+/;
+#### RegExp Methods
+* ```test()```
+  * Test if string matches the RegExp pattern. Returns true or false
+* ```split()```
+  * Split a string into an array of strings. Returns array of sub-strings
+* ```replace()```
+  * Replace matched string with replacement string. Returns new string
+* ```exec()```
+  * Execute a search for a match in specified string. Returns result array or null
+* ```match()```
+  * Retrieves matches when matching a string against a regular expression
+  * Returns array of matched results or null
+```
+// ex 1
+const re = /[A-za-z_-]+/;
 re.test('Ray')        // true
+re.test(100);         // false
+```
 
 2. Split
-Split a string into an array of strings. Returns array of sub-strings
+
 
 str.split(regexp)
 
@@ -2147,7 +2148,7 @@ var str = "This is a string";
 str.split(/\s/)   // ["This, "is", "a", "string"]
 
 3. Replace
-Replace matched string with replacement string. Returns new string
+
 
 str.replace(regexp, new_string)
 
@@ -2161,8 +2162,7 @@ var user_name = 'j;ohnsmith;@%';
 user_name.replace(/\W+/g, '')   // 'johnsmith'
 
 4. Match
-Retrieves matches when matching a string against a regular expression.
-Returns array of matched results or null
+
 
 str.match(regexp)
 
@@ -2171,8 +2171,7 @@ var str = 'string with 1234 and !#@, mixed in';
 str.match(/[a-z]+/gi)   // ["string", "with", "and", "mixed", "in" ]
 
 5. Exec
-Execute a search for a match in specified string
-Returns result array or null
+
 
 var re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
 re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jumps"]
