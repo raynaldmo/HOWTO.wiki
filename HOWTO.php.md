@@ -3986,7 +3986,7 @@ striptags($string)
 * Potential exists that entered data can be used to add, delete or change  
 database data
 ```
-// Example
+// Ex1
 // User enters the following data in a form
 User name: jsmith' or 1=1; --
 Password: blank
@@ -4005,25 +4005,21 @@ $sql .= "and password='${passwd}'";
 ...
 echo $sql;
 // select * from users where username='jsmith' or 1=1; --' and password='blank'
-
-- In the above resulting sql, the select statement retrieve all users instead of
+```
+* In the above resulting sql, the select statement retrieve all users instead of
 just user jsmith
-- The 'malicious code' is single quote in the entered username
-
-- Solutions:
-
-1. Give limited privileges to application database user (dis-allow ability to
-drop tables, truncate tables etc.)
-
-2. Sanitize input for SQL
-- Use msqli_real_escape_string($dbc, $sql_string)
-
-3. Use prepared statements
-- Using a prepared statement, sql string is parsed and validated first, if
-ok then call msqli_stmt_execute()
+* The 'malicious code' is single quote in the entered username
+* Solutions
+  * Give limited privileges to application database user (dis-allow ability to
+    drop tables, truncate tables etc.)
+  * Sanitize input for SQL
+    * Use ```msqli_real_escape_string()```
+  * Use prepared statements
+    * Using a prepared statement, sql string is parsed and validated first, if 
+      ok then call ```msqli_stmt_execute()```
 
 ### Cross-site Request Forgery (CSRF)
-- Hacker tricks user into making a request to a third-party malicious website
+* Hacker tricks user into making a request to a third-party malicious website
 
 // Example
 1. User logs in to bank account
