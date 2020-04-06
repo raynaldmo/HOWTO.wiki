@@ -2097,7 +2097,6 @@ const christmas = (new Date(2020, 11, 25)).toDateString(); // "Fri Dec 25 2020"
 <head>
     <meta charset="utf-8">
     <title>Digital Clock</title>
-    <link rel="stylesheet" href="css/styles.css">
     <style>
         #clock {
             font: bold 24pt sans;
@@ -2108,14 +2107,11 @@ const christmas = (new Date(2020, 11, 25)).toDateString(); // "Fri Dec 25 2020"
         }
     </style>
     <script>
-        console.info(document.compatMode);
-        console.info(document.domain);
         function displayTime() {
-            'use strict';
-            var elt = document.getElementById("clock");
-            var now = new Date();
-            elt.innerHTML = now.toLocaleTimeString();
-            setTimeout(displayTime, 1000);   
+          const elt = document.getElementById("clock");
+          const now = new Date();
+          elt.innerHTML = now.toLocaleTimeString();
+          setTimeout(displayTime, 1000);   
         }
         window.onload = displayTime;
     </script>
