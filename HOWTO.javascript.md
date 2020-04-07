@@ -803,11 +803,11 @@ let b = 0 && "4";  // a == 0
 ```
 
 ## Reference Types
-### Arrays
+### Array Type
 * An array is an ordered collection of values
 * Use square brackets and index to access array elements
 * If an element in an array is empty, ```undefined``` is returned
-#### Creating arrays
+#### Creating Arrays
 ```
 // ex 1
 // Create array literal
@@ -844,7 +844,7 @@ arr.reverse();   // 'three', 'two', 1
 arr.length;      // 3
 
 ```
-* In JavaScript, arrays are a specialized kind of object
+* In JavaScript, _**Arrays**_ are a specialized kind of object
 * Array indexes are really just property names that happen to be integers
 * The square brackets used to access array elements work just like the square brackets 
 used to access object properties
@@ -859,9 +859,9 @@ obj.valueOf();    // {1: 'one'}
 ```
 * What is special about arrays is that when you use property names that are
 non-negative integers less than 2^32, the array automatically maintains the
-value of the length property for you.
+value of the length property for you
 
-#### Adding/Deleting array elements
+#### Adding/Deleting Array Elements
 ```
 // ex 1
 const arr = [];         // Start with an empty array
@@ -883,6 +883,36 @@ arr[1];          // undefined
 arr.length       // => 3: delete does not affect array length
 ```
 
+#### Array Copy
+* By default arrays are copied by reference
+```
+// ex1
+let arr = [1,2,3,4,5];
+arr;      // [1, 2, 3, 4, 5]
+
+let arr1 = arr;
+arr1;     // [1, 2, 3, 4, 5]
+arr[0] = 'one';
+
+// arr and arr1 point to the same array
+arr;      // ['one', 2, 3, 4, 5]
+arr1;     // ['one', 2, 3, 4, 5]
+```
+* To copy and array by value use slice() or spread operator ```[...]```
+```
+let arr = [1,2,3,4,5];
+arr;      // [1, 2, 3, 4, 5]
+
+let arr1 = arr.slice(0);
+// spread operator works too !
+// let arr1 = [ ... arr ];
+arr1;     // [1, 2, 3, 4, 5]
+arr[0] = 'one';
+
+// arr and arr1 are different arrays
+arr;      // ['one', 2, 3, 4, 5]
+arr1;     // [ 1, 2, 3, 4, 5]
+```
 #### Destructuring Arrays
 * _**Destructuring**_ was introduced in ES6
 * Destructuring an array takes values out of an array and assigns
@@ -967,7 +997,7 @@ arr.forEach(function(val) {
 sum   // 15
 ```
 
-#### Test for array
+#### Test For Array
 ```
 Array.isArray([])     // true
 Array.isArray({})     // false
@@ -975,11 +1005,25 @@ Array.isArray({})     // false
 
 #### Spread Operator ```...```
 * Spread Operator was introduced in ES6
-* Can be used to concatenate arrays
+  * Must be use inside array - otherwise syntax error
+* Use to copy an array by value
 ```
+// ex 1
+let arr = [1,2,3,4,5];
+let arr1 = ...arr;      // Syntax error
+let arr1 = [ ...arr];
+
+// ex 2
+* Use to concatenate arrays
 let arr = [1, 2, 3];
 let arr1 = [ ...arr, ...[ 4,5,6] ];
 arr1;          // [1, 2, 3, 4, 5, 6]
+
+// ex 3
+* Use to concatenate objects
+const o1 = {a: 'a', b: 'b'};
+const o2 = {c: 'c', ...o1};
+o2;            // {a: 'a', b: 'b', c: 'c'}
 ```
 
 ### Sets
