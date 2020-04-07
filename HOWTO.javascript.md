@@ -2172,15 +2172,15 @@ const re = /ab*c/;
   * Returns array of sub-strings
 
 #### RegExp Properties
-* _global _property makes the pattern return all matches
+* _**global**_ property makes the pattern return all matches
   * By default, the pattern only looks for the first occurrence of a match
   * Use ```g``` flag to set global property to true
 
-* _ignoreCase_ property makes the pattern case-insensitive
+* _**ignoreCase**_ property makes the pattern case-insensitive
   * By default, the pattern is case sensitive
   * Use ```i``` flag to set ignoreCase property to true
 
-* _multiline_ property makes the pattern multiline
+* _**multiline**_ property makes the pattern multiline
   * By default, a pattern will stop at the end of a line
   * Use ```m``` flag to set multiline property to true
 
