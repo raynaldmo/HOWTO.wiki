@@ -2128,7 +2128,7 @@ const christmas = (new Date(2020, 11, 25)).toDateString(); // "Fri Dec 25 2020"
 
 ### RegExp Object / Constructor
 * A _**Regular Expression**_ (or _**RegExp**_) is a sequence of characters used to match
-strings or text
+text in user input, documents or other data source
 * RegExp consists of simple characters or a combination of simple and special characters
 
 #### Creating a Regular Expression
@@ -2167,47 +2167,70 @@ const re = /ab*c/;
 * ```match()```
   * Retrieves matches when matching a string against a regular expression
   * Returns array of matched results or null
+
+* Use ```String.split(RegExp)``` to split a string into an array of strings
+  * Returns array of sub-strings
+
+#### RegExp Properties
+* _global _property makes the pattern return all matches
+  * By default, the pattern only looks for the first occurrence of a match
+  * Use ```g``` flag to set global property to true
+
+* _ignoreCase_ property makes the pattern case-insensitive
+  * By default, the pattern is case sensitive
+  * Use ```i``` flag to set ignoreCase property to true
+
+* _multiline_ property makes the pattern multiline
+  * By default, a pattern will stop at the end of a line
+  * Use ```m``` flag to set multiline property to true
+
+* Properties can be checked
 ```
 // ex 1
-const re = /[A-za-z_-]+/;
-re.test('Ray')        // true
-re.test(100);         // false
+let re = /test/ig;
+re.ignoreCase;  // true
+re.global;      // true
+re.multiline;   // false
 ```
 
-2. Split
+#### Regular Expressions Syntax
+* [Regular Expressions Syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions/Cheatsheet) 
 
+#### RegExp Examples
+```
+// test
+// Check if variable has valid characters
+const re = /[A-za-z_-]+/;
+re.test('_a_variable')       // true
+re.test(100);                // false
 
-str.split(regexp)
+// Check for pdf files
+const re1 = /.*\.pdf$/;
+re1.test('file.pdf');      // true
 
-// Example
-var str = "This is a string";
-str.split(/\s/)   // ["This, "is", "a", "string"]
+// split
+// Split a string separated by white space
+const pattern = /\s+/;
+'This is a string'.split(pattern);  // ["This", "is", "a", "string"]
 
-3. Replace
+// match
+let str = 'string with 1234 and !#@, mixed in';
+str.match(/[a-z]+/gi);   // ["string", "with", "and", "mixed", "in" ]
 
-
-str.replace(regexp, new_string)
-
-// Example 1
-var str = 'I like oranges';
+// replace
+// simple text replace
+const str = 'I like oranges';
 str.replace(/oranges/, 'apples')    // 'I like apples'
 
-// Example 2
 // Filter non-alphanumeric characters in user name
-var user_name = 'j;ohnsmith;@%';
+const user_name = 'j;ohnsmith;@%';
 user_name.replace(/\W+/g, '')   // 'johnsmith'
 
-4. Match
-
-
-str.match(regexp)
-
-// Example
-var str = 'string with 1234 and !#@, mixed in';
-str.match(/[a-z]+/gi)   // ["string", "with", "and", "mixed", "in" ]
-
-5. Exec
-
-
-var re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
+// exec
+const re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
 re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jumps"]
+```
+
+
+
+
