@@ -1026,13 +1026,13 @@ const o2 = {c: 'c', ...o1};
 o2;            // {a: 'a', b: 'b', c: 'c'}
 ```
 
-### Sets
+### Set Type
 * Introduced in ES6
 * The Set object lets you store _**unique**_ values of any type (Primitive or Object)
 * Useful way to keep track of data without having to check for duplication
 * Reference [Set Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
 
-### Maps
+### Map Type
 * Introduced in ES6
 * Used to keep a list of key and value pairs
 * Similar to ```hashes``` or ```dictionaries``` in other programming languages
@@ -1046,7 +1046,7 @@ o2;            // {a: 'a', b: 'b', c: 'c'}
     be used to retrieve any value
 * Reference [Map Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
 
-## Functions
+## Function Type
 * A function is a block of code that is defined once but may be executed,
 or invoked, any number of times
 * In JavaScript functions are ```first class objects```
@@ -1204,7 +1204,13 @@ let h = hypotenuse(3, 4);    // h == 5
 
 #### As a Method
 ```
+// ex 1
 let obj = { x : 100, f : function() { return 2 * this.x; }};
+obj.f();    // 200
+
+// ex 2
+// shorthand notation
+let obj = { x : 100, f() { return 2 * this.x; }};
 obj.f();    // 200
 ```
 
@@ -1571,7 +1577,8 @@ let obj = {
   n : 100,
   s : 'string',
   a : [1,2,"three"],
-  o : { x : 1000, f : function() { console.log(this.x) }}
+  o : { x : 1000, f : function() { console.log(this.x) }},
+  f1() { console.log('This is shorthand syntax for an object method') }
 };
 
 1, n, s, a , o are properties / keys
@@ -1591,6 +1598,7 @@ p = n typeof p = string
 p = s typeof p = string
 p = a typeof p = string
 p = o typeof p = string
+p = f1 typeof p = string
 
 // Same as above loop without Template Literal
 for (p in obj) {
