@@ -2322,7 +2322,7 @@ into an _**Immediately Invoked Function Expression**_ (IIFE)
     // All your code goes here
 }());
 ```
-* _**Note: **_ By default _Chrome_ and _Firefox_ JavaScript console launch in non-strict mode
+* _**Note:**_ By default _Chrome_ and _Firefox_ JavaScript console launch in non-strict mode
 * Adding ```'use strict';``` statement _**doesn't work**_
 * In browser JS console, use _**IIFE**_ to run and/or test strict mode
 ```
@@ -2405,6 +2405,7 @@ let msg1 = "I am message 1";
 // meant to type msg1, but since in strict mode will generate reference error
 // if not in strict mode, msg11 global variable would have been created
 msg11 = "New message 1";
+```
 
 * ```let```, ```const``` or ```var``` keyword must be used in all variable declarations
 ```
