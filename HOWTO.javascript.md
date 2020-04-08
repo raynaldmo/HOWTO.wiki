@@ -2159,7 +2159,8 @@ today.toString();      // "Mon Apr 06 2020 13:02:26 GMT-0700 (Pacific Daylight T
 const christmas = (new Date(2020, 11, 25)).toDateString(); // "Fri Dec 25 2020"
 
 ```
-* Digital Clock
+#### Digital Clock
+* [Digital Clock](https://codepen.io/raynaldmo/pen/qBderMe)
 ```
 <!doctype html>
 <html lang="en">
