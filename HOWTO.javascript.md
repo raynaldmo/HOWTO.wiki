@@ -2328,9 +2328,14 @@ into an _**Immediately Invoked Function Expression**_ (IIFE)
 ```
 * _**Note: **_ By default _Chrome_ and _Firefox_ JavaScript console launch in non-strict mode
 * Adding ```'use strict';``` statement _**doesn't work**_
-* Use IIFE as indicated above to run / test code in strict or non-strict mode
+* In browser JS console, use _**IIFE**_ to run and/or test strict mode
+```
+(function() {
+    // code
+}());
 
-* Other ways to invoke Strict Mode
+```
+* Other Ways to Invoke Strict Mode
 ```
 // ex 1
 // Invoke for entire file
@@ -2353,6 +2358,27 @@ function f1() {
 function f2() {
   // Not in strict mode
 }
+
+// ex 3 
+// Invoke strict mode in module or library
+let param = 100;
+const app = (function(p) { // IIFE
+  'use strict';
+
+  function init() {
+    console.log('init -> ' + p);
+  }
+
+  function f1() {
+    //
+  }
+  ...
+
+  return {init : init, f1 : f1 };
+})(window.param);
+
+app.init(); // 'init -> 100'
+app.f1();
 ```
 
 ### Check for Strict Mode
@@ -2443,78 +2469,58 @@ msg11 = "New message 1";
 }());
 
 
-* this keyword coercion
-
-- In strict mode, this == undefined.
-- In non-strict mode, this == window object
-
-var msg3 = 'I am msg3'; // same as window.msg3
-
-function f1() {
+* ```this``` keyword coercion
+```
+// ex 1
+// In strict mode, this === undefined.
+(function() {
   'use strict';
-  console.log('msg3 : ' + msg3);
-  console.log('window.msg3 : ' + window.msg3);
-}
+  return this === undefined;
+}());     // true
 
-f1();
-'msg3 : I am msg3'
-'window.msg3 : I am msg3'
+// In non-strict mode, this === window object
+(function() {
+    return this === window;
+}());    // true
 
-function f2() {
-   console.log('this.msg3 : ' + this.msg3);
-}
 
-f2();
-'this.msg3 : I am msg3'
+* Deleting variable or function throws an error
+```
+// ex 1
+// non strict mode
+(function() {
+  let x = 100;
+  delete x;        // silently fails
+  console.log(x); 
+}());    // 100
 
-function f3() {
+// strict mode
+(function() {
   'use strict';
-   console.log('this.msg3 : ' + this.msg3);
-}
+  let x = 100;
+  delete x;     
+  console.log(x); 
+}());    // Uncaught SyntaxError: Delete of an unqualified identifier in strict mode
 
-f3();
-// produces undefined error
+```
 
-4. Deleting variable or function (should throw error)
-
-'use strict';
-var x = 100;
-delete x;         // should throw error but none is thrown (Chrome browser)
-delete window.x   // ditto
-console.log('x : ' + x);  // 100
-
-5. Duplicate property names in objects are not allowed
-
+* Duplicate property names in objects are not allowed
+```
 'use strict';
 var obj { x : 100, x : 'string x' };  // throws error
+```
 
-6. Function parameters must be unique
-
+* Function parameters must be unique
+```
 'use strict';
 function f(a, a, b) { // throws syntax error
   //
 }
+```
 
-7. Invoke strict mode in module or library
 
-var param = 100;
-var app = (function(p) { // IIFE
-  'use strict';
 
-  function init() {
-    console.log('init -> ' + p);
-  }
 
-  function f1() {
-    //
-  }
-  ...
-
-  return {init : init, f1 : f1 };
-})(window.param);
-
-app.init(); // 'init -> 100'
-app.f1();
 
 ## Variable Scope (Part 2)
 * JavaScript supports global and starting with ES6, block level scope
