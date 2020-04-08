@@ -2479,7 +2479,7 @@ msg11 = "New message 1";
 (function() {
     return this === window;
 }());    // true
-
+```
 
 * Deleting variable or function throws an error
 ```
@@ -2514,10 +2514,6 @@ function f(a, a, b) { // throws syntax error
   //
 }
 ```
-
-
-
-
 
 ## Variable Scope (Part 2)
 * JavaScript supports global and starting with ES6, block level scope
