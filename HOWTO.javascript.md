@@ -12,8 +12,7 @@ Table of Contents
             * [Global Scope](#global-scope)  
             * [Local Scope](#local-scope)  
          * [let vs var keyword](#let-vs-var-keyword)  
-         * [Variable Naming](#variable-naming)  
-         * [Strict Mode and Variables](#strict-mode-and-variables)  
+         * [Variable Naming](#variable-naming)   
       * [Primitive Types](#primitive-types)  
          * [String Type](#string-type)  
             * [Common Properties and Methods](#common-properties-and-methods)  
@@ -323,9 +322,6 @@ console.log(j);            // ReferenceError: j is not defined
 * Variable names can start with any upper or lower-case letter
 an underscore, _, or dollar character, $ and are case sensitive
 * Variables can also contain numbers, but cannot start with them
-
-### Strict Mode and Variables
-* _TBD_
 
 ## Primitive Types
 
