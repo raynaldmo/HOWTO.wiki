@@ -2464,7 +2464,7 @@ msg11 = "New message 1";
   f();
   console.log(msg2);    // ReferenceError: msg2 is not defined
 }());
-
+```
 
 * ```this``` keyword coercion
 ```
