@@ -2326,6 +2326,10 @@ into an _**Immediately Invoked Function Expression**_ (IIFE)
     // All your code goes here
 }());
 ```
+* _**Note: **_ By default _Chrome_ and _Firefox_ JavaScript console launch in non-strict mode
+* Adding ```'use strict';``` statement _**doesn't work**_
+* Use IIFE as indicated above to run / test code in strict or non-strict mode
+
 * Other ways to invoke Strict Mode
 ```
 // ex 1
@@ -2369,50 +2373,77 @@ function f2() {
 ```
 
 ### Strict Mode Effects
-
-
-
-
-1. var keyword must be used in all variable declarations
-
+* Using strict mode prevents un-intentional creation of new global variables 
+if variable name is mistyped
+```
+// ex 1
 'use strict';
-msg1 = 'I am msg1';
-console.log(msg1);  // generates un-caught reference error
-
-- Fix : var msg1 = 'I am msg1';
-
-- Using strict mode in this instance prevents un-intentional creation of
-new global variables if variable name is mistyped
-
-// Example
-'use strict';
-var msg1 = "I am message 1";
+let msg1 = "I am message 1";
 
 // meant to type msg1, but since in strict mode will generate reference error
 // if not in strict mode, msg11 global variable would have been created
 msg11 = "New message 1";
 
-2. var keyword must be used to declare variables inside functions
-(prevents functions from accidentally creating global variables)
+* ```let```, ```const``` or ```var``` keyword must be used in all variable declarations
+```
+// ex 1
+// non-strict mode
+(function() {
+  n = 100;
+  console.log(n);
+}());    // 100
 
-function f() {
-  msg2 = 'I am msg2';   // msg2 ends up being a global variable
-}
-
-f();
-console.log(msg2);          // 'I am msg2'
-console.log(window.msg2);   // 'I am msg2'
-
-function f() {
+// strict mode
+(function() {
   'use strict';
-  msg2 = 'I am msg2';
-}
+  n = 100;
+  console.log(n);
+}());    // Uncaught ReferenceError: n is not defined
 
-f();  // causes reference error: msg2 is not defined
+// ex 2
+// Best practice is declare all variables with let or const
+(function() {
+  let n = 100;
+  const c = 'message';
+  console.log(n);
+}());   // 100
+```
 
-- Fix : var msg2 = 'I am msg2';
+* Un-declared variables inside functions end up in global scope
+```
+// ex 1
+// non-strict mode
+(function() {
+  function f() {
+    msg2 = 'msg2';     // msg2 is un-declared
+  }
+  f();
+  console.log(msg2);   // msg2 is in 'global' scope
+}());       // 'msg2'
 
-3. this keyword coercion
+// strict mode
+(function() {
+ 'use strict'; 
+ function f() {
+    var msg2 = 'msg2';  // msg2 is local to f()
+ }
+ f();
+ console.log(msg2);    // ReferenceError: msg2 is not defined
+}());
+
+// ex 2
+// using let or const automatically makes msg2 local to function
+// specifying strict mode is un-necessary
+(function() { 
+  function f() {
+    let msg2 = 'msg2';  // msg2 is local to f()
+  }
+  f();
+  console.log(msg2);    // ReferenceError: msg2 is not defined
+}());
+
+
+* this keyword coercion
 
 - In strict mode, this == undefined.
 - In non-strict mode, this == window object
