@@ -214,10 +214,17 @@ num2      // 100
 ```
 * Reference values are _**copied by reference**_
 ```
-var obj = { x : 100 };
-var obj1 = obj;
+// ex 1
+const obj = { x : 100 };
+const obj1 = obj;
 obj.x = 100;
 obj1.x    // 100
+
+// ex 2
+const arr = [1, 'two', 3];
+const arr1 = arr;
+arr[3] = 'four';  // [1, "two", 3, "four"]
+
 ```
 
 * Note that all variables (including primitive variables) can be treated as an object
@@ -2300,22 +2307,207 @@ user_name.replace(/\W+/g, '')   // 'johnsmith'
 const re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
 re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jumps"]
 ```
-## Variable Scope (Part 2)
-- JavaScript has function scope only (global, function).
-Block level scoping is not supported
-(ECMAScript 6/ES6 with "let" keyword adds support for block level scoping)
 
-// Example 1
-function f(name) {
-  name = 'Sam Smith';
-  // non-strict mode: email will automatically get declared in outer scope
-  // in this case outer scope is global scope
-  email = 'sam@acme.com';
+## Strict Mode
+* ECMAScript 5 introduced a _**strict mode**_ that produces more exceptions and 
+warnings and prohibits the use of some deprecated features
+* Enable strict mode by adding the string 'use strict' as the first line in a file
+or function
+* Strict mode can apply to entire script or to a function
+* Reference [Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
+
+### Invoke Strict Mode
+* The _**recommended way**_ to invoke strict mode is to place all your code 
+into an _**Immediately Invoked Function Expression**_ (IIFE)
+```
+// ex 1
+(function() {
+    'use strict';
+    // All your code goes here
+}());
+```
+* Other ways to invoke Strict Mode
+```
+// ex 1
+// Invoke for entire file
+app.js :
+
+'use strict';
+....
+
+// ex 2
+// Invoke by function
+function f1() {
+  'use strict';
+  ...
+  function nested() {
+    // Also in strict mode
+  }
+  ...
 }
+
+function f2() {
+  // Not in strict mode
+}
+```
+
+### Check for Strict Mode
+* Use _**IIFE**_
+* Inside a function declaration, ```this``` is ```undefined```
+* In browser, ```this``` is equal to ```window``` object
+* In node, ```this``` is equal to ```global``` object
+```
+(function() {
+  'use strict';
+   return this === undefined;
+}());     // true
+
+(function() {
+    return this === undefined;
+}());    // false
+
+```
+
+### Strict Mode Effects
+
+
+
+
+1. var keyword must be used in all variable declarations
+
+'use strict';
+msg1 = 'I am msg1';
+console.log(msg1);  // generates un-caught reference error
+
+- Fix : var msg1 = 'I am msg1';
+
+- Using strict mode in this instance prevents un-intentional creation of
+new global variables if variable name is mistyped
+
+// Example
+'use strict';
+var msg1 = "I am message 1";
+
+// meant to type msg1, but since in strict mode will generate reference error
+// if not in strict mode, msg11 global variable would have been created
+msg11 = "New message 1";
+
+2. var keyword must be used to declare variables inside functions
+(prevents functions from accidentally creating global variables)
+
+function f() {
+  msg2 = 'I am msg2';   // msg2 ends up being a global variable
+}
+
+f();
+console.log(msg2);          // 'I am msg2'
+console.log(window.msg2);   // 'I am msg2'
+
+function f() {
+  'use strict';
+  msg2 = 'I am msg2';
+}
+
+f();  // causes reference error: msg2 is not defined
+
+- Fix : var msg2 = 'I am msg2';
+
+3. this keyword coercion
+
+- In strict mode, this == undefined.
+- In non-strict mode, this == window object
+
+var msg3 = 'I am msg3'; // same as window.msg3
+
+function f1() {
+  'use strict';
+  console.log('msg3 : ' + msg3);
+  console.log('window.msg3 : ' + window.msg3);
+}
+
+f1();
+'msg3 : I am msg3'
+'window.msg3 : I am msg3'
+
+function f2() {
+   console.log('this.msg3 : ' + this.msg3);
+}
+
+f2();
+'this.msg3 : I am msg3'
+
+function f3() {
+  'use strict';
+   console.log('this.msg3 : ' + this.msg3);
+}
+
+f3();
+// produces undefined error
+
+4. Deleting variable or function (should throw error)
+
+'use strict';
+var x = 100;
+delete x;         // should throw error but none is thrown (Chrome browser)
+delete window.x   // ditto
+console.log('x : ' + x);  // 100
+
+5. Duplicate property names in objects are not allowed
+
+'use strict';
+var obj { x : 100, x : 'string x' };  // throws error
+
+6. Function parameters must be unique
+
+'use strict';
+function f(a, a, b) { // throws syntax error
+  //
+}
+
+7. Invoke strict mode in module or library
+
+var param = 100;
+var app = (function(p) { // IIFE
+  'use strict';
+
+  function init() {
+    console.log('init -> ' + p);
+  }
+
+  function f1() {
+    //
+  }
+  ...
+
+  return {init : init, f1 : f1 };
+})(window.param);
+
+app.init(); // 'init -> 100'
+app.f1();
+
+## Variable Scope (Part 2)
+* JavaScript supports global and starting with ES6, block level scope
+- Ways to create new variable scope
+
+1. function
+2. IIFE
+3. catch block
+4. curly braces with let keyword (ECMAScript 6)
+```
+
+```
 
 - In JavaScript variables are lexically scoped (a.k.a. "compile" time scoping).
 This means that the scope of variable is defined by its location within the
 source code.
+
+// ex 1
+function f(myName) {
+  myName = 'Sam Smith';
+  // non-strict mode: email will automatically get declared in outer scope
+  // in this case outer scope is global scope
+  myEmail = 'sam@acme.com';
+}
 
 // Example 2
 function init() {
@@ -2329,12 +2521,7 @@ function init() {
 init();         // calls displayName(), 'Bugs Bunny';
 displayName();  // throws ReferenceError: undefined function
 
-- Ways to create new variable scope
 
-1. function
-2. IIFE
-3. catch block
-4. curly braces with let keyword (ECMAScript 6)
 
 // Example 3
 // Immediately Invoked Function Expression (IIFE) to create a new variable scope.
