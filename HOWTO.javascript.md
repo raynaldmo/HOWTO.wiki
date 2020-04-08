@@ -231,7 +231,7 @@ obj1.x    // 100
 (4000.32).toLocaleString()  // '4,000.32'
 ```
 
-### Variable Scope
+### Variable Scope (Part 1)
 * _**Scope**_ refers to where a variable is accessible by a program
 * There are basically two variable scopes 
   * Global scope
@@ -2300,7 +2300,64 @@ user_name.replace(/\W+/g, '')   // 'johnsmith'
 const re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
 re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jumps"]
 ```
+## Variable Scope (Part 2)
+- JavaScript has function scope only (global, function).
+Block level scoping is not supported
+(ECMAScript 6/ES6 with "let" keyword adds support for block level scoping)
 
+// Example 1
+function f(name) {
+  name = 'Sam Smith';
+  // non-strict mode: email will automatically get declared in outer scope
+  // in this case outer scope is global scope
+  email = 'sam@acme.com';
+}
 
+- In JavaScript variables are lexically scoped (a.k.a. "compile" time scoping).
+This means that the scope of variable is defined by its location within the
+source code.
+
+// Example 2
+function init() {
+  var name = 'Bugs Bunny';    // name is lexically scoped
+  function displayName() {    // displayName() is a closure
+    console.log(name);
+  }
+  displayName();
+}
+
+init();         // calls displayName(), 'Bugs Bunny';
+displayName();  // throws ReferenceError: undefined function
+
+- Ways to create new variable scope
+
+1. function
+2. IIFE
+3. catch block
+4. curly braces with let keyword (ECMAScript 6)
+
+// Example 3
+// Immediately Invoked Function Expression (IIFE) to create a new variable scope.
+var fruit = 'grapes';
+(function() {
+  var fruit = 'banana';
+  console.log(fruit);     // 'banana';
+})();
+
+fruit   // 'grapes'
+
+// Example 4
+// Create a namespace
+var ns = (function() {
+  // ... bunch of variables, function declarations etc.
+  ...
+  function init () { console.log('init');}
+  return { init : init, x : 1000 , s : 'string', o : { z : 2 } };
+})();
+
+ns.init();    // 'init'
+ns.x          // 1000
+ns.s          // 'string'
+ns.o.z        // 2
 
 
