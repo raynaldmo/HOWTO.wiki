@@ -2744,22 +2744,21 @@ const div = document.querySelectorAll("div.note, div.alert");
 ```
 
 ### Traversing Elements
-- Once you select an element, you sometiems need to find structurally related
-portions
+* _**Node objects**_ (document, element, text) have a number of properties and 
+methods for navigating  around the document tree
+* Once you have a reference to an element, you can walk along the 
+document tree to find other nodes
 
-- document object, Element objects and Text objects are all Node objects
-
-- Node objects have the following properties
-
-1. parentNode
-2. childNodes[]     // element, text and comments
-3. firstChild, lastChild
-4. nextSibling, previousSibling
-5. nodeType
-6. nodeValue
-7. nodeName
-
-// Example 1
+#### Node Object Properties
+* ```parentNode```
+* ```childNodes[]```     // includes elements, text and comments
+* ```firstChild, lastChild```
+* ```nextSibling, previousSibling```
+* ```nodeType```
+* ```nodeValue```
+* ```nodeName```
+```
+// ex 1
 <html>
   <head>
     <meta charset="utf-8">
@@ -2771,22 +2770,23 @@ portions
   </body>
 </html>
 
-// document.childNodes[0] == <html>
-// elem.nodeType == 1
-// elem.nodeName == "BODY"
-var elem = document.childNodes[0].childNodes[1];    // <body>
+document.childNodes[0];                           // <html>
+const elem = document.childNodes[0].childNodes[1];  // <body>
+elem.nodeType;     // 1
+elem.nodeName;     // "BODY"
 
-- When interested in Element nodes only (ignore text and comment nodes),
-use the following APIs for traversal
-
-1. children[]
-2. firstElementChild
-3. lastElementChild
-4. nextElementSibling
-5. previousElementSibling
-6. childElementCount
-
-// Example 2
+```
+#### Node Object Properties (for Elements only)
+* When interested in Element nodes only (ignore text and comment nodes),
+use the following properties
+  * ```children[]```
+  * ```firstElementChild```
+  * ```lastElementChild```
+  * ```nextElementSibling```
+  * ```previousElementSibling```
+  * ```childElementCount```
+```
+// ex 1
 <ul>
   <li>Item 1</li>
   <li>Item 2</li>
@@ -2794,87 +2794,132 @@ use the following APIs for traversal
 </ul>
 
 var ul = document.getElementsByTagName("ul");
-console.log(ul.children[0]);      // <li>Item 1</li>
-Element Attributes
-- HTML elements consists of a tag name and attributes (set of name/value pairs)
+ul.children[0]);      // <li>Item 1</li>
+```
+### Element Content
+* To access an element's content use ```innerHTML``` or ```innerText``` property
 
-- Some global attributes are : class, id, title, style, data-*
+#### Get Content
+```
+// ex 1
+let html = element.innerHTML;   // get content as HTML markup (string)
+let text = element.innerText;   // get content as text (string)
+```
 
-- Attribute values of HTML elements are properties of the HTML object
-
-// Example 1
-<img src="http://xxx.png" id="myimage" alt="This is my image">
-
-var img = document.getElementById("myimage");
-var url = img.src;    // src attribute
-img.id = "new-id";    // change value od id attribute
-
-- Can also use element methods getAttribute(), setAttribute(),
-hasAttribute(), removeAttribute()
-
-// Example 2
-var url = img.getAttribute("src");
-img.setAttribute("id", "new-id");
-
-// Example 3
-var div1 = document.getElementById("div1");
-var align = div1.getAttribute("align");
-div1.setAttribute("align", "center");
-Element Content
-- To access an element's content use innerHTML or innerText property
-
-// get content
-var html = element.innerHTML;   // get content as HTML markup (string)
-var text = element.innerText;   // get content as text (string)
-
-// write content
-element.innerHTML = '<strong>bold text</strong>'
-
-// Example 1
+#### Write Content
+```
+// ex 1
 <p>This is a <em>paragraph</em></p>
 
-var para = document.getElementsByTagName("p")[0];
-para.innerHTML    // "This is a <em>paragraph</em>"
-para.innerText    // "This is a paragraph"
+let para = document.getElementsByTagName("p")[0];
+para.innerHTML;    // "This is a <em>paragraph</em>"
+para.innerText;    // "This is a paragraph"
+para.innerHTML = "This is a <strong>paragraph</strong>"
 
-// Example 2
+// ex 2
 <ul id="list">
   <li>Item 1</li>
   <li>Item 2</li>
 </ul>
 
-var ul = document.getElementById("list");
+const ul = document.getElementById("list");
 ul.innerHTML    // "<li>Item 1</li><li>Item 2</li>"
 ul.innerText    // "Item1 Item 2"
-Element Create/Insert/Delete
-- Use createElement() and createTextNode()
+```
 
-var elem = document.createElement("tagName");
-var text = document.createTextNode("string");
+### Create and Insert Element
+* Use Element methods
+  * ```createElement()``` 
+  * ```createTextNode()```
+  * ```appendChild()```
+  * ```insertBefore()
+  
+```
+// ex 1
+const elem = document.createElement("tagName");
+const text = document.createTextNode("string");
 
-// Example 1
-var p = document.createElement("p");                  // create new <p> node
-var content = document.createTextNode("Hello there"); // new text
+// ex 2
+const p = document.createElement("p");
+typeof p;       // 'object'
+p;              // '<p></p>'
 
+const content = document.createTextNode("Hello there");
+typeof content; // 'object'
+content;        // 'Hello there'
+  
+// Add text to paragraph
 p.appendChild(content);
-document.body.appendChild(p);   // <p>Hello there</p>
 
-// Example 2
+// this also works using textContent property
+p.textContent = 'Hello there';
+
+// Add to document tree
+document.body.appendChild(p);   // <p>Hello there</p>
+document.body;                  // <body>​<p>​Hello there​</p>​</body>​
+
+// ex 3
 // Asynchronously load and execute a script
 function loadAsync(url) {
   // create <script> tag
-  var s = document.createElement("script");
+  let s = document.createElement("script");
   s.src = url;
   // Insert script into <head>
   document.head.appendChild(s);
 }
 
-- Remove element
+// ex 4
+// Function to create elements
+function createElement (tag,text) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    return el
+}
+
+```
+
+### Delete Element
+
 var oldChild = element.removeChild(child);
 
 - Replace element
 var replaceNode = parentNode.replaceChild(new, old);
-Element Style/CSS
+
+### Element Insert
+
+
+### Element Attributes
+* HTML elements consists of a tag name and attributes (set of name/value pairs)
+* Some global attributes are : ```class, id, title, style, data-*```
+* Attribute values of HTML elements are properties of the HTML object
+```
+// ex 1
+<img src="http://xxx.png" id="my-image" class="oval" alt="This is my image">
+
+const img = document.getElementById("myimage");
+img.src;              // "http://xxx.png"
+img.className;        // "oval"
+img.id;               // "my-image"
+img.id = "new-id";
+img.id;               // "new-id"
+
+```
+
+* Can also use element methods ```getAttribute()```, ```setAttribute()```, 
+```hasAttribute()``` and ```removeAttribute()``` to manipulate element attributes
+```
+// ex 1
+let url = img.getAttribute("src");
+img.setAttribute("id", "new-id");
+
+// ex 2
+let div1 = document.getElementById("div1");
+let align = div1.getAttribute("align");
+div1.setAttribute("align", "center");
+
+```
+
+### Element Style/CSS
 - CSS is for styling.
 
 - Allows designer to specify fonts, colors, margins,padding, indentation,
