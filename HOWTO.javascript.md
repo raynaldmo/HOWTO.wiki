@@ -2571,7 +2571,7 @@ let fruit = 'grapes';
 })();
 
 fruit;   // 'grapes'
-
+```
 * Create a Namespace
 ```
 // ex 1
