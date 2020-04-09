@@ -2517,55 +2517,65 @@ function f(a, a, b) { // throws syntax error
 
 ## Variable Scope (Part 2)
 * JavaScript supports global and starting with ES6, block level scope
-- Ways to create new variable scope
+###  Ways to Create New Variable Scope
 
-1. function
-2. IIFE
-3. catch block
-4. curly braces with let keyword (ECMAScript 6)
+* Curly braces with ```let``` or ```const``` keyword
 ```
-
-```
-
-- In JavaScript variables are lexically scoped (a.k.a. "compile" time scoping).
-This means that the scope of variable is defined by its location within the
-source code.
-
 // ex 1
-function f(myName) {
-  myName = 'Sam Smith';
-  // non-strict mode: email will automatically get declared in outer scope
-  // in this case outer scope is global scope
-  myEmail = 'sam@acme.com';
+if (true) {
+    let a;
 }
+console.log(a); // ReferenceError: a is not defined
 
-// Example 2
-function init() {
-  var name = 'Bugs Bunny';    // name is lexically scoped
-  function displayName() {    // displayName() is a closure
-    console.log(name);
-  }
-  displayName();
+while (true) {
+    const b;
 }
+console.log(b); // ReferenceError: b is not defined
 
-init();         // calls displayName(), 'Bugs Bunny';
-displayName();  // throws ReferenceError: undefined function
+function foo() {
+    let c;
+}
+console.log(c); // ReferenceError: c is not defined
+                // This should be unsurprising, as 
+                // a var declaration would also throw an Error
 
+// standalone block
+{
+    const d;
+}
+console.log(d); // ReferenceError: d is not defined
+```
 
+* Use ```let``` or ```const``` in loops
+```
+// ex 2
+// using var makes variables global
+for (var i=0; i<3; i++) {
+  console.log(i);
+}
+console.log(i);   // 3
 
-// Example 3
-// Immediately Invoked Function Expression (IIFE) to create a new variable scope.
-var fruit = 'grapes';
+for (let i=0; i<3; i++) {
+  console.log(i);
+}
+console.log(i);   // ReferenceError: i is not defined
+```
+
+* Use _**IIFE**_
+```
+// ex 1
+let fruit = 'grapes';
 (function() {
-  var fruit = 'banana';
+  var fruit = 'banana';   // 'let' also works
   console.log(fruit);     // 'banana';
 })();
 
-fruit   // 'grapes'
+fruit;   // 'grapes'
 
-// Example 4
-// Create a namespace
-var ns = (function() {
+* Create a Namespace
+```
+// ex 1
+const ns = (function() {
   // ... bunch of variables, function declarations etc.
   ...
   function init () { console.log('init');}
@@ -2576,5 +2586,30 @@ ns.init();    // 'init'
 ns.x          // 1000
 ns.s          // 'string'
 ns.o.z        // 2
+```
+
+* Catch Block
+_TBD_
+
+## Lexical Scoping
+* In JavaScript variables are _**lexically scoped**_ - i.e. _compile time scoping_
+* This means that the scope of variable is defined by its location within the
+source code
+```
+// ex 1
+function init() {
+  let name = 'Bugs Bunny';    // name is lexically scoped
+  function displayName() {    // displayName() is a closure
+    console.log(name);
+  }
+  displayName();
+}
+
+init();         // calls displayName(), 'Bugs Bunny';
+displayName();  // ReferenceError: displayName is not defined
+```
+
+
+
 
 
