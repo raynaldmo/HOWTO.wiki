@@ -2624,12 +2624,25 @@ init();         // calls displayName(), 'Bugs Bunny';
 displayName();  // ReferenceError: displayName is not defined
 ```
 ## DOM Scripting
-- DOM (Document Object Model) is an API for representing and manipulating
+* The Document Object Model (_**DOM**_) is an API for representing and manipulating
 HTML document content
+  * It allows access to elements (HTML tags, content, attributes) of a web page
+  * Enables interaction with the page by 
+    * Adding and removing elements
+    * Changing the order of elements
+    * Changing element attributes and styles
 
-// Example
+* HTML elements are represented as a _**tree of Node objects**_
+* There are three types of nodes
+  * ```document```
+  * Element nodes
+  * Text nodes
+
+* Example web page (HTML document)
+```
+// ex 1
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <title>Sample Document</title>
@@ -2639,17 +2652,9 @@ HTML document content
     <p>This is a <em>simple</em>document</p>
   </body>
 </html>
-
-- HTML elements are represented as a tree of Node objects
-
-- There are three types of nodes
-
-1. document
-2. Element nodes
-3. Text nodes
-
-- Node tree for above HTML document
-
+```
+* The Node tree for above web page is below
+```
              document   // Node object (represents entire document)
                 |
                html     // Node object
@@ -2663,8 +2668,11 @@ HTML document content
                   "HTML Document"               em
                                   ______________|_________
                                  |              |         |
+
                              "This is a"     "simple"  "document"
-Selecting Elements
+```
+
+### Selecting Elements
 - Use global document object to refer to Document object
 - document object element select methods return a Node or NodeList object
 - NodeList objects are "array like"
