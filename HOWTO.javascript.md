@@ -2143,12 +2143,19 @@ typeof u;                // 'undefined'
 #### Global Object Methods
 * Several _**global methods**_ are automatically created at JavaScript run-time
 * Examples
-  * ```isNaN()```, ```parseInt()```, ```eval()```, ```encodeURI()```
+  * ```isNaN()```, ```parseInt()```, ```eval()```, ```encodeURI()```, ```eval()```
 ```
 // ex 1
 parseInt('50 something');          // 50
 window.parseInt('50 something');   // 50
 this.parseInt('50 something');     // 50
+```
+##### ```eval()```
+* ```eval()``` takes string contents and treats it as JavaScript code
+```
+// ex 1
+eval("var x = 1000");
+console.log(x);     // 1000
 ```
 
 ### Constructors
