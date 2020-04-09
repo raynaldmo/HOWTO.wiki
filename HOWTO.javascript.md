@@ -2673,49 +2673,57 @@ HTML document content
 ```
 
 ### Selecting Elements
-- Use global document object to refer to Document object
-- document object element select methods return a Node or NodeList object
-- NodeList objects are "array like"
+* Use global ```document``` object to refer to Document object
+* Document object element select methods return a ```Node``` or ```NodeList``` object
+* NodeList objects are "array like"
+* Use ```Array.from()``` or the spread operator ```...``` to convert a NodeList to a real array
+```
+* ```<head>``` and ```<body>``` elements
+```
+const head = document.head;
+const body = document.body;
+```
 
-// Examples
-1. <head> and <body> elements
-
-var head = document.head;
-var body = document.body;
-
-2. Select <div>
+*  Select ```<div>```
+```
 <div id="sect1">
+const sect1 = document.getElementById("sect1"); // sect1 is a Node object
+```
 
-var sect1 = document.getElementById("sect1"); // sect1 is a Node object
+* Select ```<p>```
+```
+const para = document.getElementsByTagName("p");  // para is a NodeList object
+const firstPara = para[0];  // NodeList objects are array like
+```
 
-3. Select <p>
-
-var para = document.getElementsByTagName("p");  // para is a NodeList object
-var firstPara = para[0];  // NodeList objects are array like
-
-4. Select descendants of an element
+* Select descendants of an element
+```
 <p>Line 1<span>some text</span></p>
+```
+const firstP = document.getElementsByTagName("p")[0];
+const firstSpan = firstP.getElementsByTagName('span')[0]
+```
 
-var firstP = document.getElementsByTagName("p")[0];
-var firstSpan = firstP.getElementsByTagName('span')[0]
-
-5. Select element by name
+* Select element by name
+```
 <input type="text" id="name1" name="name1">
-
 var names = document.getElementsByName("name1");  // names is a NodeList object
+```
 
-6. Select all <img> elements and hide them
+* Select all ```<img>``` elements and hide them
+```
 <img src="picture.jpg" width="100" height="100" alt="A Picture">
 
-var images = document.getElementsByTagName("img");
-for (var i = 0; i < images.length; i++)
+const images = document.getElementsByTagName("img");
+for (let i = 0; i < images.length; i++)
   images[i].style.display = "none";
 }
+```
 
-7. Select elements by class
-- getElementsByClassName() method was added by HTML5 spec and
-is available as a method on document or HTML element objects
-
+* Select elements by class
+* ```getElementsByClassName()``` method was added by HTML5 spec and is available 
+as a method on document or HTML element objects
+```
 <div id="log">
   <p class="fatal error">Fatal error</p>
   // more content
@@ -2723,18 +2731,21 @@ is available as a method on document or HTML element objects
 
 // Find descendants of element with id = "log" that have classes "error" and
 "fatal"
-var log = document.getElementById("log");
-var fatalErr = log.getElementsByClassName("fatal error");
+const log = document.getElementById("log");
+const fatalErr = log.getElementsByClassName("fatal error");
+```
 
-8. Select elements by CSS selector
-- Use querySelector() or querySelectorAll() methods
-
+* Select elements by CSS selector
+* Use ```querySelector()``` or ```querySelectorAll()``` methods
+```
 // Return first element with class "myclass"
-var el = document.querySelector(".myclass");
+const el = document.querySelector(".myclass");
 
 // Return list of divs with class "note" or class "alert"
-var div = document.querySelectorAll("div.note, div.alert");
-Traversing Elements
+const div = document.querySelectorAll("div.note, div.alert");
+```
+
+### Traversing Elements
 - Once you select an element, you sometiems need to find structurally related
 portions
 
