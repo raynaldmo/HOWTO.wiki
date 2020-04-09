@@ -2677,7 +2677,6 @@ HTML document content
 * Document object element select methods return a ```Node``` or ```NodeList``` object
 * NodeList objects are "array like"
 * Use ```Array.from()``` or the spread operator ```...``` to convert a NodeList to a real array
-```
 * ```<head>``` and ```<body>``` elements
 ```
 const head = document.head;
@@ -2699,7 +2698,6 @@ const firstPara = para[0];  // NodeList objects are array like
 * Select descendants of an element
 ```
 <p>Line 1<span>some text</span></p>
-```
 const firstP = document.getElementsByTagName("p")[0];
 const firstSpan = firstP.getElementsByTagName('span')[0]
 ```
