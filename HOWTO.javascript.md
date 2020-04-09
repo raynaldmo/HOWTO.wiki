@@ -2623,7 +2623,334 @@ function init() {
 init();         // calls displayName(), 'Bugs Bunny';
 displayName();  // ReferenceError: displayName is not defined
 ```
+## DOM Scripting
+- DOM (Document Object Model) is an API for representing and manipulating
+HTML document content
 
+// Example
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Sample Document</title>
+  </head>
+  <body>
+    <h1>HTML Document</h1>
+    <p>This is a <em>simple</em>document</p>
+  </body>
+</html>
+
+- HTML elements are represented as a tree of Node objects
+
+- There are three types of nodes
+
+1. document
+2. Element nodes
+3. Text nodes
+
+- Node tree for above HTML document
+
+             document   // Node object (represents entire document)
+                |
+               html     // Node object
+   _____________|__________________
+  |                                |
+ head                             body   // Node object
+   |                    ___________|____________
+ title                 |                        |
+   |                   h1                       p
+"Sample Document"      |                        |
+                  "HTML Document"               em
+                                  ______________|_________
+                                 |              |         |
+                             "This is a"     "simple"  "document"
+Selecting Elements
+- Use global document object to refer to Document object
+- document object element select methods return a Node or NodeList object
+- NodeList objects are "array like"
+
+// Examples
+1. <head> and <body> elements
+
+var head = document.head;
+var body = document.body;
+
+2. Select <div>
+<div id="sect1">
+
+var sect1 = document.getElementById("sect1"); // sect1 is a Node object
+
+3. Select <p>
+
+var para = document.getElementsByTagName("p");  // para is a NodeList object
+var firstPara = para[0];  // NodeList objects are array like
+
+4. Select descendants of an element
+<p>Line 1<span>some text</span></p>
+
+var firstP = document.getElementsByTagName("p")[0];
+var firstSpan = firstP.getElementsByTagName('span')[0]
+
+5. Select element by name
+<input type="text" id="name1" name="name1">
+
+var names = document.getElementsByName("name1");  // names is a NodeList object
+
+6. Select all <img> elements and hide them
+<img src="picture.jpg" width="100" height="100" alt="A Picture">
+
+var images = document.getElementsByTagName("img");
+for (var i = 0; i < images.length; i++)
+  images[i].style.display = "none";
+}
+
+7. Select elements by class
+- getElementsByClassName() method was added by HTML5 spec and
+is available as a method on document or HTML element objects
+
+<div id="log">
+  <p class="fatal error">Fatal error</p>
+  // more content
+</div>
+
+// Find descendants of element with id = "log" that have classes "error" and
+"fatal"
+var log = document.getElementById("log");
+var fatalErr = log.getElementsByClassName("fatal error");
+
+8. Select elements by CSS selector
+- Use querySelector() or querySelectorAll() methods
+
+// Return first element with class "myclass"
+var el = document.querySelector(".myclass");
+
+// Return list of divs with class "note" or class "alert"
+var div = document.querySelectorAll("div.note, div.alert");
+Traversing Elements
+- Once you select an element, you sometiems need to find structurally related
+portions
+
+- document object, Element objects and Text objects are all Node objects
+
+- Node objects have the following properties
+
+1. parentNode
+2. childNodes[]     // element, text and comments
+3. firstChild, lastChild
+4. nextSibling, previousSibling
+5. nodeType
+6. nodeValue
+7. nodeName
+
+// Example 1
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Sample Document</title>
+  </head>
+  <body>
+    <h1>HTML Document</h1>
+    <p>This is a <em>simple</em>document</p>
+  </body>
+</html>
+
+// document.childNodes[0] == <html>
+// elem.nodeType == 1
+// elem.nodeName == "BODY"
+var elem = document.childNodes[0].childNodes[1];    // <body>
+
+- When interested in Element nodes only (ignore text and comment nodes),
+use the following APIs for traversal
+
+1. children[]
+2. firstElementChild
+3. lastElementChild
+4. nextElementSibling
+5. previousElementSibling
+6. childElementCount
+
+// Example 2
+<ul>
+  <li>Item 1</li>
+  <li>Item 2</li>
+  <li>Item 3</li>
+</ul>
+
+var ul = document.getElementsByTagName("ul");
+console.log(ul.children[0]);      // <li>Item 1</li>
+Element Attributes
+- HTML elements consists of a tag name and attributes (set of name/value pairs)
+
+- Some global attributes are : class, id, title, style, data-*
+
+- Attribute values of HTML elements are properties of the HTML object
+
+// Example 1
+<img src="http://xxx.png" id="myimage" alt="This is my image">
+
+var img = document.getElementById("myimage");
+var url = img.src;    // src attribute
+img.id = "new-id";    // change value od id attribute
+
+- Can also use element methods getAttribute(), setAttribute(),
+hasAttribute(), removeAttribute()
+
+// Example 2
+var url = img.getAttribute("src");
+img.setAttribute("id", "new-id");
+
+// Example 3
+var div1 = document.getElementById("div1");
+var align = div1.getAttribute("align");
+div1.setAttribute("align", "center");
+Element Content
+- To access an element's content use innerHTML or innerText property
+
+// get content
+var html = element.innerHTML;   // get content as HTML markup (string)
+var text = element.innerText;   // get content as text (string)
+
+// write content
+element.innerHTML = '<strong>bold text</strong>'
+
+// Example 1
+<p>This is a <em>paragraph</em></p>
+
+var para = document.getElementsByTagName("p")[0];
+para.innerHTML    // "This is a <em>paragraph</em>"
+para.innerText    // "This is a paragraph"
+
+// Example 2
+<ul id="list">
+  <li>Item 1</li>
+  <li>Item 2</li>
+</ul>
+
+var ul = document.getElementById("list");
+ul.innerHTML    // "<li>Item 1</li><li>Item 2</li>"
+ul.innerText    // "Item1 Item 2"
+Element Create/Insert/Delete
+- Use createElement() and createTextNode()
+
+var elem = document.createElement("tagName");
+var text = document.createTextNode("string");
+
+// Example 1
+var p = document.createElement("p");                  // create new <p> node
+var content = document.createTextNode("Hello there"); // new text
+
+p.appendChild(content);
+document.body.appendChild(p);   // <p>Hello there</p>
+
+// Example 2
+// Asynchronously load and execute a script
+function loadAsync(url) {
+  // create <script> tag
+  var s = document.createElement("script");
+  s.src = url;
+  // Insert script into <head>
+  document.head.appendChild(s);
+}
+
+- Remove element
+var oldChild = element.removeChild(child);
+
+- Replace element
+var replaceNode = parentNode.replaceChild(new, old);
+Element Style/CSS
+- CSS is for styling.
+
+- Allows designer to specify fonts, colors, margins,padding, indentation,
+borders, position/layout of elements
+
+// p is selector, color and font-size are properties, red and 1em
+// are values.
+// Entire statement is called a "rule"
+p { color : red; font-size : 1em }
+
+- CSS can be scripted by JavaScript
+
+- Use element "style" attribute to alter CSS property/value.
+
+- "style" attribute/property represents in-line style not style sheet
+
+// Examples
+var el = document.getElementById('my-element');
+el.style.fontSize = "1em";  // All values must be specified as a string
+el.style.color = "blue";
+el.style.fontWeight = "bold";
+el.style.width = "300px";
+
+- Can also use getAttribute() and setAttribute() element methods
+
+- Set element style attribute to string s
+el.setAttribute("style", s);
+
+equivalent to
+
+el.style.cssText = s;
+
+- Query the inline style of an element
+
+var s = el.getAttribute("style");
+
+or
+
+s = el.style.cssText
+
+- Alternately instead of scripting individual CSS styles, script value of
+element className property
+
+// Example
+style.css:
+....
+.my-class {
+  background-color: yellow;
+  border: 1px solid black
+}
+.....
+
+index.html:
+...
+<div id="my-id">
+  <p>Line 1</>
+  <p>Line 2</>
+  <p>Line 2</>
+</div>
+
+app.js:
+.....
+var div = document.getElementById("my-id");
+div.className = "my-class";
+
+- HTML5 adds classList property to each element
+
+el.classList.remove("my-class");
+el.classList.add("my-class");
+el.classList.toggle("my-class");
+
+Geometry/Scrolling
+- Scroll bar position
+var x_offset = window.pageXOffset;
+var y_offset = window.pageYOffset;
+
+// Example - Get position of element in viewport coordinates
+var box = elem.getBoundingClientRect();
+
+// Convert to document coordinates
+var x = box.left + window.pageXOffset;
+var y = box.top + window.pageYOffset;
+
+- Set scroll bar position
+window.scrollBy(x,y);
+window.scrollTo(x-coordinate, y-coordinate);
+
+- Scroll element into view
+elem.scrollIntoView(alignWithTop)
+
+- Viewport size
+window.innerHeight
+window.innerWidth
 
 
 
