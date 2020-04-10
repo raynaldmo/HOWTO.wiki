@@ -2990,21 +2990,29 @@ let s = el.style.cssText
 ```
 
 #### Check Style Properties
-* Inspecting the element ```style``` property only shows inline styles
-* To see _**all**_ styles applied to an element use ```getComputedStyle()```
-
+* Reading the element ```style``` property _**only shows inline styles**_
+* To see _**all**_ styles applied to an element use 
+  * ```getComputedStyle()```
+  * ```getPropertyValue()```
 ```
 const el = document.querySelector('.my-class);
 const styles = getComputedStyle(el);
 typeof styles;    // 'object'
+
+let color = styles.getPropertyValue('color');
 ```
 
+#### ```classList``` property
+* Instead of manipulating individual CSS styles one can use ```classList``` property
+and methods 
+  * ```classList.add()```
+  * ```classList.remove()```
+  * ```classList.toggle()```
 
-#### ```className``` property
-* Instead of manipulating individual CSS styles can use element ```className``` property
-
-// Example
-style.css:
+* ```classList``` was added in HTML5
+```
+// ex 1
+// file style.css
 ....
 .my-class {
   background-color: yellow;
@@ -3012,7 +3020,7 @@ style.css:
 }
 .....
 
-index.html:
+file index.html:
 ...
 <div id="my-id">
   <p>Line 1</>
@@ -3020,19 +3028,17 @@ index.html:
   <p>Line 2</>
 </div>
 
-app.js:
+// file app.js
 .....
-var div = document.getElementById("my-id");
+const div = document.querySelector("my-id");
 div.className = "my-class";
-
-- HTML5 adds classList property to each element
 
 el.classList.remove("my-class");
 el.classList.add("my-class");
 el.classList.toggle("my-class");
+```
 
-
-### Geometry/Scrolling
+### Window Geometry and Scrolling
 - Scroll bar position
 var x_offset = window.pageXOffset;
 var y_offset = window.pageYOffset;
