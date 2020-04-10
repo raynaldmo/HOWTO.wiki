@@ -108,6 +108,7 @@ Table of Contents
             * [JSON Object](#json-object)  
             * [Global Values](#global-values)  
             * [Global Object Methods](#global-object-methods)  
+               * [eval()](#eval)  
          * [Constructors](#constructors)  
          * [Date Object / Constructor](#date-object--constructor)  
             * [Digital Clock](#digital-clock)  
@@ -124,7 +125,22 @@ Table of Contents
       * [Variable Scope (Part 2)](#variable-scope-part-2)  
          * [Ways to Create New Variable Scope](#ways-to-create-new-variable-scope)  
       * [Lexical Scoping](#lexical-scoping)  
-
+      * [DOM Scripting](#dom-scripting)  
+         * [Selecting Elements](#selecting-elements)  
+         * [Traversing Elements](#traversing-elements)  
+            * [Node Object Properties](#node-object-properties)  
+            * [Node Object Properties (for Elements only)](#node-object-properties-for-elements-only)  
+         * [Element Content](#element-content)  
+            * [Get Content](#get-content)  
+            * [Write Content](#write-content)  
+         * [Create and Insert Element](#create-and-insert-element)  
+         * [Delete Element](#delete-element)  
+         * [Replace Element](#replace-element)  
+         * [Element Attributes](#element-attributes)  
+         * [Style Element](#style-element)  
+            * [Check Style Properties](#check-style-properties)  
+            * [classList property](#classlist-property)  
+         * [Window Geometry and Scrolling](#window-geometry-and-scrolling) 
 
 # JavaScript
 * A complete JavaScript implementation is made up of
