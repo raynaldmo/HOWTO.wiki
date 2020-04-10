@@ -2751,7 +2751,7 @@ document tree to find other nodes
 
 #### Node Object Properties
 * ```parentNode```
-* ```childNodes[]```     // includes elements, text and comments
+* ```childNodes[]     // includes elements, text and comments ```
 * ```firstChild, lastChild```
 * ```nextSibling, previousSibling```
 * ```nodeType```
@@ -2832,7 +2832,7 @@ ul.innerText    // "Item1 Item 2"
   * ```createElement()``` 
   * ```createTextNode()```
   * ```appendChild()```
-  * ```insertBefore()
+  * ```insertBefore()```
   
 ```
 // ex 1
@@ -2870,23 +2870,41 @@ function loadAsync(url) {
 
 // ex 4
 // Function to create elements
-function createElement (tag,text) {
+function createElement (tag,text="") {
     const el = document.createElement(tag);
-    el.textContent = text;
-    return el
+    if (typeof text === 'string' && text) {
+       el.textContent = text;
+    }
+    return el;
 }
 
 ```
 
 ### Delete Element
+* Use ```removeChild()``` method
+```
+// ex 1
+let oldChild = parentNode.removeChild(child);
 
-var oldChild = element.removeChild(child);
+// ex 2
+// create list
+const ul = createElement('ul');
+let li1 = ul.appendChild(createElement('li', 'One'));
+let li2 = ul.appendChild(createElement('li', 'Two'));
+ul;    // <ul><li>One</li><li>Two</li></ul>
 
-- Replace element
+// delete first list item
+let removed = ul.removeChild(li1);
+removed;   // <li>One</li>
+ul;        // <ul><li>Two</li></ul>
+```
+
+### Replace Element
+* Use ```replaceChild()``` method
+```
+// ex 1
 var replaceNode = parentNode.replaceChild(new, old);
-
-### Element Insert
-
+```
 
 ### Element Attributes
 * HTML elements consists of a tag name and attributes (set of name/value pairs)
@@ -2905,8 +2923,12 @@ img.id;               // "new-id"
 
 ```
 
-* Can also use element methods ```getAttribute()```, ```setAttribute()```, 
-```hasAttribute()``` and ```removeAttribute()``` to manipulate element attributes
+* Can also use element methods 
+  *  ```getAttribute()```
+  * ```setAttribute()```, 
+  * ```hasAttribute()``` 
+  * ```removeAttribute()``` 
+to manipulate element attributes
 ```
 // ex 1
 let url = img.getAttribute("src");
@@ -2919,49 +2941,67 @@ div1.setAttribute("align", "center");
 
 ```
 
-### Element Style/CSS
-- CSS is for styling.
-
-- Allows designer to specify fonts, colors, margins,padding, indentation,
-borders, position/layout of elements
-
+### Style Element
+* CSS is used to style elements and can be scripted by JavaScript
+```
+// Basic CSS
 // p is selector, color and font-size are properties, red and 1em
 // are values.
 // Entire statement is called a "rule"
 p { color : red; font-size : 1em }
+```
 
-- CSS can be scripted by JavaScript
+* Use element ```style``` property to manipulate CSS properties and values
+* ```style``` attribute/property _**represents in-line style**_ not style sheet
+```
+// ex 1
+const el = document.querySelector('.myclass');
 
-- Use element "style" attribute to alter CSS property/value.
-
-- "style" attribute/property represents in-line style not style sheet
-
-// Examples
-var el = document.getElementById('my-element');
-el.style.fontSize = "1em";  // All values must be specified as a string
+// All values must be specified as a string
 el.style.color = "blue";
-el.style.fontWeight = "bold";
 el.style.width = "300px";
+el.style.border = "red 1px solid";      
 
-- Can also use getAttribute() and setAttribute() element methods
+// Use Camel Case property name for property name with dashes
+el.style.fontWeight = "bold";    // font-weight
 
-- Set element style attribute to string s
+// Can also use bracket notation for property name
+el.style['font weight'] = 'normal';
+
+```
+* Can also use element methods to manipulate styles
+  * ```getAttribute()``` 
+  * ```setAttribute()``` 
+
+```
+// ex 1
+// Set element style attribute to string s
 el.setAttribute("style", s);
 
-equivalent to
-
+// Above is equivalent to
 el.style.cssText = s;
 
-- Query the inline style of an element
+// ex 2
+// Query the inline style of an element
+let s = el.getAttribute("style");
 
-var s = el.getAttribute("style");
+// Above is equivalent to
+let s = el.style.cssText
+```
 
-or
+#### Check Style Properties
+* Inspecting the element ```style``` property only shows inline styles
+* To see _**all**_ styles applied to an element use ```getComputedStyle()```
 
-s = el.style.cssText
+```
+const el = document.querySelector('.my-class);
+const styles = getComputedStyle(el);
+typeof styles;    // 'object'
+```
 
-- Alternately instead of scripting individual CSS styles, script value of
-element className property
+
+#### ```className``` property
+* Instead of manipulating individual CSS styles can use element ```className``` property
 
 // Example
 style.css:
@@ -2991,7 +3031,8 @@ el.classList.remove("my-class");
 el.classList.add("my-class");
 el.classList.toggle("my-class");
 
-Geometry/Scrolling
+
+### Geometry/Scrolling
 - Scroll bar position
 var x_offset = window.pageXOffset;
 var y_offset = window.pageYOffset;
