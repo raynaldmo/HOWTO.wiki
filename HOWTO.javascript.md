@@ -3055,11 +3055,137 @@ el.classList.toggle("my-class");
 ```
 
 ## Events
-- JavaScript interactivity with HTML is handled mainly through Events
-
-- Events are subscribed to using listeners (handlers) that execute when
+* JavaScript interactivity with HTML is handled mainly through Events
+* Events are subscribed to using listeners (or _handlers_) that execute when
 event occurs
-Event Bubbling
+
+### Event Handlers
+* Events may be user initiated or may be triggered by the browser itself
+* Event handlers may be configured three different ways
+  * Inline Event Handler 
+    * Via HTML element attribute e.g. ```onclick```
+  * DOM Level 0 Event Handler
+  * DOM Level 2 Event Handler
+* _**Note:**_ The _**click event**_ occurs when a user:
+  * Clicks with the mouse
+  * Presses the Enter key
+  * Taps the screen
+* This makes the click event a very useful all-round event covering many 
+types of interaction
+
+#### Inline Event Handler
+* The original way of dealing with events in the browser was to use 
+inline attributes that were added directly into HTML
+```
+// ex 1
+<input type="button" onclick="alert('clicked the button')" value="Click Me">
+
+// ex 2
+// When <button> is clicked, this == HTMLButtonElement
+<button onclick="console.log('Clicked ' + this)">
+  Click Me
+</button>
+```
+
+#### DOM Level 0 Event Handler
+This method uses Node object event handler properties to attach the handler
+```
+// ex 1
+<button id="my-btn">Send</button>
+
+const btn = document.getElementById("my-btn");
+btn.onclick = function(evt) {
+  // this points to element event occurred on
+  console.log(this.id);   // 'my-btn'
+}
+
+btn.onclick = null;   // remove handler
+```
+
+#### DOM Level 2 Event Handler
+* The recommended way of dealing with events is to use element event listener methods
+  * ```addEventListener()```
+  * ```removeEventListener()```
+```
+// ex 1
+elem.addEventListener(event, callback, capturePhase);
+elem.removeEventListener(event, callback);  // callback must be named function
+
+// ex 2
+<button id="my-btn">Send</button>
+
+const btn = document.getElementById("my-btn");
+btn.addEventListener("click", function() {
+      console.log(this.id);
+    }, false  // fire event during bubbling phase
+);
+
+// ex 3
+// Add listener to entire page
+addEventListener('click', () => alert('You clicked on the page'));
+```
+
+* ```addEventListener()``` allows multiple events to be added to element
+* When ```addEventListener()``` is used, events can only be removed with 
+```removeEventListener()```
+* IE8 and below uses ```attachEvent()``` and ```detachEvent()```
+
+### Event Object
+* Whenever an Event Handler is triggered by an event, the event callback function is
+passed an Event Object
+* This Event Object contains information (via properties) about the event
+
+#### Event Properties
+
+* ```evt.target```           
+  * element event is actually fired on
+* ```currentTarget```         
+  * element event handler is attached to
+* ```screenX, screenY```      
+  * show the number of pixels from the left and top of the screen 
+    where the event took place
+* ```clientX, clientY```      
+  * show the number of pixels from the left and top of the browser window
+    where the event took place
+* ```pageX, pageY```      
+  * show the number of pixels from the left and top of the document
+    where the event took place (takes page scrolling into account)
+
+
+// ex 1
+var btn = document.getElementById("btn");
+btn.onclick = function(evt) {
+  var type = evt.type;
+  var target = evt.target;            // target == this
+  var curr_target = evt.currentTarget;
+};
+
+
+
+Event Delegation
+- Event delegation allows us to attach a single event listener/handler to a
+parent element that fires for all descendants matching a selector
+
+// Example
+// Additional <li> can be added dynamically and <ul> event
+// handler can handle it
+<ul id="list">  // click here, target == currentTarget == <ul>
+  <li><a href="...">Link 1</a></li>
+  <li><a href="...">Link 2</a></li>
+  <li><a href="...">Link 3</a></li>
+  ...
+</ul>
+
+var ul = document.getElementById("list");
+ul.onclick = function(evt) {
+  // click on <ul>, target == currentTarget == <ul>
+  // click on <li>, target == <li>, currentTarget == <ul>
+  var target = evt.target;
+  var curr_target = evt.currentTarget;
+};
+
+### Event Bubbling
+```
 // Example
 <html>
   <head>
@@ -3095,97 +3221,8 @@ is fired on:
 - Bubbling phase is 4) -> 5) -> 6) -> 7)
 
 - Capturing phase is 1) -> 2) -> 3) -> 4)
-Event Handlers
-- Events may be user initiated or may be triggered by  browser itself
 
-- Event handlers may be configured three different ways
 
-1) via HTML element attribute (i.e. onclick)
-2) DOM Level 0 event handler
-3) DOM Level 2 event handler
-
-1) HTML element attribute
-
-// Example 1
-<input type="button" onclick="alert('clicked the button')" value="Click Me">
-
-// Example 2
-// When <button> is clicked, this == HTMLButtonElement
-<button onclick="console.log('Clicked ' + this)">
-  Click Me
-</button>
-
-2) DOM Level 0 event handler
-
-// Example
-<button id="my-btn">Send</button>
-
-var btn = document.getElementById("my-btn");
-btn.onclick = function(evt) {
-  // this points to element event occurred on
-  console.log(this.id);   // 'my-btn'
-}
-
-btn.onclick = null;   // remove handler
-
-3) DOM Level 2 Event Handler - Two element methods are used
-
-elem.addEventListener(event, callback, capturePhase);
-elem.removeEventListener(event, callback);  // callback must be named function
-
-// Example
-<button id="my-btn">Send</button>
-
-var btn = document.getElementById("my-btn");
-btn.addEventListener("click", function() {
-      console.log(this.id);
-    }, false  // fire event during bubbling phase
-);
-
-- addEventListener() allows multiple events to be added to element
-
-- When addEventListener() is used, events can only be removed with
-removeEventListener()
-
-- IE uses elem.attachEvent() and elem.detachEvent()
-Event Object
-- When an event related to DOM id fired, relevant information is stored
-in event object
-
-// Example
-var btn = document.getElementById("btn");
-btn.onclick = function(evt) {
-  var type = evt.type;
-  var target = evt.target;            // target == this
-  var curr_target = evt.currentTarget;
-};
-
-- Important event properties
-
-evt.currentTarget     // element event handler is attached to
-evt.target            // element event is actually fired on
-evt.preventDefault()  // cancel default event behavior
-Event Delegation
-- Event delegation allows us to attach a single event listener/handler to a
-parent element that fires for all descendants matching a selector
-
-// Example
-// Additional <li> can be added dynamically and <ul> event
-// handler can handle it
-<ul id="list">  // click here, target == currentTarget == <ul>
-  <li><a href="...">Link 1</a></li>
-  <li><a href="...">Link 2</a></li>
-  <li><a href="...">Link 3</a></li>
-  ...
-</ul>
-
-var ul = document.getElementById("list");
-ul.onclick = function(evt) {
-  // click on <ul>, target == currentTarget == <ul>
-  // click on <li>, target == <li>, currentTarget == <ul>
-  var target = evt.target;
-  var curr_target = evt.currentTarget;
-};
 Custom Event
 - Custom events can be created using Event() constructor
 
