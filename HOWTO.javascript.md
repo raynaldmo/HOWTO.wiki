@@ -3054,8 +3054,11 @@ el.classList.add("my-class");
 el.classList.toggle("my-class");
 ```
 
-### Window Geometry and Scrolling
-- Scroll bar position
+## BOM Scripting
+### Window  Scrolling
+* Get Scroll Bar Position
+* Use ```window.pageXOffset``` and ```window.pageYOffset```
+```
 var x_offset = window.pageXOffset;
 var y_offset = window.pageYOffset;
 
@@ -3065,15 +3068,16 @@ var box = elem.getBoundingClientRect();
 // Convert to document coordinates
 var x = box.left + window.pageXOffset;
 var y = box.top + window.pageYOffset;
+```
 
-- Set scroll bar position
+* Set Scroll Bar Position
 window.scrollBy(x,y);
 window.scrollTo(x-coordinate, y-coordinate);
 
-- Scroll element into view
+* Scroll Element into View
 elem.scrollIntoView(alignWithTop)
 
-- Viewport size
+* Viewport Size
 window.innerHeight
 window.innerWidth
 
