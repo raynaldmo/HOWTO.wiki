@@ -3135,7 +3135,7 @@ addEventListener('click', () => alert('You clicked on the page'));
 passed an Event Object
 * This Event Object contains information (via properties) about the event
 
-#### Event Properties
+### Event Properties
 
 * ```evt.target```           
   * element event is actually fired on
@@ -3151,7 +3151,7 @@ passed an Event Object
   * show the number of pixels from the left and top of the document
     where the event took place (takes page scrolling into account)
 
-
+```
 // ex 1
 var btn = document.getElementById("btn");
 btn.onclick = function(evt) {
@@ -3159,6 +3159,45 @@ btn.onclick = function(evt) {
   var target = evt.target;            // target == this
   var curr_target = evt.currentTarget;
 };
+```
+### Event Types
+* Several types of events exist
+* See full list [here](https://developer.mozilla.org/en-US/docs/Web/Events)
+
+#### Mouse Events
+* ```mousedown``, ```mouseup``` events
+* In the below example ```mousedown```, ```mouseup``` and ```click``` events should all fire
+in that order
+```
+// ex1
+<p id='click'>Click me</p>
+
+const p = document.getElementById('click');
+p.addEventListener('click',() => console.log('click') );
+p.addEventListener('mousedown',() => console.log('down') );
+p.addEventListener('mouseup',() => console.log('up') );
+
+```
+* ```dblclick``` event
+* Occurs when the user double-clicks on the element attach to listener
+```
+// ex 1
+<p id='dbclick'>Double Click</p>
+
+.highlight {
+  background-color: yellow;
+}
+
+const p = document.getElementById('dbclick');
+p.addEventListener('dblclick', highlight);
+
+function highlight(event){
+    event.target.classList.toggle('highlight');
+}
+```
+* ```mousedown``, ```mouseup``` events
+  * ```mouseover``` event occurs when the mouse pointer is placed over the element
+  * ```mouseout``` event occurs when the mouse pointer moves away from an element
 
 
 
