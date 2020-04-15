@@ -78,11 +78,11 @@ to copy prod to local
 
 ## Local server to Production server
 ### Initial Deploy
+#### Method 1
 * Use All-in-One WP Migration plugin to export db, files, content, media
-* Dont like this method as it overwrites default site built by Bluehost
+* Don't like this method as it overwrites default site built by _**Bluehost**_
 
-* Second option
+#### Method #2
 * Generate database dump
 * Create tarball for media files
 * Use SSH and git to transfer source files
-*
