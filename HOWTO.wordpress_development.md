@@ -64,7 +64,15 @@ ssh -p 2222 user_namer@server_ip_address
   * Click "Import Key"
   * Paste in public key
   * Click "Import"
-* Password-less SSH access should now be enabled.
+* Password-less SSH access should now be enabled
+
+## Site Backup Solutions
+### Site -> Tools -> Export / Import
+* Exports / Imports content only
+* No media files
+
+## WP Migrate DB Pro
+
 
 ## Workflow
 ### Site Creation
