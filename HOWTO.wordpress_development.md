@@ -82,7 +82,10 @@ ssh -p 2222 user_namer@server_ip_address
   * Disable core , plugin, theme auto update
   * Create local git repo on server
     * Only themes and plugins should be in GIT - no core code
-  * Export database and add to git
+    * ```wp-config.php``` file also shouldn't be in GIT
+  * Export content
+    * Tools -> Export
+    * Save to RNJ Web Design site directory (db) on local machine
   * Push to remote repo
 * On local machine
   * Pull code from remote repo
