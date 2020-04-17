@@ -69,27 +69,67 @@ ssh -p 2222 user_namer@server_ip_address
 ## Site Backup Solutions
 ### Site -> Tools -> Export / Import
 * Exports / Imports content only
-* No media files
+* No media files are exported
 
 ## WP Migrate DB Pro
 
 
 ## Workflow
 ### Site Creation
-* Create bitbucket remote repo
-* On server
-  * Create vanilla site (enable coming soon)
-  * Disable core , plugin, theme auto update
-  * Create local git repo on server
-    * Only themes and plugins should be in GIT - no core code
-    * ```wp-config.php``` file also shouldn't be in GIT
-  * Export content
-    * Tools -> Export
-    * Save to RNJ Web Design site directory (db) on local machine
-  * Push to remote repo
-* On local machine
+* Create bitbucket remote repo on _**RNJ Web Design**_ account
+* Use https and not ssh
+
+#### Bluehost Server
+* Create vanilla site (Enable Coming Soon feature)
+* Disable core , plugin, theme auto update
+* Use SSH, create and push local git repo to Bitbucket remote repo
+```
+mrpatchr@rnjwebdesign.com [~/public_html]# pwd
+/home4/mrpatchr/public_html
+
+// .gitignore contents 
+// don't commit wp-config.php file
+# cat .gitignore 
+.idea/
+jaesinteriors/
+wp-config.php
+.htaccess
+cgi-bin/
+.well-known/
+error_log
+
+# git init
+
+// avoid error: fatal: unable to create thread: Resource temporarily unavailable
+// when pushing code to bitbucket remote repo
+// See: https://stackoverflow.com/questions/9905257/git-push-fatal-unable-to-create-thread-resource-
+# git config --global pack.threads "10"
+
+# add git remote - use https and not ssh
+# git remote add origin https://<user_name>@bitbucket.org/<user_name>/<repo_name>.git
+
+# cache Bitbucket git repo credentials for one week
+# git config --global credential.helper "cache --timeout=604800"
+
+# git add .
+# git ci -m "Initial commit"
+# git push -u origin master
+
+```
+
+* From production site Dashboard, export content
+  * (WP Migrate DB Pro instead ?)
+  * Tools -> Export
+  * Save to RNJ Web Design site directory (db) on local machine
+  
+
+#### Local machine
+* Clone bitbucket repo
+
+
   * Pull code from remote repo
-  * Create site
+  * Create site using Local by Flywheel
+    * Import site
   * Import database
   * Configure site, add themes, plugins, custom code etc.
 
@@ -110,6 +150,8 @@ to copy prod to local
 * Options use git or use staging site ?
 * Only use Git for custom themes and plugins ?
 * Let bluehost auto update core and released themes/plugins
+
+### WP-CLI
 
 ## Site Migration
 ### Local server to Local server
