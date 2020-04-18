@@ -57,7 +57,7 @@ ssh -p 2222 user_namer@server_ip_address
 ### Enable password-less SSH access
 * From local machine
   * Generate SSH keys
-    * See [How To Set Up SSH Keys on CentOS 7](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-centos7)
+    * See [SSH Essentials: Working with SSH Servers, Clients, and Keys](https://www.digitalocean.com/community/tutorials/ssh-essentials-working-with-ssh-servers-clients-and-keys)
 * Login to my.bluehost.com
 * Navigate to Advanced -> SSH
   * Click "Manage SSH Keys"
@@ -96,9 +96,18 @@ ssh -p 2222 user_namer@server_ip_address
 * Exports backup on local machine
   * Generated proprietary ```.wpress``` file
 
-### BackWPup
-* Exports backup on site directory on server ```../wp-content/uploads```
+### All-in-One WP Migration Pro
 
+### BackWPup
+* Exports
+  * Source files (core, theme, plugin)
+  * Full database
+  * Media files
+  * Content
+* Exports backup on site directory on server ```../wp-content/uploads/```
+  * Generate .zip file
+
+### BackWPup Pro
 
 
 ## Workflow (Local by Flywheel version)
@@ -111,19 +120,31 @@ ssh -p 2222 user_namer@server_ip_address
 * Disable core , plugin, theme auto update
 * From production site Dashboard, download and install BackWPup
 * Generate a site backup using BackWPup
+  * Select Database backup, File backup, WordPress XML export, Installed plugins list
+    for backup
+* SSH into server
+* ```zip``` file will generated as seen below
 ```
-// backup file location
+// example backup file location
 mrpatchr@rnjwebdesign.com [~/public_html/wp-content/uploads/backwpup-8c6ce3-backups]# ls
 ./  ../  .donotbackup  .htaccess  2020-04-17_22-11-28_ROGGZYZV01.zip  index.php
 
 ```
 
-  
-
 #### Local machine
-* Create site using Local by Flywheel
-  * Import site
-  * Import database
+* Use scp to copy zip file to local machine
+* On local machine
+```
+~/Desktop/RNJ Web Design/rnjwebdesign/db $ scp mrpatchr@162.241.224.233:/home4/mrpatchr/public_html/wp-content/uploads/backwpup-02738a-backups/2020-04-18_17-19-17_JABHHCVJ01.zip .
+
+```
+* Use Local by Flywheel (LBF) to Import site
+  * File -> Import Site
+  * Select ```zip``` file from above
+  * Be sure to match PHP and MySQL versions from Bluehost server
+  * Assign local site ```.local``` domain
+
+* At this point local site should be virtual copy of vanilla production site
 
 
 ## Workflow
