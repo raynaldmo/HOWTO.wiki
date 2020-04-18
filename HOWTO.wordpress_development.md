@@ -68,7 +68,7 @@ ssh -p 2222 user_namer@server_ip_address
 
 ## Site Sync / Backup Solutions
 ### Tools -> Export / Import
-* Exports / Imports site content only
+* Exports / Imports site content only using XML file
 * Doesn't handle
   * Source files (core, theme, plugin)
   * Media files
