@@ -66,13 +66,62 @@ ssh -p 2222 user_namer@server_ip_address
   * Click "Import"
 * Password-less SSH access should now be enabled
 
-## Site Backup Solutions
-### Site -> Tools -> Export / Import
-* Exports / Imports content only
-* No media files are exported
+## Site Sync / Backup Solutions
+### Tools -> Export / Import
+* Exports / Imports site content only
+* Doesn't handle
+  * Source files (core, theme, plugin)
+  * Media files
+  * Full database
 
-## WP Migrate DB Pro
+### WP Migrate DB
+* Exports site's database only
+* Use PhpMyAdmin or mysql to import database _(yuck!)_
+* Doesn't handle
+  * Source files (core, theme, plugin)
+  * Media files
 
+### WP Migrate DB Pro
+* Exports / Imports 
+  * Full database
+  * Media files
+  * Theme and plugin files (optional)
+* Doesn't handle core files
+
+### All-in-One WP Migration
+* Exports
+  * Source files (core, theme, plugin)
+  * Full database
+  * Media files
+
+
+## Workflow (Local by Flywheel version)
+### Site Creation
+* Create bitbucket remote repo on _**RNJ Web Design**_ account
+* Use https and not ssh
+
+#### Bluehost Server
+* Create vanilla site (Enable Coming Soon feature)
+* Disable core , plugin, theme auto update
+
+* From production site Dashboard, download and install BackWPup
+* Generate a site backup using BackWPup
+```
+// backup file location
+mrpatchr@rnjwebdesign.com [~/public_html/wp-content/uploads/backwpup-8c6ce3-backups]# ls
+./  ../  .donotbackup  .htaccess  2020-04-17_22-11-28_ROGGZYZV01.zip  index.php
+
+```
+
+  
+
+#### Local machine
+* Clone bitbucket repo
+* Pull code from remote repo
+* Create site using Local by Flywheel
+  * Import site
+  * Import database
+  * Configure site, add themes, plugins, custom code etc.
 
 ## Workflow
 ### Site Creation
@@ -125,13 +174,15 @@ error_log
 
 #### Local machine
 * Clone bitbucket repo
-
-
-  * Pull code from remote repo
-  * Create site using Local by Flywheel
-    * Import site
+* Pull code from remote repo
+* Create site using Local by Flywheel
+  * Import site
   * Import database
   * Configure site, add themes, plugins, custom code etc.
+
+
+
+
 
 ### Initial Deploy
 
