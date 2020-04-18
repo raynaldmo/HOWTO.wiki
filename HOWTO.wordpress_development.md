@@ -93,6 +93,12 @@ ssh -p 2222 user_namer@server_ip_address
   * Source files (core, theme, plugin)
   * Full database
   * Media files
+* Exports backup on local machine
+  * Generated proprietary ```.wpress``` file
+
+### BackWPup
+* Exports backup on site directory on server ```../wp-content/uploads```
+
 
 
 ## Workflow (Local by Flywheel version)
@@ -103,7 +109,6 @@ ssh -p 2222 user_namer@server_ip_address
 #### Bluehost Server
 * Create vanilla site (Enable Coming Soon feature)
 * Disable core , plugin, theme auto update
-
 * From production site Dashboard, download and install BackWPup
 * Generate a site backup using BackWPup
 ```
@@ -116,12 +121,10 @@ mrpatchr@rnjwebdesign.com [~/public_html/wp-content/uploads/backwpup-8c6ce3-back
   
 
 #### Local machine
-* Clone bitbucket repo
-* Pull code from remote repo
 * Create site using Local by Flywheel
   * Import site
   * Import database
-  * Configure site, add themes, plugins, custom code etc.
+
 
 ## Workflow
 ### Site Creation
