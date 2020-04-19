@@ -67,6 +67,10 @@ ssh -p 2222 user_namer@server_ip_address
 * Password-less SSH access should now be enabled
 
 ## Site Sync / Backup Solutions
+### References
+* [Syncing WordPress Database Changes Between Environments](https://deliciousbrains.com/syncing-wordpress-database-changes-merging/)
+* [WPMerge](https://wpmerge.io/)
+
 ### Tools -> Export / Import
 * Exports / Imports site content only using XML file
 * Doesn't handle
@@ -81,7 +85,7 @@ ssh -p 2222 user_namer@server_ip_address
   * Source files (core, theme, plugin)
   * Media files
 
-### WP Migrate DB Pro
+### WP Migrate DB Pro $200 _**yikes!**_
 * Exports / Imports 
   * Full database
   * Media files
@@ -107,8 +111,10 @@ ssh -p 2222 user_namer@server_ip_address
 * Exports backup on site directory on server ```../wp-content/uploads/```
   * Generate .zip file
 
-### BackWPup Pro
+### BackWPup Pro - $84
+* Handles import
 
+## WP-CLI
 
 ## Workflow (Local by Flywheel version)
 ### Site Creation
@@ -116,7 +122,7 @@ ssh -p 2222 user_namer@server_ip_address
 * Use https and not ssh
 
 #### Bluehost Server
-* Create vanilla site (Enable Coming Soon feature)
+* Create vanilla site - _**Enable Coming Soon feature**_
 * Disable core , plugin, theme auto update
 * From production site Dashboard, download and install BackWPup
 * Generate a site backup using BackWPup
@@ -146,6 +152,27 @@ mrpatchr@rnjwebdesign.com [~/public_html/wp-content/uploads/backwpup-8c6ce3-back
   * Assign local site ```.local``` domain
 
 * At this point local site should be a virtual copy of vanilla production site
+* _**Configure site**_ (add theme, plugins, content etc.) on dev / local site
+
+### Initial Deploy
+* Use BackWPup to copy configuration to prod site
+* Test prod site
+* Remove Coming Soon from prod site
+* Site is live!
+
+### Site Updates
+#### Content
+
+#### Plugin Changes  (add / remove / update)
+
+#### Theme Changes
+* Only do update to current theme
+
+### Backups
+
+* Options use git or use staging site ?
+* Only use Git for custom themes and plugins ?
+* Let bluehost auto update core and released themes/plugins
 
 
 
@@ -211,25 +238,7 @@ error_log
 
 
 
-### Initial Deploy
 
-
-* Use All-in-One WP Migration plugin to export db, files, content, media
-to copy prod to local
-
-### Updating site content
-
-### Adding released theme and plugins
-
-### Copy prod site to local
-
-### Backups
-
-* Options use git or use staging site ?
-* Only use Git for custom themes and plugins ?
-* Let bluehost auto update core and released themes/plugins
-
-### WP-CLI
 
 ## Site Migration
 ### Local server to Local server
