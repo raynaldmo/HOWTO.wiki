@@ -139,12 +139,15 @@ mrpatchr@rnjwebdesign.com [~/public_html/wp-content/uploads/backwpup-8c6ce3-back
 
 ```
 * Use Local by Flywheel (LBF) to Import site
+  * See [How to Import a WordPress Site into Local](https://localwp.com/help-docs/how-to-import-a-wordpress-site-into-local/)
   * File -> Import Site
   * Select ```zip``` file from above
   * Be sure to match PHP and MySQL versions from Bluehost server
   * Assign local site ```.local``` domain
 
-* At this point local site should be virtual copy of vanilla production site
+* At this point local site should be a virtual copy of vanilla production site
+
+
 
 
 ## Workflow
