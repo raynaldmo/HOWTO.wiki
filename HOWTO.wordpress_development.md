@@ -115,6 +115,18 @@ ssh -p 2222 user_namer@server_ip_address
 * Handles import
 
 ## WP-CLI
+* _**TBD**_
+
+## Workflow (Staging Site version)
+* Create site and Enable Coming soon
+* Configure site (add plugins, theme, content etc.)
+* Launch site
+* Site changes
+  * Create staging site
+  * Make changes
+  * Copy staging to live
+
+* Later on figure out workflow for dev - prod site
 
 ## Workflow (Local by Flywheel version)
 ### Site Creation
@@ -155,15 +167,19 @@ mrpatchr@rnjwebdesign.com [~/public_html/wp-content/uploads/backwpup-8c6ce3-back
 * _**Configure site**_ (add theme, plugins, content etc.) on dev / local site
 
 ### Initial Deploy
-* Use BackWPup to copy configuration to prod site
+* Use BackWPup PRO to copy configuration  to prod site
+ * _**Need free tool to import / export**_  
 * Test prod site
 * Remove Coming Soon from prod site
 * Site is live!
 
 ### Site Updates
 #### Content
+* Add content (pages, post media) directly on prod site
 
 #### Plugin Changes  (add / remove / update)
+* Install and test plugin on dev site
+*
 
 #### Theme Changes
 * Only do update to current theme
@@ -175,6 +191,8 @@ mrpatchr@rnjwebdesign.com [~/public_html/wp-content/uploads/backwpup-8c6ce3-back
 * Let bluehost auto update core and released themes/plugins
 
 
+## Site Re-design
+* _**TBD**_
 
 
 ## Workflow
