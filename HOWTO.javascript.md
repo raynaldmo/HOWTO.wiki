@@ -246,8 +246,9 @@ obj1.x    // 100
 // ex 2
 const arr = [1, 'two', 3];
 const arr1 = arr;
-arr[3] = 'four';  // [1, "two", 3, "four"]
-
+arr[3] = 'four';
+arr;        // [1, "two", 3, "four"]
+arr1;       // [1, "two", 3, "four"]
 ```
 
 * Note that all variables (including primitive variables) can be treated as an object
