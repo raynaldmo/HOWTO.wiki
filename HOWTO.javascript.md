@@ -666,8 +666,8 @@ typeof null;  // 'object';
 ## Operators
 ### Comparison Operators ```==, ===```
 #### Soft Equality ```==```
-* If data type is non-numeric, it's converted to a numeric value
-* Use ```Number()``` for conversion
+* _If data type is non-numeric, it's converted to a numeric value_
+  * ```Number()``` is used for the conversion
 ```
 " " == 0;            // true  (strange!)
 " " == "0";          // false
