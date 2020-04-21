@@ -467,7 +467,7 @@ s = s.concat(` - it's been such a long, long time`);
 ### Symbols
 * Symbols were introduced as a new _**primitive**_ value in ES6
 * Use ```Symbol()``` constructor to create a symbol
-* Every value returned from ```Symbol()`` is unique and immutable
+* Every value returned from ```Symbol()``` is unique and immutable
 * The purpose of a Symbol is to guarantee unique identifiers for object properties
   * This avoids naming collisions
 * Reference [Symbol Type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
