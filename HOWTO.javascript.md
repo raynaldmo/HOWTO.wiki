@@ -535,7 +535,7 @@ console.log(4/0);    // Infinity
 * It's used when an operation is attempted and the result isn’t numerical
 ```
 typeof NaN;                // 'number'
-console.log('hello * 5');  // NaN
+console.log('hello' * 5);  // NaN
 ```
 
 * Use ```isNaN()``` method to test if variable is a number
