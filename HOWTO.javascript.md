@@ -1159,13 +1159,13 @@ hypotenuse(3,4) // 5
 ```
 // ex 1
 // Anonymous function 
-var square = function(x) {
+let square = function(x) {
   return x * x;
 };
 
 // ex 2
 // Named function 
-var square = function sq(x) {
+let square = function sq(x) {
   return x * x;
 }
 
@@ -1243,8 +1243,10 @@ const tax = (salary) => {
 
 #### As a Function
 ```
-let r = square(100);         // r == 100
-let h = hypotenuse(3, 4);    // h == 5
+let square = function(x) {
+  return x * x;
+};
+let r = square(10);         // r == 100
 ```
 
 #### As a Method
@@ -1267,6 +1269,11 @@ function F(first_name, last_name) {
 
 let obj = new F('Sam', 'Smith');
 obj.name;   // 'Sam Smith'
+
+// this won't work - new keyword is needed to set "this" as calling
+// object
+let obj = F('Sam', 'Smith');
+obj1.name;   Uncaught TypeError: Cannot read property 'name' of undefined
 ```
 
 #### Indirectly through ```call()``` or ```apply()``` method
