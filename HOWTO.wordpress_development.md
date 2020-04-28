@@ -7,6 +7,7 @@
 * [Keeping WordPress Under Version Control with Git](https://stevegrunwell.com/blog/keeping-wordpress-under-version-control-with-git/)
 * [No More Cowboy Coding: Improving Your WordPress Workflow](https://premium.wpmudev.org/blog/improve-wordpress-development-workflow-local-server/#)
 * [WP MVC - An MVC Framework for WordPress](http://wpmvc.org/)
+* [CodeKit - Dozens of modern web development tools in one easy-to-use app.](https://codekitapp.com/)
 
 # WordPress Development Course List
 * [OSTraining WordPress Theme Courses](https://www.ostraining.com/wordpress-classes/themes/)
