@@ -109,7 +109,8 @@ ssh -p 2222 user_namer@server_ip_address
   * Media files
   * Content
 * Exports backup on site directory on server ```../wp-content/uploads/```
-  * Generate .zip file
+  * Generate ```.zip``` file
+  * Was able to import ```.zip``` file into Local by Flywheel and launch local site
 
 ### BackWPup Pro - $84
 * Handles import
