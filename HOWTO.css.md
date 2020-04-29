@@ -1165,7 +1165,7 @@ img {
 ***
 * _Allows you to place elements exactly where you want_
 * Elements can be made to overlap each other
-* Element position is controlled using ``position``` property
+* Element position is controlled using ```position``` property
 
 #### Position Static
 * Element follows normal document flow - this is the default for all elements
@@ -1189,6 +1189,15 @@ div {
   position: fixed; 
   top: 0; 
   left: 0;
+  width: 100%
+}
+```
+
+```css
+/* Fix footer div bar to bottom of viewport */
+div > footer { 
+  position: fixed; 
+  bottom: 0; 
   width: 100%
 }
 ```
