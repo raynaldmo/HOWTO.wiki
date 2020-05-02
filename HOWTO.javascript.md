@@ -3223,7 +3223,25 @@ function highlight(event){
 * Use HammerJS or zingtouch libraries to handle swiping and gestures
 
 #### Stopping Event Default Behavior
-TBD
+* Some elements have default behavior associated with certain events
+  * When a user clicks on a link, the browser redirects to the 
+    address in the ```href``` attribute
+  * A form is submitted when the user clicks on the Submit button
+* Use ```preventDefault()``` event object method to prevent default behavior
+```
+// ex 1 
+// Prevent redirection when link is clicked on
+<p>
+  <a id='broken' href='https://example.com'>Broken Link</a>
+</p>
+...
+const link = document.getElementById("link");
+link.onclick = (evt) => {
+  evt.preventDefault();
+  console.log('Target:', evt.target)
+};
+
+```
 
 ### Event Propagation
 * _When you click on an element, you are actually clicking on all the elements_
@@ -3289,7 +3307,7 @@ console.log('Clicked on element'),true);
 
 ```
 
-#### Stopping Event Bubbing
+#### Stopping Event Bubbling
 * Event Bubbling can be stopped from occurring by invoking event object ```stopPropagation()``` 
 method in the event callback function
 ```
@@ -3304,10 +3322,12 @@ element.addEventListener(
 ```
 
 ### Event Delegation
-- Event delegation allows us to attach a single event listener/handler to a
-parent element that fires for all descendants matching a selector
-
-// Example
+* Event delegation can be used to attach an event listener to a parent element
+in order to capture events that are triggered by its child elements
+* Event bubbles up until it reaches parent element with an attached
+event handler, at which point the handler will fire
+```
+// ex 1
 // Additional <li> can be added dynamically and <ul> event
 // handler can handle it
 <ul id="list">  // click here, target == currentTarget == <ul>
@@ -3317,30 +3337,30 @@ parent element that fires for all descendants matching a selector
   ...
 </ul>
 
-var ul = document.getElementById("list");
+// Attach event handler to <ul> element
+// When any <li> is clicked event will bubble up until it reaches
+// <ul> handler
+const ul = document.getElementById("list");
 ul.onclick = function(evt) {
   // click on <ul>, target == currentTarget == <ul>
   // click on <li>, target == <li>, currentTarget == <ul>
-  var target = evt.target;
-  var curr_target = evt.currentTarget;
+  console.log(`currentTarget:`, evt.currentTarget);
+  console.log(`target:`, evt.target);
 };
+```
 
-
-### Custom Event
-- Custom events can be created using Event() constructor
-
-// Example
-var evnt = new Event("build");
+### Custom Events
+* Custom events can be created using ```Event()``` constructor
+```
+// ex 1
+const evnt = new Event("build");
 
 elem.addEventListener('build', function(evt) {
   // handle 'build' event
 }, false);
 
 elem.dispatchEvent(evnt); // Dispatch/trigger event
-
-
-
-
+```
 
 ## BOM Scripting
 ### Window  Scrolling
