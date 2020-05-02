@@ -450,7 +450,7 @@ name.concat(' Williams');
 ```
 
 ### Template Literals
-* _**Template literals**_ are a special types of string that were introduced in ES6
+* _**Template literals**_ are a special type of strings that were introduced in ES6
 * Template literals use the back-tick character `
 ```
 `It's a template literal!`
@@ -3241,9 +3241,9 @@ _it’s nested inside of_
 </html>
 ```
 * In the above markup, when ```<button>``` is clicked, Event Propagation occurs in 
-one of two ways (models) -
-  * Bubbling 
-  * Capturing
+one of two ways or models -
+  * _**Bubbling**_ 
+  * _**Capturing**_
 * Bubbling is the default behavior
 
 #### Event Bubbling
@@ -3279,10 +3279,29 @@ firing an event on each child element until it reaches the target element
 that was clicked on
 * The event sequence is 1) -> 2) -> 3) -> 4)
 
+##### Default Behavior
+* Default behavior is Bubbling
+* To change to Capturing add set capture flag to ```true``` in ```addEventListener()```
+```
+// ex1
+element.addEventListener('click', (event) =>
+console.log('Clicked on element'),true);
 
-#### Stopping Bubbling Phase
-TBD
+```
 
+#### Stopping Event Bubbing
+* Event Bubbling can be stopped from occurring by invoking event object ```stopPropagation()``` 
+method in the event callback function
+```
+// ex 1
+element.addEventListener(
+  'click', (event) => {
+   console.log('clicked on element');
+   event.stopPropagation(); 
+ }, false
+);
+
+```
 
 ### Event Delegation
 - Event delegation allows us to attach a single event listener/handler to a
