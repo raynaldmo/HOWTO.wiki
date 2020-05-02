@@ -3170,7 +3170,7 @@ passed an Event Object
 
 ### Event Properties
 
-* ```evt.target```           
+* ```target```           
   * element event is actually fired on
 * ```currentTarget```         
   * element event handler is attached to
