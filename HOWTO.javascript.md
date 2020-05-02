@@ -1163,11 +1163,16 @@ let square = function(x) {
   return x * x;
 };
 
-// ex 2
-// Named function 
-let square = function sq(x) {
+square(5);  // 25
+
+// Named function
+// In this instance naming the function provides no benefit
+let square1 = function sq(x) {
   return x * x;
 }
+
+sq(5);       // Uncaught ReferenceError: sq is not defined
+square1(5);  // 25
 
 ```
 #### Function Constructor
@@ -3173,7 +3178,7 @@ btn.onclick = function(evt) {
 * See full list [here](https://developer.mozilla.org/en-US/docs/Web/Events)
 
 #### Mouse Events
-* ```mousedown``, ```mouseup``` events
+* ```mousedown```, ```mouseup``` events
 * In the below example ```mousedown```, ```mouseup``` and ```click``` events should all fire
 in that order
 ```
@@ -3203,13 +3208,81 @@ function highlight(event){
     event.target.classList.toggle('highlight');
 }
 ```
-* ```mousedown``, ```mouseup``` events
+* ```mousedown```, ```mouseup```, ```mousemove``` events
   * ```mouseover``` event occurs when the mouse pointer is placed over the element
   * ```mouseout``` event occurs when the mouse pointer moves away from an element
+  * ```mousemove``` event whenever the mouse moves
+       It will only occur while the cursor is over the element to which it’s applied
+
+#### Keyboard Events
+* Three events that occur when a user presses a key are -
+* ```keydown``` , ```keypress``` and ```keyup``` 
+
+#### Touch Events
+* ```touchstart```, ```touchend```, ```touchmove```, ```touchcenter```, ```touchleave```
+* Use HammerJS or zingtouch libraries to handle swiping and gestures
+
+### Stopping Event Default Behavior
+TBD
+
+### Event Propagation
+* _When you click on an element, you are actually clicking on all the elements_
+_it’s nested inside of_
+```
+// ex 1
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Event Propagation</title>
+  </head>
+  <body>
+    <button>Click Me!</button>
+  </body>
+</html>
+```
+* In the above markup, when ```<button>``` is clicked, Event Propagation occurs in 
+one of two ways (models), _**Bubbling**_ or _**Capturing**_
+* _**Bubbling is the default behavior**_
+
+#### Event Bubbling
+* Originally implemented by Microsoft IE
+* In this model the event fires on the element clicked on first, 
+then bubbles up the document tree, firing an event on each parent element 
+until it reaches the root node
+* In the above markup, the click event fires on the ```<button>``` element
+  * then on the ```<body>``` element
+  * then on the ```<html>``` element
+  * then on the document element
+```
+* Below is a diagram of the event fire sequence
+```
+1) document 7)
+    ^
+    |
+    |____ 2) html 6)
+              ^
+              |
+              |___ 3) body 5)
+                       ^
+                       |
+                       |___ 4) button
+
+```
+* The event sequence is 4) -> 5) -> 6) -> 7)
+
+#### Event Capturing
+* Originally implemented by Netscape
+* In this model the event first fires on the root element, then propagates downwards, 
+firing an event on each child element until it reaches the target element 
+that was clicked on
+* The event sequence is 1) -> 2) -> 3) -> 4)
 
 
+#### Stopping Bubbling Phase
+TBD
 
-Event Delegation
+
+### Event Delegation
 - Event delegation allows us to attach a single event listener/handler to a
 parent element that fires for all descendants matching a selector
 
@@ -3231,46 +3304,8 @@ ul.onclick = function(evt) {
   var curr_target = evt.currentTarget;
 };
 
-### Event Bubbling
-```
-// Example
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>Event Bubbling</title>
-  </head>
-  <body>
-    <button>Click Me!</button>
-  </body>
-</html>
 
-- When <button> is clicked, event goes up (bubbles up) DOM tree and event
-is fired on:
-
-4) <button> element
-5) <body> element
-6) <html> element
-7) document element
-
-1) document 7)
-    ^
-    |
-    |____ 2) html 6)
-              ^
-              |
-              |___ 3) body 5)
-                       ^
-                       |
-                       |___ 4) button
-
-- Event Capturing is the opposite flow (not commonly used)
-
-- Bubbling phase is 4) -> 5) -> 6) -> 7)
-
-- Capturing phase is 1) -> 2) -> 3) -> 4)
-
-
-Custom Event
+### Custom Event
 - Custom events can be created using Event() constructor
 
 // Example
