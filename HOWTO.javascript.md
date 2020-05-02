@@ -3241,8 +3241,10 @@ _it’s nested inside of_
 </html>
 ```
 * In the above markup, when ```<button>``` is clicked, Event Propagation occurs in 
-one of two ways (models), _**Bubbling**_ or _**Capturing**_
-* _**Bubbling is the default behavior**_
+one of two ways (models) -
+  * Bubbling 
+  * Capturing
+* Bubbling is the default behavior
 
 #### Event Bubbling
 * Originally implemented by Microsoft IE
@@ -3253,7 +3255,7 @@ until it reaches the root node
   * then on the ```<body>``` element
   * then on the ```<html>``` element
   * then on the document element
-```
+
 * Below is a diagram of the event fire sequence
 ```
 1) document 7)
