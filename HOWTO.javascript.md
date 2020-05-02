@@ -3382,6 +3382,9 @@ elem.addEventListener('build', function(evt) {
 elem.dispatchEvent(evnt); // Dispatch/trigger event
 ```
 
+## Forms
+* See [Forms](https://www.sitepoint.com/premium/books/javascript-novice-to-ninja-2nd-edition/read/8)
+
 ## BOM Scripting
 ### Window  Scrolling
 * Get Scroll Bar Position
