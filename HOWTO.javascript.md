@@ -3222,7 +3222,7 @@ function highlight(event){
 * ```touchstart```, ```touchend```, ```touchmove```, ```touchcenter```, ```touchleave```
 * Use HammerJS or zingtouch libraries to handle swiping and gestures
 
-### Stopping Event Default Behavior
+#### Stopping Event Default Behavior
 TBD
 
 ### Event Propagation
