@@ -1070,7 +1070,7 @@ Array.isArray({})     // false
 
 #### Spread Operator ```...```
 * Spread Operator was introduced in ES6
-  * Must be use inside array - otherwise syntax error
+  * Must be used inside array - otherwise syntax error
 * Use to copy an array by value
 ```
 // ex 1
