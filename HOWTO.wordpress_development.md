@@ -8,6 +8,7 @@
 * [No More Cowboy Coding: Improving Your WordPress Workflow](https://premium.wpmudev.org/blog/improve-wordpress-development-workflow-local-server/#)
 * [WP MVC - An MVC Framework for WordPress](http://wpmvc.org/)
 * [CodeKit - Dozens of modern web development tools in one easy-to-use app.](https://codekitapp.com/)
+* [WordPress Stack Exchange](https://wordpress.stackexchange.com/)
 
 # WordPress Development Course List
 * [OSTraining WordPress Theme Courses](https://www.ostraining.com/wordpress-classes/themes/)
