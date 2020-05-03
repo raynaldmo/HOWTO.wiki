@@ -1078,15 +1078,18 @@ Array.isArray({})     // false
 let arr = [1,2,3,4,5];
 let arr1 = ...arr;      // Syntax error
 let arr1 = [ ...arr];
-
-// ex 2
+```
 * Use to concatenate arrays
+````
+// ex 2
 let arr = [1, 2, 3];
 let arr1 = [ ...arr, ...[ 4,5,6] ];
 arr1;          // [1, 2, 3, 4, 5, 6]
+```
 
-// ex 3
 * Use to concatenate objects
+```
+// ex 3
 const o1 = {a: 'a', b: 'b'};
 const o2 = {c: 'c', ...o1};
 o2;            // {a: 'a', b: 'b', c: 'c'}
@@ -1112,7 +1115,7 @@ o2;            // {a: 'a', b: 'b', c: 'c'}
     be used to retrieve any value
 * Reference [Map Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
 
-## Function Type
+## Function Type (Part 1)
 * A function is a block of code that is defined once but may be executed,
 or invoked, any number of times
 * In JavaScript functions are ```first class objects```
@@ -1388,16 +1391,16 @@ result[0];                // 'hello'
 result[1];                // NaN
 ```
 
-#### ```rest``` operator ```(...)```
+#### ```Rest``` operator ```(...)```
 * Introduced in ES6
-* Use ```rest``` operator to convert function arguments into real array
+* Use ```Rest``` operator to convert function arguments into real array
 ```
 // ex 1
-function arguments(...args) {   // rest operator is three dots
+function F(...args) {   // Rest operator is three dots
     return args;
 }
 
-let result = arguments('hello', NaN);
+let result = F('hello', NaN);
 Array.isArray(result);    // true
 typeof result;            // 'object'
 JSON.stringify(result);   // "["hello",null]"
@@ -1405,7 +1408,7 @@ result[0];                // "hello"
 result[1];                // NaN
 
 // Use for-of loop to dump array values
-for (let val of result) { 
+for (const val of result) { 
    console.log(val);
 }
 hello
@@ -2368,6 +2371,8 @@ user_name.replace(/\W+/g, '')   // 'johnsmith'
 const re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
 re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jumps"]
 ```
+## Spread Syntax
+* See [Spread Syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
 
 ## Strict Mode
 * ECMAScript 5 introduced a _**strict mode**_ that produces more exceptions and 
