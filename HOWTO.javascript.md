@@ -3170,7 +3170,6 @@ passed an Event Object
 * This Event Object contains information (via properties) about the event
 
 ### Event Properties
-
 * ```target```           
   * element event is actually fired on
 * ```currentTarget```         
@@ -3243,25 +3242,46 @@ function highlight(event){
 * ```touchstart```, ```touchend```, ```touchmove```, ```touchcenter```, ```touchleave```
 * Use HammerJS or zingtouch libraries to handle swiping and gestures
 
+#### Form Events
+* ```focus```, ```blur```, ```change```, ```submit```
+
+
 #### Stopping Event Default Behavior
 * Some elements have default behavior associated with certain events
   * When a user clicks on a link, the browser redirects to the 
     address in the ```href``` attribute
   * A form is submitted when the user clicks on the Submit button
 * Use ```preventDefault()``` event object method to prevent default behavior
+* Prevent redirection when a link is clicked on
 ```
 // ex 1 
-// Prevent redirection when link is clicked on
 <p>
   <a id='broken' href='https://example.com'>Broken Link</a>
 </p>
 ...
 const link = document.getElementById("link");
 link.onclick = (evt) => {
-  evt.preventDefault();
+  evt.preventDefault();  <=== Prevent redirection
   console.log('Target:', evt.target)
 };
+```
 
+* Prevent a form from being submitted to server
+```
+// ex 2
+// Basic search form
+<form name='search' action='./search.php'>
+  <input type='search' name='search'>
+  <button type='submit'>Go</button>
+</form>
+...
+
+// Form submit event handler
+form = document.forms.search;
+form.addEventListener('submit', (evt) => { 
+  evt.preventDefault();   <=== prevent form from being submitted to server
+  console.log('Form event: ', evt);
+});
 ```
 
 ### Event Propagation
