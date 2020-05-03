@@ -194,8 +194,9 @@ modified
   * ```screen``` object (provides info about screen resolution)
   * custom objects such as XMLHttpRequest object (used for AJAX)
 
-## References
-[Tools for Web Developers](https://developers.google.com/web/tools)
+## Knowledge Base
+* [Tools for Web Developers](https://developers.google.com/web/tools)
+* [The Modern JavaScript Tutorial](https://javascript.info/)
 
 ## Data Types
 * In JavaScript all data types are objects or have an object representation
