@@ -1080,7 +1080,7 @@ let arr1 = ...arr;      // Syntax error
 let arr1 = [ ...arr];
 ```
 * Use to concatenate arrays
-````
+```
 // ex 2
 let arr = [1, 2, 3];
 let arr1 = [ ...arr, ...[ 4,5,6] ];
