@@ -389,6 +389,13 @@ s.length;   // 5
 // Properties can also be accessed using square bracket notation
 s['length'];  // 5
 ```
+* Access string characters - use index notation
+```
+// ex 1
+const s = 'This is a string';
+s[0];             // 'T'
+s[s.length - 1];  // 'g'
+```
 
 * Strings are _**immutable**_ - Once a string is created, its value can't be changed
 * To change a string, the original value is destroyed and a new string is
@@ -399,9 +406,14 @@ created
 // Create string literal
 let s = "This is a string";
 
+// Individual characters are read-only
+s[0] = 't'; 
+s;     // 'This is a string'
+
 // Original string, s, is destroyed and new string, s, is created to hold
 // contents
 s += "... add more";
+s;     // 'This is a string... add more'
 ```
 
 * Strings can be created using single quotes ```'``` or double quotes ```"```
