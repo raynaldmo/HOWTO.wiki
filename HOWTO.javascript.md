@@ -3479,6 +3479,6 @@ displayed on
 * Scroll an element into view
   * ```elem.scrollIntoView(alignWithTop)```
 
-
+## Cookies
 
 
