@@ -3424,31 +3424,60 @@ elem.dispatchEvent(evnt); // Dispatch/trigger event
 * See [Forms](https://www.sitepoint.com/premium/books/javascript-novice-to-ninja-2nd-edition/read/8)
 
 ## BOM Scripting
+* The Browser Object Model (_**BOM**_) is a collection of properties and methods 
+that contain information about the browser and computer screen
+* The _**BOM**_ implements the ```window``` object and only applies in a browser environment
+
+### Browser Information
+* Use ```window.navigator``` object to get information about the browser being used
+
+### URL Information
+* Use ```window.location``` object for information about the URL of the current page
+* Re-direct current page to example.com site
+```
+// ex 1
+location.href = 'http://example.com';
+```
+* Reload current page
+```
+// ex 1
+location.reload();
+```
+
+### Browser History
+* Use ```window.history``` object to access previously visited pages
+```
+window.history.go(1); // goes forward one page
+window.history.go(0); // reloads the current page
+window.history.go(-1); // goes back one page
+
+window.history.forward() // go forward one page
+window.history.back()    // go back one page 
+```
+
+### Controlling Windows
+* Use ```window.open()```, ```window.close()```, ```window.moveTo()```, ```window.resizeTo()```
+
+### Screen Information
+* Use window.screen object for information about the screen the browser is
+displayed on
+  * ```window.screen.height```
+  * ```window.screen.width```
+  * ```window.screen.availwidth```
+  * ```window.screen.availdHeight```
+
+* Viewport size
+  * ```window.innerHeight```
+  * ```window.innerWidth```
+
 ### Window  Scrolling
-* Get Scroll Bar Position
-* Use ```window.pageXOffset``` and ```window.pageYOffset```
-```
-var x_offset = window.pageXOffset;
-var y_offset = window.pageYOffset;
-
-// Example - Get position of element in viewport coordinates
-var box = elem.getBoundingClientRect();
-
-// Convert to document coordinates
-var x = box.left + window.pageXOffset;
-var y = box.top + window.pageYOffset;
-```
-
+* Use ```window.pageXOffset``` and ```window.pageYOffset``` to get scroll bar position
 * Set Scroll Bar Position
-window.scrollBy(x,y);
-window.scrollTo(x-coordinate, y-coordinate);
+  * ```window.scrollBy(x,y)```
+  * ```window.scrollTo(x,y)```
 
-* Scroll Element into View
-elem.scrollIntoView(alignWithTop)
-
-* Viewport Size
-window.innerHeight
-window.innerWidth
+* Scroll an element into view
+  * ```elem.scrollIntoView(alignWithTop)```
 
 
 
