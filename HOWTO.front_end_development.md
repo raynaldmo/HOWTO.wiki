@@ -82,6 +82,8 @@ Canvas
 * [Placeholders.js](https://jamesallardice.github.io/Placeholders.js/)  
 * [Picturefill](http://scottjehl.github.io/picturefill/)  
 
+### Feature Detection
+* Use [Modernizr](https://modernizr.com/)
 
 ### Automation Tools
 ***
