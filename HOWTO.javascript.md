@@ -3480,5 +3480,26 @@ displayed on
   * ```elem.scrollIntoView(alignWithTop)```
 
 ## Cookies
+* Use ```document.cookie``` or use library like [Cookies.js](https://github.com/ScottHamper/Cookies)
 
+## Timing Functions
+### One Shot Timer
+* Use ```window.setTimeout()``` and ```window.clearTimeout(timerID)```
+```
+// ex 1
+// display alert to user after 3 seconds
+let time = 3;   // in seconds
+const timerID = setTimeout(function() {
+   alert(`${time} seconds expired`);
+}, time * 1000);
+
+// ex 2 - same as above using arrow function
+let time = 3;   // in seconds
+const timerID = setTimeout(() => alert(`${time} seconds expired`), time * 1000);
+
+// ex 3 - cancel previous timer
+clearTimeout(timerID);
+```
+### Interval Timer
+* Use ```window.setInterval()``` and ```window.clearInterval(timerID)```
 
