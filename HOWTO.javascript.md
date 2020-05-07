@@ -3026,7 +3026,7 @@ div1.setAttribute("align", "center");
 
 ```
 
-### Style Element
+### Style Attribute / Property
 * CSS is used to style elements and can be scripted by JavaScript
 ```
 // Basic CSS
@@ -3706,29 +3706,90 @@ chkFeatureX();  // 'Feature X is not supported'
 ### Recursive Functions
 * TBD
 
-### Callbacks (Part 2)
+### Event-driven Asynchronous Programming
+* JavaScript runs in a single threaded environment
+* This means that blocking calls - operations that must wait for data or
+results - completely stop JavaScript program execution
+* Think of an API call that must wait to get data from a server
+* ```window.alert()``` is good example of a blocking call
+  * Until a user clicks "OK", JavaScript program execution completely stops
+* To mitigate all this, _**Event-driven Asynchronous Programming**_ techniques
+are used
+* This involves using _**Callback**_ functions
+* Callbacks execute asynchronously to program flow and get called when events occur
+
+#### Knowledge Base
+* [JavaScript Event Loop](https://www.youtube.com/watch?v=8aGhZQkoFbQ)
+* See [Callbacks](https://javascript.info/async)
+
+#### Callbacks
 * A callback is a function passed to another function as and argument
 * The callback can then be invoked inside the function it was passed into
 * The use of callbacks facilitate JavaScript _**Event-driven Asynchronous Programming**_
-* Event-driven Asynchronous Programming making heavy use of callbacks can create
-_Callback Hell_
+* Async programming example
+```
+// ex 1
+function wait(message, cb, seconds) {
+  setTimeout(cb, seconds * 1000);  // timeout event will fire after x seconds
+  console.log(message);
+}
+
+function Cb() { console.log('Callback called.'); }
+
+wait('This is a callback example...', Cb, 0);
+console.log('1/ program executing...');
+console.log('2/ program executing...');
+console.log('3/ program executing...');
+
+// Results
+// Even with a timeout of 0, timeout event only fires after all
+// synchronous calls are completed
+This is a callback example...
+1/ program executing...
+2/ program executing...
+3/ program executing...
+Callback called.
+```
+
+* Heavy use of callbacks however can create what's called _Callback Hell_
+* Note that we use the Error-first Callback style
+  * First argument is an error object
+  * Second argument is any data to be used by the callback
 ```
 // ex 1
 // Callback Hell example
+function login(name, callback) {
+  // ...
+  // When some event fires (i.e. database request done), invoke callback
+  callback(name);
+}
+
+function getPlayerInfo(id, callback) {
+  // ...
+  // When some event fires, invoke callback
+  callback(id);
+}
+
+function loadGame(info, callback) {
+  // ...
+  // When some event fires, invoke callback
+  callback(info);
+}
+
 login(userName, function(error,user) {
     if(error){
-        throw error;
+      throw error;
     } else {  
         getPlayerInfo(user.id, function(error,info){
         if(error){
-        throw error;
+          throw error;
         } else {
             loadGame(info, function(error,game) {
-                if(error){
-                        throw error;
-                    } else {
-                    // code to run game
-                }
+              if(error){
+                throw error;
+              } else {
+                // code to run game
+              }
             });
         }
         });
@@ -3736,7 +3797,7 @@ login(userName, function(error,user) {
 });
 
 ```
+#### Promises
+* Using Promises is a way to mitigate _Callback Hell_
+* See [Promises, async/await](https://javascript.info/async)
 
-
-#### Knowledge Base
-* [JavaScript Event Loop](https://www.youtube.com/watch?v=8aGhZQkoFbQ)
