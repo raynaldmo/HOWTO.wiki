@@ -2454,7 +2454,7 @@ function f2() {
 }
 ```
 
-// Invoke Strict Mode in module or library
+* Invoke Strict Mode in module or library
 ```
 // ex 3 
 let param = 100;
@@ -3654,4 +3654,23 @@ let app = (function(p) {
 app.init(); // 'init -> 100'
 app.F();
 
+```
+* Use IIFE to isolate code blocks
+```
+// ex 1
+(function() {
+  // block A
+  const name = 'Block A';
+  console.log(`Hello from ${name}`);
+}());
+
+// 'Hello from Block A'
+
+(function() {
+  // block B
+ const name = 'Block B';
+ console.log(`Hello from ${name}`);
+}());
+
+// 'Hello from Block B'
 ```
