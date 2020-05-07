@@ -821,8 +821,8 @@ res = {} && "I am a string";    // res == "I am a string"
 
 ##### Logical OR (||)
 * Also can be used as _'short-circuit'_ operator
-* If first operand evaluates to false, second operand is evaluated
-* If first operand evaluates to true, second operand is never evaluated
+* _If first operand evaluates to false, second operand is evaluated_
+* _If first operand evaluates to true, second operand is never evaluated_
 ```
 // ex 1
 let someObj;
@@ -832,7 +832,8 @@ let someObj;
 let obj = someObj || {};  // obj == {}
 
 someObj = { x : 1 };
-var obj = someObj || {};  // obj == { x : 1 }
+let obj = someObj || {};  
+obj;     // { x : 1 }
 ```
 
 #### Bitwise Operators ```~, &, | ^```
@@ -1009,7 +1010,7 @@ arr1;     // [ 1, 2, 3, 4, 5]
 them as individual values
 * Works similarly to PHP ```list()``` construct
 
-* Reference [Destructuring Assignment](https://www.sitepoint.com/es6-destructuring-assignment/)
+* See [Destructuring Assignment](https://www.sitepoint.com/es6-destructuring-assignment/)
 ```
 const [x, s, o] = [1, 'a string', {}];
 typeof x;   // number
@@ -1142,8 +1143,8 @@ o2;            // {a: 'a', b: 'b', c: 'c'}
 ## Function Type (Part 1)
 * A function is a block of code that is defined once but may be executed,
 or invoked, any number of times
-* In JavaScript functions are ```first class objects```
-  * This means you can set properties and methods on functions - just like other objects
+* In JavaScript functions are _first class objects_
+  * This means _**you can set properties and methods on functions**_ - just like other objects
 * JavaScript functions can be 
   * Treated as values
   * Assigned to variables
@@ -1398,7 +1399,7 @@ console.log(obj.name);  // 'Jewel'
 * ```arguments``` is an _array like_ object that contains every argument passed 
 to the function when it is invoked
 * ```arguments``` has length property but because it's not a true array doesn't have
-normal array methods like ```forEach()``, ```join()``` and ```slice()```
+normal array methods like ```forEach()```, ```join()``` and ```slice()```
 ```
 // ex 1
 function arguments() {
@@ -1415,7 +1416,7 @@ result[0];                // 'hello'
 result[1];                // NaN
 ```
 
-#### ```Rest``` operator ```(...)```
+#### ```Rest``` Operator ```(...)```
 * Introduced in ES6
 * Use ```Rest``` operator to convert function arguments into real array
 ```
@@ -1439,7 +1440,7 @@ hello
 NaN
 
 // ex 2
-// Use rest operator in function to accept any number of values
+// Use Rest Operator in function to accept any number of values
 function mean(...values) {
   let total = 0;
 
@@ -1453,6 +1454,8 @@ function mean(...values) {
 let res = mean(2,8,13,11,4,2);
 res;    // 6.666666666667
 ```
+
+* See [Rest Parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters)
 
 #### Default Parameters
 * ES6 introduced a clean way to specify default parameters for a function
@@ -2401,7 +2404,7 @@ re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jum
 ## Strict Mode
 * ECMAScript 5 introduced a _**strict mode**_ that produces more exceptions and 
 warnings and prohibits the use of some deprecated features
-* Enable strict mode by adding the string 'use strict' as the first line in a file
+* Enable strict mode by adding the string ```'use strict';``` as the first line in a file
 or function
 * Strict mode can apply to entire script or to a function
 * Reference [Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
@@ -2425,17 +2428,18 @@ into an _**Immediately Invoked Function Expression**_ (IIFE)
 }());
 
 ```
-* Other Ways to Invoke Strict Mode
+* Invoke Strict Mode for entire file
 ```
 // ex 1
-// Invoke for entire file
 app.js :
 
 'use strict';
 ....
+```
 
-// ex 2
-// Invoke by function
+* Invoke Strict Mode for a function
+```
+// ex 1
 function f1() {
   'use strict';
   ...
@@ -2448,9 +2452,11 @@ function f1() {
 function f2() {
   // Not in strict mode
 }
+```
 
+// Invoke Strict Mode in module or library
+```
 // ex 3 
-// Invoke strict mode in module or library
 let param = 100;
 const app = (function(p) { // IIFE
   'use strict';
@@ -3515,3 +3521,137 @@ clearTimeout(timerID);
 ### Interval Timer
 * Use ```window.setInterval()``` and ```window.clearInterval(timerID)```
 
+## Error Handling
+* See [Error Handling](https://javascript.info/error-handling)
+
+## Function Type (Part 2)
+* In JavaScript functions are _first class objects_
+  * This means _**you can set properties and methods on functions**_ - just like other objects
+
+### Function Properties
+* Functions can have properties
+* All functions have a length property that returns the number of parameters
+```
+// ex 1
+function F(p1, p2) {
+  if (isFinite(p1) && isFinite(p2)) {
+    return p1 * p2;
+  }
+  return 'error';
+}
+F.length;   // 2
+F.name;         // 'F'
+F.description = 'My F function';
+F.description;  // 'My F function'
+```
+### Function Methods
+* Two useful built-in function methods are ```call()``` and ```apply()```
+* These are two _powerful_ methods, as they allow generalized functions 
+to be written that are not tied to specific objects by being methods 
+of that object
+* This gives flexibility over how the functions can be used
+
+#### ```call()``` method
+* The ```call()``` method can be used to set the value of ```this``` inside a function to 
+an object that is provided as the first argument
+```
+// ex 1
+function sayHello(greeting='Hello'){
+  return `${greeting}, my name is ${this.name}`;
+}
+
+const o = { name: 'Ray', x: 100, arr : [1,2,3] }
+// object o is "this" inside function sayHello()
+// Function parameters, if any, come after "this" argument
+sayHello.call(o, 'Howdy');   // "Howdy, my name is Ray"
+
+const o1 = {};
+sayHello.call(o1);  // "Hello, my name is undefined"
+```
+* Use ```null``` as first parameter in ```call()``` if function, does not reference ```this```
+```
+// ex1
+function square(x) {
+  return x*x;
+}
+
+square.call(null, 4);  // 16
+```
+#### ```apply()``` method
+* The ```apply()``` method works in the same as ```call()```, except the arguments
+of the function are provided as an array, even if there is only one argument
+```
+// ex 1
+function F(a, b, c) {
+  this.arr = [a, b, c ];
+}
+
+const o = {};
+F.apply(o, [1, 2, 3]);
+
+o.arr;     // [1, 2, 3]
+Array.isArray(o.arr);  // true
+
+```
+### Memoization
+* Adding a custom property to a function provides a useful feature called
+_**Memoization**_
+* Cache example
+```
+// ex 1
+// Assume that square takes a long to compute
+function square(x){
+  square.cache = square.cache || {};
+  if (!square.cache[x]) {  // check if result is cached
+    square.cache[x] = x*x; // computation for new value
+  }
+  return square.cache[x];
+}
+square(3);     // 9
+square(-11);   // 121
+square.cache;  // {"3": 9, "-11": 121}
+```
+### Invoked Function Expression (IIFE)
+* An IIFE is an anonymous function that's invoked as soon as it’s defined
+* IIFE with no parameters
+```
+// ex 1
+(function() {
+  const name = 'Raynald';
+  console.log(`Name is ${name}`);
+})();
+
+// 'Name is Raynald'
+
+// ex 2
+// Same as above but using arrow function
+(() => {
+  const name = 'Raynald';
+  console.log(`Name is ${name}`);
+})();
+
+// 'Name is Raynald'
+
+```
+
+* IIFE with parameters
+```
+// ex 1
+let param = 100;
+let app = (function(p) {
+  function init() {
+    console.log('init -> ' + p);
+  }
+
+  function F() {
+    //
+  }
+  ...
+
+  return {init : init, F : F };
+})(window.param);
+
+app.init(); // 'init -> 100'
+app.F();
+
+```
