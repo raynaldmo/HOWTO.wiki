@@ -1611,7 +1611,7 @@ d = function() {
   * Use function declarations - not function expressions
   * Define function expressions (and function declarations) before invoking them
 
-### Callbacks
+### Callbacks (Part 1)
 * A function that is passed as an argument to another is known as a _**callback**_
 ```
 // ex 1
@@ -3674,3 +3674,69 @@ app.F();
 
 // 'Hello from Block B'
 ```
+### Feature Detection
+* The following can be used to implement Feature Detection
+* After first chkFeatureX() invocation, when chkFeatureX() is called
+it will directly execute the appropriate code
+* _This is an example of the ability of a function to re-write itself !_
+```
+function chkFeatureX(){
+    if (window.featureX) { 
+        chkFeatureX = function(){
+          console.log('Feature X is supported');
+          // Implement code for featureX
+          // ...
+          return true;
+        }
+    } else {
+        chkFeatureX = function(){
+        console.log('Feature X is not supported');
+          // Implement alternate code
+          // ...
+          return false;
+        }
+    }
+    return chkFeatureX();
+}
+
+chkFeatureX();  // 'Feature X is not supported'
+
+```
+
+### Recursive Functions
+* TBD
+
+### Callbacks (Part 2)
+* A callback is a function passed to another function as and argument
+* The callback can then be invoked inside the function it was passed into
+* The use of callbacks facilitate JavaScript _**Event-driven Asynchronous Programming**_
+* Event-driven Asynchronous Programming making heavy use of callbacks can create
+_Callback Hell_
+```
+// ex 1
+// Callback Hell example
+login(userName, function(error,user) {
+    if(error){
+        throw error;
+    } else {  
+        getPlayerInfo(user.id, function(error,info){
+        if(error){
+        throw error;
+        } else {
+            loadGame(info, function(error,game) {
+                if(error){
+                        throw error;
+                    } else {
+                    // code to run game
+                }
+            });
+        }
+        });
+    }
+});
+
+```
+
+
+#### Knowledge Base
+* [JavaScript Event Loop](https://www.youtube.com/watch?v=8aGhZQkoFbQ)
