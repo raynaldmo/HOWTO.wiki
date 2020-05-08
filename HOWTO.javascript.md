@@ -3763,22 +3763,23 @@ Callback called.
 ```
 // ex 1
 // Callback Hell example
-function login(name, callback) {
+function login(user, callback) {
   // ...
   // When some event fires (i.e. database request done), invoke callback
-  callback(name);
+  // error is returned by login code
+  callback(error, user);
 }
 
 function getPlayerInfo(id, callback) {
   // ...
   // When some event fires, invoke callback
-  callback(id);
+  callback(error, id);
 }
 
 function loadGame(info, callback) {
   // ...
   // When some event fires, invoke callback
-  callback(info);
+  callback(error, info);
 }
 
 login(userName, function(error,user) {
@@ -3802,7 +3803,17 @@ login(userName, function(error,user) {
 });
 
 ```
-#### Promises
+### Promises
 * Using Promises is a way to mitigate _Callback Hell_
 * See [Promises, async/await](https://javascript.info/async)
+```
+// ex 1
+// Above callback example using promises
+login(userName)
+.then(user => getPlayerInfo(user.id))
+.then(info => loadGame(info))
+.catch( throw error);
 
+```
+### Async Functions
+* See [Async/Await](https://javascript.info/async-await)
