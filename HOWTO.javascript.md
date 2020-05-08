@@ -3817,3 +3817,103 @@ login(userName)
 ```
 ### Async Functions
 * See [Async/Await](https://javascript.info/async-await)
+
+## Closures
+* A _**Closure **_is a function that remembers variables (and their values) that 
+were in scope when the function was defined
+* The function has access to these variables when the function is later
+called (even if called in a different scope)
+* Event handlers are closures
+```
+// ex 1
+// clicks is remembered by event callback
+let clicks = 0;
+btn. document.querySelector(#btn);
+btn.addEventListener('click', function() {
+    console.log(++clicks);
+});
+```
+* Inner functions are closures
+// Example 2
+function f() {
+  var str = "I am a string";
+  function f1() {
+    console.log(str); // str is in f1()'s lexical scope
+  }
+
+  f2(f1);
+}
+
+function f2(f1) {
+  f1();   // f1() is a closure, "remembers" str variable
+}
+
+f();   // "I am a string"
+
+// Example 3
+function f() {
+  var str = "I am a string";
+  return function() {
+    console.log(str);   // anonymous function is a closure, "captures" str;
+  }
+}
+
+function f1() {
+  f()();
+}
+
+f1();   // "I am a string"
+
+// Example 4 (with setTimeout)
+function f() {
+  var str = "I am a string"
+
+  setTimeout(function() {
+    console.log(str)
+  }, 1000);
+}
+
+f();    // After 1 second, prints "I am a string"
+
+- Closures are a necessary mechanism for a language like JavaScript that
+supports "first-class" functions. Since functions are passed around as
+values, for this to be useful functions need to be able to access variables
+that were in scope when the function is invoked.
+
+
+// Example 4 (loops)
+function f() {
+  for (var i = 1; i <= 5; i++) {
+    setTimeout(function() {
+      console.log("i : " + i);
+    }, i * 1000);
+  }
+}
+
+f();  // prints 6 five times
+
+Fix: Use IIFE to create scope
+
+function f() {
+  for (var i = 1; i <= 5; i++) {
+    (function(idx) {        // use IIFE to capture i
+      setTimeout(function() {
+        console.log("i : " + idx);
+      }, i * 1000);
+    })(i);
+  }
+}
+
+f();  // prints 1, 2, 3, 4, 5
+
+// Example 5
+var app = (function() {
+  var v = { str : "I am a string" };
+  return { k : v }; // return object with key = k, value = v
+})();
+
+console.dir(app);         // { k: { str: 'I am a string' } }
+console.dir(app.k);       // { str: 'I am a string' }
+console.dir(app.k.str);   // "I am a string"
+
+- Above is not a closure, since no function execution is involved
