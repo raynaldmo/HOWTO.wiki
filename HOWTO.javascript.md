@@ -3917,3 +3917,11 @@ console.dir(app.k);       // { str: 'I am a string' }
 console.dir(app.k.str);   // "I am a string"
 
 - Above is not a closure, since no function execution is involved
+
+## Generators
+* Generators are special functions used to produce iterators that maintain
+the state of a value
+* See [Generators](https://javascript.info/generators)
+
+## Functional Programming
+_TBD_
