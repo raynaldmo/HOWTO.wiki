@@ -1253,9 +1253,11 @@ after the ```=>```
 // ex 1
 // single parameter, value of x*x implicitly returned, no return keyword needed
 const square = x => x*x; // parameter is x, body is x*x
-
 let res = square(2);
 res;     // 4
+
+// Same as
+const square = function(x) { return x*x; };
 
 // ex 2
 // multiple parameters, value of x + y implicitly returned, no return keyword needed
@@ -1263,6 +1265,9 @@ const add = (x,y) => x + y;
 
 let res = add(2,3);
 res;    // 5
+
+// Same as
+const add = function(x,y) { return x + y; };
 
 // ex 3
 // multiple parameters, use explicit return keyword
