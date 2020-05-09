@@ -3819,7 +3819,7 @@ login(userName)
 * See [Async/Await](https://javascript.info/async-await)
 
 ## Closures
-* A _**Closure**_is a function that remembers variables (and their values) that 
+* A _**Closure**_ is a function that remembers variables (and their values) that 
 were in scope when the function was defined
 * The function has access to these variables when the function is later
 called (even if called in a different scope)
