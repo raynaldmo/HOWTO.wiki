@@ -3823,6 +3823,11 @@ login(userName)
 were in scope when the function was defined
 * The function has access to these variables when the function is later
 called (even if called in a different scope)
+* Closures are a necessary mechanism for a language like JavaScript that
+supports "first-class" functions
+* Since functions are passed around as values, for this to be useful
+functions need to be able to access variables that were in scope when 
+the function is invoked
 * Event handlers are closures
 ```
 // ex 1
@@ -3833,10 +3838,11 @@ btn.addEventListener('click', function() {
     console.log(++clicks);
 });
 ```
-* Inner functions are closures
-// Example 2
+* Inner functions form closures
+```
+// ex 1
 function f() {
-  var str = "I am a string";
+  let str = "I am a string";
   function f1() {
     console.log(str); // str is in f1()'s lexical scope
   }
@@ -3850,9 +3856,9 @@ function f2(f1) {
 
 f();   // "I am a string"
 
-// Example 3
+// ex 2
 function f() {
-  var str = "I am a string";
+  let str = "I am a string";
   return function() {
     console.log(str);   // anonymous function is a closure, "captures" str;
   }
@@ -3863,11 +3869,12 @@ function f1() {
 }
 
 f1();   // "I am a string"
-
-// Example 4 (with setTimeout)
+```
+* Closure with ``setTimeout()```
+```
+// ex 1
 function f() {
-  var str = "I am a string"
-
+  let str = "I am a string"
   setTimeout(function() {
     console.log(str)
   }, 1000);
@@ -3875,24 +3882,18 @@ function f() {
 
 f();    // After 1 second, prints "I am a string"
 
-- Closures are a necessary mechanism for a language like JavaScript that
-supports "first-class" functions. Since functions are passed around as
-values, for this to be useful functions need to be able to access variables
-that were in scope when the function is invoked.
-
-
-// Example 4 (loops)
+// ex 2 (loops)
 function f() {
-  for (var i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 5; i++) {
     setTimeout(function() {
-      console.log("i : " + i);
+      console.log(`i : ${i}`);
     }, i * 1000);
   }
 }
 
 f();  // prints 6 five times
 
-Fix: Use IIFE to create scope
+// Fix: Use IIFE to create scope
 
 function f() {
   for (var i = 1; i <= 5; i++) {
@@ -3906,9 +3907,9 @@ function f() {
 
 f();  // prints 1, 2, 3, 4, 5
 
-// Example 5
-var app = (function() {
-  var v = { str : "I am a string" };
+// ex 3
+let app = (function() {
+  let v = { str : "I am a string" };
   return { k : v }; // return object with key = k, value = v
 })();
 
@@ -3916,7 +3917,8 @@ console.dir(app);         // { k: { str: 'I am a string' } }
 console.dir(app.k);       // { str: 'I am a string' }
 console.dir(app.k.str);   // "I am a string"
 
-- Above is not a closure, since no function execution is involved
+// Above is not a closure, since no function execution is involved
+```
 
 ## Generators
 * Generators are special functions used to produce iterators that maintain
