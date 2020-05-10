@@ -989,14 +989,14 @@ arr[0] = 'one';
 arr;      // ['one', 2, 3, 4, 5]
 arr1;     // ['one', 2, 3, 4, 5]
 ```
-* To copy and array by value use slice() or spread operator ```[...]```
+* To copy an array by value use slice() or spread syntax ```[...]```
 ```
 let arr = [1,2,3,4,5];
 arr;      // [1, 2, 3, 4, 5]
 
 let arr1 = arr.slice(0);
-// spread operator works too !
-// let arr1 = [ ... arr ];
+// spread syntax works too !
+// let arr1 = [ ...arr ];
 arr1;     // [1, 2, 3, 4, 5]
 arr[0] = 'one';
 
@@ -1094,9 +1094,9 @@ Array.isArray([])     // true
 Array.isArray({})     // false
 ```
 
-#### Spread Operator ```...```
-* Spread Operator was introduced in ES6
-  * Must be used inside array - otherwise syntax error
+#### Spread Syntax ```...```
+* Spread Syntax was introduced in ES6
+* When used with array, must be used inside array - otherwise syntax error
 * Use to copy an array by value
 ```
 // ex 1
@@ -1421,11 +1421,29 @@ result[0];                // 'hello'
 result[1];                // NaN
 ```
 
-#### ```Rest``` Operator ```(...)```
+#### ```Rest``` Parameters ```(...)```
 * Introduced in ES6
-* Use ```Rest``` operator to convert function arguments into real array
+* Reference [Rest Parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters)
+* Use Rest parameters in function to accept any number of values
 ```
 // ex 1
+function mean(...values) {
+  let total = 0;
+
+  // parameters are converted to an array
+  for(const val of values) {
+    total += val;
+  }
+  return total/values.length;
+}
+
+// compute mean
+let res = mean(2,8,13,11,4,2);
+res;    // 6.666666666667
+```
+* Use ```Rest``` parameters to convert function arguments into real array
+```
+// ex 2
 function F(...args) {   // Rest operator is three dots
     return args;
 }
@@ -1443,24 +1461,7 @@ for (const val of result) {
 }
 hello
 NaN
-
-// ex 2
-// Use Rest Operator in function to accept any number of values
-function mean(...values) {
-  let total = 0;
-
-  for(const val of values) {
-    total += val;
-  }
-  return total/values.length;
-}
-
-// compute mean
-let res = mean(2,8,13,11,4,2);
-res;    // 6.666666666667
 ```
-
-* See [Rest Parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters)
 
 #### Default Parameters
 * ES6 introduced a clean way to specify default parameters for a function
@@ -2403,8 +2404,9 @@ user_name.replace(/\W+/g, '')   // 'johnsmith'
 const re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
 re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jumps"]
 ```
-## Spread Syntax
-* See [Spread Syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
+## Rest Parameters and Spread Syntax
+* Reference [Spread Syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
+
 
 ## Strict Mode
 * ECMAScript 5 introduced a _**strict mode**_ that produces more exceptions and 
@@ -2413,6 +2415,9 @@ warnings and prohibits the use of some deprecated features
 or function
 * Strict mode can apply to entire script or to a function
 * Reference [Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
+* _**Rest Parameters**_ are used to create functions that accept any number of arguments
+* The _**Spread Syntax**_ is used to pass an array to functions that normally require a 
+list of many arguments
 
 ### Invoke Strict Mode
 * The _**recommended way**_ to invoke strict mode is to place all your code 
@@ -2766,7 +2771,7 @@ HTML document content
 * Use global ```document``` object to refer to Document object
 * Document object element select methods return a ```Node``` or ```NodeList``` object
 * NodeList objects are "array like"
-* Use ```Array.from()``` or the spread operator ```...``` to convert a NodeList to a real array
+* Use ```Array.from()``` or the spread syntax ```...``` to convert a NodeList to a real array
 * ```<head>``` and ```<body>``` elements
 ```
 const head = document.head;
@@ -4473,6 +4478,22 @@ a1.getEmail();         // "admin@example.com"
 a1.setPriviledge('ADMIN');
 a1.getPriviledge();    // "ADMIN"
 ```
+* Extend ```Array``` "class"
+```
+// Use rest parameters to accept any number of variables
+class myArray extends Array {
+    constructor(...args){
+        super(...args);
+    }
+    delete(i) {
+        return this.splice(i,1);
+    }
+}
+const list = new myArray(1, 2, 3);
+list.delete(1);  // [2]
+list;            // [1,3]
+```
+
 ### Polymorphism
 * Polymorphism means that different objects can have the same method, 
 but implement it in different ways
