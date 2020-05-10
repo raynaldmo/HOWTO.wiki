@@ -4415,9 +4415,9 @@ own property or is inherited from the prototype
 own property isn't
 
 * The ```prototype``` object is _Live_
-* If a new property or method is added to the prototype, any instances of 
-its class will inherit the new properties and methods automatically even if 
-that instance has already been created
+  * If a new property or method is added to the prototype, any instances of 
+    its class will inherit the new properties and methods automatically even if 
+    that instance has already been created
 
 ### Public and Private Methods
 * By default, an object’s methods and properties are public
@@ -4456,3 +4456,23 @@ u1.getEmail();     // "u1@example.com"
 ### Inheritance
 * A class can inherit from another class using the ```extends``` keyword in a 
 class declaration
+* Reference [Class Inheritance](https://javascript.info/class-inheritance)
+```
+// ex 1
+class AdminUser extends User {
+   setPriviledge(priv) {
+     this.priv = priv;
+   }
+   getPriviledge() {
+     return this.priv;
+   }
+}
+let a1 = new AdminUser('admin', 'admin@example.com');
+a1.getName();          // "admin"
+a1.getEmail();         // "admin@example.com"
+a1.setPriviledge('ADMIN');
+a1.getPriviledge();    // "ADMIN"
+```
+### Polymorphism
+* Polymorphism means that different objects can have the same method, 
+but implement it in different ways
