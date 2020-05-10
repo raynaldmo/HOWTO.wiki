@@ -3939,6 +3939,7 @@ _TBD_
   * Factory Pattern
   * Constructor Pattern - using ```new``` keyword
   * Constructor/Prototype Pattern
+  * ES6 Classes
 
 #### One by One
 * Drawback - it's tedious to repeat and causes a lot of code duplication
