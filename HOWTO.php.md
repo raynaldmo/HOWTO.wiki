@@ -2554,7 +2554,7 @@ class Employee {
   private $ein;
 
   public function __construct($ein) {
-    $this->ein; $ein;
+    $this->ein = $ein;
   }
 
   public function getEIN() {
