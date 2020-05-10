@@ -4362,6 +4362,7 @@ every object instantiated by that class
 ```
 // ex 1
 class User {
+  active = false;
   constructor(name='', email='') {
     this.name = name;
     this.email = email;
@@ -4374,6 +4375,9 @@ u1.name;    // 'test'
 u1.email;   // 'test@example.com'
 let name = u1.printName();
 name;       // 'User name is test'
+u1.active;  // false
+u1.active = true;
+u1.active;  // true
 
 // Prototype property is an object
 User.prototype;   // Object
@@ -4421,6 +4425,7 @@ that instance has already been created
 directly and changed by assignment
 * Use variable scope to keep properties methods private inside of a class declaration
 * Use let to locally define properties that should be kept private
+* Reference [Public and Private Properties and Methods](https://javascript.info/private-protected-properties-methods)
 ```
 // ex 1
 class User {
@@ -4448,3 +4453,6 @@ u1.setEmail('u1@example.com');
 u1.getEmail();     // "u1@example.com"
 
 ```
+### Inheritance
+* A class can inherit from another class using the ```extends``` keyword in a 
+class declaration
