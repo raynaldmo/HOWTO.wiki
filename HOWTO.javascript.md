@@ -4278,10 +4278,16 @@ inheritPrototype(SubType, SuperType);
 achieving class-like behavior in JavaScript
 * ES6 introduced the new ```class``` declaration syntax that does exactly 
 the same thing as a constructor function
-* Using ES6 classes makes JavaScript classes looks the same as other class-based 
+* Using ES6 classes makes JavaScript classes look much the same as other class-based 
 languages
+* In reality a class is under the hood basically a function
 ```
 // ex 1
+class C { }
+typeof C;   // 'function'
+```
+```
+// ex 2
 class Dice {
   constructor(sides=6) {
     this.sides = sides;
@@ -4326,13 +4332,13 @@ let o1 = {};
 o1.constructor;   // Function: Object
 
 ```
-* Use object ```constructor``` property to instantiate a new object
+* You can use object ```constructor``` property to instantiate a new object
 ```
 dice1 = new dice.constructor();
 dice1 instanceof Dice;      // true
 ```
 ### Static Methods
-* Use static keyword in class declarations to create a static method
+* Use ```static``` keyword in class declarations to create a static method
 ```
 class C {
   constructor(x=1) {
@@ -4373,13 +4379,13 @@ name;       // 'User name is test'
 User.prototype;   // Object
 
 // Add new method via prototype property
-User.prototype.printEmail = function() { return `User email is ${this.email}` } ;
+User.prototype.printEmail = function() { return `User email is ${this.email}` };
 u1.printEmail();   // 'User email is test@example.com'
 
 // Add new property
 User.prototype.description = 'User info';
 
-// Using an arrow function here doesn't work
+// Using an arrow function here doesn't seem to work
 User.prototype.printEmail = () => { return `User email is ${this.email}` };
 
 ```
@@ -4399,6 +4405,46 @@ u1.__proto__;                        // { description, printEmail }
 // ex 1
 User.prototype.isPrototypeOf(u1);  // true
 ```
+* Use object ```hasOwnProperty()``` method to check if a method or property is its 
+own property or is inherited from the prototype
+* Prototype properties are shared by every instance of a class, while  and object's
+own property isn't
 
+* The ```prototype``` object is _Live_
+* If a new property or method is added to the prototype, any instances of 
+its class will inherit the new properties and methods automatically even if 
+that instance has already been created
+
+### Public and Private Methods
+* By default, an object’s methods and properties are public
+* Methods and properties are said to be public because they can be queried
+directly and changed by assignment
+* Use variable scope to keep properties methods private inside of a class declaration
+* Use let to locally define properties that should be kept private
+```
+// ex 1
+class User {
+  constructor(name='', email='') {
+    let _name = name;
+    let _email = email;
+    this.getName = () => _name;
+    this.setName = (name) => { _name = name };
+    this.getEmail = () => _email;
+    this.setEmail = (email) => { _email = email };
+  }
+  printName = () => { return `User name is ${_name}`; }
+}
+
+let u1 = new User('test', 'test@example.com');
+u1.name;      // undefined
+u1.email;     // undefined
+
+// Can't directly change private property
+u1.name = 'tester';
+u1.getName();      // "test"
+
+u1.getEmail();     // "test@example.com"
+u1.setEmail('u1@example.com');
+u1.getEmail();     // "u1@example.com"
 
 ```
