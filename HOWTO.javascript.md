@@ -3941,18 +3941,242 @@ _TBD_
 ### Encapsulation
 * Encapsulation basically encloses all the functionality of an object within 
 the object itself
-* Encapsulation is achieved using 
+* Encapsulation can be achieved using 
   * Closures
-  * Constructors
   * ES6 Classes
 
 ### Inheritance
-* Inheritance is achieved in one of two ways
+* Inheritance can be achieved in one of two ways
   * Prototypal Inheritance (without using ES6 classes)
   * ES6 Classes using ```extends``` - See ES6 Classes below
 
 ### Prototypal Inheritance 
-TBD
+* JavaScript uses a _**Prototypal Inheritance**_ model
+* Every _**class**_ has a ```prototype``` property that is shared by every 
+instance of the class
+* Any properties or methods of a class’s prototype can be accessed by 
+every object instantiated by that class
+* Properties and methods can be added to a class via the class ```prototype``` property
+
+
+
+### ES6 Classes
+* Reference [ES6 Classes](https://javascript.info/classes)
+* Before ES6, using constructor functions were the only way of 
+achieving class-like behavior in JavaScript
+* ES6 introduced the new ```class``` declaration syntax that does exactly 
+the same thing as a constructor function
+* Using ES6 classes makes JavaScript classes look much the same as other class-based 
+languages
+* In reality a class is under the hood basically a function
+```
+// ex 1
+class C { }
+typeof C;   // 'function'
+```
+```
+// ex 2
+class Dice {
+  constructor(sides=6) {
+    this.sides = sides;
+  }
+  roll() {
+    return Math.floor(this.sides * Math.random() + 1);
+  }
+}
+let dice = new Dice();
+dice instanceof Dice;   // true
+dice.sides;             // 6
+dice.roll();            // 4
+
+typeof Dice;      // 'function'
+typeof dice;      // 'object'
+
+// Construtor version
+function Dice(sides=6) {
+  this.sides = sides;
+  this.roll = () =>  Math.floor(this.sides * Math.random() + 1);
+}
+
+let dice = new Dice();
+dice instanceof Dice;   // true
+dice.sides;             // 6
+dice.roll();            // 4
+
+```
+### Constructor Property
+* All objects have a ```constructor``` property
+* _obj.constructor_ returns the constructor function that created it
+```
+// ex 1
+let dice = new Dice();
+dice.constructor;  // Function: Dice
+
+// ex 2
+let o = new Object();
+o.constructor;    // Function: Object
+
+let o1 = {};
+o1.constructor;   // Function: Object
+
+```
+* You can use object ```constructor``` property to instantiate a new object
+```
+dice1 = new dice.constructor();
+dice1 instanceof Dice;      // true
+```
+### Static Methods
+* Use ```static``` keyword in class declarations to create a static method
+```
+class C {
+  constructor(x=1) {
+    this.x = x;
+  }
+  method1() { }
+  method1() { }
+  static description = () => { return 'This is a static method'; }
+}
+
+let str = C.description();
+str;    // 'This is a static method'
+```
+### Prototypal Inheritance with Classes
+
+```
+// ex 1
+class User {
+  active = false;
+  constructor(name='', email='') {
+    this.name = name;
+    this.email = email;
+  }
+  printName = () => { return `User name is ${this.name}`; }
+}
+
+const u1 = new User('test', 'test@example.com');
+u1.name;    // 'test'
+u1.email;   // 'test@example.com'
+let name = u1.printName();
+name;       // 'User name is test'
+u1.active;  // false
+u1.active = true;
+u1.active;  // true
+
+// Prototype property is an object
+User.prototype;   // Object
+
+// Add new method via prototype property
+User.prototype.printEmail = function() { return `User email is ${this.email}` };
+u1.printEmail();   // 'User email is test@example.com'
+
+// Add new property
+User.prototype.description = 'User info';
+
+// Using an arrow function here doesn't seem to work
+User.prototype.printEmail = () => { return `User email is ${this.email}` };
+
+```
+#### Prototype Property
+* Use object ```constructor``` property , ```Object.getPrototypeOf()```  or 
+```__proto__``` to get an object's prototype
+```
+// ex 1
+typeof u1.constructor;               // 'function'
+typeof u1.constructor.prototype;     // 'object'
+u1.constructor.prototype;            // { description, printEmail }
+Object.getPrototypeOf(u1);           // { description, printEmail }
+u1.__proto__;                        // { description, printEmail }
+```
+* Use ```isPrototypeOf()``` to check class instance
+```
+// ex 1
+User.prototype.isPrototypeOf(u1);  // true
+```
+* Use object ```hasOwnProperty()``` method to check if a method or property is its 
+own property or is inherited from the prototype
+* Prototype properties are shared by every instance of a class, while  and object's
+own property isn't
+
+* The ```prototype``` object is _Live_
+  * If a new property or method is added to the prototype, any instances of 
+    its class will inherit the new properties and methods automatically even if 
+    that instance has already been created
+
+### Public and Private Methods
+Encapsulation
+* By default, an object’s methods and properties are public
+* Methods and properties are said to be public because they can be queried
+directly and changed by assignment
+* Use variable scope to keep properties methods private inside of a class declaration
+* Use let to locally define properties that should be kept private
+* Reference [Public and Private Properties and Methods](https://javascript.info/private-protected-properties-methods)
+```
+// ex 1
+class User {
+  constructor(name='', email='') {
+    let _name = name;
+    let _email = email;
+    this.getName = () => _name;
+    this.setName = (name) => { _name = name };
+    this.getEmail = () => _email;
+    this.setEmail = (email) => { _email = email };
+  }
+  printName = () => { return `User name is ${_name}`; }
+}
+
+let u1 = new User('test', 'test@example.com');
+u1.name;      // undefined
+u1.email;     // undefined
+
+// Can't directly change private property
+u1.name = 'tester';
+u1.getName();      // "test"
+
+u1.getEmail();     // "test@example.com"
+u1.setEmail('u1@example.com');
+u1.getEmail();     // "u1@example.com"
+
+```
+### Inheritance Using Classes
+* A class can inherit from another class using the ```extends``` keyword in a 
+class declaration
+* Reference [Class Inheritance](https://javascript.info/class-inheritance)
+```
+// ex 1
+class AdminUser extends User {
+   setPriviledge(priv) {
+     this.priv = priv;
+   }
+   getPriviledge() {
+     return this.priv;
+   }
+}
+let a1 = new AdminUser('admin', 'admin@example.com');
+a1.getName();          // "admin"
+a1.getEmail();         // "admin@example.com"
+a1.setPriviledge('ADMIN');
+a1.getPriviledge();    // "ADMIN"
+```
+* Extend ```Array``` "class"
+```
+// Use rest parameters to accept any number of variables
+class myArray extends Array {
+    constructor(...args){
+        super(...args);
+    }
+    delete(i) {
+        return this.splice(i,1);
+    }
+}
+const list = new myArray(1, 2, 3);
+list.delete(1);  // [2]
+list;            // [1,3]
+```
+
+
+
+
+
 
 ### Object Creation Patterns
 * There are various ways to create objects
@@ -3988,7 +4212,7 @@ let p2 = {
 ```
 * Drawbacks
   * Tedious to write and lots of code duplication
-  * _Provides no encapsulation_
+  * Provides no encapsulation - object properties are directly accessible
 
 #### Factory Pattern
 ```
@@ -4007,11 +4231,10 @@ p1.sayName();   // 'Ray'
 typeof p1;      // "object"
 ```
 * Drawbacks
-  * _Provides no encapsulation_
+  * Provides no encapsulation
   * Doesn't support object identification , all objects are ```Object``` type
 
-#### Constructor Pattern - using ```new``` keyword
-* Advantage - supports object identification using ```instanceof``` operator
+#### Constructor Pattern
 ```
 // ex 1
 function Person(name, age, job) {
@@ -4037,30 +4260,13 @@ p1 instanceof Person      // true
 p2.constructor == Person  // true
 p2 instanceof Person      // true
 ```
+* Supports object identification using ```instanceof``` operator but
+doesn't provide encapsulation
 
 #### Constructor - Prototype Pattern
-* Best practice for creating custom object types using _**Prototypal Inheritance**_
-* Provides _**Encapsulation**_
-
+* Use Object prototype to add properties and methods
 ```
 // ex 1
-// create constructor
-function F(str) { this.str = str; }
-
-// add method that all instances of F() will inherit (prototypal inheritance)
-// F.prototype is an object
-F.prototype.print = function() {
-  console.log(this.str);
-};
-
-// create instances
-var obj1 = new F('I am obj1');
-obj1.print();    // 'I am obj1'
-
-var obj2 = new F('I am obj2');
-obj2.print();    // 'I am obj2'
-
-// ex 2
 // create constructor
 function Person(name, age, job) {
   this.name = name;
@@ -4073,7 +4279,7 @@ function Person(name, age, job) {
 Person.prototype.sayName = () => console.log(this.name);
 
 // create instances
-let p1 = new Person("William", 53, "Web Developer");
+let p1 = new Person("Ray", 53, "Web Developer");
 let p2 = new Person("Cassie", 36, "Project Manager");
 
 // All instance reference properties (e.g. friends) are separate
@@ -4082,6 +4288,9 @@ p1.friends.push("Smokey");
 p1.friends // "Mike, Juke, Smokey"
 p2.friends // "Mike, Juke"
 ```
+* Similar to Constructor Pattern in that it supports object identification
+using but still doesn't provide encapsulation
+
 
 Inheritance
 - Inheritance promotes code re-use
@@ -4294,222 +4503,6 @@ function SubType(name, age) {
 
 inheritPrototype(SubType, SuperType);
 
-## ES6 Classes
-* Reference [ES6 Classes](https://javascript.info/classes)
-* Before ES6, using constructor functions were the only way of 
-achieving class-like behavior in JavaScript
-* ES6 introduced the new ```class``` declaration syntax that does exactly 
-the same thing as a constructor function
-* Using ES6 classes makes JavaScript classes look much the same as other class-based 
-languages
-* In reality a class is under the hood basically a function
-```
-// ex 1
-class C { }
-typeof C;   // 'function'
-```
-```
-// ex 2
-class Dice {
-  constructor(sides=6) {
-    this.sides = sides;
-  }
-  roll() {
-    return Math.floor(this.sides * Math.random() + 1);
-  }
-}
-let dice = new Dice();
-dice instanceof Dice;   // true
-dice.sides;             // 6
-dice.roll();            // 4
-
-typeof Dice;      // 'function'
-typeof dice;      // 'object'
-
-// Construtor version
-function Dice(sides=6) {
-  this.sides = sides;
-  this.roll = () =>  Math.floor(this.sides * Math.random() + 1);
-}
-
-let dice = new Dice();
-dice instanceof Dice;   // true
-dice.sides;             // 6
-dice.roll();            // 4
-
-```
-### Constructor Property
-* All objects have a ```constructor``` property
-* _obj.constructor_ returns the constructor function that created it
-```
-// ex 1
-let dice = new Dice();
-dice.constructor;  // Function: Dice
-
-// ex 2
-let o = new Object();
-o.constructor;    // Function: Object
-
-let o1 = {};
-o1.constructor;   // Function: Object
-
-```
-* You can use object ```constructor``` property to instantiate a new object
-```
-dice1 = new dice.constructor();
-dice1 instanceof Dice;      // true
-```
-### Static Methods
-* Use ```static``` keyword in class declarations to create a static method
-```
-class C {
-  constructor(x=1) {
-    this.x = x;
-  }
-  method1() { }
-  method1() { }
-  static description = () => { return 'This is a static method'; }
-}
-
-let str = C.description();
-str;    // 'This is a static method'
-```
-### Prototypal Inheritance with Classes
-* JavaScript uses a _**Prototypal Inheritance**_ model
-* Every _**class**_ has a ```prototype``` property that is shared by every 
-instance of the class
-* Any properties or methods of a class’s prototype can be accessed by 
-every object instantiated by that class
-* Properties and methods can be added to a class via the class ```prototype``` property
-```
-// ex 1
-class User {
-  active = false;
-  constructor(name='', email='') {
-    this.name = name;
-    this.email = email;
-  }
-  printName = () => { return `User name is ${this.name}`; }
-}
-
-const u1 = new User('test', 'test@example.com');
-u1.name;    // 'test'
-u1.email;   // 'test@example.com'
-let name = u1.printName();
-name;       // 'User name is test'
-u1.active;  // false
-u1.active = true;
-u1.active;  // true
-
-// Prototype property is an object
-User.prototype;   // Object
-
-// Add new method via prototype property
-User.prototype.printEmail = function() { return `User email is ${this.email}` };
-u1.printEmail();   // 'User email is test@example.com'
-
-// Add new property
-User.prototype.description = 'User info';
-
-// Using an arrow function here doesn't seem to work
-User.prototype.printEmail = () => { return `User email is ${this.email}` };
-
-```
-#### Prototype Property
-* Use object ```constructor``` property , ```Object.getPrototypeOf()```  or 
-```__proto__``` to get an object's prototype
-```
-// ex 1
-typeof u1.constructor;               // 'function'
-typeof u1.constructor.prototype;     // 'object'
-u1.constructor.prototype;            // { description, printEmail }
-Object.getPrototypeOf(u1);           // { description, printEmail }
-u1.__proto__;                        // { description, printEmail }
-```
-* Use ```isPrototypeOf()``` to check class instance
-```
-// ex 1
-User.prototype.isPrototypeOf(u1);  // true
-```
-* Use object ```hasOwnProperty()``` method to check if a method or property is its 
-own property or is inherited from the prototype
-* Prototype properties are shared by every instance of a class, while  and object's
-own property isn't
-
-* The ```prototype``` object is _Live_
-  * If a new property or method is added to the prototype, any instances of 
-    its class will inherit the new properties and methods automatically even if 
-    that instance has already been created
-
-### Public and Private Methods
-* By default, an object’s methods and properties are public
-* Methods and properties are said to be public because they can be queried
-directly and changed by assignment
-* Use variable scope to keep properties methods private inside of a class declaration
-* Use let to locally define properties that should be kept private
-* Reference [Public and Private Properties and Methods](https://javascript.info/private-protected-properties-methods)
-```
-// ex 1
-class User {
-  constructor(name='', email='') {
-    let _name = name;
-    let _email = email;
-    this.getName = () => _name;
-    this.setName = (name) => { _name = name };
-    this.getEmail = () => _email;
-    this.setEmail = (email) => { _email = email };
-  }
-  printName = () => { return `User name is ${_name}`; }
-}
-
-let u1 = new User('test', 'test@example.com');
-u1.name;      // undefined
-u1.email;     // undefined
-
-// Can't directly change private property
-u1.name = 'tester';
-u1.getName();      // "test"
-
-u1.getEmail();     // "test@example.com"
-u1.setEmail('u1@example.com');
-u1.getEmail();     // "u1@example.com"
-
-```
-### Inheritance Using Classses
-* A class can inherit from another class using the ```extends``` keyword in a 
-class declaration
-* Reference [Class Inheritance](https://javascript.info/class-inheritance)
-```
-// ex 1
-class AdminUser extends User {
-   setPriviledge(priv) {
-     this.priv = priv;
-   }
-   getPriviledge() {
-     return this.priv;
-   }
-}
-let a1 = new AdminUser('admin', 'admin@example.com');
-a1.getName();          // "admin"
-a1.getEmail();         // "admin@example.com"
-a1.setPriviledge('ADMIN');
-a1.getPriviledge();    // "ADMIN"
-```
-* Extend ```Array``` "class"
-```
-// Use rest parameters to accept any number of variables
-class myArray extends Array {
-    constructor(...args){
-        super(...args);
-    }
-    delete(i) {
-        return this.splice(i,1);
-    }
-}
-const list = new myArray(1, 2, 3);
-list.delete(1);  // [2]
-list;            // [1,3]
-```
 
 ### Polymorphism
 * Polymorphism means that different objects can have the same method, 
