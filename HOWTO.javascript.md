@@ -3935,52 +3935,66 @@ _TBD_
 
 ## Object-Oriented Programming
 * The two most important principles in OOP are 
-  * Object Creation Patterns - _Encapsulation _and 
+  * Object Creation Patterns - _Encapsulation_ and 
   * Code re-use Patterns - _Inheritance_
+
+### Encapsulation
+* Encapsulation basically encloses all the functionality of an object within 
+the object itself
+* Encapsulation is achieved using 
+  * Closures
+  * Constructors
+  * ES6 Classes
+
+### Inheritance
+* Inheritance is achieved in one of two ways
+  * Prototypal Inheritance (without using ES6 classes)
+  * ES6 Classes using ```extends``` - See ES6 Classes below
+
+### Prototypal Inheritance 
+TBD
 
 ### Object Creation Patterns
 * There are various ways to create objects
   * One by One
   * Factory Pattern
   * Constructor Pattern - using ```new``` keyword
-  * Constructor/Prototype Pattern
+  * Constructor - Prototype Pattern
   * ES6 Classes
 
 #### One by One
-* Drawback - it's tedious to repeat and causes a lot of code duplication
-* Using ```Object()``` constructor
+* Use ```Object()``` constructor or Object literal ```{}```
 ```
 // ex 1
-let person = new Object();
-person.name = "William";
-person.age = 53;
-person.job = "Web Developer";
-person.sayName = function() {
+// Use Object constructor
+let p1 = new Object();
+p1.name = "Ray";
+p1.age = 53;
+p1.job = "Web Developer";
+p1.sayName = function() {
   console.log(this.name);
 };
+p1.sayName();   // 'Ray'
 
-person.sayName();   // 'William'
-```
-
-* Using Object Literal
-```
-// ex 1
-let person = {
+// Use Object Literal 
+let p2 = {
   name: "William",
   age: 53,
-  job: "Web Developer",
+  job: "Consultant",
   sayName : function() {
     alert(this.name);
   }
 };
 ```
+* Drawbacks
+  * Tedious to write and lots of code duplication
+  * _Provides no encapsulation_
 
 #### Factory Pattern
-* Drawback - doesn't support object identification , all objects are ```Object``` type
 ```
 // ex 1
 function createPerson(name, age, job) {
-  var o = new Object();
+  let o = new Object();
   o.name = name;
   o.age = age;
   o.job = job;
@@ -3988,10 +4002,13 @@ function createPerson(name, age, job) {
   return o;
 }
 
-let p1 = createPerson("William", 53, "Web Developer");
-p1.sayName();   // 'William'
+let p1 = createPerson("Ray", 53, "Web Developer");
+p1.sayName();   // 'Ray'
 typeof p1;      // "object"
 ```
+* Drawbacks
+  * _Provides no encapsulation_
+  * Doesn't support object identification , all objects are ```Object``` type
 
 #### Constructor Pattern - using ```new``` keyword
 * Advantage - supports object identification using ```instanceof``` operator
@@ -4011,7 +4028,7 @@ function Person(name, age, job) {
   this.sayName = () => console.log(this.name);
 }
 
-let p1 = new Person("William", 53, "Web Developer");
+let p1 = new Person("Ray", 53, "Web Developer");
 let p2 = new Person("Cassie", 36, "Project Manager");
 
 p1.constructor == Person  // true
@@ -4021,10 +4038,10 @@ p2.constructor == Person  // true
 p2 instanceof Person      // true
 ```
 
-#### Constructor/Prototype Pattern
+#### Constructor - Prototype Pattern
 * Best practice for creating custom object types using _**Prototypal Inheritance**_
 * Provides _**Encapsulation**_
-* Encapsulation encloses all the functionality of an object within the object itself
+
 ```
 // ex 1
 // create constructor
@@ -4357,7 +4374,7 @@ class C {
 let str = C.description();
 str;    // 'This is a static method'
 ```
-### Prototypal Inheritance
+### Prototypal Inheritance with Classes
 * JavaScript uses a _**Prototypal Inheritance**_ model
 * Every _**class**_ has a ```prototype``` property that is shared by every 
 instance of the class
@@ -4458,7 +4475,7 @@ u1.setEmail('u1@example.com');
 u1.getEmail();     // "u1@example.com"
 
 ```
-### Inheritance
+### Inheritance Using Classses
 * A class can inherit from another class using the ```extends``` keyword in a 
 class declaration
 * Reference [Class Inheritance](https://javascript.info/class-inheritance)
