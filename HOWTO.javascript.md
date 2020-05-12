@@ -4097,7 +4097,7 @@ sub.print.call(sup);          // 'I am super'
 sub.constructor === SubType;  // true
 ```
 
-#### Constructor Prototype (Advanced Usage)
+#### Constructor Stealing
 * A drawback with Prototype Chaining is that changes in inherited reference 
 values (array and object) propagates to all instances
 
@@ -4114,7 +4114,6 @@ sub1.colors;    // ["red", "blue", "green", "black"]
 
 * Solution to above is to use the concept of "Constructor Stealing"
 
-#### Constructor Stealing
 * "Constructor stealing" ensures that class instances have their own copy of
 reference (arrays, and objects) variables defined in constructor
 
@@ -4261,8 +4260,8 @@ to constructor that created it
 
 instance.constructor.prototype -> inherited object -> constructor -> prototype
 
-
-
+### Object-Based Inheritance
+TBD
 
 ### ES6 Classes
 * Reference [ES6 Classes](https://javascript.info/classes)
