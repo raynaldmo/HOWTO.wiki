@@ -1979,7 +1979,7 @@ res;   // "Hello! Name is Ray and I'm 54"
 
 ### ```this``` keyword
 * All JavaScript functions are implicitly passed
-  * arguments array
+  * ```arguments``` array
   * ```this``` object
 * ```this``` contains a reference to the object (normally the calling object)
 that was in context when a function or method is invoked
@@ -2029,7 +2029,7 @@ obj2.print_name();    // 'Dante' (this == obj2)
 * There are four rules for determining ```this``` value (or how ```this``` value gets bound)
 * All rules depend on _**call site**_ - the place in code where function gets executed
 
-##### Default Binding Rule
+#### Default Binding Rule
 * This rule has lowest precedence
 * In strict mode, ```this``` ===```undefined```
 * In non-strict mode, ```this``` == ```window``` or ```global``` (node.js)
@@ -2037,7 +2037,7 @@ obj2.print_name();    // 'Dante' (this == obj2)
 ```
 // ex 1
 var x = 100;
-function f() { console.log(x);
+function f() { console.log(x) };
 function f1() { console.log(this.x);   // this == window }
 function f2() { console.log(window.x); // this == window }
 f();      // 100
@@ -2050,7 +2050,7 @@ window.x  // 100
 // ex 2
 // let and const behave differently
 let x = 100;
-function f() { console.log(x);
+function f() { console.log(x) };
 function f1() { console.log(this.x);   // this == window }
 function f2() { console.log(window.x); // this == window }
 f();      // 100
@@ -2061,7 +2061,7 @@ this.x    // undefined
 window.x  // undefined
 ```
 
-##### Implicit Binding Rule
+#### Implicit Binding Rule
 ```
 // ex 1
 let obj = { x : 1 , f : function(x) { this.x = x; } };
@@ -2070,7 +2070,7 @@ obj.f(100);   // inside function f, this == obj
 obj.x;        // 100
 ```
 
-##### Explicit Binding Rule
+#### Explicit Binding Rule
 * Use ```Function.prototype.call()``` or ```Function.prototype.apply()``` methods to force
 ```this``` binding
 * Both ```call()``` and ```apply()``` _**take first parameter**_ as ```this``` value to use in
@@ -2078,7 +2078,7 @@ function
 ```
 // ex 1
 function f(first_name) {
-  console.log(first_name + ' ' + this.last_name);
+  console.log(`${first_name} ${this.last_name}`);
 }
 
 var last_name = 'Jones';
@@ -2088,10 +2088,8 @@ f('William');         // 'William Jones'
 f.call(obj, 'Sam');   // 'Sam Smith'
 ```
 
-##### Hard Binding
-* Use ```Function.prototype.bind()```
-* ```Function.prototype.bind()``` lets you specify the object that should 
-be used as ```this``` for all calls to the given function
+#### Hard Binding
+* Force ```this``` to be a given object
 ```
 // ex 1
 function f(first_name) {
@@ -2149,6 +2147,89 @@ function f(first_name) {
 var obj  = { last_name : "Sanchez" };
 f = f.bind2(f,obj);
 f('Julio');   // Julio Sanchez
+```
+
+#### Hard Binding with ```bind()``` method
+* ```Function.prototype.bind()``` lets you specify the object that should 
+be used as ```this``` for all calls to the given function
+
+
+### ```this``` Biding
+* Be aware of this binding in nested functions and callbacks
+* In the below example inside ```forEach()``` callback, ```this``` loses its scope
+and will refer to a ```name``` variable in global space - this variable most
+likely won't exist
+```
+// ex 1
+let User = {
+  name: '',
+  preferences: [],
+  profile: {},
+  showPreferences: function() {
+    this.preferences.forEach(function(preference) {
+     console.log(`${this.name}: ${preference}`);  // this loses its scope
+    });
+  }
+};
+
+let u1 = Object.create(User);
+u1.name = 'Ray';
+u1.preferences = ['one', 'two', 'three'];
+u1.showPreferences();  
+: one
+: two
+: three
+
+```
+* Fix #1 
+* Use ```that = this``` pattern
+```
+// ex 2
+let User = {
+  name: '',
+  preferences: [],
+  profile: {},
+  showPreferences: function() {
+    that = this;
+    this.preferences.forEach(function(preference) {
+     console.log(`${that.name}: ${preference}`); 
+    });
+  }
+};
+
+let u1 = Object.create(User);
+u1.name = 'Ray';
+u1.preferences = ['one', 'two', 'three'];
+u1.showPreferences();  
+Ray : one
+Ray : two
+Ray : three
+
+````
+* Fix #2 
+* Use ```for-of``` loop to iterate arrays instead of ```forEach()```
+```
+...
+  showPreferences: function() {
+    for (const preference of this.preferences) {
+      console.log(`${this.name}: ${preference}`); 
+    }
+  }
+...
+```
+* Fix #3
+* Use Arrow function
+* Arrow functions don't have their own ```this``` context
+* This means ```this``` remains bound to the original object making the function call
+```
+// ex 3
+...
+  showPreferences: function() {
+    this.preferences.forEach((preference) => {
+     console.log(`${this.name}: ${preference}`);
+   });
+  }
+...
 ```
 
 #### How to determine ```this```
