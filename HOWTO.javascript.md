@@ -1243,9 +1243,12 @@ const square = Function('x', 'return x * x');
 * Arrow functions are always _**anonymous**_, so if you want to refer to them, 
 you must assign them to a variable
 * Arrow functions are _mostly used for short, anonymous functions_
-* Though they provide succinct syntax, Arrow functions don't allow use of:
-  * arguments 
-  * super, or new.target
+* Though they provide succinct syntax, Arrow functions have these limitations
+  * Do not have this
+    * If this is referenced, it's taken from outside context
+  * Do not have ```arguments```
+  * Can’t be called with ```new```
+  * Don’t have ```super
 and cannot be used as a constructor
 * Function parameters come before the ```=>``` and the main body of the function comes  
 after the ```=>```
@@ -3986,7 +3989,7 @@ _TBD_
 * Encapsulation basically involves enclosing all the functionality of
 an object within the object itself
 * Encapsulation can be achieved using 
-  * Closures
+  * Factory Functions with Closures
   * ES6 Classes
 
 ### Inheritance
@@ -4048,67 +4051,33 @@ let u1 = new User('Ray');
 
 * Every Constructor has a ```prototype``` property
 * Basic inheritance can be accomplished using a constructor's ```protytype``` property
-
-
-
-
-
-#### Prototype Chaining
-
-- Inheritance using prototype chaining
-
-- object instances inherit properties from its prototype.
-
-- Because the prototype is also an object, it has its own prototype
-and inherits properties from that prototype
-
-- An object inherits from its prototype, while that prototype in turn
-inherits from its prototype, and so on.
-
-- How does instantiated object find its properties (and methods)
-
-1. Look for the property in the object itself
-2. Every object instance has a constructor property that points
-to constructor that created it
-3. All constructors have a prototype property
-4. Look for the property in:
-
-instance.constructor.prototype -> inherited object -> constructor -> prototype
-
-// Example (Inheritance using prototype chaining)
-
-1. Create constructor for SuperType objects
-
+```
+// ex 1a
 function SuperType(str) {
   this.str = str;
   this.colors = ["red", "blue", "green"];
+  this.superPrint = () => console.log(this.str);
 }
 
-2. add methods for all SuperType objects
-
-SuperType.prototype.superPrint = function() {
-  console.log(this.str);
-};
-
+// Properties / methods can be added this way too
 SuperType.prototype.print = function() {
   console.log(this.str);
 };
 
-3. Create constructor for SubType objects
-
+// Create SubType object
 function SubType(str) {
   this.str = str;
 }
+```
 
-4. inherit from SuperType
-- creates new object of type SuperType and assign to SubType type prototype
-- this is prototype chaining
-
+* Inherit from SuperType by setting  _Subtype_ ```prototype``` property
+* This is called _**Prototype Chaining**_
+```
+// ex 1b
 SubType.prototype = new SuperType();
 
-5. add methods for all SubType objects
-
-SubType.prototype.subPrint = function () {
+// Add methods for all SubType objects
+SubType.prototype.subPrint = function() {
   console.log(this.str);
 };
 
@@ -4116,42 +4085,42 @@ SubType.prototype.print = function () {
   console.log(this.str);
 };
 
-var sup = new SuperType('I am super');
-sup.superPrint();     // 'I am super'
-sup.print();          // 'I am super'
-console.log(sup.constructor === SuperType); // true
+let sup = new SuperType('I am super');
+sup.superPrint();              // 'I am super'
+sup.print();                   // 'I am super'
+sup.constructor === SuperType; // true
 
-var sub = new SubType('I am sub');
+let sub = new SubType('I am sub');
 sub.subPrint();               // 'I am sub'
 sub.print();                  // 'I am sub'
 sub.print.call(sup);          // 'I am super'
-console.log(sub.constructor === SubType); // true
+sub.constructor === SubType;  // true
+```
 
-- Drawback with prototype chaining is that changes in inherited
-reference values (array and object) propagates to all instances
-Solution is to use "Constructor Stealing"
+#### Constructor Prototype (Advanced Usage)
+* A drawback with Prototype Chaining is that changes in inherited reference 
+values (array and object) propagates to all instances
 
-console.log(sub.colors);     // ["red", "blue", "green"]
+```
+// ex 1
+sub.colors;     // ["red", "blue", "green"]
 sub.colors.push("black");
-console.log(sub.colors);    // ["red", "blue", "green", "black"]
+sub.colors;     // ["red", "blue", "green", "black"]
 
-var sub1 = new SubType();
-console.log(sub.colors);    // ["red", "blue", "green", "black"]
+let sub1 = new SubType();
+// Array change propogates to sub1
+sub1.colors;    // ["red", "blue", "green", "black"]
+```
 
-Constructor Stealing
-- Inheritance using "constructor stealing"
+* Solution to above is to use the concept of "Constructor Stealing"
 
-- "Constructor stealing" ensures that class instances have their own copy of
+#### Constructor Stealing
+* "Constructor stealing" ensures that class instances have their own copy of
 reference (arrays, and objects) variables defined in constructor
 
-- If used without prototype chaining, constructor stealing leads to duplicate
-function methods in each instance.
-Solution is to use "Combination Inheritance"
-
-// Example (Inheritance using constructor stealing)
-
-1. Create constructor for SuperType objects
-
+* Inheritance using Constructor Stealing
+```
+// ex 1
 function SuperType(str) {
   this.str = str;
   this.colors = ["red", "blue", "green"];
@@ -4160,28 +4129,35 @@ function SuperType(str) {
   };
 }
 
-2. In lieu of prototype chaining, define constructor for SubType objects
+// Instead of Prototype Chaining, define constructor for SubType objects
 using "constructor stealing"
-
 function SubType(str) {
   // inherit from SuperType
-  // adds colors and print() to instantiated SubType object
+  // this will adds colors and print() to instantiated SubType object
   SuperType.call(this, str); // __this__ is instantiated SubType object
 }
 
-var sup = new SuperType('I am super');
+let sup = new SuperType('I am super');
 sup.print();          // 'I am super'
 
-var sub = new SubType('I am sub');
-sub.print();  // 'I am sub'
-console.info(sub.colors); // ["red", "blue", "green"]
+let sub = new SubType('I am sub');
+sub.print();         // 'I am sub'
+sub.colors;          // ["red", "blue", "green"]
 
 sub.colors.push("black");
-console.info(sub.colors); // ["red", "blue", "green", "black"]
+sub.colors;         // ["red", "blue", "green", "black"]
 
-var sub1 = new SubType('I am sub1');
-sub1.print();  // 'I am sub1'
-console.info(sub1.colors); // ["red", "blue", "green"]
+let sub1 = new SubType('I am sub1');
+sub1.print();       // 'I am sub1'
+
+// Array change does not propogate to sub1
+sub1.colors;        // ["red", "blue", "green"]
+```
+
+- If used without prototype chaining, constructor stealing leads to duplicate
+function methods in each instance.
+Solution is to use "Combination Inheritance"
+
 Combination Inheritance I
 - Inheritance using "constructor stealing" and prototype chaining
 
@@ -4260,6 +4236,32 @@ function SubType(name, age) {
 }
 
 inheritPrototype(SubType, SuperType);
+
+
+
+#### Prototype Chaining
+
+- Inheritance using prototype chaining
+
+- object instances inherit properties from its prototype.
+
+- Because the prototype is also an object, it has its own prototype
+and inherits properties from that prototype
+
+- An object inherits from its prototype, while that prototype in turn
+inherits from its prototype, and so on.
+
+- How does instantiated object find its properties (and methods)
+
+1. Look for the property in the object itself
+2. Every object instance has a constructor property that points
+to constructor that created it
+3. All constructors have a prototype property
+4. Look for the property in:
+
+instance.constructor.prototype -> inherited object -> constructor -> prototype
+
+
 
 
 ### ES6 Classes
