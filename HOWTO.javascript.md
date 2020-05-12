@@ -1244,12 +1244,12 @@ const square = Function('x', 'return x * x');
 you must assign them to a variable
 * Arrow functions are _mostly used for short, anonymous functions_
 * Though they provide succinct syntax, Arrow functions have these limitations
-  * Do not have this
-    * If this is referenced, it's taken from outside context
+  * Do not have their "own" ```this```
+    * If ```this``` is referenced, it's taken from outside context / function
   * Do not have ```arguments```
   * Can’t be called with ```new```
-  * Don’t have ```super
-and cannot be used as a constructor
+  * Don’t have ```super``` method
+  * Cannot be used as a constructor
 * Function parameters come before the ```=>``` and the main body of the function comes  
 after the ```=>```
 ```
@@ -2154,7 +2154,7 @@ f('Julio');   // Julio Sanchez
 be used as ```this``` for all calls to the given function
 
 
-### ```this``` Biding
+#### ```this``` Binding
 * Be aware of this binding in nested functions and callbacks
 * In the below example inside ```forEach()``` callback, ```this``` loses its scope
 and will refer to a ```name``` variable in global space - this variable most
