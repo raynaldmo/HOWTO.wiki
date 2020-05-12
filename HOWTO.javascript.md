@@ -3496,7 +3496,7 @@ elem.dispatchEvent(evnt); // Dispatch/trigger event
 ```
 
 ## Forms
-* See [Forms](https://www.sitepoint.com/premium/books/javascript-novice-to-ninja-2nd-edition/read/8)
+* Reference [Forms](https://javascript.info/forms-controls)
 
 ## BOM Scripting
 * The Browser Object Model (_**BOM**_) is a collection of properties and methods 
@@ -4112,9 +4112,9 @@ let sub1 = new SubType();
 sub1.colors;    // ["red", "blue", "green", "black"]
 ```
 
-* Solution to above is to use the concept of "Constructor Stealing"
+* Solution to above is to use the concept of _Constructor Stealing_
 
-* "Constructor stealing" ensures that class instances have their own copy of
+* _Constructor Stealing_ ensures that class instances have their own copy of
 reference (arrays, and objects) variables defined in constructor
 
 * Inheritance using Constructor Stealing
@@ -4149,64 +4149,56 @@ sub.colors;         // ["red", "blue", "green", "black"]
 let sub1 = new SubType('I am sub1');
 sub1.print();       // 'I am sub1'
 
-// Array change does not propogate to sub1
+// Array change does not propagate to sub1
 sub1.colors;        // ["red", "blue", "green"]
 ```
 
-- If used without prototype chaining, constructor stealing leads to duplicate
-function methods in each instance.
-Solution is to use "Combination Inheritance"
-
-Combination Inheritance I
-- Inheritance using "constructor stealing" and prototype chaining
-
-// Example
-
-1. Create constructor for SuperType objects
-
+#### Combination Inheritance (version 1)
+* If used without _Prototype Chaining_, _Constructor Stealing_ leads to duplicate
+function methods in each instance
+* The solution is to use _Combination Inheritance_
+* Inheritance using Constructor Stealing and Prototype Chaining
+```
+// ex 1
 function SuperType(str) {
   this.name = str;
   this.colors = ["red", "blue", "green"];
 }
 
-2. Add method(s) for all SuperType objects using prototype chaining
-(prevents duplication of methods in objects that inherit from SuperType)
+// Add method(s) for all SuperType objects using prototype chaining
+// Prevents duplication of methods in objects that inherit from SuperType
 
 SuperType.prototype.print = function() {
   console.log(this.str);
 };
 
-3. Create constructor for SubType objects
-
-- Use constructor stealing to inherit variables
-
+// Create constructor for SubType objects
+// Use constructor stealing to inherit variables
 function SubType(str, pattern) {
-  // "constructor stealing"
-  SuperType.call(this, str);
+  SuperType.call(this, str); // <=== Constructor Stealing
   this.pattern = pattern;
 }
 
-4. Inherit methods from SuperType object (using prototype chaining)
-
+// Inherit methods from SuperType object using prototype chaining
 SubType.prototype = new SuperType();
-
-5. Add method used by all SubType objects
 
 SubType.prototype.print_pattern = function() {
   console.log(this.pattern);
 };
 
-var sup = new SuperType('I am super');
+let sup = new SuperType('I am super');
 sup.print();          // 'I am super'
 
-var sub = new SubType('I am sub', 'striped');
+let sub = new SubType('I am sub', 'striped');
 sub.print();            // 'I am sub'
 sub.print_pattern();    // 'striped'
-console.info(sub.colors); // ["red", "blue", "green"]
+sub.colors;             // ["red", "blue", "green"]
+```
 
-Combination Inheritance II
-- Best practice pattern for implementing inheritance
-
+#### Combination Inheritance (version 2)
+* Best practice pattern for implementing inheritance w/o ES6 Classes
+```
+// ex 1
 function object(o) {
   function F(){}
   F.prototype = o;
@@ -4235,33 +4227,34 @@ function SubType(name, age) {
 }
 
 inheritPrototype(SubType, SuperType);
-
-
-
-#### Prototype Chaining
-
-- Inheritance using prototype chaining
-
-- object instances inherit properties from its prototype.
-
-- Because the prototype is also an object, it has its own prototype
-and inherits properties from that prototype
-
-- An object inherits from its prototype, while that prototype in turn
-inherits from its prototype, and so on.
-
-- How does instantiated object find its properties (and methods)
-
-1. Look for the property in the object itself
-2. Every object instance has a constructor property that points
-to constructor that created it
-3. All constructors have a prototype property
-4. Look for the property in:
-
-instance.constructor.prototype -> inherited object -> constructor -> prototype
+```
 
 ### Object-Based Inheritance
-TBD
+* Use ```Object.create()``` to create objects based on another object
+* This provides an alternative way of implementing Inheritance
+```
+const SuperType = {
+  str:  "",
+  colors: [],
+  print() {
+    console.log(this.str);
+  }
+}
+
+SuperType.init = function(str, colors) {
+  this.str = str;
+  this.colors = colors;
+}
+
+let sub = Object.create(SuperType);
+sub.init('I am sub', ['red', 'blue', 'yellow']);
+
+sub.colors;    // ['red', 'blue', 'yellow']
+sub.print();   // 'I am sub'
+
+SuperType.isPrototypeOf(sub);   // true
+```
+
 
 ### ES6 Classes
 * Reference [ES6 Classes](https://javascript.info/classes)
