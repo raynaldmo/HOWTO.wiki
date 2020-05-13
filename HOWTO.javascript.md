@@ -1885,6 +1885,38 @@ obj.o.fruit         // 'apples', proves obj1 is a clone of obj
 obj.o.f()           // 'fruit is apples'
 obj1.o.f()          // throws reference error, technique above doesn't work for functions
 ```
+### Object ```prototype```
+* Use object ```constructor``` property , ```Object.getPrototypeOf()```  or 
+```__proto__``` to get an object's prototype
+```
+// ex 1
+function User(name) {
+  this.name = name;
+  this.printName = () => console.log(this.name)
+}
+const u1 = new User('Ray');
+
+typeof u1.constructor;               // 'function'
+typeof u1.constructor.prototype;     // 'object'
+u1.constructor.prototype             // { constructor: ƒ User(name), __proto__: Object }
+Object.getPrototypeOf(u1);           // ""
+u1.__proto__;                        // ""
+```
+* Use ```isPrototypeOf()``` or ```instanceof``` to check object instance
+```
+// ex 1
+User.prototype.isPrototypeOf(u1);  // true
+u1 instanceof User;                // true
+```
+* Use object ```hasOwnProperty()``` method to check if a method or property is its 
+own property or is inherited from the prototype
+* Prototype properties are shared by every instance of a class, while  and object's
+own property isn't
+
+* The ```prototype``` object is _Live_
+  * If a new property or method is added to the prototype, any instances of 
+    its class will inherit the new properties and methods automatically even if 
+    that instance has already been created
 
 ### Query/Set Object properties
 * Use dot notation or brackets to access object properties
@@ -4421,7 +4453,6 @@ sub.print();   // 'I am sub'
 SuperType.isPrototypeOf(sub);   // true
 ```
 
-
 ### ES6 Classes
 * Reference [ES6 Classes](https://javascript.info/classes)
 * Before ES6, using constructor functions were the only way of 
@@ -4430,7 +4461,7 @@ achieving class-like behavior in JavaScript
 the same thing as a constructor function
 * Using ES6 classes makes JavaScript classes look much the same as other class-based 
 languages
-* In reality a class is under the hood basically a function
+* _**In reality a class is under the hood basically a function**_
 ```
 // ex 1
 class C { }
@@ -4521,9 +4552,9 @@ User.prototype.description = 'User info';
 User.prototype.printEmail = () => { return `User email is ${this.email}` };
 
 ```
-#### Prototype Property
 * Use object ```constructor``` property , ```Object.getPrototypeOf()```  or 
-```__proto__``` to get an object's prototype
+```__proto__``` to get object prototype
+* This works the same as if User was a _Constructor_ instead of a _Class_
 ```
 // ex 1
 typeof u1.constructor;               // 'function'
@@ -4537,15 +4568,6 @@ u1.__proto__;                        // { description, printEmail }
 // ex 1
 User.prototype.isPrototypeOf(u1);  // true
 ```
-* Use object ```hasOwnProperty()``` method to check if a method or property is its 
-own property or is inherited from the prototype
-* Prototype properties are shared by every instance of a class, while  and object's
-own property isn't
-
-* The ```prototype``` object is _Live_
-  * If a new property or method is added to the prototype, any instances of 
-    its class will inherit the new properties and methods automatically even if 
-    that instance has already been created
 
 ### Public and Private Methods
 Encapsulation
