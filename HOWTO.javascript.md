@@ -1667,7 +1667,7 @@ d = function() {
   * Use function declarations - not function expressions
   * Define function expressions (and function declarations) before invoking them
 
-### Callbacks (Part 1)
+### Callbacks (Part I)
 * A function that is passed as an argument to another is known as a _**callback**_
 ```
 // ex 1
@@ -3940,11 +3940,11 @@ are used
 * This involves using _**Callback**_ functions
 * Callbacks execute asynchronously to program flow and get called when events occur
 
-#### Knowledge Base
+#### Reference
 * [JavaScript Event Loop](https://www.youtube.com/watch?v=8aGhZQkoFbQ)
 * See [Callbacks](https://javascript.info/async)
 
-#### Callbacks
+#### Callbacks (Part II)
 * A callback is a function passed to another function as and argument
 * The callback can then be invoked inside the function it was passed into
 * The use of callbacks facilitate JavaScript _**Event-driven Asynchronous Programming**_
