@@ -2128,8 +2128,8 @@ function f(first_name) {
   console.log(`${first_name} ${this.last_name}`);
 }
 
-var last_name = 'Jones';
-var obj = { last_name : "Smith" };
+let last_name = 'Jones';
+let obj = { last_name : "Smith" };
 
 f('William');         // 'William Jones'
 f.call(obj, 'Sam');   // 'Sam Smith'
@@ -2143,13 +2143,13 @@ function f(first_name) {
   console.log(first_name + ' ' + this.last_name);
 }
 
-var obj = { last_name : "Jones" };
-var obj1 = { last_name : "Smith" };
+let obj = { last_name : "Jones" };
+let obj1 = { last_name : "Smith" };
 
-var f1 = f;
+let f1 = f;
 f = function(first_name) {
-  // this is present here but not used. instead we force this to be
-  // obj in f1 call
+  // this is present here but not used
+  // instead we force this to be obj in f1 call
   f1.call(obj, first_name);   // force last_name to always be 'Jones'
 };
 
@@ -2169,8 +2169,8 @@ function f(first_name) {
   console.log(first_name + ' ' + this.last_name);
 }
 
-var obj  = { last_name : "Jones" };
-var f1 = bind(f, obj);
+let obj  = { last_name : "Jones" };
+let f1 = bind(f, obj);
 f1('William');    // 'William Jones'
 f1('Sam');        // 'Sam Jones'
 
@@ -2191,7 +2191,7 @@ function f(first_name) {
   console.log(first_name + ' ' + this.last_name);
 }
 
-var obj  = { last_name : "Sanchez" };
+let obj  = { last_name : "Sanchez" };
 f = f.bind2(f,obj);
 f('Julio');   // Julio Sanchez
 ```
@@ -2199,7 +2199,19 @@ f('Julio');   // Julio Sanchez
 #### Hard Binding with ```bind()``` method
 * ```Function.prototype.bind()``` lets you specify the object that should 
 be used as ```this``` for all calls to the given function
+* Reference  [Function Binding](https://javascript.info/bind)
+```
+// ex 1
+let obj = { last_name : "Jones" };
+function f(first_name) {
+  console.log(`${first_name} ${this.last_name}`);
+}
 
+// Force last name to always be Jones
+f1 = f.bind(obj);
+f1('William');   // 'William Jones'
+
+```
 
 #### ```this``` Binding
 * Be aware of this binding in nested functions and callbacks
