@@ -1187,7 +1187,7 @@ o2;            // {a: 'a', b: 'b', c: 'c'}
     be used to retrieve any value
 * Reference [Map Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
 
-## Function Type (Part 1)
+## Function Type (Part I)
 * A function is a block of code that is defined once but may be executed,
 or invoked, any number of times
 * In JavaScript functions are _first class objects_
@@ -1792,7 +1792,7 @@ of another object called it's _**Prototype**_
   * Test
   * Enumerate
 
-### Create Object
+### Object Creation (Part I)
 #### Object Literal 
 * Inherits properties from ```Object.prototype```
 ```
@@ -1838,6 +1838,31 @@ obj.fruit;   // 'grapes'
 const p = { x : 1 };
 const o = Object.create(p);
 p.isPrototypeOf(o)    // true
+```
+#### Use _obj_.```constructor``` Property
+* All objects have a ```constructor``` property
+* _obj.constructor_ returns the constructor function that created it
+```
+// ex 1
+function User(name) {
+  this.name = name;
+}
+
+let user = new User();
+user.constructor;  // Function: User
+
+// ex 2
+let o = new Object();
+o.constructor;    // Function: Object
+
+let o1 = {};
+o1.constructor;   // Function: Object
+
+```
+* You can use object ```constructor``` property to instantiate a new object
+```
+user1 = new user.constructor();
+user1 instanceof User;      // true
 ```
 
 #### Clone Object
@@ -3721,7 +3746,7 @@ clearTimeout(timerID);
 ## Error Handling
 * See [Error Handling](https://javascript.info/error-handling)
 
-## Function Type (Part 2)
+## Function Type (Part II)
 * In JavaScript functions are _first class objects_
   * This means _**you can set properties and methods on functions**_ - just like other objects
 
@@ -4122,18 +4147,20 @@ _TBD_
 
 ## Object-Oriented Programming
 * The two most important principles in OOP are 
-  * _**Encapsulation**_ - object creation
-  * _**Inheritance**_ - code re-use
+  * _**Encapsulation**_
+  * _**Inheritance**_
 
 ### Encapsulation
 * Encapsulation basically involves enclosing all the functionality of
 an object within the object itself
+  * Direct access to properties / data is dis-allowed
 * Encapsulation can be achieved using 
   * Factory Functions with Closures
   * ES6 Classes
 
 ### Inheritance
-* Inheritance can be achieved in one of two ways
+* Inheritance promotes code re-use and can be achieved serveral
+different ways including
   * Prototypal Inheritance (without using ES6 classes)
   * ES6 Classes using ```extends``` - See ES6 Classes below
 
@@ -4438,32 +4465,7 @@ let dice = new Dice();
 dice instanceof Dice;   // true
 dice.sides;             // 6
 dice.roll();            // 4
-
 ```
-### Constructor Property
-* All objects have a ```constructor``` property
-* _obj.constructor_ returns the constructor function that created it
-```
-// ex 1
-let dice = new Dice();
-dice.constructor;  // Function: Dice
-
-// ex 2
-let o = new Object();
-o.constructor;    // Function: Object
-
-let o1 = {};
-o1.constructor;   // Function: Object
-
-```
-* You can use object ```constructor``` property to instantiate a new object
-```
-dice1 = new dice.constructor();
-dice1 instanceof Dice;      // true
-```
-#### Constructor
-* Every _**class**_ has a ```prototype``` property that is shared by every 
-instance of the class
 
 ### Static Methods
 * Use ```static``` keyword in class declarations to create a static method
@@ -4617,12 +4619,7 @@ list.delete(1);  // [2]
 list;            // [1,3]
 ```
 
-
-
-
-
-
-### Object Creation Patterns
+### Object Creation (Part II)
 * There are various ways to create objects
   * One by One
   * Factory Pattern
