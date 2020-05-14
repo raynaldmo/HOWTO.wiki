@@ -1070,33 +1070,57 @@ o;          // {}
 #### Array Methods
 ```
 let arr = [1, 'two', 3, 'four'];
-
+```
+* ```join()```
+```
 // Convert array to string
 arr.join();       // '1, two, 3, four'
 arr.join(' & ')   // "1 & two & 3 & four"
+```
 
+* ```slice()```
+```
 // Slice an array
 arr.slice(1,3)   // ['two', 3]
+```
 
+* ```splice()```
+```
 // Array splice
 // Inserts and / or removes array items at a particular position
 arr.splice(3,1, 'number 4');  // [1, 'two', 3, 'number four']
 
 // Remove array item
 arr.splice(3,1);  // [1, 'two', 3]
+```
 
+* ```reverse()```
+```
 // Reverse array
 arr.reverse();   // [3, 'two', 1]
 
 // Check for value in Array
 arr.indexOf(1);            // 2
 arr.indexOf('number 4');   // -1
+```
 
+* ```includes()```
+```
 // Check for value in Array - Added in ES6
 arr.includes(1);           // true
 arr.includes('number 4');  // false
 ```
 
+* ```Array.from()```
+```
+// Use to convert array-like variable to real array
+function f() {
+  return Array.from(arguments);
+}
+
+f(1, 2, 3);  // [ 1, 2, 3 ]
+
+```
 #### Iterating Arrays
 * Use standard ```for``` loop
 ```
@@ -1110,7 +1134,7 @@ for (let i=0, max = arr.length; i < max; i++) {
 ```
 let arr = [1,2,3,4,5];
 for (const val of arr) {   // Note that val has local scope
-   console.log(val);
+   console.log(val);  // 1, 2, 3, 4, 5
 }
 val;      // Uncaught ReferenceError: val is not defined
 ```
@@ -4006,7 +4030,7 @@ Callback called.
 ```
 
 * Heavy use of callbacks however can create what's called _Callback Hell_
-* Note that we use the Error-first Callback style
+* Note that we use what's referred as _Error-first _callback style
   * First argument is an error object
   * Second argument is any data to be used by the callback
 ```
@@ -4057,7 +4081,7 @@ login(userName, function(error,user) {
 * See [Promises, async/await](https://javascript.info/async)
 ```
 // ex 1
-// Above callback example using promises
+// Above callback example using Promises
 login(userName)
 .then(user => getPlayerInfo(user.id))
 .then(info => loadGame(info))
@@ -4183,6 +4207,7 @@ _TBD_
   * _**Inheritance**_
 
 ### Encapsulation
+* Reference [Different ways to achieve encapsulation in JavaScript(ES6)](https://itnext.io/different-ways-to-achieve-encapsulation-in-javascript-es6-7cb938e83f2)
 * Encapsulation basically involves enclosing all the functionality of
 an object within the object itself
   * Direct access to properties / data is dis-allowed
@@ -4758,3 +4783,45 @@ using but still doesn't provide encapsulation
 ### Polymorphism
 * Polymorphism means that different objects can have the same method, 
 but implement it in different ways
+
+## AJAX
+* AJAX is an acronym for _**Asynchronous JavaScript and XML**_
+* Traditionally web page updates require the server to reconstruct the
+entire page (HTML,CSS and JavaScript) and send to client (browser)
+* With AJAX, data is passed between client/browser and server via the
+```XMLHttpRequest``` (XHR) object
+* Full page reload is unnecessary to update page contents
+* AJAX uses [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) in order to
+work across different domains
+* Note that scripts can be loaded from any domain using ```<script>``` tag 
+idependent of CORS
+```
+// ex 1
+...
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+....
+```
+### GET and POST methods
+* Use GET method for "non-destructive" operations - read data
+* GET requests send all data in URL query string
+```
+// ex1
+http://example.com/search.php?firstname=LeBron&lastname=James
+```
+* Use POST method to store data on server (in database)
+* Data is sent separately in body of HTTP request as POST data
+
+## Fetch API
+* Use _**Fetch API**_ for asynchronous data transmission (AJAX)
+* Replaces need for directly manipulation of XMLHttpRequest object 
+* Uses _Promises_ (to avoid callback hell)
+* Reference [Network Requests](https://javascript.info/network)
+* Fetch API provides a global ```fetch()``` method
+* ```fetch()``` returns a Promise
+* Basic Usage
+```
+// ex 1
+fetch('https://example.com/data')
+.then( // code that handles the response )
+.catch( // code that runs if the server returns an error )
+```
