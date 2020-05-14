@@ -4818,13 +4818,36 @@ http://example.com/search.php?firstname=LeBron&lastname=James
   * [XMLHttpRequest vs the Fetch API](https://www.sitepoint.com/xmlhttprequest-vs-the-fetch-api-whats-best-for-ajax-in-2019/)
 * Use _**Fetch API**_ for asynchronous data transmission -  _AJAX_
 * Replaces the need for direct manipulation of ```XMLHttpRequest``` object 
-
-### Basic Usage
-* Fetch AP Uses _Promises_  - avoids callback hell
+* Fetch API Uses _Promises_  - avoids callback hell
 * Global ```fetch()``` method is provided to send requests
+* Skeleton example
 ```
 // ex 1
 fetch('https://example.com/data')
 .then( // code that handles the response )
 .catch( // code that runs if the server returns an error )
+```
+* Full example showing how to process results
+```
+// ex 2
+const url = 'https:example.com/data';
+const headers = new Headers({ 
+     'Content-Type': 'text/plain', 'Accept-Charset' : 'utf-8', 
+     'Accept-Encoding':'gzip,deflate' 
+});
+const request = (url,{
+    headers: headers
+});
+
+// Make request
+fetch(request)
+.then( function(response) {
+    if(response.ok) {
+        return response;
+    }
+    throw Error(response.statusText);
+})
+.then( response => // do something with response )
+.catch( error => console.log('There was an error!') )
+
 ```
