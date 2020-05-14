@@ -1499,6 +1499,10 @@ rather than a third-party server or CDN
 <link href="css/styles.css" rel="stylesheet"/>
 ...
 ```
+### Spinner Graphics
+* Use to alert user that an operation (ex Ajax request) is in progress
+* [Ajax Load](http://www.ajaxload.info/)
+* [Preloaders](https://icons8.com/preloaders/)
 
 ### Images
 ***
