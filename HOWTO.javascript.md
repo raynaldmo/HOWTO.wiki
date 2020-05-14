@@ -252,7 +252,7 @@ modified
   * ```screen``` object (provides info about screen resolution)
   * custom objects such as XMLHttpRequest object (used for AJAX)
 
-# References
+## References
 * [Tools for Web Developers](https://developers.google.com/web/tools)
 * [The Modern JavaScript Tutorial](https://javascript.info/)
 * [JavaScript Basics Before You Learn React](https://dev.to/nsebhastian/javascript-basics-before-you-learn-react-38en#es6-classes)
