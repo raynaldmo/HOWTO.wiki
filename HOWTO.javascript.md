@@ -4812,13 +4812,16 @@ http://example.com/search.php?firstname=LeBron&lastname=James
 * Data is sent separately in body of HTTP request as POST data
 
 ## Fetch API
-* Use _**Fetch API**_ for asynchronous data transmission (AJAX)
-* Replaces need for directly manipulation of XMLHttpRequest object 
-* Uses _Promises_ (to avoid callback hell)
-* Reference [Network Requests](https://javascript.info/network)
-* Fetch API provides a global ```fetch()``` method
-* ```fetch()``` returns a Promise
-* Basic Usage
+* References
+  * [Network Requests](https://javascript.info/network)
+  * [Can I use Fetch](https://caniuse.com/#search=fetch)
+  * [XMLHttpRequest vs the Fetch API](https://www.sitepoint.com/xmlhttprequest-vs-the-fetch-api-whats-best-for-ajax-in-2019/)
+* Use _**Fetch API**_ for asynchronous data transmission -  _AJAX_
+* Replaces the need for direct manipulation of ```XMLHttpRequest``` object 
+
+### Basic Usage
+* Fetch AP Uses _Promises_  - avoids callback hell
+* Global ```fetch()``` method is provided to send requests
 ```
 // ex 1
 fetch('https://example.com/data')
