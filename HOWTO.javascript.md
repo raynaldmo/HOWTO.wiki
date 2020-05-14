@@ -4815,7 +4815,9 @@ http://example.com/search.php?firstname=LeBron&lastname=James
 * References
   * [Network Requests](https://javascript.info/network)
   * [Can I use Fetch](https://caniuse.com/#search=fetch)
+  * [Using Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
   * [XMLHttpRequest vs the Fetch API](https://www.sitepoint.com/xmlhttprequest-vs-the-fetch-api-whats-best-for-ajax-in-2019/)
+  * [JSONPlaceholder - Fake Online REST API for Testing and Prototyping](https://jsonplaceholder.typicode.com/)
 * Use _**Fetch API**_ for asynchronous data transmission -  _AJAX_
 * Replaces the need for direct manipulation of ```XMLHttpRequest``` object 
 * Fetch API Uses _Promises_  - avoids callback hell
@@ -4827,7 +4829,7 @@ fetch('https://example.com/data')
 .then( // code that handles the response )
 .catch( // code that runs if the server returns an error )
 ```
-* Full example showing how to process results
+* Skeleton example showing how to process results
 ```
 // ex 2
 const url = 'https:example.com/data';
@@ -4851,3 +4853,51 @@ fetch(request)
 .catch( error => console.log('There was an error!') )
 
 ```
+* Full example - process result and insert into page
+```
+// ex 3
+<div id="result"><!-- Result gets inserted here --></div>
+...
+<button id='go'>Go</button>
+...
+
+const result = document.querySelector("#result");
+const go = document.querySelector("#go");
+url = 'http://example.com/data'
+
+// text response
+go.addEventListener('click', () => {
+    fetch(url)
+    .then( response => {
+        result.innerText = 'Waiting for response...';
+    if(response.ok) {
+        return response;
+    }
+        throw Error(response.statusText);
+    })
+    .then( response => response.text() )
+    .then( text => result.innerText = text )
+    .catch( error => console.log('There was an error:', error))
+},false);
+
+// JSON response
+go.addEventListener('click', () => {
+    fetch(url)
+    .then( response => {
+        result.innerText = 'Waiting for response...';
+    if(response.ok) {
+        return response;
+    }
+    throw Error(response.statusText);
+    })
+    .then( response => response.json() )
+    .then( data => result.innerText = data.value )
+    .catch( error => console.log('There was an error:', error))
+},false);
+```
+### FormData Interface
+* References
+  * [Easier Ajax With the HTML5 FormData Interface](https://www.sitepoint.com/easier-ajax-html5-formdata-interface/)
+  * [FormData Interface](https://developer.mozilla.org/en-US/docs/Web/API/FormData)
+* The Fetch API can be used with the ```FormData``` interface
+* Use ```FormData``` to simplify the process of submitting form data using Ajax
