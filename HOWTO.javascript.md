@@ -256,6 +256,7 @@ modified
 * [Tools for Web Developers](https://developers.google.com/web/tools)
 * [The Modern JavaScript Tutorial](https://javascript.info/)
 * [JavaScript Basics Before You Learn React](https://dev.to/nsebhastian/javascript-basics-before-you-learn-react-38en#es6-classes)
+* [Can I use](https://caniuse.com/)
 
 ## Data Types
 * In JavaScript all data types are objects or have an object representation
@@ -1729,7 +1730,7 @@ arr.sort(function(a,b) {
 
 #### Array Iterators
 * Arrays have a number of methods that utilize _**callbacks**_ to make them more flexible
-* ```forEach()``
+* ```forEach()```
 ```
 // Use Arrow function for callback
 colors.forEach( (color,index) =>
@@ -3717,7 +3718,9 @@ elem.dispatchEvent(evnt); // Dispatch/trigger event
 ```
 
 ## Forms
-* Reference [Forms](https://javascript.info/forms-controls)
+* References
+  * [Forms](https://javascript.info/forms-controls)
+  * [Client-side From Validation](https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation)
 
 ## BOM Scripting
 * The Browser Object Model (_**BOM**_) is a collection of properties and methods 
@@ -4000,7 +4003,7 @@ are used
 * [JavaScript Event Loop](https://www.youtube.com/watch?v=8aGhZQkoFbQ)
 * See [Callbacks](https://javascript.info/async)
 
-#### Callbacks (Part II)
+### Callbacks (Part II)
 * A callback is a function passed to another function as and argument
 * The callback can then be invoked inside the function it was passed into
 * The use of callbacks facilitate JavaScript _**Event-driven Asynchronous Programming**_
@@ -4901,3 +4904,34 @@ go.addEventListener('click', () => {
   * [FormData Interface](https://developer.mozilla.org/en-US/docs/Web/API/FormData)
 * The Fetch API can be used with the ```FormData``` interface
 * Use ```FormData``` to simplify the process of submitting form data using Ajax
+
+## HTML 5 APIs
+### ```data-*``` Attribute
+* Data attributes provide a convenient way of adding data directly into the HTML markup
+
+### Web Storage API
+* References
+  * [An Overview of the Web Storage API](https://www.sitepoint.com/an-overview-of-the-web-storage-api/)
+* Web Storage API provides a key-value store on the client’s computer
+* Similar to using cookies but
+  * has fewer restrictions
+  * has more storage capacity, 
+  * and is generally easier to use
+* Suitable for storing user and / or application-specific information 
+that can then be used during future sessions
+
+### Geolocation API
+* References
+  * [Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API)
+* The Geolocation API is used to obtain the geographical position of a device
+
+### Web Workers
+* JavaScript is a single-threaded language - this that only one process 
+can run at one time
+* Web Workers allow processes to be run in the background
+* This adds support for concurrency in JavaScript
+* Web Workers are useful when time consuming operations need to be performed - 
+these operations can be done in a separate thread
+
+### Web Sockets
+ 
