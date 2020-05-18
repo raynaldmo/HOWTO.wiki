@@ -4934,4 +4934,13 @@ can run at one time
 these operations can be done in a separate thread
 
 ### Web Sockets
- 
+* References
+  * [An Introduction to WebSockets](https://blog.teamtreehouse.com/an-introduction-to-websockets)
+* WebSockets provide a persistent connection between a client and server
+* Both client and server can start sending data at any time
+
+### Notification API
+* The Notification API allows you to show messages using the system's notifications
+* References
+  * [Notification API](https://developer.mozilla.org/en-US/docs/Web/API/notification)
+  * [Displaying Dynamic Messages Using the Web Notification API](https://www.sitepoint.com/browser-notification-api/)
