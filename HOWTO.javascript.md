@@ -4944,3 +4944,6 @@ these operations can be done in a separate thread
 * References
   * [Notification API](https://developer.mozilla.org/en-US/docs/Web/API/notification)
   * [Displaying Dynamic Messages Using the Web Notification API](https://www.sitepoint.com/browser-notification-api/)
+
+### Shims and Polyfills
+* Use [Modernizr](https://modernizr.com/)
