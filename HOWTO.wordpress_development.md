@@ -2,6 +2,8 @@
 * [Improving WordPress Code With Modern PHP](https://www.smashingmagazine.com/2019/02/wordpress-modern-php/)
 * [Timber - Twig for WordPress](https://wordpress.org/plugins/timber-library/#description)
 * [WPShout - WordPress Development](https://wpshout.com/)
+* [WPShout - Become a Freelance WordPress Developer](https://wpshout.com/freelance-wordpress-developer/)
+* [WPShout - Learning WordPress Development](https://wpshout.com/why-learning-wordpress-development-is-hard/)
 * [How to Use Git for WordPress Development](https://premium.wpmudev.org/blog/git-for-wordpress-development/)
 * [Keeping WordPress Under Version Control with Git](https://stevegrunwell.com/blog/keeping-wordpress-under-version-control-with-git/)
 * [No More Cowboy Coding: Improving Your WordPress Workflow](https://premium.wpmudev.org/blog/improve-wordpress-development-workflow-local-server/#)
@@ -9,7 +11,6 @@
 * [CodeKit - Dozens of modern web development tools in one easy-to-use app.](https://codekitapp.com/)
 * [WordPress Stack Exchange](https://wordpress.stackexchange.com/)
 * [WordPress Codex](https://codex.wordpress.org/)
-
 # WordPress Development Course List
 * [OSTraining WordPress Theme Courses](https://www.ostraining.com/wordpress-classes/themes/)
 * [OSTraining WordPress Development Classes](https://www.ostraining.com/wordpress-classes/plugin-development/)
