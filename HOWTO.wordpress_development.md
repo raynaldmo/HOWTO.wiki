@@ -1,4 +1,5 @@
 # Resources
+* [WordPress Developer Resources ](https://developer.wordpress.org/)
 * [Improving WordPress Code With Modern PHP](https://www.smashingmagazine.com/2019/02/wordpress-modern-php/)
 * [Timber - Twig for WordPress](https://wordpress.org/plugins/timber-library/#description)
 * [WPShout - WordPress Development](https://wpshout.com/)
