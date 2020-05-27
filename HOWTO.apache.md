@@ -6,8 +6,8 @@
 * [apachectl - Apache HTTP Server Control Interface](https://httpd.apache.org/docs/2.4/programs/apachectl.html)
 
 ## Virtual Hosts
-Copied from https://serversforhackers.com/configuring-apache-virtual-hosts
-
+[A Primer on Virtual Hosts](https://serversforhackers.com/c/configuring-apache-virtual-hosts)
+```
 If you're using Apache for your development server, knowing how to configure
 Apache will be important.
 
@@ -173,3 +173,4 @@ Here are some examples of common setups!
 
 Not using Ubuntu or Debian? Here are guides for CentOS, RedHat, FreeBSD and
 Arch
+```
