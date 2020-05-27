@@ -3719,6 +3719,11 @@ try {
 ini_set('display_errors', '0'); // don't show errors in browser
 ini_set('display_errors', '1'); // show errors in browser
 ```
+* Display startup errors
+```
+ini_set('display_startup_errors', '1');
+```
+
 * Set error level
 ```
 error_reporting(E_ALL);             // report all errors
