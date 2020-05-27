@@ -7,6 +7,10 @@
 
 ## Virtual Hosts
 [A Primer on Virtual Hosts](https://serversforhackers.com/c/configuring-apache-virtual-hosts)
+* For CentOS ```/etc/httpd/conf/httpd.conf``` is the main Apache HTTP server configuration file
+* The configuration settings in this file can be overridden by those in the virtual host 
+configuration files - for example in ```/etc/httpd/sites-available/example.local.conf```
+
 ```
 If you're using Apache for your development server, knowing how to configure
 Apache will be important.
