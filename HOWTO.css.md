@@ -2142,7 +2142,6 @@ TBD
 * Best practice is to create multiple images for different viewport sizes
 * Important to reduce image size for mobile devices
   * Example: phone: 560x373 35K, tablet: 800x533 62k, desktop: 1280x853 272K
-
 * For background images using CSS use ```media queries``` to load images
 
 ```css
