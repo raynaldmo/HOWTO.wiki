@@ -2094,7 +2094,7 @@ TBD
 #### Media Queries
 * Allows design changes based on device viewport size (mainly width)
 ##### References
-* [MDN - Using Media Queries(https://developer.mozilla.org/en/US/docs/Web/CSS/Media_Queries/Using_media_queries)  
+* [MDN - Using Media Queries](https://developer.mozilla.org/en/US/docs/Web/CSS/Media_Queries/Using_media_queries)  
 * [Mobile-First vs Desktop-First Media Queries](https://joegalley.com/articles/mobile-first-vs-desktop-first-media-queries)
 
 #### Methodology
@@ -2137,8 +2137,6 @@ TBD
 * Use browser dev tools to determine breakpoints for tablet and desktop view
 * Adjust styles for tablet and mobile display by writing ```min-width``` media queries
 * _**Styles that apply to mobile display should be outside of any media queries**_
-
-#### Responsive Layout
 
 #### Responsive Images
 * Best practice is to create multiple images for different viewport sizes
