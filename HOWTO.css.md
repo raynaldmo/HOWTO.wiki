@@ -2104,7 +2104,7 @@ TBD
   * Desktop
   * Tablet
   * Mobile
-* Write styles for desktoo display
+* Write styles for desktop display
 * Use browser dev tools to determine breakpoints for tablet and mobile view
 * Adjust styles for tablet and mobile display by writing ```min-width``` media queries
 * _**Styles that apply to mobile display should be outside of any media queries**_
@@ -2117,17 +2117,22 @@ TBD
   /* styles for tablet display */
   /* 40rem = 640px */
   /* start with this width and adjust as necessary */
+  /* viewport width has to be at least 40rem for the style(s) to apply
+   * If less than this, style(s) won't apply 
+   */   
 }
 
 @media (min-width: 50rem) { 
   /* styles for desktop display */
   /* 50rem = 800px */
   /* start with this width and adjust as necessary */
+  /* viewport width has to be at least 50rem for the style(s) to apply
+   * If less than this, style(s) won't apply 
+   */   
 }
 ```
 
 #### Responsive Layout
-
 
 #### Responsive Images
 * Best practice is to create multiple images for different viewport sizes
