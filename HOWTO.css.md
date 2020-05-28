@@ -2071,16 +2071,14 @@ TBD
 * As styles and elements are added, the default responsive nature of
   the page may break and/or the page may less visually appealing at 
   certain viewport sizes
-* Use the following _**three**_ principles to implement responsive designs
-  * Use _**"mobile-first"**_ approach to design
-    * This means that mobile display styles should be outside of any media queries
-  * Use media queries - ```@media``` to adjust styles for tablet and desktop display
+* Use the following principles to implement responsive designs
+  * Use media queries - ```@media``` to adjust styles for different screen widths
   * Use fluid (liquid) layouts
     * Allows containers to scale to different sizes based on the width of the viewport
     * Contrast with a _fixed_ layout where columns are defined using ```pixels``` or ```ems```
     * _**Never fix the width of any container**_
       * Allow containers to grow naturally to 100% (minus padding and/or margin)
-      * Use _**flexbox**_ for multi-column sections
+      * Use _**Flexbox**_ for multi-column sections
 * Use the viewport meta tag to instruct mobile devices to _**not**_ emulate desktop browser
 
 #### Hardware vs Software (CSS) Pixels
@@ -2095,8 +2093,9 @@ TBD
 
 #### Media Queries
 * Allows design changes based on device viewport size (mainly width)
-##### Reference
-[MDN - Using Media Queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_media_queries)  
+##### References
+* [MDN - Using Media Queries(https://developer.mozilla.org/en/US/docs/Web/CSS/Media_Queries/Using_media_queries)  
+* [Mobile-First vs Desktop-First Media Queries](https://joegalley.com/articles/mobile-first-vs-desktop-first-media-queries)
 
 #### Methodology
 * Define content/HTML
@@ -2104,33 +2103,40 @@ TBD
   * Desktop
   * Tablet
   * Mobile
+
+#### Desktop-First Design
 * Write styles for desktop display
 * Use browser dev tools to determine breakpoints for tablet and mobile view
-* Adjust styles for tablet and mobile display by writing ```min-width``` media queries
-* _**Styles that apply to mobile display should be outside of any media queries**_
+* Adjust styles for tablet and mobile display by writing ```max-width``` media queries
+* _**Styles that apply to desktop display should be outside of any media queries**_
 
 ```css
-/* styles for mobile display - outside of any media queries */
+/* styles for desktop display - outside of any media queries */
 ...
 
-@media (min-width: 40rem) {      
+@media (max-width: 48rem) { 
   /* styles for tablet display */
-  /* 40rem = 640px */
+  /* 48rem = 768px */
   /* start with this width and adjust as necessary */
-  /* viewport width has to be at least 40rem for the style(s) to apply
-   * If less than this, style(s) won't apply 
+  /* viewport width can be no greater than 48rem for the style(s) to apply
+   * If greater than this, style(s) won't apply 
+   */   
+}
+@media (max-width: 25rem) {      
+  /* styles for mobile display */
+  /* 25rem = 400px */
+  /* start with this width and adjust as necessary */
+  /* viewport width can be no greater for the style(s) to apply
+   * If greater than this, style(s) won't apply 
    */   
 }
 
-@media (min-width: 50rem) { 
-  /* styles for desktop display */
-  /* 50rem = 800px */
-  /* start with this width and adjust as necessary */
-  /* viewport width has to be at least 50rem for the style(s) to apply
-   * If less than this, style(s) won't apply 
-   */   
-}
 ```
+#### Mobile-First Design
+* Write styles for mobile display
+* Use browser dev tools to determine breakpoints for tablet and desktop view
+* Adjust styles for tablet and mobile display by writing ```min-width``` media queries
+* _**Styles that apply to mobile display should be outside of any media queries**_
 
 #### Responsive Layout
 
