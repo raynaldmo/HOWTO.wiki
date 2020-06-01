@@ -365,6 +365,11 @@ ul {list-style: none; border: solid 1px #ccc;}
   padding-bottom: 15px;		
 }
 
+/* note space between .message and .error selector */
+.message .error {
+  color: red;
+}
+
 /* note space between p and class selector */
 p .blue {color: blue;}
 
@@ -382,6 +387,7 @@ p .blue {color: blue;}
 </div>
 
 <p>This line is <span class="blue">blue</span></p>
+<p class='message'>Error message<span class=error">This is the error</span></p>
 ```
 				
 ##### Child Combinator ```(>)```
@@ -454,11 +460,15 @@ p + p {
 /* note no space between selectors */
 p.blue {color: blue;}
 div.is-active.dropdown {display: block;}
+#header.callout { color: yellow; }
+.class1.class2 { font: 1.2em serif; }
 ```
 
 ```html
 <p class="blue"> Line 1 </p>
 <div class="dropdown is-active">
+<h1 id="header" class="callout">Header</h1>
+<input type="text" class="class1 class2">
 ```
 
 #### Attribute Selector
