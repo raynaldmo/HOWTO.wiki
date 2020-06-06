@@ -1066,7 +1066,7 @@ margin: 20px 10px 10px 30px;
 #### box-sizing property
 * ```box-sizing``` property controls element width and height calculation
 ```css
- * Set to content-box to not include border and padding in setting
+ * Set to box-sizing property to content-box to not include border and padding in setting
  * element width and height
  */
 selector {
@@ -1080,7 +1080,7 @@ selector {
 * This makes the space an element takes more predictable
 
 ```css
-/* Set box-sizing property to include border and padding in setting
+/* Set box-sizing property to border-box to include border and padding in setting
  * element width and height
  */
 selector {
@@ -1890,9 +1890,6 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   margin: 0 auto; 
 }
 ```
-
-
-
 * Use a _**Grid system**_ to create flexible float based page layouts
 
 ### Flexbox
@@ -1969,7 +1966,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 .container {
   display: flex;
   flex-direction:  /* row, row-reverse, column, column-reverse */
-  flex-wrap:       /* nowrap, wrap, wrap-reverse */
+  flex-wrap:       /* no-wrap, wrap, wrap-reverse */
   flex-flow:       /* shorthand for <flex-direction> <flex-wrap> */
   justify-content: /* flex-start, flex-end, center, space-between, space-around */
   align-items:     /* flex-start, flex-end, center, stretch, baseline */
@@ -2005,11 +2002,18 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 #### Summary
 * Use flexbox for versatile, easy-to-control layout of page content
 * Autoprefixer can simplify flexbox support for older browsers
-* Use ```flex``` property to specify combination of flex item sizes
-* Use nested flexboxes to piece together more complicated layouts
 * Flexbox automatically creates columns of equal height
-* Use ```align-items``` or ```align-self``` to vertically center a flex item 
-  inside its flex container
+* Flex Container:
+  * Use ``justify-content``` property to control how the flex-items are distributed along the main axis
+  * Use ```align-items``` property to control how the flex-items are distributed along the cross axis
+    * ```align-items``` or ```align-self``` can vertically center a flex item  inside its flex container
+* Flex Items:
+  * Use ```flex``` property to specify combination of flex item sizes
+* Use nested flexboxes to piece together more complicated layouts
+
+
+
+
 
 #### Resources
 * [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)  
