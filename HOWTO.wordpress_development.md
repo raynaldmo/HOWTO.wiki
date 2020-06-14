@@ -19,6 +19,7 @@
 * [WordPress Development Quick Start Guide](https://www.packtpub.com/application-development/wordpress-development-quick-start-guide)
 * [WordPress Web Application Development](https://www.packtpub.com/application-development/wordpress-web-application-development-third-edition)
 * [Lynda.com - WordPress Building Themes from Scratch Using Underscores](https://www.lynda.com/WordPress-tutorials/Welcome/491704/582699-4.html)  
+* [JavaScript for WordPress](https://frontendmasters.com/courses/javascript-wordpress/)
 
 # Development Environment
 ## Local By Flywheel
