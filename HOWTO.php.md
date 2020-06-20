@@ -1835,8 +1835,8 @@ echo "Username is USERNAME";              // this won't work
 echo "Username is " . USERNAME . PHP_EOL; // this works (string concatenation)
 ```
 
-* Like Superglobals, the scope of a constant is global
-  * A constant can be accessed anywhere without regard to scope
+* Like _**Superglobals**_, the scope of a constant is global
+* A constant can be accessed anywhere without regard to scope
 
 ### Functions
 #### Basics
