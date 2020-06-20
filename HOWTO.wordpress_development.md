@@ -2,6 +2,8 @@
 * [Where to Learn WordPress Theme Development](https://css-tricks.com/where-to-learn-wordpress-theme-development/)
 * [WordPress Developer Resources ](https://developer.wordpress.org/)
 * [Improving WordPress Code With Modern PHP](https://www.smashingmagazine.com/2019/02/wordpress-modern-php/)
+* [How not to be depressed when working with WordPress](https://devops-life.com/blog/2019/04/10/state-of-wordpress-in-2019/)
+* [Tools for modern WordPress development](https://roots.io/)
 * [Timber - Twig for WordPress](https://wordpress.org/plugins/timber-library/#description)
 * [WPShout - WordPress Development](https://wpshout.com/)
 * [WPShout - Become a Freelance WordPress Developer](https://wpshout.com/freelance-wordpress-developer/)
