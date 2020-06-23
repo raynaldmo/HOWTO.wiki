@@ -23,7 +23,7 @@
 * [WordPress Web Application Development](https://www.packtpub.com/application-development/wordpress-web-application-development-third-edition)
 * [Lynda.com - WordPress Building Themes from Scratch Using Underscores](https://www.lynda.com/WordPress-tutorials/Welcome/491704/582699-4.html)  
 * [JavaScript for WordPress](https://frontendmasters.com/courses/javascript-wordpress/)
-* [VISUALIZE THE WORDPRESS TEMPLATE HIERARCHY](https://wphierarchy.com/)
+
 
 # Development Environment
 ## Local By Flywheel
@@ -47,6 +47,7 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [Designing Themes for Public Release](https://codex.wordpress.org/Designing_Themes_for_Public_Release)
 * [What Template Am I Using - Plugin](https://wordpress.org/plugins/what-template-am-i-using/)
 * [underscores - Starter Theme](https://underscores.me/)
+* [VISUALIZE THE WORDPRESS TEMPLATE HIERARCHY](https://wphierarchy.com/)
 
 # Bluehost DevOps
 ## Resources
