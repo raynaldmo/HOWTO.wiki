@@ -49,6 +49,14 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [underscores - Starter Theme](https://underscores.me/)
 * [VISUALIZE THE WORDPRESS TEMPLATE HIERARCHY](https://wphierarchy.com/)
 
+# WordPress Plugin Development
+## Resources
+* [Plugin Handbook](https://developer.wordpress.org/plugins/)
+* [Codex - Developer Documentation](https://codex.wordpress.org/Developer_Documentation)
+* [Codex - Plugin API/Action Reference](https://codex.wordpress.org/Plugin_API/Action_Reference)
+* [Codex - Plugin API/Filter Reference](https://codex.wordpress.org/Plugin_API/Filter_Reference)
+* [Developer Resources - Code Reference](https://developer.wordpress.org/reference/)
+
 # Bluehost DevOps
 ## Resources
 * [cPanel Documentation](https://documentation.cpanel.net/)
