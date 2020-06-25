@@ -41,6 +41,8 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [Codex - Developer Documentation](https://codex.wordpress.org/Developer_Documentation)
 * [Codex - WordPress APIs](https://codex.wordpress.org/WordPress_API%27s)
 * [Developer Resources](https://developer.wordpress.org/)
+* [https://wordpress.stackexchange.com/questions/71406/is-there-a-flowchart-for-wordpress-loading-sequence](https://wordpress.stackexchange.com/questions/71406/is-there-a-flowchart-for-wordpress-loading-sequence)
+* [WordPress Internals: Loading Sequence](https://www.mikeinmonospace.com/wordpress-internals-loading-sequence/)
 
 # WordPress Theme Development
 ## Resources
