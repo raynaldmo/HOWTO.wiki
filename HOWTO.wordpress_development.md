@@ -82,11 +82,33 @@ register_activation_hook( __FILE__, 'myplugin_activation_function' );
   * See https://core.trac.wordpress.org/ticket/14170#comment:68)
 
 ### Pluggable Functions
-[Codex - Pluggable Functions](https://codex.wordpress.org/Pluggable_Functions)
+* [Codex - Pluggable Functions](https://codex.wordpress.org/Pluggable_Functions)
 * _**Pluggable Functions**_ let you override certain core functions via plugins
 * These functions are located in ```wp-includes/pluggable.php```
 * WordPress loads the built-in functions only if they are undefined after all plugins have been loaded
 * Pluggable Functions are no longer being added to WordPress core
 * All new functions instead should use filters on their output to allow for similar overriding of their functionality
+
+### Security Techniques
+* [Plugin Security](https://developer.wordpress.org/plugins/security/)
+#### Checking Users
+* [User Roles and Capabilities](https://developer.wordpress.org/plugins/users/roles-and-capabilities/)
+* When performing any action (form submission, UI change, etc.) always check User Capabilities
+#### Data Validation
+* Data validation is the process of analyzing the data against a predefined pattern (or patterns) 
+with a definitive result - _valid or invalid_
+* Applies to data coming from external sources such as user input and Web API calls
+#### Sanitizing Input
+* Sanitizing input is the process of cleaning/filtering input data
+* Data Sanitization Examples
+  * Display data as HTML - Sanitize the data as HTML
+  * Display data as an attribute - Sanitize the data as an attribute
+  * Display data as a URL - Sanitize the data as a URL
+  * Display data as "x" - Sanitize the data as "x"
+#### Sanitizing Output
+
+#### Nonces
+* _**Nonces**_ are generated numbers used to verify origin and intent of requests
+* Each Nonce can only be used once
 
 
