@@ -38,7 +38,9 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 
 # WordPress Development
 ## Resources
-* [Code Reference](https://developer.wordpress.org/reference/)
+* [Codex - Developer Documentation](https://codex.wordpress.org/Developer_Documentation)
+* [Codex - WordPress APIs](https://codex.wordpress.org/WordPress_API%27s)
+* [Developer Resources](https://developer.wordpress.org/)
 
 # WordPress Theme Development
 ## Resources
@@ -52,7 +54,6 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 # WordPress Plugin Development
 ## Resources
 * [Plugin Handbook](https://developer.wordpress.org/plugins/)
-* [Codex - Developer Documentation](https://codex.wordpress.org/Developer_Documentation)
 * [Codex - Plugin API/Action Reference](https://codex.wordpress.org/Plugin_API/Action_Reference)
 * [Codex - Plugin API/Filter Reference](https://codex.wordpress.org/Plugin_API/Filter_Reference)
 * [Developer Resources - Code Reference](https://developer.wordpress.org/reference/)
