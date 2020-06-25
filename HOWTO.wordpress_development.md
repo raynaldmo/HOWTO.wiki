@@ -59,6 +59,36 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [Codex - Plugin API/Action Reference](https://codex.wordpress.org/Plugin_API/Action_Reference)
 * [Codex - Plugin API/Filter Reference](https://codex.wordpress.org/Plugin_API/Filter_Reference)
 * [Developer Resources - Code Reference](https://developer.wordpress.org/reference/)
+### Action and Filter Hooks
+_TBD_
+
+### Plugin Activation and Deactivation
+#### Registration Hooks
+* ```register_activation_hook()``` - runs when plugin is activated
+* ```register_deactivation_hook()``` - runs when plugin is deactivated
+* ```register_uninstall_hook()``` - runs when plugin is uninstalled
+* Never echo/print anything for any of these above three hooks
+* ```register_activation_hook()``` 
+  * must be called from within the main plugin file
+  * must not be registered from within another hook (e.g., "plugins_loaded" or "init")
+  because such hooks are called before the plugin is activated
+* If the activation callback function is located in any file other than the main plugin file, 
+include the file before registering with the activation hook
+```
+include_once dirname( __FILE__ ) . '/includes/activation.php';
+register_activation_hook( __FILE__, 'myplugin_activation_function' );
+```
+* If building a plugin for WP Multisite, it's better to use the ```admin_init``` hook
+  * See https://core.trac.wordpress.org/ticket/14170#comment:68)
+
+### Pluggable Functions
+[Codex - Pluggable Functions](https://codex.wordpress.org/Pluggable_Functions)
+* _**Pluggable Functions**_ let you override certain core functions via plugins
+* These functions are located in ```wp-includes/pluggable.php```
+* WordPress loads the built-in functions only if they are undefined after all plugins have been loaded
+* Pluggable Functions are no longer being added to WordPress core
+* All new functions instead should use filters on their output to allow for similar overriding of their functionality
+
 
 # Bluehost DevOps
 ## Resources
