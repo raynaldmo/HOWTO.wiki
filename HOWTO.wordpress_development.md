@@ -15,6 +15,8 @@
 * [CodeKit - Dozens of modern web development tools in one easy-to-use app.](https://codekitapp.com/)
 * [WordPress Stack Exchange](https://wordpress.stackexchange.com/)
 * [WordPress Codex](https://codex.wordpress.org/)
+* [WordPress Local Development Without the Uploads Directory](https://markjaquith.com/2020/05/wordpress-local-dev-without-uploads/)
+
 # WordPress Development Course List
 * [OSTraining WordPress Theme Courses](https://www.ostraining.com/wordpress-classes/themes/)
 * [OSTraining WordPress Development Classes](https://www.ostraining.com/wordpress-classes/plugin-development/)
@@ -94,10 +96,12 @@ register_activation_hook( __FILE__, 'myplugin_activation_function' );
 #### Checking Users
 * [User Roles and Capabilities](https://developer.wordpress.org/plugins/users/roles-and-capabilities/)
 * When performing any action (form submission, UI change, etc.) always check User Capabilities
+
 #### Data Validation
 * Data validation is the process of analyzing the data against a predefined pattern (or patterns) 
 with a definitive result - _valid or invalid_
 * Applies to data coming from external sources such as user input and Web API calls
+
 #### Sanitizing Input
 * Sanitizing input is the process of cleaning/filtering input data
 * Data Sanitization Examples
@@ -105,9 +109,16 @@ with a definitive result - _valid or invalid_
   * Display data as an attribute - Sanitize the data as an attribute
   * Display data as a URL - Sanitize the data as a URL
   * Display data as "x" - Sanitize the data as "x"
+
 #### Sanitizing Output
+* [Securing Output](https://developer.wordpress.org/plugins/security/securing-output/)
+* Sanitizing output is the process of _Escaping_ output data
+* Escaping means stripping out unwanted data, like malformed HTML or script tags
+* Escaping output prevents XSS (Cross-site scripting) attacks
+* Whenever rendering data, make sure to properly escape it
 
 #### Nonces
+* [Nonces](https://developer.wordpress.org/plugins/security/nonces/)
 * _**Nonces**_ are generated numbers used to verify origin and intent of requests
 * Each Nonce can only be used once
 
