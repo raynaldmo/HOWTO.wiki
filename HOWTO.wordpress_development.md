@@ -84,8 +84,8 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * They enable plugin developers to “hook” into the WordPress flow and alter how it works 
 without modifying the core code
 * There are two types of types of hooks _**Action Hooks**_ and _**Filter Hooks**_
-  * Action Hooks allow you to execute a function (action) at a certain point in the WordPress flow
-  * Filter Hooks allow you to manipulate (filter) output passed through the hook
+  * _**Action Hooks**_ allow you to execute a function (action) at a certain point in the WordPress flow
+  * _**Filter Hooks**_ allow you to manipulate (filter) output passed through the hook
 
 ### Plugin Activation and Deactivation
 #### Registration Hooks
@@ -151,6 +151,7 @@ with a definitive result - _valid or invalid_
 * Create Administration Menu
 * Create Settings Page
   * Decide on fields to use - ```text field```, ```radio input```, ```text-area```, ```select list```
+* Implement plugin's core functionality
 
 
 
