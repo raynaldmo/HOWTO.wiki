@@ -154,6 +154,53 @@ with a definitive result - _valid or invalid_
 * Localization (l10n)
   * Process of translating an internationalization plugin
 
+## Plugin Uninstall
+* When a plugin is uninstalled any database data added by the plugin should be removed
+* Two ways to accomplish this
+  * Use ```register_uninstall_hook()```
+  * Use ```uninstall.php``` file - _Preferred technique_
+### ```register_uninstall_hook()```
+* Example code
+```
+// Remove options on uninstall
+function sample_plugin_on_uninstall() {
+  if ( ! current_user_can( 'activate_plugins' ) ) return;
+  delete_option( 'sample_plugin_options' );
+}
+register_uninstall_hook( __FILE__, 'sampl_plugin_on_uninstall' );
+```
+### ```uninstall.php``` file
+* Example file
+```
+<?php // uninstall.php - fires when plugin is uninstalled via the Plugins screen
+
+// exit if uninstall constant is not defined
+if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+  exit;
+}
+
+// delete the plugin options
+delete_option( 'sample_plugin_options' );
+```
+
+### Notes
+```
+Delete options:               delete_option()
+Delete options (Multisite):   delete_site_option()
+Delete transient:             delete_transient()
+Delete metadata:              delete_metadata()
+
+Delete database table:
+global $wpdb;
+$table_name = $wpdb->prefix . 'myplugin_table';
+$wpdb->query( "DROP TABLE IF EXISTS {$table_name}" );
+
+Delete cron event:
+
+$timestamp = wp_next_scheduled( 'sfs_cron_cache' );
+wp_unschedule_event( $timestamp, 'sfs_cron_cache' );
+```
+
 ## Plugin Development Outline
 * [Code Generation](https://generatewp.com/)
 * Plan Plugin Directory Structure
