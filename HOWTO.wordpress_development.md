@@ -159,7 +159,7 @@ with a definitive result - _valid or invalid_
 * Two ways to accomplish this
   * Use ```register_uninstall_hook()```
   * Use ```uninstall.php``` file - _Preferred technique_
-### ```register_uninstall_hook()```
+#### ```register_uninstall_hook()```
 * Example code
 ```
 // Remove options on uninstall
@@ -169,7 +169,7 @@ function sample_plugin_on_uninstall() {
 }
 register_uninstall_hook( __FILE__, 'sampl_plugin_on_uninstall' );
 ```
-### ```uninstall.php``` file
+#### ```uninstall.php``` file
 * Example file
 ```
 <?php // uninstall.php - fires when plugin is uninstalled via the Plugins screen
@@ -183,7 +183,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 delete_option( 'sample_plugin_options' );
 ```
 
-### Notes
+#### Notes
 ```
 Delete options:               delete_option()
 Delete options (Multisite):   delete_site_option()
