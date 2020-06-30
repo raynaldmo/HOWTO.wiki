@@ -74,6 +74,10 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [Codex - Plugin API/Filter Reference](https://codex.wordpress.org/Plugin_API/Filter_Reference)
 * [Developer Resources - Code Reference](https://developer.wordpress.org/reference/)
 * [Best Practices](https://developer.wordpress.org/plugins/plugin-basics/best-practices/)
+* [An Introduction to WordPress Plugin Development](https://www.sitepoint.com/an-introduction-to-wordpress-plugin-development/)
+* [Demystifying the WordPress Hook System](https://www.sitepoint.com/wordpress-hook-system/)
+* [Object Orientated Development with WordPress](https://www.sitepoint.com/object-orientated-development-with-wordpress/)
+
 
 ### Action and Filter Hooks
 * _**Hooks**_ are the primary feature of the WordPress Plugin API. 
