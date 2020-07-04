@@ -91,6 +91,7 @@ get_footer();
 ## WordPress Post Types
 * [Post Types](https://developer.wordpress.org/themes/basics/post-types/)
 * [Custom Post Types](https://developer.wordpress.org/plugins/post-types/)
+* [GenerateWP - Code Generation](https://generatewp.com/)
 * Post types refer to different Content types
 * Out of the box, WordPress supports the following Post types:
   * Post ```(Post Type: ‘post’)```
@@ -110,7 +111,7 @@ get_footer();
 * [Designing Themes for Public Release](https://codex.wordpress.org/Designing_Themes_for_Public_Release)
 
 ## Theme Development Outline
-* [Code Generation](https://generatewp.com/)
+* [GenerateWP - Code Generation](https://generatewp.com/)
 
 # WordPress Plugin Development
 ## Resources
