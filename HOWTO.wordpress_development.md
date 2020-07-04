@@ -112,9 +112,12 @@ get_footer();
 * [Demystifying the WordPress Hook System](https://www.sitepoint.com/wordpress-hook-system/)
 * [Object Orientated Development with WordPress](https://www.sitepoint.com/object-orientated-development-with-wordpress/)
 
+## Plugin Overview
+* Plugins extend the core functionality of WordPress
+* Plugins consist of PHP code and can include other assets such as images, CSS, and JavaScript
 
 ## Action and Filter Hooks
-* _**Hooks**_ are the primary feature of the WordPress Plugin API. 
+* _**Hooks**_ are the primary feature of the WordPress Plugin API 
 * They enable plugin developers to “hook” into the WordPress flow and alter how it works 
 without modifying the core code
 * There are two types of types of hooks _**Action Hooks**_ and _**Filter Hooks**_
