@@ -222,6 +222,7 @@ While they always will be in WordPress (for backward compatibility), blocks or w
 * [Widgets API](https://codex.wordpress.org/Widgets_API)
 
 ### Blocks
+* [Say Hello to the New Editor](https://wordpress.org/gutenberg/)
 * [Block Editor Handbook](https://developer.wordpress.org/block-editor/)
 * [How to Create Custom WordPress Editor Blocks in 2020](https://deliciousbrains.com/custom-gutenberg-block/)
 
@@ -303,6 +304,7 @@ wp_unschedule_event( $timestamp, 'sfs_cron_cache' );
 ```
 
 ## Plugin Development Outline
+* [Plugin Boilerplate](https://github.com/DevinVinson/WordPress-Plugin-Boilerplate)
 * [Code Generation](https://generatewp.com/)
 * Plan Plugin Directory Structure
 * Create Administration Menu
