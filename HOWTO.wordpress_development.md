@@ -27,7 +27,6 @@
 * [Lynda.com - WordPress Building Themes from Scratch Using Underscores](https://www.lynda.com/WordPress-tutorials/Welcome/491704/582699-4.html)  
 * [JavaScript for WordPress](https://frontendmasters.com/courses/javascript-wordpress/)
 
-
 # Development Environment & Tools
 ## Local By Flywheel
 ###  Database
@@ -57,7 +56,7 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [https://wordpress.stackexchange.com/questions/71406/is-there-a-flowchart-for-wordpress-loading-sequence](https://wordpress.stackexchange.com/questions/71406/is-there-a-flowchart-for-wordpress-loading-sequence)
 * [WordPress Internals: Loading Sequence](https://www.mikeinmonospace.com/wordpress-internals-loading-sequence/)
 
-# WordPress Loop
+## WordPress Loop
 * [WordPress Loop](https://codex.wordpress.org/The_Loop)
 * _**The Loop**_ is the main process of WordPress
 * The _Loop_ is basically PHP code used by WordPress to retrieve and display
@@ -88,6 +87,19 @@ get_header();
 get_footer();
 
 ```
+
+## WordPress Post Types
+* [Post Types](https://developer.wordpress.org/themes/basics/post-types/)
+* [Custom Post Types](https://developer.wordpress.org/plugins/post-types/)
+* Post types refer to different Content types
+* Out of the box, WordPress supports the following Post types:
+  * Post ```(Post Type: ‘post’)```
+  * Page ```(Post Type: ‘page’)```
+  * Attachment ```(Post Type: ‘attachment’)```
+  * Revision ```(Post Type: ‘revision’)```
+  * Navigation menu ```(Post Type: ‘nav_menu_item’)```
+* Custom Post types can be created using ```register_post_type()```
+
 # WordPress Theme Development
 ## Resources
 * [Theme Handbook](https://developer.wordpress.org/themes/)
@@ -104,12 +116,9 @@ get_footer();
 ## Resources
 * [Lynda.com - WordPress Plugin Development](https://www.lynda.com/WordPress-tutorials/WordPress-Plugin-Development/618731-2.html)
 * [Plugin Handbook](https://developer.wordpress.org/plugins/)
-* [Codex - Plugin API/Action Reference](https://codex.wordpress.org/Plugin_API/Action_Reference)
-* [Codex - Plugin API/Filter Reference](https://codex.wordpress.org/Plugin_API/Filter_Reference)
 * [Developer Resources - Code Reference](https://developer.wordpress.org/reference/)
 * [Best Practices](https://developer.wordpress.org/plugins/plugin-basics/best-practices/)
 * [An Introduction to WordPress Plugin Development](https://www.sitepoint.com/an-introduction-to-wordpress-plugin-development/)
-* [Demystifying the WordPress Hook System](https://www.sitepoint.com/wordpress-hook-system/)
 * [Object Orientated Development with WordPress](https://www.sitepoint.com/object-orientated-development-with-wordpress/)
 
 ## Plugin Overview
@@ -117,6 +126,9 @@ get_footer();
 * Plugins consist of PHP code and can include other assets such as images, CSS, and JavaScript
 
 ## Action and Filter Hooks
+* [Demystifying the WordPress Hook System](https://www.sitepoint.com/wordpress-hook-system/)
+* [Codex - Plugin API/Action Reference](https://codex.wordpress.org/Plugin_API/Action_Reference)
+* [Codex - Plugin API/Filter Reference](https://codex.wordpress.org/Plugin_API/Filter_Reference)
 * _**Hooks**_ are the primary feature of the WordPress Plugin API 
 * They enable plugin developers to “hook” into the WordPress flow and alter how it works 
 without modifying the core code
