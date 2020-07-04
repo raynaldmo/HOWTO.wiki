@@ -189,8 +189,8 @@ with a definitive result - _valid or invalid_
 
 ## Querying and Displaying Posts
 * Generally speaking, WordPress automatically queries content from the database on a given page view_
-* Then the selected template file (based on template hierarchy) is selected to render the content
-* Plugins can also pull in content from the database using three main ways
+  * _then_ the selected template file (based on template hierarchy) is selected to render the content
+* Plugins can also pull in content from the database using three main ways:
   * ```WP_Query``` class
   * ```get_posts()``` function
   * ```pre_get_posts()``` function
@@ -214,23 +214,48 @@ While they always will be in WordPress (for backward compatibility), blocks or w
   * ```[playlist]``` – shortcode that allows you to display collection of audio or video files
   * ```[embed]``` – shortcode that allows you to wrap embedded items
 
-
 ### Widgets
 * [Widgets](https://wordpress.org/support/article/wordpress-widgets/)
 * [Widgets API](https://codex.wordpress.org/Widgets_API)
 
-
 ### Blocks
-
+* [Block Editor Handbook](https://developer.wordpress.org/block-editor/)
+* [How to Create Custom WordPress Editor Blocks in 2020](https://deliciousbrains.com/custom-gutenberg-block/)
 
 ## Custom Post Types
+* [Advanced Custom Fields for WordPress Developers](https://www.advancedcustomfields.com/)
 
+## Managing Users and Roles
+* [Users](https://developer.wordpress.org/plugins/users/)
 
+## Working with JavaScript and CSS
+* Use the following functions to add JavaScript and CSS from plugins
+  * ```wp_enqueue_script()``` - Add JavaScript file(s)
+  * ```wp_add_inline_script()``` - Add inline JavaScript
+  * ```wp_enqueue_style()``` - Add CSS file(s)
+  * ```wp_add_inline_style()``` - Add inline CSS
+
+* Action Hooks
+  * ```wp_enqueue_scripts``` - Enqueue JavaScript and CSS on public facing pages
+  * ```admin_enqueue_scripts``` - Enqueue JavaScript and CSS on admin pages
+  * ```login_enqueue_scripts``` - - Enqueue JavaScript and CSS on login page
+* Also can use
+  * ```wp_register_script()```
+  * ```wp_register_style()```
+
+## Options API
+* [Options API](https://codex.wordpress.org/Options_API)
+* Options API offers a simple and standardized way of storing data in the database
+  * Makes it easy to create, access, update, and delete options
+  * Data can be integers, arrays or objects
+* Options API can be used independently from the Settings API
+* All options are stored by default in the ```wp_options``` table 
+* WordPress core, Plugins, and Themes store configuration, settings and data in the ```wp_options``` table
 
 ## Plugin Uninstall
-* When a plugin is uninstalled any database data added by the plugin should be removed
+* When a plugin is uninstalled _**any database data added by the plugin should be removed**_
 * Two ways to accomplish this
-  * Use ```register_uninstall_hook()```
+  * Use ```register_uninstall_hook()``` or
   * Use ```uninstall.php``` file - _Preferred technique_
 #### ```register_uninstall_hook()```
 * Example code
@@ -252,7 +277,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
   exit;
 }
 
-// delete the plugin options
+// delete plugin options
 delete_option( 'sample_plugin_options' );
 ```
 
