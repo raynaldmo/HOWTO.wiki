@@ -27,6 +27,11 @@
 * [Lynda.com - WordPress Building Themes from Scratch Using Underscores](https://www.lynda.com/WordPress-tutorials/Welcome/491704/582699-4.html)  
 * [JavaScript for WordPress](https://frontendmasters.com/courses/javascript-wordpress/)
 
+# WordPress vs Drupal
+* [Cross-Pollination between Drupal and WordPress](https://www.lullabot.com/articles/cross-pollination-between-drupal-and-wordpress)
+* [5 things a WordPress developer should know about Drupal](https://www.fuseinteractive.ca/blog/5-things-wordpress-developer-should-know-about-drupal)
+* [The Ultimate Guide to Migrating from Drupal to WordPress](https://toolset.com/documentation/programmer-reference/guide-drupal-developers-switching-wordpress/)
+
 # Development Environment & Tools
 ## Local By Flywheel
 ###  Database
@@ -50,6 +55,7 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 
 # WordPress Development
 ## Resources
+* [Make WordPress](https://make.wordpress.org/)
 * [Codex - Developer Documentation](https://codex.wordpress.org/Developer_Documentation)
 * [Codex - WordPress APIs](https://codex.wordpress.org/WordPress_API%27s)
 * [Developer Resources](https://developer.wordpress.org/)
@@ -101,6 +107,29 @@ get_footer();
   * Navigation menu ```(Post Type: ‘nav_menu_item’)```
 * Custom Post types can be created using ```register_post_type()```
 
+## WordPress Taxonomies
+* [Taxonomies](https://developer.wordpress.org/plugins/taxonomies/)
+* A Taxonomy is a fancy word for classifying/grouping of things
+* Taxonomies can be hierarchical (with parents/children) or flat
+
+## WordPress Metadata, Custom Fields & Meta Boxes
+* [Metadata and Meta Boxes](https://developer.wordpress.org/plugins/metadata/)
+* [Custom Meta Boxes 2 (CMB2) developer toolkit for building Meta Boxes, Custom Fields, and Forms](https://cmb2.io/)
+* [CMB2 Plugin](https://wordpress.org/plugins/cmb2/)
+* [CMB2 Basic Usage](https://github.com/CMB2/CMB2/wiki/Basic-Usage)
+* _**Metadata**_ is information associated with posts, users, comments and terms
+* Metadata can be added to Posts, Users, Comments, and Terms
+* _**Custom Fields**_ refers to metadata added to Posts
+### Adding / Retrieving Metadata
+* Post metadata
+  * ```add_post_meta(), get_post_meta()```
+* User metadata
+  * ```add_user_meta(), get_user_meta()```
+* Comment metadata
+  * ```add_comment_meta(), get_comment_meta()```
+* Term metadata
+  * ```add_term_meta(), get_term_meta()```
+
 # WordPress Theme Development
 ## Resources
 * [Theme Handbook](https://developer.wordpress.org/themes/)
@@ -128,6 +157,7 @@ get_footer();
 
 ## Action and Filter Hooks
 * [Demystifying the WordPress Hook System](https://www.sitepoint.com/wordpress-hook-system/)
+* [Where Should You Put WordPress Hooks?](https://torquemag.io/2017/06/put-wordpress-hooks-question-finally-answered/)
 * [Codex - Plugin API/Action Reference](https://codex.wordpress.org/Plugin_API/Action_Reference)
 * [Codex - Plugin API/Filter Reference](https://codex.wordpress.org/Plugin_API/Filter_Reference)
 * _**Hooks**_ are the primary feature of the WordPress Plugin API 
@@ -197,6 +227,7 @@ with a definitive result - _valid or invalid_
 
 ## Plugin Internationalization
 * [Internationalization](https://developer.wordpress.org/plugins/internationalization/)
+* [Translating WordPress](https://translate.wordpress.org/)
 * Internationalization is the process of developing a plugin so it can easily be translated into other languages
 * Internationalization (i18n)
   * Process of developing plugin so that it can be translated to other languages
