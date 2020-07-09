@@ -212,6 +212,10 @@ with a definitive result - _valid or invalid_
   * Display data as an attribute - Sanitize the data as an attribute
   * Display data as a URL - Sanitize the data as a URL
   * Display data as "x" - Sanitize the data as "x"
+* Use ```sanitize_*()``` functions to sanitize input
+  * ```sanitize_text_field()```
+  * ```sanitize_title()```
+  * ```sanitize_textarea_field()```
 
 ### Sanitizing Output
 * [Securing Output](https://developer.wordpress.org/plugins/security/securing-output/)
@@ -219,6 +223,13 @@ with a definitive result - _valid or invalid_
 * Escaping means stripping out unwanted data, like malformed HTML or script tags
 * Escaping output prevents XSS (Cross-site scripting) attacks
 * Whenever rendering data, make sure to properly escape it
+  * ```esc_attr()```
+  * ```esc_html()```
+  * ```esc_js()```
+  * ```esc_textarea()```
+  * ```esc_url()```
+  * ```wp_kses_post()``` 
+  * _and more_
 
 ### Nonces
 * [Nonces](https://developer.wordpress.org/plugins/security/nonces/)
