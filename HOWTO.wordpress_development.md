@@ -116,7 +116,7 @@ get_footer();
 
 ## WordPress Metadata, Custom Fields & Meta Boxes
 * [Metadata and Meta Boxes](https://developer.wordpress.org/plugins/metadata/)
-* [Custom Meta Boxes 2 (CMB2) developer toolkit for building Meta Boxes, Custom Fields, and Forms](https://cmb2.io/)
+* [Custom Meta Boxes 2 (CMB2) Developer toolkit for building Meta Boxes, Custom Fields, and Forms](https://cmb2.io/)
 * [CMB2 Plugin](https://wordpress.org/plugins/cmb2/)
 * [CMB2 Basic Usage](https://github.com/CMB2/CMB2/wiki/Basic-Usage)
 * _**Metadata**_ is information associated with posts, users, comments and terms
