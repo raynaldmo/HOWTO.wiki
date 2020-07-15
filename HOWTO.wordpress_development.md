@@ -71,8 +71,8 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 
 ## WordPress Loop
 * [WordPress Loop](https://codex.wordpress.org/The_Loop)
-* _**The Loop**_ is the main process (consisting of mostly PHP code) used by WordPress to 
-retrieve and display _**content**_ i.e
+* _**The Loop**_ refers to the code (mostly PHP) used by WordPress to retrieve and display _**content**_  
+i.e
   * posts
   * pages
   * custom content (post types)
