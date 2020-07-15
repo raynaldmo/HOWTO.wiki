@@ -1,3 +1,5 @@
+# Jobs
+* [Remote Leads](https://remoteleads.io/)
 # Resources
 * [The Tao of WordPress](https://wp-tao.com/)
 * [Where to Learn WordPress Theme Development](https://css-tricks.com/where-to-learn-wordpress-theme-development/)
