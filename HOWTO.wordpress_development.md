@@ -51,14 +51,14 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [ INTRODUCING `LOCAL-WPCLI` FOR LOCAL BY FLYWHEEL](https://asharirfan.com/local-wpcli-for-local-by-flywheel/#:~:text=Local%20by%20Flywheel%20uses%20Docker%20to%20create%20WordPress%20sites%20in%20separate%20containers.&text=WP%2DCLI%20is%20an%20essential,through%20a%20two%2Dstep%20process.)
 * [WP CLI Local by Flywheel without SSH](https://salferrarello.com/wp-cli-local-by-flywheel-without-ssh/)
 
-### Debugging
+# Debugging
 * [Debugging in WordPress](https://wordpress.org/support/article/debugging-in-wordpress/)
 * [How to Debug with PhpStorm and Local by Flywheel](https://www.hardworkingnerd.com/how-to-debug-with-phpstorm-and-local-by-flywheel/)
 * [WordPress Plugins for Developers](https://themeisle.com/blog/free-wordpress-plugins-for-developers/)
 * [OSTraining - How to Use the Developer Plugin in WordPress](https://www.ostraining.com/class/developer/)
-* Debugging Plugins
-  * [Query Monitor](https://querymonitor.com/)
-  * [Developer](https://wordpress.org/plugins/developer/)
+## Debugging Plugins
+* [Query Monitor](https://querymonitor.com/)
+* [Developer](https://wordpress.org/plugins/developer/)
 
 # WordPress Development
 ## Resources
