@@ -71,11 +71,11 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 
 ## WordPress Loop
 * [WordPress Loop](https://codex.wordpress.org/The_Loop)
-* _**The Loop**_ refers to the code (mostly PHP) used by WordPress to retrieve and display _**content**_  
-i.e
-  * posts
-  * pages
-  * custom content (post types)
+* _**The Loop**_ refers to the code (mostly PHP) used by WordPress to retrieve and display web page _**content**_  
+* This includes pages containing:
+  * _post_ post type
+  * _page_ post type
+  * _custom_ post type / custom content
 * Basic ```index.php``` template file using the _Loop_
 ```
 <?php
@@ -252,7 +252,7 @@ with a definitive result - _valid or invalid_
 * Localization (l10n)
   * Process of translating an internationalization plugin
 
-## Querying and Displaying Posts
+## Querying and Displaying Posts / Content
 * Generally speaking, WordPress automatically queries content from the database on a given page view_
   * _then_ the selected template file (based on template hierarchy) is selected to render the content
 * Plugins can also pull in content from the database using three main ways:
@@ -287,6 +287,19 @@ While they always will be in WordPress (for backward compatibility), blocks or w
 * [Say Hello to the New Editor](https://wordpress.org/gutenberg/)
 * [Block Editor Handbook](https://developer.wordpress.org/block-editor/)
 * [How to Create Custom WordPress Editor Blocks in 2020](https://deliciousbrains.com/custom-gutenberg-block/)
+
+## Getting Data
+* WordPress core provides many functions to get any needed data 
+  * ```get_post()```
+  * ```get_userdata()```
+  * ```get_category()```
+  * ```get_comment()```
+  * ```get_attached_media()```
+  * ```get_metadata()```
+  * _etc_
+* There may be times though when you can't find a core function to get the data that you need
+* For these cases, WordPress provides the global ```$wpdb``` object (and its methods) to directly interact with the database
+* See [Talking to the Database: The wpdb Class](https://codex.wordpress.org/Class_Reference/wpdb)
 
 ## Custom Post Types
 * [Advanced Custom Fields for WordPress Developers](https://www.advancedcustomfields.com/)
