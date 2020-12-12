@@ -166,7 +166,6 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 
 # Symfony Upgrades
 
-
 ### 2.x to 3.0.x
 * References
   * [How to Upgrade to Symfony 2.8](https://symfonycasts.com/screencast/symfony3-upgrade/upgrade-2.8)
@@ -241,11 +240,13 @@ index 56f7327..bb1995d 100644
 ```
 * Run ```composer update symfony/symfony --with-dependencies```
 
-### 3.x to 4.0
+## Upgrade from 3.x to Symfony 4 and Flex
 * Update to 3.4 first
 * Goto  [https://github.com/symfony/symfony](https://github.com/symfony/symfony)
   * Switch to branch 4.0
   * Read UPGRADE-4.0.md for notes on upgrading to version 4.x
+* Ensure that services.yml use autowiring etc. See [Symfony 3.3 DI Container Changes](https://symfony.com/doc/3.4/service_container/3.3-di-changes.html)
+
 
 #### Deprecation Fixing Tools
 * [Symfony-Upgrade-Fixer](https://github.com/umpirsky/Symfony-Upgrade-Fixer)
@@ -313,6 +314,7 @@ configuration changes
 * Instead of explicitly configuring services, only configure what you need
 
 #### Autowiring
+* [Defining Services Dependencies Automatically (Autowiring)](https://symfony.com/doc/3.4/service_container/autowiring.html#using-aliases-to-enable-autowiring)
 * _**Autowiring**_ allows you to manage services in the _**Service Container**_ 
 with _minimal_ configuration
   * Reads the _type-hints_ in constructors (or other methods) and automatically 
