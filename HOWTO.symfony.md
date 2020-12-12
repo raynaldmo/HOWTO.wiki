@@ -174,7 +174,7 @@ Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 * Upgrade to 2.8.x first then to 3.0.x
 * 2.8.x and 3.0 have the same features
 
-#### Upgrade 2.x to 2.8.x
+### Upgrade 2.x to 2.8.x
 * Update ```symfony/symfony``` package version in ```composer.json``` to 2.8.*
 ```
 diff --git a/composer.json b/composer.json
@@ -197,7 +197,7 @@ index 4a51738..224928d 100644
 * Update third-party libraries and bundles that are generating deprecated code warnings
 * Run Unit and Functional tests to check application works as expected
 
-#### Upgrade 2.8.x to 3.0.x
+### Upgrade 2.8.x to 3.0.x
 * Update ```symfony/symfony``` package version in ```composer.json``` to 3.0.*
 ```
 diff --git a/composer.json b/composer.json
@@ -240,7 +240,7 @@ index 56f7327..bb1995d 100644
 ```
 * Run ```composer update symfony/symfony --with-dependencies```
 
-## Upgrade from 3.x to Symfony 4 and Flex
+### Upgrade from 3.x to Symfony 4 and Flex
 * Update to 3.4 first
 * Goto  [https://github.com/symfony/symfony](https://github.com/symfony/symfony)
   * Switch to branch 4.0
@@ -248,7 +248,7 @@ index 56f7327..bb1995d 100644
 * Ensure that services.yml use autowiring etc. See [Symfony 3.3 DI Container Changes](https://symfony.com/doc/3.4/service_container/3.3-di-changes.html)
 
 
-#### Deprecation Fixing Tools
+### Deprecation Fixing Tools
 * [Symfony-Upgrade-Fixer](https://github.com/umpirsky/Symfony-Upgrade-Fixer)
 * [deprecation-detector](https://github.com/sensiolabs-de/deprecation-detector)
 
