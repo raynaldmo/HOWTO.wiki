@@ -12,7 +12,7 @@
 ## Tips
 [Git refuses to reset/discard files](https://stackoverflow.com/questions/18536863/git-refuses-to-reset-discard-files)  
 [Git diff ignore whitespace](https://coderwall.com/p/crj69a/from-a-useless-git-diff-to-a-useful-one) 
-[Learn git-grep](https://irian.to/blogs/learn-git-grep-to-boost-your-command-line-search/)
+[Learn git-grep](https://irian.to/blogs/learn-git-grep-to-boost-your-command-line-search/)  
 ***
 
 ## Git Concepts
