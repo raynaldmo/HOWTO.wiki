@@ -17,6 +17,11 @@ sudo chmod +x /usr/local/bin/composer
 PATH=/usr/local/bin:$PATH
 ```
 ## Use Composer
+### References
+* [Composer - Git repo](https://github.com/composer/getcomposer.org)  
+* [Composer cheatsheet](https://devhints.io/composer)
+* [24 Tips for Using Composer Efficiently](https://blog.martinhujer.cz/17-tips-for-using-composer-efficiently/)
+
 ```bash
 # Start a new project
 composer init
@@ -37,9 +42,7 @@ composer global show
 [PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)  
 [A basic example of structuring a project with PSR-4 and use it with composer.](https://github.com/pavlakis/psr4-with-composer)
 
-### References
-[Composer - Git repo](https://github.com/composer/getcomposer.org)  
-[24 Tips for Using Composer Efficiently](https://blog.martinhujer.cz/17-tips-for-using-composer-efficiently/)
+
 
 ## Drupal Composer
 ### Version patterns
