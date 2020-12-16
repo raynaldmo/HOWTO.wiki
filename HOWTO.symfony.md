@@ -139,14 +139,20 @@ Listening on http://127.0.0.1:8000
 Document root is /Users/raynald/PhpStormProjects/aqua_note/web
 Press Ctrl-C to quit.
 ```
-### Launch Site
+## Symfony 4+ Installation
+
+### Install Symfony
+
+### Directory Contents
+
+## Launch Site
 * Check system for running Symfony
   * Go to ```localhost:<port>/config.php```
 * Launch site
   * Go to ```localhost:<port>```
 
-## Symfony Console ```bin/console```
-* Use Symfony Console (CLI) to debug and show configuration, routes, services etc
+## Symfony Console 
+* Use Symfony Console (CLI) ```bin/console``` to debug and show configuration, routes, services etc
 ```
 raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note (master) $ pwd
 /Users/raynald/PhpStormProjects/aqua_note
@@ -156,15 +162,12 @@ raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note (master) $ ./bin/console
 Symfony 3.4.30 (kernel: app, env: dev, debug: true)
 ...
 ```
-## PhpStorm 
-* [The Easiest Way To Debug A Symfony Application in PhpStorm](https://medium.com/@ahmetmertsevinc/the-easiest-way-to-debug-a-symfony-application-in-phpstorm-25d609e374a7)
-* [Beginner's Guide to PhpStorm - Tips & Tricks](http://www.ifdattic.com/beginners-guide-to-phpstorm-tips-tricks/)
-
 ## Symfony Console Autocomplete
 * https://github.com/bamarni/symfony-console-autocomplete
 
-## Symfony 4 Installation
-
+## PhpStorm 
+* [The Easiest Way To Debug A Symfony Application in PhpStorm](https://medium.com/@ahmetmertsevinc/the-easiest-way-to-debug-a-symfony-application-in-phpstorm-25d609e374a7)
+* [Beginner's Guide to PhpStorm - Tips & Tricks](http://www.ifdattic.com/beginners-guide-to-phpstorm-tips-tricks/)
 
 
 # Symfony Upgrades
