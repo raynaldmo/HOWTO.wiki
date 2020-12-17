@@ -1,3 +1,10 @@
+# Composer
+## References
+* [Composer - A Dependency Manager for PHP](https://getcomposer.org/)
+* [Composer - Git repo](https://github.com/composer/getcomposer.org)  
+* [Composer cheatsheet](https://devhints.io/composer)
+* [24 Tips for Using Composer Efficiently](https://blog.martinhujer.cz/17-tips-for-using-composer-efficiently/)
+
 ## Install Composer
 
 ```bash
@@ -16,11 +23,7 @@ sudo chmod +x /usr/local/bin/composer
 # appending this line to your ~/.bash_profile file:
 PATH=/usr/local/bin:$PATH
 ```
-## Use Composer
-### References
-* [Composer - Git repo](https://github.com/composer/getcomposer.org)  
-* [Composer cheatsheet](https://devhints.io/composer)
-* [24 Tips for Using Composer Efficiently](https://blog.martinhujer.cz/17-tips-for-using-composer-efficiently/)
+
 
 ```bash
 # Start a new project
