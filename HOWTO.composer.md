@@ -38,11 +38,10 @@ composer global require vendor/package
 composer global show
 
 ```
-## PSR-4
-[PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)  
-[A basic example of structuring a project with PSR-4 and use it with composer.](https://github.com/pavlakis/psr4-with-composer)
+## Composer PSR-4 Autoload
 
-
+* [PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)  
+* [How Composer Autoloads PHP Files](https://jinoantony.com/blog/how-composer-autoloads-php-files)
 
 ## Drupal Composer
 ### Version patterns
