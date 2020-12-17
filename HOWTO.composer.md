@@ -39,9 +39,8 @@ composer global show
 
 ```
 ## Composer PSR-4 Autoload
-
-* [PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)  
 * [How Composer Autoloads PHP Files](https://jinoantony.com/blog/how-composer-autoloads-php-files)
+* [PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)  
 
 ## Drupal Composer
 ### Version patterns
