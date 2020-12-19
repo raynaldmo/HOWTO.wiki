@@ -272,8 +272,8 @@ composer require symfony/flex
   * Auto-enable the bundle
   * Add paths to your .gitignore file and more
 * Flex introduces a new directory structure, different from Symfony 3.x
-* [https://symfony.com/doc/3.4/setup/flex.html](Using Symfony Flex to Manage Symfony Applications)
-* [https://symfony.com/doc/4.4/setup/flex.html](Upgrading Existing Applications to Symfony Flex)
+* [Using Symfony Flex to Manage Symfony Applications](https://symfony.com/doc/3.4/setup/flex.html)
+* [Upgrading Existing Applications to Symfony Flex](https://symfony.com/doc/4.4/setup/flex.html)
 * [Symfony Recipes](https://github.com/symfony/recipes)
 * [Symfony Recipes Server](https://flex.symfony.com/)
 
