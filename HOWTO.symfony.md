@@ -252,19 +252,16 @@ index 56f7327..bb1995d 100644
 * Goto  [https://github.com/symfony/symfony](https://github.com/symfony/symfony)
   * Switch to branch 4.0
   * Read UPGRADE-4.0.md for notes on upgrading to version 4.x
-* Ensure that services.yml uses autowiring etc. See [Symfony 3.3 DI Container Changes](https://symfony.com/doc/3.4/service_container/3.3-di-changes.html)
+* Ensure that services.yml uses autowiring etc. 
+  * See [Symfony 3.3 DI Container Changes](https://symfony.com/doc/3.4/service_container/3.3-di-changes.html)
 * Fix deprecated code
 * Update to ```symfony/symfony ^4.0```
 
 #### Update project to support Symfony Flex
 * Symfony 4 supports _**Flex**_
-* [https://symfony.com/doc/3.4/setup/flex.html](Using Symfony Flex to Manage Symfony Applications)
-* [Upgrading Existing Applications to Symfony Flex](https://symfony.com/doc/4.4/setup/flex.html)
-* [Symfony Recipes](https://github.com/symfony/recipes)
-* [Symfony Recipes Server](https://flex.symfony.com/)
 * Flex is the new way to install and manage Symfony applications
-  * Flex is basically a tool that replaces and improves the _Symfony Installer_ and _Symfony Standard Edition_
-* Flex implemented as a Composer plugin
+* Flex is basically a tool that replaces and improves the _Symfony Installer_ and _Symfony Standard Edition_
+* Flex is implemented as a Composer plugin
   * Modifies/enhances the behavior of the composer ```require```, ```update```, and ```remove``` commands
 ```bash
 composer require symfony/flex
@@ -274,7 +271,11 @@ composer require symfony/flex
   * Add configuration files
   * Auto-enable the bundle
   * Add paths to your .gitignore file and more
-* Flex requires a specific directory structure
+* Flex introduces a new directory structure, different from Symfony 3.x
+* [https://symfony.com/doc/3.4/setup/flex.html](Using Symfony Flex to Manage Symfony Applications)
+* [https://symfony.com/doc/4.4/setup/flex.html](Upgrading Existing Applications to Symfony Flex)
+* [Symfony Recipes](https://github.com/symfony/recipes)
+* [Symfony Recipes Server](https://flex.symfony.com/)
 
 ### Deprecation Fixing Tools
 * [Symfony-Upgrade-Fixer](https://github.com/umpirsky/Symfony-Upgrade-Fixer)
