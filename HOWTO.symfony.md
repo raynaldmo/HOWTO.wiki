@@ -255,11 +255,13 @@ index 56f7327..bb1995d 100644
 * Ensure that services.yml uses autowiring etc. See [Symfony 3.3 DI Container Changes](https://symfony.com/doc/3.4/service_container/3.3-di-changes.html)
 * Fix deprecated code
 * Update to ```symfony/symfony ^4.0```
-```
+
 #### Update project to support Symfony Flex
 * Symfony 4 supports _**Flex**_
 * [https://symfony.com/doc/3.4/setup/flex.html](Using Symfony Flex to Manage Symfony Applications)
 * [Upgrading Existing Applications to Symfony Flex](https://symfony.com/doc/4.4/setup/flex.html)
+* [Symfony Recipes](https://github.com/symfony/recipes)
+* [Symfony Recipes Server](https://flex.symfony.com/)
 * Flex is the new way to install and manage Symfony applications
   * Flex is basically a tool that replaces and improves the _Symfony Installer_ and _Symfony Standard Edition_
 * Flex implemented as a Composer plugin
@@ -273,8 +275,6 @@ composer require symfony/flex
   * Auto-enable the bundle
   * Add paths to your .gitignore file and more
 * Flex requires a specific directory structure
-
-
 
 ### Deprecation Fixing Tools
 * [Symfony-Upgrade-Fixer](https://github.com/umpirsky/Symfony-Upgrade-Fixer)
