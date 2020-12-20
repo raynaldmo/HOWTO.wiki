@@ -139,11 +139,33 @@ Listening on http://127.0.0.1:8000
 Document root is /Users/raynald/PhpStormProjects/aqua_note/web
 Press Ctrl-C to quit.
 ```
-## Symfony 4+ Installation
+## Symfony 4 Installation
 
-### Install Symfony
+### Install Symfony 4
+```
+raynald@Raynalds-iMac ~/PhpStormProjects $ composer create-project symfony/skeleton symfony4-training/
+Creating a "symfony/skeleton" project at "./symfony4-training"
+Installing symfony/skeleton (v4.4.99)
+  - Installing symfony/skeleton (v4.4.99): Extracting archiv
+....
+```
 
 ### Directory Contents
+* src/ - Holds PHP files (classes)  
+* config/ - Holds configuration
+* public/ - Holds publicly accessible files (index.php, html, css, js, images)
+* templates/ - Holds Twig templates
+* migrations/ - Holds database migration files
+
+### Start built-in PHP web server
+```
+raynald@Raynalds-iMac ~/PhpStormProjects/symfony4-training $ php -S localhost:8001 -t public
+PHP 7.1.6 Development Server started at Sat Dec 19 16:57:45 2020
+Listening on http://localhost:8001
+Document root is /Users/raynald/PhpStormProjects/symfony4-training/public
+Press Ctrl-C to quit.
+
+```
 
 ## Launch Site
 * Check system for running Symfony
