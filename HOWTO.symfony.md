@@ -88,6 +88,7 @@ Table of Contents
 * [Symfony - GitHub](https://github.com/symfony)
 * [Symfony Standard Edition](https://github.com/symfony/symfony-standard)
 * [Symfony versus Flat PHP](https://symfony.com/doc/3.4/introduction/from_flat_php_to_symfony.html)
+* [ Difference between PHP-CGI and PHP-FPM](https://www.basezap.com/difference-php-cgi-php-fpm/)
 
 ## Symfony 3 Training
 * https://bitbucket.org/raynaldmo/symfony-3-training
@@ -146,7 +147,7 @@ Press Ctrl-C to quit.
 raynald@Raynalds-iMac ~/PhpStormProjects $ composer create-project symfony/skeleton symfony4-training/
 Creating a "symfony/skeleton" project at "./symfony4-training"
 Installing symfony/skeleton (v4.4.99)
-  - Installing symfony/skeleton (v4.4.99): Extracting archiv
+  - Installing symfony/skeleton (v4.4.99): Extracting archive
 ....
 ```
 
@@ -164,26 +165,34 @@ PHP 7.1.6 Development Server started at Sat Dec 19 16:57:45 2020
 Listening on http://localhost:8001
 Document root is /Users/raynald/PhpStormProjects/symfony4-training/public
 Press Ctrl-C to quit.
-
+```
+### Use Symfony server
+* Install older server
+```
+raynald@Raynalds-iMac ~/PhpStormProjects/symfony4-training (master) $ composer require server
+```
+* Run server
+```
+raynald@Raynalds-iMac ~/PhpStormProjects/symfony4-training (master) $ bin/console server:run localhost:8001
+```
+* Install newer server
+* [Symfony Local Web Server](https://symfony.com/doc/4.4/setup/symfony_server.html)
+* Download new ```symfony``` binary first [Download Symfony](https://symfony.com/download)
+* Run server
+```
+raynald@Raynalds-iMac ~/PhpStormProjects/symfony4-training (master) $ symfony server:start --port=8001
+```
+* Be sure to remove older web server ```(WebserverBundle)```
+```
+composer remove server
 ```
 
 ## Launch Site
-* Check system for running Symfony
-  * Go to ```localhost:<port>/config.php```
-* Launch site
-  * Go to ```localhost:<port>```
+* Go to ```localhost:<port>``` or ```127.0.0.1:<port>```
 
 ## Symfony Console 
 * Use Symfony Console (CLI) ```bin/console``` to debug and show configuration, routes, services etc
-```
-raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note (master) $ pwd
-/Users/raynald/PhpStormProjects/aqua_note
-raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note (master) $    
 
-raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note (master) $ ./bin/console 
-Symfony 3.4.30 (kernel: app, env: dev, debug: true)
-...
-```
 ## Symfony Console Autocomplete
 * https://github.com/bamarni/symfony-console-autocomplete
 
