@@ -8,8 +8,9 @@
 [Getting Started with Bootstrap in Drupal 8](https://www.webwash.net/getting-started-bootstrap-drupal-8/)  
 
 #### Pre-built Themes
-[Introducing Vardot's New Drupal 8 Website](https://www.vardot.com/blog/introducing-vardots-new-drupal-8-website)  
-[Top 10 Free Drupal Themes](https://www.vardot.com/blog/top-10-free-drupal-themes)  
+* [Introducing Vardot's New Drupal 8 Website](https://www.vardot.com/blog/introducing-vardots-new-drupal-8-website)  
+* [Top 10 Free Drupal Themes](https://www.vardot.com/blog/top-10-free-drupal-themes)  
+* [HTML5 UP - HTML5 site templates](https://html5up.net/)
 
 
 ### What is a theme ?
