@@ -347,13 +347,14 @@ bin/console debug:router
 <img class="nav-profile-img rounded-circle" src="{{ asset('images/astronaut-profile.png') }}>
 ```
 ## Services
-* See [Service Container](https://symfony.com/doc/3.4/service_container.html)
+* See [Service Container](https://symfony.com/doc/current/service_container.html)
 * Symfony comes with lots of objects that perform some functionality
+* A Service is an object that does work
   * Access database
   * Send mail
   * Log messages
   * Return JSON response
-  * etc.
+  * Render a template (Twig)
 * These objects are called **_Services_**
 * _**In Symfony all functionality is done by a Service**_
 * Symfony implements a **_Service Container_** to keep track of services
@@ -390,13 +391,14 @@ configuration changes
 * Instead of explicitly configuring services, only configure what you need
 
 #### Autowiring
-* [Defining Services Dependencies Automatically (Autowiring)](https://symfony.com/doc/3.4/service_container/autowiring.html#using-aliases-to-enable-autowiring)
+* [Defining Services Dependencies Automatically (Autowiring)](https://symfony.com/doc/current/service_container/autowiring.html#using-aliases-to-enable-autowiring)
 * _**Autowiring**_ allows you to manage services in the _**Service Container**_ 
 with _minimal_ configuration
   * Reads the _type-hints_ in constructors (or other methods) and automatically 
     passes the correct service to each method
   * _**Eliminates the need to explicitly specify Service arguments**_
 * Autowiring is configured in ```services.yml```
+* Use ```bin/console debug:autowiring``` --all command to get service type-hint when injection a service
 
 #### Autoconfigure
 * New feature in Symfony version 3.3+
@@ -436,7 +438,8 @@ class GenusController extends Controller
   * ```FrameworkBundle```
   * ```TwigBundle```
   * ```DoctrineBundle```
-* Bundles are _registered_ in ```app/AppKernel.php```
+* In Symfony 3.x Bundles are _registered_ in ```app/AppKernel.php```
+* In Symfony 4.x + Bundles are _registered_ in ```config/bundles.php```
 
 ## Twig Templates
 * See [Creating and Using Templates](https://symfony.com/doc/current/templating.html)
@@ -452,9 +455,14 @@ class GenusController extends Controller
   use the Twig ```path()``` function in templates
 * If link URL needs to change, can just change in the controller or route config - no need to  
   change in any templates 
+* See [Linking to Pages](https://symfony.com/doc/4.4/templates.html#linking-to-pages)
   
 ## Configuration
+### Symfony 3.x
 * Services are configured in ```app/config/config.yml```
+
+### Symfony 4.x +
+* All configuration is under ```config/``` directory
 
 ### Configuration Commands
 ```
