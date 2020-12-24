@@ -189,6 +189,9 @@ vendor/bin/behat --suite=default -dl
 vendor/bin/behat --suite=commands
 
 ```
+## Behat for Symfony Sites
+* [How To Configure Behat with Symfony 4](https://medium.com/@takeit/how-to-configure-behat-with-symfony-4-2d6ba6c4608)
+
 ## Behat for Drupal Sites
 ***
 ### Behat Drupal Extension
