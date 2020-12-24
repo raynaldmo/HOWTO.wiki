@@ -313,15 +313,25 @@ composer require symfony/flex
 * [deprecation-detector](https://github.com/sensiolabs-de/deprecation-detector)
 
 # Symfony Fundamentals
+## Web Profiler & Debugging
+* Install ```symfony/web-profiler-bundle (profiler)``` for web profiler
+* Use ```dump(var1, var2...)``` in controllers and other code
+* Use ```dump()``` or ```dump(var1, var2...)``` in Twig templates
 
 ## Controllers
 * Creating a page in Symfony involves two steps -
   * Define a route - **_configuration that specifies the URL_**
   * Define controller that handles the route - **_function that builds the page_**
+  * A controller must always return a ```Response()`` object
 
 ## Routes
+### Symfony 3.x (pre Flex)
 * In ```dev``` environment routes are loaded from ```app/config/routing_dev.yml```
 * In all environments main routes are loaded from ```app/config/routing.yml```
+
+### Symfony 4.x / Flex
+* ```config/routing.yaml``
+
 * Third-party _**Bundles**_ can add routes
 * Show routes
 ```
@@ -330,6 +340,12 @@ bin/console debug:router
 ### Routing Wildcards
 * Example wildcard route: ```@Route("/genus/{genusName}")```  
 
+## Assets: CSS, JavaScript and Images
+* Best practice is to use Twig ```asset()``` function to load assets
+```
+<link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+<img class="nav-profile-img rounded-circle" src="{{ asset('images/astronaut-profile.png') }}>
+```
 ## Services
 * See [Service Container](https://symfony.com/doc/3.4/service_container.html)
 * Symfony comes with lots of objects that perform some functionality
@@ -423,7 +439,7 @@ class GenusController extends Controller
 * Bundles are _registered_ in ```app/AppKernel.php```
 
 ## Twig Templates
-* See [Creating and Using Templates](https://symfony.com/doc/3.4/templating.html)
+* See [Creating and Using Templates](https://symfony.com/doc/current/templating.html)
 * Twig templates reside in ```app/Resources/views```
   
 ## Loading CSS and Javascript Assets
@@ -434,7 +450,7 @@ class GenusController extends Controller
 ##  Generating URLs
 * When creating links to other pages, instead of _hardcoding_ URLs in templates,  
   use the Twig ```path()``` function in templates
-* If link URL needs to change, can just change in the controller - no need to  
+* If link URL needs to change, can just change in the controller or route config - no need to  
   change in any templates 
   
 ## Configuration
