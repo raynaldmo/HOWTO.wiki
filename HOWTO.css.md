@@ -177,7 +177,7 @@
 
 ### HTML Elements 
 * Elements are the basis of HTML document structure (p, div, img, span, h1)
-* _Every element generates a box that contains the element's content_
+* _**Every HTML element generates a box that contains the element's content**_
 * Replaced elements also generate boxes in their display
 
 ```html
