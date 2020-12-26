@@ -330,7 +330,7 @@ composer require symfony/flex
 * In all environments main routes are loaded from ```app/config/routing.yml```
 
 ### Symfony 4.x / Flex
-* ```config/routing.yaml``1
+* ```config/routes.yaml```
 
 * Third-party _**Bundles**_ can add routes
 * Show routes
