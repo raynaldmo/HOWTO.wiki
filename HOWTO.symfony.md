@@ -330,7 +330,7 @@ composer require symfony/flex
 * In all environments main routes are loaded from ```app/config/routing.yml```
 
 ### Symfony 4.x / Flex
-* ```config/routing.yaml``
+* ```config/routing.yaml``1
 
 * Third-party _**Bundles**_ can add routes
 * Show routes
@@ -340,12 +340,35 @@ bin/console debug:router
 ### Routing Wildcards
 * Example wildcard route: ```@Route("/genus/{genusName}")```  
 
-## Assets: CSS, JavaScript and Images
-* Best practice is to use Twig ```asset()``` function to load assets
+## Twig Templates
+* See [Creating and Using Templates](https://symfony.com/doc/current/templating.html)
+### Symfony 3.x
+* Twig templates reside in ```app/Resources/views```
+
+### Symfony 4.x +
+* Twig templates reside in ```templates/```
+
+### Loading assets (css, javascript, images)
+* Use Twig ```{{ asset('..') }}``` function load css, javascript and images
+#### Symfony 3.x  
+* ```web/``` directory is web server document root and **_are publicly accessible_**
+* Files outside of ```web/``` are **_not_** publicly accessible
+#### Symfony 4.x + 
+* ```public/``` directory is web server document root and **_are publicly accessible_**
+* Files outside of ```public/``` are **_not_** publicly accessible
+
+##  Generating URLs
+* When creating links to other pages, instead of _hardcoding_ URLs in templates,  
+  use the Twig ```path()``` function in templates
+* If link URL needs to change, can just change in the controller or route config - no need to  
+  change in any templates 
+* See [Linking to Pages](https://symfony.com/doc/4.4/templates.html#linking-to-pages)
+
 ```
 <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
 <img class="nav-profile-img rounded-circle" src="{{ asset('images/astronaut-profile.png') }}>
 ```
+
 ## Services
 * See [Service Container](https://symfony.com/doc/current/service_container.html)
 * Symfony comes with lots of objects that perform some functionality
@@ -358,8 +381,10 @@ bin/console debug:router
 * These objects are called **_Services_**
 * _**In Symfony all functionality is done by a Service**_
 * Symfony implements a **_Service Container_** to keep track of services
-  * Each service is accessed via a key in the **_Service Container_**
-* Services are registered with the _**Service Container**_ in ```services.yml``` 
+  * A Service Container (or _Dependency Injection Container_) is simply a PHP object 
+    that manages the instantiation of services (i.e. objects)
+  * Each service is accessed via a key in the Service Container
+* Services are registered with the Service Container in ```services.yml``` 
   * NOTE: Beginning with Symfony 3.3 services are configured differently and ```services.yml```
     features some additional options
 * Services are configured in ```config.yml```
@@ -412,7 +437,7 @@ tags:
 * Autoconfigure doesn't work for all tags
   * Doesn't work for ```doctrine.event_subscriber``` or ```form.type_extension``` tags
 
-#### Controllers are Registered as Services
+#### Controllers are registered as Services
 * Configuring controllers as ```private``` _**Service**_ is best practice
 * Setting the service as private means ```$this->get(ServiceClassName)``` will no longer work
 * If a controller needs a service use _**Dependency Injection**_ 
@@ -429,6 +454,29 @@ class GenusController extends Controller
 }
 
 ```
+### Example - Add a Cache Service
+* Goal: Add a cache service so we can speed up slow processing on each request
+#### Symfony 3.x
+* Use ```DoctrineCacheBundle``` for caching
+* Check via **_composer_** that ```doctrine/doctrine-cache-bundle``` is installed
+* Add ```new DoctrineCacheBundle()``` to ```app/AppKernel.php```
+* Configure cache service
+* Dump configuration
+  * ```./bin/console debug:config doctrine_cache```
+* Add ```doctrine_cache``` key in ```app/config/config.yml```
+* Update GenusController:showAction() to use ```doctrine_cache.providers.my_markdown_cache```
+* Cached output lives in ```var/cache/dev/doctrine/cache/file_system```
+
+#### Symfony 4.x
+* Symfony comes with with a built-in cache service
+```
+$ bin/console debug:autowiring --all | grep cache
+ Psr\Cache\CacheItemPoolInterface (cache.app)
+ ...
+ Symfony\Component\Cache\Adapter\AdapterInterface (cache.app)
+ Symfony\Contracts\Cache\CacheInterface (cache.app)
+```
+* Can use any listed interface for type-hint and cache implementation methods
 
 ## Bundles
 * A bundle is a Symfony plugin - its main job is to add _**Services**_  
@@ -441,21 +489,21 @@ class GenusController extends Controller
 * In Symfony 3.x Bundles are _registered_ in ```app/AppKernel.php```
 * In Symfony 4.x + Bundles are _registered_ in ```config/bundles.php```
 
-## Twig Templates
-* See [Creating and Using Templates](https://symfony.com/doc/current/templating.html)
-* Twig templates reside in ```app/Resources/views```
-  
-## Loading CSS and Javascript Assets
-* ```web/``` directory is web server document root and **_are publicly accessible_**
-* Files outside of ```web/``` are **_not_** publicly accessible
-* Use ```{{ asset('..') }}``` function load css, javascript and images
+### Bundle Configuration
+* List all bundles
+```
+./bin/console debug:config
+```
+* Get all Bundle configuration settings (and their default values)
+```
+./bin/console config:dump <bundle>
+```
+* Get current Bundle configuration setting values
+```
+./bin/console debug:config <bundle>
+```
 
-##  Generating URLs
-* When creating links to other pages, instead of _hardcoding_ URLs in templates,  
-  use the Twig ```path()``` function in templates
-* If link URL needs to change, can just change in the controller or route config - no need to  
-  change in any templates 
-* See [Linking to Pages](https://symfony.com/doc/4.4/templates.html#linking-to-pages)
+
   
 ## Configuration
 ### Symfony 3.x
@@ -465,27 +513,9 @@ class GenusController extends Controller
 * All configuration is under ```config/``` directory
 
 ### Configuration Commands
-```
-# list all bundles
-./bin/console debug: config
 
-# get config for specific bundle
-./bin/console debug: config twig
-```
 
-### Example - Add a Cache Service
-* Goal: Add a cache service so we can use to avoid processing markdown 
-  on each request
-* Use ```DoctrineCacheBundle``` for caching
-* Check via **_composer_** that ```doctrine/doctrine-cache-bundle``` is installed
-* Add ```new DoctrineCacheBundle()``` to ```app/AppKernel.php```
 
-### Configure cache service
-* Dump configuration
-  * ```./bin/console debug:config doctrine_cache```
-* Add ```doctrine_cache``` key in ```app/config/config.yml```
-* Update GenusController:showAction() to use ```doctrine_cache.providers.my_markdown_cache```
-* Cached output lives in ```var/cache/dev/doctrine/cache/file_system```
 
 ##  Environments
 * In Symfony, an **_Environment_** is a set of configuration
