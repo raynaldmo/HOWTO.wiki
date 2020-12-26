@@ -393,6 +393,7 @@ bin/console debug:router
 * List Services
   * ```bin/console debug:container```
   * ```bin/console debug:container --types  # get service id to class mapping
+  * ```bin/console debug:autowiring```  # get type hints for auto-wiring services
 * List Services for logging
   * ```php bin/console debug:container log```
   * Use the above command syntax to determine the _**Service**_ class name
@@ -468,7 +469,7 @@ class GenusController extends Controller
 * Cached output lives in ```var/cache/dev/doctrine/cache/file_system```
 
 #### Symfony 4.x
-* Symfony comes with with a built-in cache service
+* Symfony comes with with a built-in cache service (provided by ```framework``` bundle)
 ```
 $ bin/console debug:autowiring --all | grep cache
  Psr\Cache\CacheItemPoolInterface (cache.app)
@@ -477,6 +478,7 @@ $ bin/console debug:autowiring --all | grep cache
  Symfony\Contracts\Cache\CacheInterface (cache.app)
 ```
 * Can use any listed interface for type-hint and cache implementation methods
+* Cache configuration is in ```config/packages/cache.yaml``` (in ```framework.yaml``` previously)
 
 ## Bundles
 * A bundle is a Symfony plugin - its main job is to add _**Services**_  
@@ -486,51 +488,65 @@ $ bin/console debug:autowiring --all | grep cache
   * ```FrameworkBundle```
   * ```TwigBundle```
   * ```DoctrineBundle```
+  * etc
 * In Symfony 3.x Bundles are _registered_ in ```app/AppKernel.php```
 * In Symfony 4.x + Bundles are _registered_ in ```config/bundles.php```
 
-### Bundle Configuration
+### Bundle & Service Configuration
 * List all bundles
 ```
-./bin/console debug:config
+./bin/console config:dump
 ```
-* Get all Bundle configuration settings (and their default values)
+* Get _**all**_ Bundle configuration settings (and their default values)
 ```
 ./bin/console config:dump <bundle>
 ```
-* Get current Bundle configuration setting values
+* Get _**current**_ Bundle configuration setting values
 ```
 ./bin/console debug:config <bundle>
 ```
+#### Symfony 3.x
+* Bundles / Services are configured in ```app/config/config.yml```
 
-
-  
-## Configuration
-### Symfony 3.x
-* Services are configured in ```app/config/config.yml```
-
-### Symfony 4.x +
+#### Symfony 4.x +
 * All configuration is under ```config/``` directory
+* Most Bundle configuration is under ```config/packages``` directory
 
-### Configuration Commands
-
-
-
-
-##  Environments
+## Environments
 * In Symfony, an **_Environment_** is a set of configuration
   * database credentials
   * logging configuration
   * etc
 * Symfony has two environments by default: ```dev``` and ```prod```
   * A third environment is ```test``` - used for writing automated tests
+
+
+### Symfony 3.x
 * For dev environment ```web/app_dev.php``` is run
 * For prod environment ```web/app.php``` is run
-
-### config_dev.yml and config_prod.yml
 * For dev environment (when ```app_dev.php``` is run), Symfony loads ```config_dev.yml```
 * For prod environment (when ```app.php``` is run), Symfony loads ```config_prod.yml```
 * Use FirePHP Browser extension to see log messages in Dev Tools -> Console
+
+### Symfony 4.x +
+* Configuration files are under ```config/```, ```config/packages/```, ```config/routes/```
+* Configuration files for _specific environments_ are in ```config/packages/{dev,prod,test}``` 
+  and ```config/routes/{dev,prod,test}```
+* Settings in the _specific environment_ files will over-ride those under ```config/```, ```config/packages/```
+  and ```config/routes/```
+* For all  environments ```public/index.php```  (main front controller) is run
+* Environment is passed in to Kernel object
+```
+...
+new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
+...
+````
+* ```Kernel``` object methods when called, load config and routing files
+
+#### Changing Environments
+* In ```.env``` file change ```APP_DEV``` variable to ```dev, test, prod```
+* Run ```bin/console cache:clear```
+
 
 ## Parameters - Variables of Configuration
 * **_Parameters have the syntax:_** ```%parameter_name%```
