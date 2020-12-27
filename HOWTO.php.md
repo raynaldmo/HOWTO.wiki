@@ -1520,12 +1520,12 @@ int(1300)
 integer and result is integer. String will be converted to 0 if it can't 
 be parsed as a number
 
-#### Comparison Operators ```==, !=, <>, <, >, <=, >=```
+#### Comparison Operators ```==, === !=, !== <>, <, >, <=, >=```
 * In general same type conversion behavior applies as with **Arithmetic operators**
 
 * Above behavior also applies when using switch statement
 
-* Type conversion is _**not**_ performed for ```===, !==```
+* Type conversion is _**not**_ performed for ```===, !==``` operators
 
 * If comparison is between number and string, string is converted to number
 and comparison is performed numerically. If string can't be parsed to number,
@@ -1591,7 +1591,7 @@ echo 1 + 2;      // 3
 echo '1.0 ' . 1  // 1.01
 ```
 
-#### Array Operators ```+, ==, ===, !=, <>, !===```
+#### Array Operators ```+, ==, ===, !=, !==, <>```
 * ```+``` operator means union
 ```
 // Ex1
