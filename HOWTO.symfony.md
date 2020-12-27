@@ -318,6 +318,13 @@ composer require symfony/flex
 * Use ```dump(var1, var2...)``` in controllers and other code
 * Use ```dump()``` or ```dump(var1, var2...)``` in Twig templates
 
+## Caching
+* Clear caches
+```
+./bin/console cache:clear --env=dev
+./bin/console cache:clear --env=prod
+```
+
 ## Controllers
 * Creating a page in Symfony involves two steps -
   * Define a route - **_configuration that specifies the URL_**
@@ -570,12 +577,7 @@ bin/console debug:container --parameter=kernel.debug
 * ```app/config/parameters.yml.dist```  serves as a template for ```parameters.yml```
   and should be committed to git repo
   
-## Caching
-* Clear caches
-```
-./bin/console cache:clear --env=dev
-./bin/console cache:clear --env=prod
-```
+
 
 ## Doctrine
 * References
