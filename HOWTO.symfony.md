@@ -399,7 +399,7 @@ bin/console debug:router
 ### Listing Services
 * List Services
   * ```bin/console debug:container```
-  * ```bin/console debug:container --types  # get service id to class mapping
+  * ```bin/console debug:container --types```  # get service id to class mapping
   * ```bin/console debug:autowiring```  # get type hints for auto-wiring services
 * List Services for logging
   * ```php bin/console debug:container log```
