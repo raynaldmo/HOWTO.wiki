@@ -90,22 +90,18 @@ Table of Contents
 * [Symfony versus Flat PHP](https://symfony.com/doc/3.4/introduction/from_flat_php_to_symfony.html)
 * [ Difference between PHP-CGI and PHP-FPM](https://www.basezap.com/difference-php-cgi-php-fpm/)
 
-## Symfony 3 Training
-* https://bitbucket.org/raynaldmo/symfony-3-training
-* https://bitbucket.org/raynaldmo/symfony-doctrine-queries/
-
-## Symfony Based CMSes
-* See https://symfony-cms.net/
-
-## Symfony Best Practices/Demo
-* [Symfony 3 Best Practices/Demo](https://symfony.com/doc/3.4/best_practices/index.html)
-
 ## Symfony Coding Standards
 * [Coding Standards](https://symfony.com/doc/3.4/contributing/code/standards.html)
 * [PHP Coding Standards Fixer](https://cs.symfony.com/)
 
-## Symfony 3 Installation
-### Install Symfony Installer
+## Symfony 3
+### Symfony 3 Training
+* https://bitbucket.org/raynaldmo/symfony-3-training
+* https://bitbucket.org/raynaldmo/symfony-doctrine-queries/
+* [Symfony 3 Best Practices/Demo](https://symfony.com/doc/3.4/best_practices/index.html)
+
+### Installation
+* Use Symfony Installer
 ```
 raynald@Raynalds-iMac ~ $ pwd
 /Users/raynald
@@ -114,8 +110,7 @@ raynald@Raynalds-iMac ~ $ sudo mkdir -p /usr/local/bin
 raynald@Raynalds-iMac ~ $ sudo curl -LsS https://symfony.com/installer -o /usr/local/bin/symfony
 raynald@Raynalds-iMac ~ $ sudo chmod a+x /usr/local/bin/symfony
  ```
- 
-### Install Symfony
+* Install Symfony 3
 ```
 raynald@Raynalds-iMac ~/PhpStormProject $ pwd
 /Users/raynald/PhpStormProjects 
@@ -140,9 +135,11 @@ Listening on http://127.0.0.1:8000
 Document root is /Users/raynald/PhpStormProjects/aqua_note/web
 Press Ctrl-C to quit.
 ```
-## Symfony 4 Installation
+## Symfony 4
+### Symfony 4 Training
+[The Symfony Framework Best Practices](https://symfony.com/doc/current/best_practices.html#application-related-configuration)
 
-### Install Symfony 4
+### Installation
 ```
 raynald@Raynalds-iMac ~/PhpStormProjects $ composer create-project symfony/skeleton symfony4-training/
 Creating a "symfony/skeleton" project at "./symfony4-training"
@@ -541,6 +538,13 @@ $ bin/console debug:autowiring --all | grep cache
   and ```config/routes/{dev,prod,test}```
 * Settings in the _specific environment_ files will over-ride those under ```config/```, ```config/packages/```
   and ```config/routes/```
+
+* Configuration file load order
+  * ```config/packages```
+  * ```config/packages/dev``` or ```config/packages/prod```  or ```config/packages/test```
+  * ```services.yaml```
+  * ```services_dev.yaml```
+
 * For all  environments ```public/index.php```  (main front controller) is run
 * Environment is passed in to Kernel object
 ```
@@ -556,17 +560,18 @@ new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
 
 
 ## Parameters - Variables of Configuration
+* In addition to holding Services the Service Container also hold parameters
 * **_Parameters have the syntax:_** ```%parameter_name%```
-* Global parameters can be set in ```app/config/parameters.yml```
-* Parameters can also be set in individual ```app/config/*.yml``` files
 
 ### Show parameters
 ```
 bin/console debug:container --parameters
 bin/console debug:container --parameter=kernel.debug
 ```
-
-### parameters.yml and %kernel.*%
+### Symfony 3.x
+* Global parameters can be set in ```app/config/parameters.yml```
+* Parameters can also be set in individual ```app/config/*.yml``` files
+* ```parameters.yml``` and ```%kernel.*%```
 * ```app/config/parameters.yml``` holds **_machine specific_** parameters
   * Database credentials
   * Mailer config
@@ -577,6 +582,9 @@ bin/console debug:container --parameter=kernel.debug
 * ```app/config/parameters.yml.dist```  serves as a template for ```parameters.yml```
   and should be committed to git repo
   
+### Symfony 4.x +
+* Best practice is to put all parameters in ```services.yaml``` and/or ```services_dev.yaml```
+  using ```parameters``` key
 
 
 ## Doctrine
