@@ -121,20 +121,17 @@ raynald@Raynalds-iMac ~/PhpStormProjects $ symfony new aqua_note 3.4.0
 * app/ - Holds configuration, templates 
 * web/ - Holds publicly accessible files (html, css, js, images etc.)
 
-### Start Web server
+### Use Symfony Server
 ```
-raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note $ pwd
-/Users/raynald/PhpStormProjects/aqua_note  
-
-### Start built-in PHP web server
 raynald@Raynalds-iMac ~/PhpStormProjects/aqua_note $ php bin/console server:run localhost:8000
-```  
-```
 PHP 7.0.20 Development Server started at Tue Sep  3 09:35:26 2019
 Listening on http://127.0.0.1:8000
 Document root is /Users/raynald/PhpStormProjects/aqua_note/web
 Press Ctrl-C to quit.
 ```
+### Launch Site
+* Go to ```localhost:<port>``` or ```127.0.0.1:<port>```
+
 ## Symfony 4
 ### Symfony 4 Training
 [The Symfony Framework Best Practices](https://symfony.com/doc/current/best_practices.html#application-related-configuration)
@@ -155,7 +152,7 @@ Installing symfony/skeleton (v4.4.99)
 * templates/ - Holds Twig templates
 * migrations/ - Holds database migration files
 
-### Start built-in PHP web server
+### Use PHP built-in Server
 ```
 raynald@Raynalds-iMac ~/PhpStormProjects/symfony4-training $ php -S localhost:8001 -t public
 PHP 7.1.6 Development Server started at Sat Dec 19 16:57:45 2020
@@ -163,7 +160,7 @@ Listening on http://localhost:8001
 Document root is /Users/raynald/PhpStormProjects/symfony4-training/public
 Press Ctrl-C to quit.
 ```
-### Use Symfony server
+### Use Symfony Server
 * Install older server
 ```
 raynald@Raynalds-iMac ~/PhpStormProjects/symfony4-training (master) $ composer require server
@@ -172,7 +169,7 @@ raynald@Raynalds-iMac ~/PhpStormProjects/symfony4-training (master) $ composer r
 ```
 raynald@Raynalds-iMac ~/PhpStormProjects/symfony4-training (master) $ bin/console server:run localhost:8001
 ```
-* Install newer server
+### Use newer Symfony Server
 * [Symfony Local Web Server](https://symfony.com/doc/4.4/setup/symfony_server.html)
 * Download new ```symfony``` binary first [Download Symfony](https://symfony.com/download)
 * Run server
@@ -184,7 +181,7 @@ raynald@Raynalds-iMac ~/PhpStormProjects/symfony4-training (master) $ symfony se
 composer remove server
 ```
 
-## Launch Site
+### Launch Site
 * Go to ```localhost:<port>``` or ```127.0.0.1:<port>```
 
 ## Symfony Console 
