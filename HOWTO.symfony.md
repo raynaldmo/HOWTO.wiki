@@ -557,6 +557,9 @@ new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
 * Run ```bin/console cache:clear```
 
 ## Environment Variables
+* [ Environment Variables](https://symfony.com/doc/current/configuration.html#configuration-based-on-environment-variables)
+* [New in Symfony 3.4: Advanced environment variables](https://symfony.com/blog/new-in-symfony-3-4-advanced-environment-variables)
+
 ### Symfony 3.x
 
 ### Symfony 4.x +
@@ -584,14 +587,15 @@ SLACK_WEBHOOK_ENDPOINT=....
 ```
 $ bin/console about
 ...
-------------------------  
-  Environment (.env)                                                                                          
+------------------------
+  Environment (.env)
  -----------------------
   SLACK_WEBHOOK_ENDPOINT  ....
-  APP_ENV                  dev                                                                                
-  APP_SECRET              ....                                                   
+  APP_ENV                  dev
+  APP_SECRET              ....
  ------------------------ 
 ```
+
 
 ## Parameters - Variables of Configuration
 * In addition to holding Services the Service Container also hold parameters
