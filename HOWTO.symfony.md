@@ -629,6 +629,11 @@ parameters:
     cache_adapter: 'cache.adapter.filesystem'
 ...
 ```
+## MakerBundle
+* [The Symfony MakerBundle](https://symfony.com/doc/current/bundles/SymfonyMakerBundle/index.html)
+* Use MakerBundle to create:
+  * custom commands
+  * commands for generating code for controllers, form classes, tests etc
 
 ## Doctrine
 * References
