@@ -291,11 +291,12 @@ index 56f7327..bb1995d 100644
 ```bash
 composer require symfony/flex
 ```
-* When you install a package, Flex checks to see if there is a _recipe_ for that package
-* A recipe can 
+* When you install a package, Flex checks to see if there is a _**recipe**_ for that package
+* A recipe can: 
   * Add configuration files
-  * Auto-enable the bundle
-  * Add paths to your .gitignore file and more
+  * Auto-enable the Bundle
+  * Add paths to your ```.gitignore``` file 
+  * and more
 * Flex introduces a new directory structure, different from Symfony 3.x
 * [Using Symfony Flex to Manage Symfony Applications](https://symfony.com/doc/3.4/setup/flex.html)
 * [Upgrading Existing Applications to Symfony Flex](https://symfony.com/doc/4.4/setup/flex.html)
@@ -552,9 +553,45 @@ new Kernel($_SERVER['APP_ENV'], (bool) $_SERVER['APP_DEBUG']);
 * ```Kernel``` object methods when called, load config and routing files
 
 #### Changing Environments
-* In ```.env``` file change ```APP_DEV``` variable to ```dev, test, prod```
+* In ```.env``` file change ```APP_ENV``` variable to ```dev, test, prod```
 * Run ```bin/console cache:clear```
 
+## Environment Variables
+### Symfony 3.x
+
+### Symfony 4.x +
+* Environment variable syntax ```'%env(VARIABLE_NAME)'```
+  * e.g. ```'%env(SLACK_WEBHOOK_ENDPOINT)'```
+* Environment variables can be placed in any config file and are set in ```.env``` file
+```
+# config/nexy_slack.yaml
+nexy_slack:
+# The Slack API Incoming WebHooks URL.
+    endpoint: '%env(SLACK_WEBHOOK_ENDPOINT)'
+...
+```
+
+```
+# .env
+...
+### CUSTOM VARS
+SLACK_WEBHOOK_ENDPOINT=....
+### END CUSTOM VARS
+...
+```
+
+* Dump environment variables 
+```
+$ bin/console about
+...
+------------------------  
+  Environment (.env)                                                                                          
+ -----------------------
+  SLACK_WEBHOOK_ENDPOINT  ....
+  APP_ENV                  dev                                                                                
+  APP_SECRET              ....                                                   
+ ------------------------ 
+```
 
 ## Parameters - Variables of Configuration
 * In addition to holding Services the Service Container also hold parameters
@@ -582,7 +619,12 @@ bin/console debug:container --parameter=kernel.debug
 ### Symfony 4.x +
 * Best practice is to put all parameters in ```services.yaml``` and/or ```services_dev.yaml```
   using ```parameters``` key
-
+```
+# services_dev.yaml
+parameters:
+    cache_adapter: 'cache.adapter.filesystem'
+...
+```
 
 ## Doctrine
 * References
