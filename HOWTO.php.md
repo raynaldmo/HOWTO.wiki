@@ -3302,6 +3302,7 @@ $len = \strlen('I am a string');
 $init = \INI_ALL;
 ```
 #### Links
+* [composer-psr4-example](https://bitbucket.org/raynaldmo/composer-psr4-example/src/master/)
 * [Namespaces and PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)
 
 
