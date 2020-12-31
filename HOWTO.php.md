@@ -3449,10 +3449,11 @@ dynamically
 
 ## PHP 7
 * PHP 7 adds the following features (over PHP 5)
-  * Scalar type hinting
-  * Compound type return declaration
+  * Scalar Type Hinting
+  * Compound Type Return Declaration
     * _**Note:**_ PHP 5 already supports Compound type hinting
-  * Improved error handling
+  * Nullable Types _(Introduced in PHP 7.1)_
+  * Improved Error Handling
 
 ### Scalar Type Hinting
 * Scalar typing hinting does type checking for scalar variables  
@@ -3612,9 +3613,9 @@ echo isItTrue(3.6)          // Uncaught TypeError
 
 #### Scalar Type Hints Summary
 * Return type declarations
-  * Mode is determined by the file that defines the function
+  * _**Mode is determined by the file that defines the function**_
 * Parameter type declarations
-  * Mode is determined by the file calling the function
+  * _**Mode is determined by the file calling the function**_
 * Weak mode casts values to the specified type
 * Strict mode enforces use of the specified type
 * Mode also applies to PHP built-in functions
@@ -3666,6 +3667,39 @@ $input = '';
 $output = F1($input);
 ```
 
+### Nullable Types
+* In strict mode, allows return value to be ```null```
+```
+// Return string or null
+function S($input): ?string {   <=== note the ?
+    return $input;
+}
+
+// Return specified data_type or null
+function F($input): ?<data_type> {   <=== note the ?
+    ...
+    return $someData;
+}
+```
+* In both strict and weak mode, allows function parameters to be null
+```
+// $input can be string or null, $input parameter IS required
+function S(?string $input): <data_type> {
+    ...
+    return $someData;
+}
+
+// $input can be string or null, $input parameter is NOT required
+function S(string $input = null): <data_type> {
+    ...
+    return $someData;
+}
+...
+
+
+```
+
+
 ### Error Handling
 * In PHP 7 most fatal errors are handled like exceptions
   * Fatal errors are _**not**_ exceptions and are implemented in a separate ```Error``` class
@@ -3689,8 +3723,7 @@ try {
 ```
 
 #### Throwable Interface
-* PHP 7 adds the ```Throwable``` interface to consolidate  
-  Exception and Error handling
+* PHP 7 adds the ```Throwable``` interface to consolidate _**Exception**_ and _**Error**_ handling
 * Specify ```Throwable``` in catch block to catch Exceptions _**and**_ Errors
 * ```Exception``` implements ```Throwable```
 * ```Error``` implements ```Throwable```
