@@ -676,15 +676,18 @@ parameters:
 ```Doctrine Object Relational Mapper (ORM)``` is used to access databases
 * Doctrine DBAL is basically a wrapper around _**PHP Data Objects**_ (_PDO_)
   * Can be used completely independent of the Doctrine ORM
-* Doctrine ORM
-  * Each **_database table maps to a class_**
-  * Each **_column in the table maps to a class property_**
+* Doctrine is an _**Object Relational Mapper (ORM)**_
+  * This means:
+    * Each **_database table maps to a class_**
+    * Each **_column in the table maps to a class property_**
 * An **_Entity_** is a class that holds data 
 * Doctrine maps the class to a database table
-* Class files are put in ```src/AppBundle/Entity```
 
 ### Using Doctrine
-* Specify database name and credentials in ```app/config/parameters.yml```
+#### Symfony 3.x
+* Database credentials are in ```app/config/parameters.yml```
+* Class files exist in ```src/AppBundle/Entity```
+
 * Create database
 ```
 bin/console doctrine:database:create
@@ -719,6 +722,21 @@ ALTER TABLE genus ADD sub_family VARCHAR(255) NOT NULL, ADD species_count INT NO
 to update database tables but in a production environment this could break 
 things if for example tables are re-named or data types are modified
 * Use ```DoctrineMigrationsBundle``` instead
+
+#### Symfony 4.x+
+* Database credentials are in ```.env.local```
+* Class files exist in ```src/Entity```
+
+* Create database
+```
+bin/console doctrine:database:create
+```
+* Create Entity class file
+  * Ensure ```MakerBundle``` is installed
+  * Execute ```bin/console make:entity```
+   
+* Create database table
+
 
 ## Database Migrations
 * References
