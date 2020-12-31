@@ -671,7 +671,6 @@ parameters:
 * References
   * [Doctrine Projects](https://www.doctrine-project.org/projects.html)
   * [Databases and the Doctrine ORM](https://symfony.com/doc/current/doctrine.html)
-
 * ```Doctrine Database Abstraction Layer (DBAL)```  and  
 ```Doctrine Object Relational Mapper (ORM)``` is used to access databases
 * Doctrine DBAL is basically a wrapper around _**PHP Data Objects**_ (_PDO_)
@@ -681,7 +680,6 @@ parameters:
     * Each **_database table maps to a class_**
     * Each **_column in the table maps to a class property_**
 * An **_Entity_** is a class that holds data 
-* Doctrine maps the class to a database table
 
 ### Using Doctrine
 #### Symfony 3.x
@@ -696,7 +694,6 @@ bin/console doctrine:database:create
   * Use PhpStorm code generation to generate annotations
   * ```Genus.php``` will map to database table ```genus```
 * Alternately use ```bin/console doctrine:generate:entity``` command to create Entity class
-
 * Create database table
 ```
 # Show SQL command to create table
@@ -711,7 +708,7 @@ Database schema updated successfully! "1" query was executed
 * Implement Controller methods to save/load data to/from database
 * Doctrine ```Entity Manager``` is the _**Service**_ that saves to and queries a database
 
-### Update database table
+### Database Table Update
 * Add more fields to ```src/AppBundle/Entity/Genus.php```
 * Update genus table to add new fields as columns in ```genus``` table
 ```
@@ -728,27 +725,27 @@ things if for example tables are re-named or data types are modified
   * ```composer require doctrine```
 * Database credentials are in ```.env.local```
 * Class files exist in ```src/Entity```
-
 * Create Database
 ```
 bin/console doctrine:database:create
 ```
-* Create Entity Class File
+* Create Entity class file
   * Ensure ```MakerBundle``` is installed
   * Execute ```bin/console make:entity```
    
-* Create Database Table
+* Create database table
 ```
 bin/console doctrine:make:migration
 ```
-* Execute Migration
+* Execute migration
 ```
 bin/console doctrine:migrations:migrate
 ```
-* Show Migration status
+* Show migration status
 ```
 bin/console doctrine:migrations:status
 ```
+* Implement Controller methods to save/load data to/from database
 
 ## Database Migrations
 ### Symfony 3.x
