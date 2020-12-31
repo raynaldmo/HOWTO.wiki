@@ -2313,6 +2313,19 @@ class mathFunctions {
 
 echo mathFunctions::PI; // '3.14159265';
 ```
+* PHP 7.1 added support for _**Private Constants**_
+```
+// Ex2
+class mathFunctions {
+  private const PI = '3.14159265';
+  public getPI() {
+    return self::PI;
+  }
+}
+
+echo mathFunctions::PI;               <=== this generates an error
+echo (new MathFunction())->getPI();   <=== this works
+```
 
 ### Scope Resolution Operator
 * Use scope resolution operator to:
@@ -3452,8 +3465,11 @@ dynamically
   * Scalar Type Hinting
   * Compound Type Return Declaration
     * _**Note:**_ PHP 5 already supports Compound type hinting
-  * Nullable Types _(Introduced in PHP 7.1)_
+  * Nullable Types _(PHP 7.1)_
   * Improved Error Handling
+  * Private Constants
+  * ```iterable``` Pseudo-Type _(PHP 7.1)_
+  * Multi Exception Catch _(PHP 7.1)_
 
 ### Scalar Type Hinting
 * Scalar typing hinting does type checking for scalar variables  
@@ -3668,7 +3684,7 @@ $output = F1($input);
 ```
 
 ### Nullable Types
-* In strict mode, allows return value to be ```null```
+* In _**Strict Mode**_, allows return value to be ```null```
 ```
 // Return string or null
 function S($input): ?string {   <=== note the ?
@@ -3681,7 +3697,7 @@ function F($input): ?<data_type> {   <=== note the ?
     return $someData;
 }
 ```
-* In both strict and weak mode, allows function parameters to be null
+* In both _**Strict and Weak Mode,**_ allows function parameters to be ```null```
 ```
 // $input can be string or null, $input parameter IS required
 function S(?string $input): <data_type> {
@@ -3689,6 +3705,7 @@ function S(?string $input): <data_type> {
     return $someData;
 }
 
+// Compare above to below
 // $input can be string or null, $input parameter is NOT required
 function S(string $input = null): <data_type> {
     ...
