@@ -670,7 +670,7 @@ parameters:
 ## Doctrine
 * References
   * [Doctrine Projects](https://www.doctrine-project.org/projects.html)
-  * [Databases and the Doctrine ORM](https://symfony.com/doc/3.4/doctrine.html#learn-more)
+  * [Databases and the Doctrine ORM](https://symfony.com/doc/current/doctrine.html)
 
 * ```Doctrine Database Abstraction Layer (DBAL)```  and  
 ```Doctrine Object Relational Mapper (ORM)``` is used to access databases
@@ -724,21 +724,34 @@ things if for example tables are re-named or data types are modified
 * Use ```DoctrineMigrationsBundle``` instead
 
 #### Symfony 4.x+
+* Install doctrine
+  * ```composer require doctrine```
 * Database credentials are in ```.env.local```
 * Class files exist in ```src/Entity```
 
-* Create database
+* Create Database
 ```
 bin/console doctrine:database:create
 ```
-* Create Entity class file
+* Create Entity Class File
   * Ensure ```MakerBundle``` is installed
   * Execute ```bin/console make:entity```
    
-* Create database table
-
+* Create Database Table
+```
+bin/console doctrine:make:migration
+```
+* Execute Migration
+```
+bin/console doctrine:migrations:migrate
+```
+* Show Migration status
+```
+bin/console doctrine:migrations:status
+```
 
 ## Database Migrations
+### Symfony 3.x
 * References
   * [DoctrineMigrationsBundle](https://symfony.com/doc/1.3/bundles/DoctrineMigrationsBundle/index.html)
 * Install the bundle
@@ -754,7 +767,7 @@ bin/console | grep migrations
   doctrine:migrations:execute             Execute a single migration version up or down manually.
 ...
 ```
-### Migration Workflow
+#### Migration Workflow
 * Add code that would affect database and/or database table(s)
 * **_Don't_** run ```bin/console doctrine:schema:update --force```
 * Run ```bin/console doctrine:migrations:diff```
@@ -762,6 +775,15 @@ bin/console | grep migrations
 * View file and check if ok
 * Run ```bin/console doctrine:migrations:migrate``` to execute migration
   
+### Symfony 4.x
+#### Migration Workflow
+* For any database change follow these steps:
+  * Make change(s) in Entity class file
+  * Run ```bin/console doctrine:make:migration``` - generates ```migrations/Versionxxx.php``` file
+  * Run ```bin/console doctrine:migrations:migrate``` to execute migration
+
+* The ```make:migration``` command looks at the Entity file and the database.
+If it sees differences between the two, it generates the SQL necessary to update the database
 
 ## Data Fixtures
 * Use ```DoctrineFixturesBundle``` and ```nelmio/alice``` library
