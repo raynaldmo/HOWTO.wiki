@@ -2327,12 +2327,13 @@ echo mathFunctions::PI;               <=== this generates an error
 echo (new MathFunction())->getPI();   <=== this works
 ```
 
-### Scope Resolution Operator
+### Scope Resolution Operator ```::```
 * Use scope resolution operator to:
   * Access static properties and constants
   * Access static properties within a class method - use with ```self``` keyword
   * Allow access to overridden class properties or methods
   * Access class members through class as opposed through instances of the class (objects)
+  * Get the fully qualified name of a class
 ```
 // Ex1 - Access static properties and constants
 class Class1 {
@@ -2382,6 +2383,13 @@ class Class1 {
 }
 
 echo Class1::staticProperty;  // 1
+```
+```
+// Ex5 - Get the fully qualified name of class ClassName
+namespace Name\Space;
+class ClassName {}
+
+echo ClassName::class;  // Name\Space\ClassName
 ```
 
 ### Methods
@@ -2886,7 +2894,7 @@ echo $mgr->getName() . PHP_EOL;   // 'Manager manager'
 ```
 
 * To force parent constructor to be called, use ```parent``` keyword  
-  with scope resolution operator ```::```
+with scope resolution operator ```::```
 ```
 // Ex2
 class Executive extends Manager {
