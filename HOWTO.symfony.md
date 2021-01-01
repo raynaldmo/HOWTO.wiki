@@ -705,10 +705,9 @@ bin/console doctrine:schema:update --force
 Updating database schema...
 Database schema updated successfully! "1" query was executed
 ```
-* Implement Controller methods to save/load data to/from database
-* Doctrine ```Entity Manager``` is the _**Service**_ that saves to and queries a database
 
-### Database Table Update
+
+* Database table update
 * Add more fields to ```src/AppBundle/Entity/Genus.php```
 * Update genus table to add new fields as columns in ```genus``` table
 ```
@@ -720,6 +719,7 @@ to update database tables but in a production environment this could break
 things if for example tables are re-named or data types are modified
 * Use ```DoctrineMigrationsBundle``` instead
 
+### 
 #### Symfony 4.x+
 * Install doctrine
   * ```composer require doctrine```
@@ -806,8 +806,9 @@ bin/console doctrine:fixtures:load --append
 * In ```fixtures.yml``` change ```name: name<()>``` to ```name: genus<()>```
 
 ## Doctrine Queries
-* References
-  * [Querying for Objects](https://symfony.com/doc/3.4/doctrine.html#doctrine-queries)
+* [Querying for Objects](https://symfony.com/doc/current/doctrine.html#doctrine-queries)
+* Implement Controller methods to save/load data to/from database
+* Doctrine ```Entity Manager``` is the _**Service**_ that saves to and queries a database
 
 * Doctrine ```EntityRepository``` comes with _**built-in**_ methods to fetch objects
 ```
