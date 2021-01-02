@@ -391,6 +391,12 @@ bin/console debug:router
 * ```public/``` directory is web server document root and **_are publicly accessible_**
 * Files outside of ```public/``` are **_not_** publicly accessible
 
+## Twig Extensions
+* [How to Write a custom Twig Extension](https://symfony.com/doc/current/templating/twig_extension.html)
+* [Creating Lazy-Loaded Twig Extensions](https://symfony.com/doc/current/templating/twig_extension.html#creating-lazy-loaded-twig-extensions)
+### Symfony 4.x +
+* Use ```bin/console make:twig-extension``` command to generate ```src/Twig/AppExtension.php``` file
+
 ##  Generating URLs
 * When creating links to other pages, instead of _hardcoding_ URLs in templates,  
   use the Twig ```path()``` function in templates
@@ -630,7 +636,7 @@ $ bin/console about
 
 
 ## Parameters - Variables of Configuration
-* In addition to holding Services the Service Container also hold parameters
+* In addition to holding Services, the Service Container also hold parameters
 * **_Parameters have the syntax:_** ```%parameter_name%```
 
 ### Show parameters
@@ -659,6 +665,13 @@ bin/console debug:container --parameter=kernel.debug
 # services_dev.yaml
 parameters:
     cache_adapter: 'cache.adapter.filesystem'
+...
+```
+* Use ```getParameter()``` call in controller to retrieve parameters values
+```
+// Ex 1
+...
+ $debug = $this->getParameter('kernel.debug');
 ...
 ```
 ## MakerBundle
@@ -805,43 +818,38 @@ bin/console doctrine:fixtures:load --append
 **_custom Faker formatter_** to customize Genus names
 * In ```fixtures.yml``` change ```name: name<()>``` to ```name: genus<()>```
 
-## Doctrine Queries
-* [Querying for Objects](https://symfony.com/doc/current/doctrine.html#doctrine-queries)
-* Implement Controller methods to save/load data to/from database
+## Doctrine Usage
 * Doctrine ```Entity Manager``` is the _**Service**_ that saves to and queries a database
+* Implement Entity Manager methods in controllers to save/load data to/from database
 
-* Doctrine ```EntityRepository``` comes with _**built-in**_ methods to fetch objects
-```
-// Finds an entity by its primary key / identifier
-find()
+### Persisting Data
+* Use ```EntityManager->persist()``` and ```EntityManager->flush()``` methods
 
-// Finds all entities in the repository
-findAll()
+### Data Queries
+* [Querying for Objects](https://symfony.com/doc/current/doctrine.html#doctrine-queries)
+* Use Doctrine ```EntityRepository``` class / object
+* ```EntityRepository``` class comes with _**built-in**_ methods to fetch objects
+  * ```find()``` - find an entity by its primary key / identifier
+  * ```findAll()``` -  find all entities in the repository
+  * ```findOneBy()``` - find a single entity by a set of criteria
+  * ```findBy``` - find entities by a set of criteria
+  * ```findOneById()```, ```findOneByName()``` -  Dynamic method names to find a single entity based on a column value
+* All of the above methods return an object of the given Entity type
+* If these methods aren't sufficient, _**custom queries**_ can be written
 
-// Finds a single entity by a set of criteria
-findOneBy([colum1_name => value, colunn2_name => value, ...])
-
-// Finds entities by a set of criteria.
-findBy([colum1_name => value, column2_name => value, ...])
-
-// Dynamic method names to find a single entity based on a column value
-findOneById()        
-findOneByName()
-```
-
-* If these methods aren't sufficient, custom queries can be written
-* _**Custom queries**_ should be put in their own repository file _(Best Practice)_   
-  * e.g. ```src/AppBundle/Entity/<Entity_Name>Repository.php```
-* See [How to Create custom Repository Classes](https://symfony.com/doc/3.4/doctrine/repository.html)
+### Custom Queries
+* [How to Create custom Repository Classes](https://symfony.com/doc/current/doctrine/repository.html)
+* Custom queries should be put in their own repository file _(Best Practice)_   
+  * e.g. ```../Entity/<Entity_Name>Repository.php```
 * _**Three ways to do custom queries**_
   * Use Doctrine Data Query Language (DQL)
   * Use Query Builder
   * Use Raw SQL
 
-### Doctrine Data Query Language (DQL)
-* See [Doctrine Query Language](https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/dql-doctrine-query-language.html)
+#### Doctrine Data Query Language (DQL)
+* [Doctrine Query Language](https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/dql-doctrine-query-language.html)
 * DQL is similar to SQL syntax but you work with classes instead of tables
-* Use  ```EntityRepository``` ```createQuery()``` method
+* Use  ```EntityRepository->createQuery()``` method
 ```
 class CategoryRepository extends EntityRepository
 {
@@ -856,8 +864,8 @@ class CategoryRepository extends EntityRepository
 }
 
 ```
-### Query Builder
-* Use  ```EntityRepository``` ```createQueryBuilder()``` method
+#### Query Builder
+* Use  ```EntityRepository->createQueryBuilder()``` method
 ```
 class CategoryRepository extends EntityRepository {
 
@@ -949,7 +957,7 @@ class FortuneCookieRepository extends EntityRepository
 }
 ```
 
-### Raw SQL
+#### Raw SQL
 * See [Data Retrieval And Manipulation](https://www.doctrine-project.org/projects/doctrine-dbal/en/2.9/reference/data-retrieval-and-manipulation.html)
 
 * Example
@@ -1116,8 +1124,6 @@ class GenusNoteRepository extends EntityRepository
       ->execute();
   }
 ```
-
-
 
 ## Forms
 * References
