@@ -304,26 +304,19 @@ show table status like 'table_name'\G
 ## Relational Database Concepts
 * A _**Relational Database**_ is a _collection of data stored in tables_
 _with links between the tables_
-
 * A database _**Schema**_ is the set of tables, table structure and the relationship 
 between tables in a database
-
 * A table consists of _**rows and columns**_, both of which hold data
-
 * Each _**table column**_ is assigned a specific data type
   * The data type determines what kind of data the column is allowed to hold
   * Specifying the column data type helps to maintain the integrity of the data
-
 * A _**row is a record in the table**_ - the record is composed of a single set of  
 the columns defined for the table.
-
 * The **Primary Key** of a table is a column or set of columns whose value(s)  
 _uniquely identify every row in a table_
-
 * _**Foreign Keys(s)**_ in a table is/are column(s) in one table that contains  
 the primary key value from another table
   * _**Foreign keys are used for data integrity**_ 
-
 * Table _**Join**_ is a mechanism used to associate tables when query-ing data  
 from tables
   * Used with the **SELECT** statement
@@ -340,34 +333,29 @@ logically into smaller, more manageable tables.
   * A much more flexible database design
   * A better handle on database security
   * Reinforcement of the concept of referential integrity
-
 * There are a series of rules called _**Normal Forms**_ that help define the  
 organization of the database
 
 #### Data Relationships
 * Data relationships refers to how data in one table relates to the  
 data in another table.
-
 * There are three types of relationships  
   * one-to-one
   * one-to-many
   * many-to-many
   * (a fourth is un-related)
-
 * Avoid defining tables with many-to-many relationships
   * Re-design these types of tables with multiple tables with one-to-many relationships
 
 #### Design Steps
 * First step to creating and using a database is to define the database  
 structure - i.e. _**database schema**_
-
 * Second step is to identify/create a Primary Key
   * Primary KEY
     * Always has a value.
     * Value never changes
     * Unique value for each row in table
     * Cannot have NULL value
-
 * Third step - proceed with _**Normalization**_ process
 
 ##### First Normal Form (1NF)
