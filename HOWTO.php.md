@@ -1463,10 +1463,8 @@ or a float and the result is an integer or a float
 
 * If both operands are integers, no conversion is necessary and result
 is an integer
-
 * If both operands are floats, no conversion is necessary and result
 is a float
-
 * If either operand is a float/double, both operands are converted to 
 float and result is float
 ```
@@ -1522,11 +1520,8 @@ be parsed as a number
 
 #### Comparison Operators ```==, === !=, !== <>, <, >, <=, >=```
 * In general same type conversion behavior applies as with **Arithmetic operators**
-
 * Above behavior also applies when using switch statement
-
 * Type conversion is _**not**_ performed for ```===, !==``` operators
-
 * If comparison is between number and string, string is converted to number
 and comparison is performed numerically. If string can't be parsed to number,
 it's set to 0
@@ -1610,6 +1605,68 @@ array(3) {
 }
 ```
 * See PHP Manual for more examples
+
+### Shortnand Comparison Operators
+* [Shorthand Comparison Operators](https://stitcher.io/blog/shorthand-comparisons-in-php)
+* Shorthand ternary operator (```?:```)
+  * Used to shorten if/else structures
+```
+// Ex 1
+$initial = false   // or null or 0 or "" or null
+$result = $initial ?: 'default';
+echo $result;  // 'default'
+
+$initial = 'some string'
+$result = $initial ?: 'default';
+echo $result;  // 'some string'
+
+// compare with long version
+$result = $initial ? $initial : 'default';
+```
+* Null coalescing operator (```??```)
+  * Introduced in PHP 7
+  * Used to provide default values _instead of null_
+```
+// Ex 1
+$result = $undefined ?? 'fallback'; 
+echo $result;  // 'fallback'
+
+$unassigned;
+$result = $unassigned ?? 'fallback'; 
+echo $result; // 'fallback'
+
+$assigned = 'foo';
+$assigned ?? 'fallback'; // 'foo'
+
+'' ?? 'fallback'; // ''
+'foo' ?? 'fallback'; // 'foo'
+'0' ?? 'fallback'; // '0'
+0 ?? 'fallback'; // 0
+false ?? 'fallback'; // false
+```
+
+* Spaceship operator
+  * Introduced in PHP 7
+  * Used to compare two values (integer, string, array or object)
+  * 0 will be returned when both operands are equals
+  * 1 when the left operand is larger
+  * -1 when the right operand is large
+```
+// Ex 1
+// integer comparison
+1 <=> 2;  // -1
+
+// string comparison
+'a' <=> 'z'; // -1
+
+// array comparison
+[[1, 2], [2, 2]] <=> [[1, 2], [1, 2]]; // 1
+
+// object comparison
+$dateA = DateTime::createFromFormat('Y-m-d', '2000-02-01');
+$dateB = DateTime::createFromFormat('Y-m-d', '2000-01-01');
+$dateA <=> $dateB; // 1
+```
 
 ### Variables
 * In PHP function names, keywords and class names are _**case insensitive**_
