@@ -602,7 +602,6 @@ _**referential integrity**_
     * No two table rows can have the same Primary Key
     * If a record is inserted with an existing Primary Key value, insert will fail  
       and _"Duplicate Key"_ error will be generated
-
   * **Unique Column (Unique Key)**
     * A Unique Column (also called Unique Key or Unique Index) constraint in a table  
       is similar to Primary Key in that the value in that column for all table rows 
@@ -610,7 +609,6 @@ _**referential integrity**_
     * A Unique Key can be placed on any column and on multiple columns
     * A _"Duplicate Key"_ error will result if a table row is inserted with a column  
       value that is the same the existing Unique Key
-
   * **Foreign Key**
     * A Foreign Key is a column in one table that contains the Primary Key value  
       from another table
@@ -672,7 +670,6 @@ CREATE TABLE child
 * The foreign key in this case uses ON DELETE CASCADE to specify that when a row  
 is deleted from the parent table, MySQL also should remove child rows with a  
 matching par_id value automatically.
-
 * ON UPDATE CASCADE indicates that if a parent row par_id value is changed,  
 MySQL also should change any matching par_id values in the child table to the  
 new value
@@ -682,7 +679,6 @@ new value
   * NULL is generally the default for a column - this allows a NULL  
     value in the column
   * If NOT NULL is specified, valid data is required in the column
-
 * **Check Constraint**
 * CHK constraints check the validity of data entered a into a table column
 * Check constraints provide back-end database edits,  
@@ -699,7 +695,6 @@ new value
 * Two main versions of INSERT statement
   * Use ```VALUES``` keyword
   * Use ```SELECT``` clause to load row(s) of data into target table
-
 * Use ```VALUES``` keyword to insert data
   * All column names must be specified
 * Note: If ```PRIMARY KEY``` is set to auto-increment, it can omitted when  
@@ -734,7 +729,6 @@ VALUES (1011, 'Alaina', 'Hallmark', 'Route 2, Box 203B',
 ```
 INSERT INTO table (column, ...) SELECT clause
 ```
-
 * Add customer David Smith to Employee table
 ```
 INSERT INTO Employees
@@ -762,7 +756,6 @@ SELECT 'Hot Dog Spinner' AS ProductName,
 FROM Categories
 WHERE CategoryDescription = 'Bikes'
 ```
-
 * Archive all orders and order details for orders placed before January 1, 2013.
 * Step 1 - Archive data from Orders table
 ```
