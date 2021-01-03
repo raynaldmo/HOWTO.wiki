@@ -1606,7 +1606,7 @@ array(3) {
 ```
 * See PHP Manual for more examples
 
-### Shortnand Comparison Operators
+### Shorthand Comparison Operators
 * [Shorthand Comparison Operators](https://stitcher.io/blog/shorthand-comparisons-in-php)
 * Shorthand ternary operator (```?:```)
   * Used to shorten if/else structures
@@ -1650,7 +1650,7 @@ false ?? 'fallback'; // false
   * Used to compare two values (integer, string, array or object)
   * 0 will be returned when both operands are equals
   * 1 when the left operand is larger
-  * -1 when the right operand is large
+  * -1 when the right operand is larger
 ```
 // Ex 1
 // integer comparison
