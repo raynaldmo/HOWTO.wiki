@@ -683,6 +683,7 @@ parameters:
 ## Doctrine
 * References
   * [Doctrine Projects](https://www.doctrine-project.org/projects.html)
+  * [Getting Started with Doctrine](https://www.doctrine-project.org/projects/doctrine-orm/en/current/tutorials/getting-started.html)
   * [Databases and the Doctrine ORM](https://symfony.com/doc/current/doctrine.html)
 * ```Doctrine Database Abstraction Layer (DBAL)```  and  
 ```Doctrine Object Relational Mapper (ORM)``` is used to access databases
@@ -718,8 +719,6 @@ bin/console doctrine:schema:update --force
 Updating database schema...
 Database schema updated successfully! "1" query was executed
 ```
-
-
 * Database table update
 * Add more fields to ```src/AppBundle/Entity/Genus.php```
 * Update genus table to add new fields as columns in ```genus``` table
@@ -959,7 +958,6 @@ class FortuneCookieRepository extends EntityRepository
 
 #### Raw SQL
 * See [Data Retrieval And Manipulation](https://www.doctrine-project.org/projects/doctrine-dbal/en/2.9/reference/data-retrieval-and-manipulation.html)
-
 * Example
 ```
 class FortuneCookieRepository extends EntityRepository
