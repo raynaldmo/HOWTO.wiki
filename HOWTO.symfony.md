@@ -980,13 +980,19 @@ class FortuneCookieRepository extends EntityRepository
     }
 }
 ```
+### ParamConversion
+* [@ParamConverter](https://symfony.com/doc/current/bundles/SensioFrameworkExtraBundle/annotations/converters.html)
+* The ```@ParamConverter``` annotation calls converters to convert request parameters to objects
+* Use in controller methods to _automatically_ query / retrieve a single (i.e ```findOneBy()```) entity / db entry
+* This feature requires ```sensio/framework-extra-bundle``` to be installed
+
 ### Doctrine Filter
 * See https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html
 
 ## Doctrine Relationships
 * Abstraction layer that deals with defining database table relationships
   * i.e How are the tables _**JOIN-ed**_
-* See https://symfony.com/doc/3.4/doctrine/associations.html
+* See https://symfony.com/doc/current/doctrine/associations.html
 * Create skeleton ```GenusNote Entity``` - will eventually map to genus_note table  
 database
 ```
@@ -1037,11 +1043,6 @@ when creating a genus_note
 ```
 bin/console doctrine:fixtures:load --append
 ```
-
-### Param Conversion
-* Use "Param Conversion" for ```GenusController:getNotesAction()``` method
-* See https://symfony.com/doc/master/bundles/SensioFrameworkExtraBundle/annotations/converters.html
-
 ### OneToMany: Inverse Side of the Relation
 * In ```GenusController:getNotesAction``` method we have a genus object but how do  
 we get the related notes for the object ?
