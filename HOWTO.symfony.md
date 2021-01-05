@@ -731,9 +731,8 @@ to update database tables but in a production environment this could break
 things if for example tables are re-named or data types are modified
 * Use ```DoctrineMigrationsBundle``` instead
 
-### 
 #### Symfony 4.x+
-* Install doctrine
+* Install Doctrine
   * ```composer require doctrine```
 * Database credentials are in ```.env.local```
 * Class files exist in ```src/Entity```
@@ -747,7 +746,7 @@ bin/console doctrine:database:create
    
 * Create database table
 ```
-bin/console doctrine:make:migration
+bin/console make:migration
 ```
 * Execute migration
 ```
@@ -786,15 +785,17 @@ bin/console | grep migrations
   
 ### Symfony 4.x
 #### Migration Workflow
-* For any database change follow these steps:
-  * Make change(s) in Entity class file
-  * Run ```bin/console doctrine:make:migration``` - generates ```migrations/Versionxxx.php``` file
+* For any database change (adding or modifying fields etc) follow these steps:
+  * Run ```bin/console doctrine:make:entity``` 
+    * Can also manually make change(s) in Entity class file
+  * Run ```bin/console make:migration``` - generates ```migrations/Versionxxx.php``` file
   * Run ```bin/console doctrine:migrations:migrate``` to execute migration
 
 * The ```make:migration``` command looks at the Entity file and the database.
 If it sees differences between the two, it generates the SQL necessary to update the database
 
 ## Data Fixtures
+### Symfony 3.x
 * Use ```DoctrineFixturesBundle``` and ```nelmio/alice``` library
 * See 
   * https://symfony.com/doc/master/bundles/DoctrineFixturesBundle/index.html
@@ -816,6 +817,17 @@ bin/console doctrine:fixtures:load --append
 * In ```fixtures.yml``` and ```LoadFixtures.php``` add support for  
 **_custom Faker formatter_** to customize Genus names
 * In ```fixtures.yml``` change ```name: name<()>``` to ```name: genus<()>```
+
+### Symfony 4.x
+* [DoctrineFixturesBundle]( https://symfony.com/doc/current/bundles/DoctrineFixturesBundle/index.html)
+* Install ```doctrine/doctrine-fixtures-bundle (DoctrineFixturesBundle)```
+```
+composer require orm-fixtures --dev --with-all-dependencies
+```
+* Generate fixtures class
+```
+ bin/console make:fixtures
+```
 
 ## Doctrine Usage
 * Doctrine ```Entity Manager``` is the _**Service**_ that saves to and queries a database
