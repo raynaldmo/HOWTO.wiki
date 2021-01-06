@@ -532,7 +532,6 @@ drupal dpl field.formatter
   * Configurable Fields
     * Configurable fields are typically created through the UI
       * Attached to an entity type bundle, and exported to code  
-
 * Both Base fields and Configurable fields are built on the [Typed Data API](https://www.drupal.org/docs/8/api/typed-data-api)  
 * Typed Data API
   * Used to model Content Entity field data
@@ -541,7 +540,6 @@ drupal dpl field.formatter
       * Defines available data types (StringData, IntegerData, TimeStamp etc.)
     * Data Definitions
       * Data definitions are the objects used to store all that meaning about the underlying data
-
 * Content Entities support revisions and translations
 * Example Content Entities
   * Node (Content)
