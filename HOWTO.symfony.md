@@ -824,9 +824,33 @@ bin/console doctrine:fixtures:load --append
 ```
 composer require orm-fixtures --dev --with-all-dependencies
 ```
-* Generate fixtures class
+* Generate fixtures class -  This will generate skeleton ```DataFixtures/xxxFixtures.php```
 ```
  bin/console make:fixtures
+```
+* Implement fixtures code in ```DataFixtures/xxxFixtures.php```
+* Execute load data fixtures command
+```
+bin/console doctrine:fixtures:load           // drop all db rows
+bin/console doctrine:fixtures:load --append  // append to db rows
+```
+#### Use Faker library for Seeding Data
+[Faker is a PHP library that generates fake data for you](https://github.com/fzaninotto/Faker)
+* Install Faker
+```
+composer require --dev fzaninotto/faker
+```
+* Optionally use [FakerMarkdownGenerator](https://github.com/DavidBadura/FakerMarkdownGenerator) to
+create dummy Markdown data
+```
+composer require --dev davidbadura/faker-markdown-generator
+```
+* Use ```StofDoctrineExtensionsBundle``` to 
+  * Auto create URL ```slug``` from titles (_Sluggable_)
+  * Auto create ```create``` and ```updated``` timestamps on Entities (_Timestampable_)
+* [StofDoctrineExtensionsBundle](https://github.com/stof/StofDoctrineExtensionsBundle)
+```
+composer require stof/doctrine-extensions-bundle
 ```
 
 ## Doctrine Usage
