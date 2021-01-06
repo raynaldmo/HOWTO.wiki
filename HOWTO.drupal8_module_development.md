@@ -513,7 +513,6 @@ drupal dpl field.formatter
 * Entities (_introduced in Drupal 7_) are objects that are used for persistent storage of content and configuration information.
 * The principal way in which data is constructed is through _Fields_
 * _Entities then are essentially just a collection of different types of fields which hold various types of data_
-
 * There are two types of Entities
   * Content 
   * Configuration
