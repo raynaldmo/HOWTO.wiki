@@ -2035,10 +2035,8 @@ _**understand set operations**_
     * “Show me all the recipes that contain either lamb _**or**_ rice.”
     * “Show customers who ordered either a bicycle _**or**_ a helmet.”
     * “List the names and addresses for both staff and students.”
-
 * To implement the above set operations in SQL, ```SELECT``` is used 
 with ```INNER JOIN```, ```LEFT JOIN```, ```RIGHT JOIN``` or ```UNION``` clause
-
 * For set _**Intersection**_ use ```INNER JOIN``` clause
 * For set _**Difference**_ use ```LEFT/RIGHT JOIN``` clause
 * For set _**Union**_ use ```UNION``` clause
@@ -2049,7 +2047,6 @@ with ```INNER JOIN```, ```LEFT JOIN```, ```RIGHT JOIN``` or ```UNION``` clause
 * The column values are normally ```PRIMARY and FOREIGN key``` values
 * A _**Join**_ that combines each row of each table with each row in every other
 table to produce all possible combinations is known as the “cartesian product”
-
 * Given these two tables
 ```
 Table t1:     Table t2:
@@ -2093,7 +2090,6 @@ SELECT * FROM t1 JOIN t2;
     * “List customers and the entertainers they booked” (JOIN on the engagement number)
     * “Show students and their teachers who have the same first name.” (JOIN on the first name)
     * “Display all the ingredients for recipes that contain carrots.” (JOIN on the ingredient ID)
-
 * _**OUTER JOIN**_
   * _SET DIFFERENCE_
   * Used to _**find items that are in one table but not another**_
@@ -2101,13 +2097,11 @@ SELECT * FROM t1 JOIN t2;
   * An OUTER JOIN also shows matches but can also show rows in one table that  
     have no match in the other table
   * Columns in rows where there is no match are shown as NULL
-
 * Two kinds of outer joins are ```LEFT JOIN``` and ```RIGHT JOIN```
   * ```LEFT JOIN``` identifies rows in the left table that are not matched by the  
     right table
   * i.e.  “Which values are missing?”
   * ```RIGHT JOIN``` is the same except that the roles of the tables are reversed
-
 * Example
 ```
 Table t1:     Table t2:
@@ -2136,7 +2130,6 @@ SELECT t1.*, t2.* FROM t1 LEFT JOIN t2 ON t1.i1 = t2.i2;
 SELECT t1.*, t2.* FROM t1 LEFT JOIN t2 ON t1.i1 = t2.i2;
 SELECT t1.*, t2.* FROM t2 RIGHT JOIN t1 ON t1.i1 = t2.i2;
 ```
-
 * Find un-matched rows in t2 based on key values i1 and i2
 ```
 SELECT t1.*, t2.* FROM t1 LEFT JOIN t2 ON t1.i1 = t2.i2
@@ -2148,7 +2141,6 @@ WHERE t2.i2 IS NULL;
 |  1 | a  | NULL | NULL |
 +----+----+------+------+
 ```
-
 *  Or simply
 ```
 SELECT t1.* FROM t1 LEFT JOIN t2 ON t1.i1 = t2.i2
@@ -2160,7 +2152,6 @@ WHERE t2.i2 IS NULL;
 |  1 | a  |
 +----+----+
 ```
-
 * _**UNION**_
   * A ```UNION``` combines table rows whereas a ```JOIN``` combines table columns
   * Allows you to combine the output of more than one ```SELECT``` statement  
@@ -2192,7 +2183,6 @@ FROM table1 JOIN table2 JOIN [, table3 ]
 WHERE (table1.colx = table2.colx)
 [ AND (table1.coly = table3.coly) ]
 ```
-
 * Given these two tables
 ```
 Table t1:     Table t2:
@@ -2217,7 +2207,6 @@ SELECT t1.*, t2.* FROM t1, t2 WHERE t1.i1 = t2.i2;
 |  3 | c  |  3 | b  |
 +----+----+----+----+
 ```
-
 * Show orders for a particular customer (CustomerID 1001)
 ```
 SELECT c.CustomerID, c.CustFirstName, c.CustLastName, o.OrderNumber,
@@ -2239,7 +2228,6 @@ ORDER BY o.OrderDate DESC;
 |       1001 | Suzanne       | Viescas      |         931 | 2013-02-27 |
 |       1001 | Suzanne       | Viescas      |         898 | 2013-02-21 |
 ```
-
 * Show order information for a particular order (OrderNumber 931)
 ```
 select o.OrderNumber, o.OrderDate, c.CustomerID, c.CustFirstName,
@@ -2260,7 +2248,6 @@ o.OrderNumber = 931;
 |         931 | 2013-02-27 |       1001 | Suzanne       | Viescas      | ...
 +-------------+------------+------------+---------------+--------------+ ...
 ```
-
 * Show orders for a particular date
 ```
 select distinct o.OrderNumber, o.OrderDate, c.CustomerID,
@@ -2316,7 +2303,6 @@ order by o.OrderNumber limit 10;
 +-------------+------------+-----------------------------------+------+---------+---------+
 10 rows in set (0.00 sec)
 ```
-
 * Show monthly order totals
 ```
 select Year(OrderDate) as Year, Month(OrderDate) as Month, count(*) as Orders
@@ -2336,7 +2322,6 @@ order by Year desc, Month asc;
 +------+-------+--------+
 6 rows in set (0.00 sec)
 ```
-
 * List employees and the customers for whom they booked an order
 ```
 select e.EmployeeID, e.EmpLastName, o.OrderNumber, o.CustomerID, c.CustLastName
@@ -2360,7 +2345,6 @@ order by e.EmpLastName,c.CustomerID;
 |        706 | Viescas     |         942 |       1002 | Thompson     |
 +------------+-------------+-------------+------------+--------------+
 ```
-
 * Show vendors and the products they supply us
 ```
 select v.VendorID,v.VendName,pv.ProductNumber
