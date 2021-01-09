@@ -786,7 +786,7 @@ bin/console | grep migrations
 ### Symfony 4.x
 #### Migration Workflow
 * For any database change (adding or modifying fields etc) follow these steps:
-  * Run ```bin/console doctrine:make:entity``` 
+  * Run ```bin/console make:entity``` 
     * Can also manually make change(s) in Entity class file
   * Run ```bin/console make:migration``` - generates ```migrations/Versionxxx.php``` file
   * Run ```bin/console doctrine:migrations:migrate``` to execute migration
@@ -854,8 +854,8 @@ composer require stof/doctrine-extensions-bundle
 ```
 
 ## Doctrine Usage
-* Doctrine ```Entity Manager``` is the _**Service**_ that saves to and queries a database
-* Implement Entity Manager methods in controllers to save/load data to/from database
+* Doctrine ```EntityManager``` is the _**Service**_ that saves to and queries a database
+* Implement ```EntityManager``` methods in controllers to save/load data to/from database
 
 ### Persisting Data
 * Use ```EntityManager->persist()``` and ```EntityManager->flush()``` methods
@@ -1026,9 +1026,10 @@ class FortuneCookieRepository extends EntityRepository
 * See https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html
 
 ## Doctrine Relationships
+* [https://symfony.com/doc/current/doctrine/associations.html](https://symfony.com/doc/current/doctrine/associations.html)
 * Abstraction layer that deals with defining database table relationships
   * i.e How are the tables _**JOIN-ed**_
-* See https://symfony.com/doc/current/doctrine/associations.html
+### Symfony 3.x
 * Create skeleton ```GenusNote Entity``` - will eventually map to genus_note table  
 database
 ```
@@ -1124,7 +1125,6 @@ millions of records exist
 ```
 class GenusNoteRepository extends EntityRepository
 {
-
   /**
    * @param \AppBundle\Entity\Genus $genus
    * @return Genus array
@@ -1138,7 +1138,6 @@ class GenusNoteRepository extends EntityRepository
       ->getQuery()
       ->execute();
   }
-
 }
 
 ```
@@ -1159,6 +1158,51 @@ class GenusNoteRepository extends EntityRepository
       ->execute();
   }
 ```
+### Symfony 4.x
+* Run ```bin/console make:entity``` to create new Entity / db table
+* This new Entity will have a data relationship to a current Entity
+* Add field (i.e. ```Foreign Key```) in new Entity to establish relation
+* Choose ```relation``` as field type and follow prompts given by ```bin/console make:entity```
+```
+$ bin/console make:entity
+
+ Class name of the entity to create or update (e.g. DeliciousPopsicle):
+ > Comment
+
+ Your entity already exists! So let's add some new fields!
+
+ New property name (press <return> to stop adding fields):
+ > article
+
+ Field type (enter ? to see all types) [string]:
+ > relation
+
+ What class should this entity be related to?:
+ > Article
+
+What type of relationship is this?
+ ------------ ---------------------------------------------------------------------- 
+  Type         Description                                                           
+ ------------ ---------------------------------------------------------------------- 
+  ManyToOne    Each Comment relates to (has) one Article.                            
+               Each Article can relate to (can have) many Comment objects            
+                                                                                     
+  OneToMany    Each Comment can relate to (can have) many Article objects.           
+               Each Article relates to (has) one Comment                             
+                                                                                     
+  ManyToMany   Each Comment can relate to (can have) many Article objects.           
+               Each Article can also relate to (can also have) many Comment objects  
+                                                                                     
+  OneToOne     Each Comment relates to (has) exactly one Article.                    
+               Each Article also relates to (has) exactly one Comment.               
+ ------------ ---------------------------------------------------------------------- 
+
+ Relation type? [ManyToOne, OneToMany, ManyToMany, OneToOne]:
+ > ManyToOne
+
+...
+```
+* Run ```bin/console make:migration``` and ```bin/console doctrine:migrations:migrate```
 
 ## Forms
 * References
