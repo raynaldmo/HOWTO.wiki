@@ -147,7 +147,6 @@
 * [Autoprefixer](https://github.com/postcss/autoprefixer)  
 * [CSS-Tricks](https://css-tricks.com/)  
 * [w3schools - HOWTO](https://www.w3schools.com/howto/default.asp)  
-
 * [CSS Resets](https://cssreset.com/)  
 * [Normalize.css](https://necolas.github.io/normalize.css/)  
 * [6 Methods For Vertical Centering With CSS](https://vanseodesign.com/css/vertical-centering/)  
@@ -2011,12 +2010,9 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   * Use ```flex``` property to specify combination of flex item sizes
 * Use nested flexboxes to piece together more complicated layouts
 
-
-
-
-
 #### Resources
-* [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)  
+* [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+* [Solved by Flexbox](https://philipwalton.github.io/solved-by-flexbox/)  
 * [Don't use flexbox for overall page layout](https://jakearchibald.com/2014/dont-use-flexbox-for-page-layout/)  
 * [Flexbugs](https://github.com/philipwalton/flexbugs)  
 * [Flexbox Example 2](https://codepen.io/raynaldmo/pen/XyXorg)  
