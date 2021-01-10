@@ -1893,6 +1893,15 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 
 ### Flexbox
 ***
+#### Resources
+* [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+* [Solved by Flexbox](https://philipwalton.github.io/solved-by-flexbox/)  
+* [Don't use flexbox for overall page layout](https://jakearchibald.com/2014/dont-use-flexbox-for-page-layout/)  
+* [Flexbugs](https://github.com/philipwalton/flexbugs)  
+* [Flexbox Example 2](https://codepen.io/raynaldmo/pen/XyXorg)  
+* [Flexbox Example 3](https://codepen.io/raynaldmo/pen/MzeBoR)
+
+#### Flexbox Overview
 * Flexbox (Flexible Box Layout) is a layout method for laying out elements in rows or columns 
   * Elements "_flex_" to fill additional space and shrink to fit into smaller spaces
 * Removes the need to use floats for layout purposes
@@ -2010,13 +2019,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   * Use ```flex``` property to specify combination of flex item sizes
 * Use nested flexboxes to piece together more complicated layouts
 
-#### Resources
-* [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
-* [Solved by Flexbox](https://philipwalton.github.io/solved-by-flexbox/)  
-* [Don't use flexbox for overall page layout](https://jakearchibald.com/2014/dont-use-flexbox-for-page-layout/)  
-* [Flexbugs](https://github.com/philipwalton/flexbugs)  
-* [Flexbox Example 2](https://codepen.io/raynaldmo/pen/XyXorg)  
-* [Flexbox Example 3](https://codepen.io/raynaldmo/pen/MzeBoR)  
+  
 
 ### Grid System
 ***
