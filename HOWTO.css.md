@@ -147,7 +147,7 @@
 * [Autoprefixer](https://github.com/postcss/autoprefixer)  
 * [CSS-Tricks](https://css-tricks.com/)  
 * [w3schools - HOWTO](https://www.w3schools.com/howto/default.asp)  
-* [The Media Object, A Bunch of Ways](https://css-tricks.com/media-object-bunch-ways/)  
+
 * [CSS Resets](https://cssreset.com/)  
 * [Normalize.css](https://necolas.github.io/normalize.css/)  
 * [6 Methods For Vertical Centering With CSS](https://vanseodesign.com/css/vertical-centering/)  
@@ -2219,6 +2219,7 @@ TBD
 ### Modular CSS
 ***
 #### Media object pattern
+* [The Media Object, A Bunch of Ways](https://css-tricks.com/media-object-bunch-ways/)  
 * Use to position descriptive text alongside an image
 
 ```html
