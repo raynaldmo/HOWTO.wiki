@@ -691,7 +691,7 @@ parameters:
   * Can be used completely independent of the Doctrine ORM
 * Doctrine is an _**Object Relational Mapper (ORM)**_
   * This means:
-    * Each **_database table maps to a class_**
+    * Each **_database table maps to an Entity class_**
     * Each **_column in the table maps to a class property_**
 * An **_Entity_** is a class that holds data 
 
@@ -790,6 +790,9 @@ bin/console | grep migrations
     * Can also manually make change(s) in Entity class file
   * Run ```bin/console make:migration``` - generates ```migrations/Versionxxx.php``` file
   * Run ```bin/console doctrine:migrations:migrate``` to execute migration
+  * Can also run: 
+    * ```bin/console doctrine:migrations:execute YYYYMMDDHHMMSS --down```
+    * ```bin/console doctrine:migrations:execute YYYYMMDDHHMMSS --up```
 
 * The ```make:migration``` command looks at the Entity file and the database.
 If it sees differences between the two, it generates the SQL necessary to update the database
@@ -1026,7 +1029,7 @@ class FortuneCookieRepository extends EntityRepository
 * See https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html
 
 ## Doctrine Relationships
-* [https://symfony.com/doc/current/doctrine/associations.html](https://symfony.com/doc/current/doctrine/associations.html)
+* [How to Work with Doctrine Associations / Relations](https://symfony.com/doc/current/doctrine/associations.html)
 * Abstraction layer that deals with defining database table relationships
   * i.e How are the tables _**JOIN-ed**_
 ### Symfony 3.x
@@ -1099,8 +1102,8 @@ public function __construct() {
   }
 ```
 * When you have a table relationship 
-  * Figure out which entity/table should have the **_Foreign key_** column 
-  * Add the ```ManyToOne``` _**annotation**_ to the related property/table
+  * Figure out which entity/table should have the **_Foreign Key_** column 
+  * Add the ```ManyToOne``` _**annotation**_ to the related property / table
     * This is the only side of the relationship that is _required_ 
     * It's called the **_"Owning"_** side
   * Mapping the other side - the ```OneToMany``` inverse side - is always _optional_
