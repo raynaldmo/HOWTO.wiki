@@ -392,6 +392,7 @@ bin/console debug:router
 * Files outside of ```public/``` are **_not_** publicly accessible
 
 ## Twig Extensions
+* [Twig Extensions Library](https://twig-extensions.readthedocs.io/en/latest/)
 * [How to Write a custom Twig Extension](https://symfony.com/doc/current/templating/twig_extension.html)
 * [Creating Lazy-Loaded Twig Extensions](https://symfony.com/doc/current/templating/twig_extension.html#creating-lazy-loaded-twig-extensions)
 ### Symfony 4.x +
@@ -1025,8 +1026,11 @@ class FortuneCookieRepository extends EntityRepository
 * Use in controller methods to _automatically_ query / retrieve a single (i.e ```findOneBy()```) entity / db entry
 * This feature requires ```sensio/framework-extra-bundle``` to be installed
 
-### Doctrine Filter
-* See https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html
+### Doctrine Filters
+* [Doctrine Filters](https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html)
+
+### Pagination
+* [KnpPaginatorBundle](https://github.com/KnpLabs/KnpPaginatorBundle)
 
 ## Doctrine Relationships
 * [How to Work with Doctrine Associations / Relations](https://symfony.com/doc/current/doctrine/associations.html)
