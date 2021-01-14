@@ -1360,5 +1360,18 @@ class that is bound to the form
 * It _**does not**_ however handle security
   
 ## APIs
-##  Event Listeners
+
+## Symfony Deep Dive
+* The heart of what happens during the _Request - Response_ process in Symfony centers 
+around the ```HttpKernel``` class
+* Drupal, phpBB and other projects use ```HttpKernel``` class
+* _**At a high level, here's what happens inside Symfony - **_
+  * Boots
+  * Triggers some events
+  * Executes a controller
+  * Dispatches other events
+
+###  Event Listeners
+[Events and Event Listeners](https://symfony.com/doc/current/event_dispatcher.html)
+### Event Subscribers
 
