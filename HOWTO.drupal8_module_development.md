@@ -224,17 +224,14 @@ Hooks, events, plugins (as well as services) are all ways to extend Drupal funct
 * Events are basically the OO version of hooks
 * Events allow various components to interact and communicate with one another
   * Example: hook_init() is now KernelEvents::REQUEST
-
 * Drupal Event system is built on [Symfony event dispatcher](http://symfony.com/doc/current/components/event_dispatcher.html)  
   * Implements Mediator design pattern
     * Receive a message from one object, and pass it on to another
     * Implemented by \Drupal\Component\EventDispatcher\ContainerAwareEventDispatcher
-
 * Two things can be done with Events
   * Subscribe to an event
     * Subscribe to an event in order to notified when the event occurs - then execute custom code.
   * Dispatch a new event when critical actions happen in your code
-
 * Subscribe to an event
   * In {module_name}/src/{optional_path}, create a class that implements EventSubscriberInterface
   * Implement getSubscribedEvents() method
