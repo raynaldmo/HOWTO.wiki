@@ -356,7 +356,8 @@ composer require symfony/flex
 * Creating a page in Symfony involves two steps -
   * Define a route - **_configuration that specifies the URL_**
   * Define controller that handles the route - **_function that builds the page_**
-  * A controller must always return a ```Response()`` object
+* A controller must always return a ```Response()`` object
+* Starting with Symfony 4, _**controllers are configured as services**_
 
 ## Routes
 ### Symfony 3.x (pre Flex)
@@ -413,8 +414,8 @@ bin/console debug:router
 ## Services
 * See [Service Container](https://symfony.com/doc/current/service_container.html)
 * Symfony comes with lots of objects that perform some functionality
-* A Service is an object that does work
-  * Access database
+* A Service is an object that does some work
+  * Access a database
   * Send mail
   * Log messages
   * Return JSON response
@@ -428,7 +429,6 @@ bin/console debug:router
 * Services are registered with the Service Container in ```services.yml``` 
   * NOTE: Beginning with Symfony 3.3 services are configured differently and ```services.yml```
     features some additional options
-* Services are configured in ```config.yml```
 
 ### Listing Services
 * List Services
@@ -1370,8 +1370,12 @@ around the ```HttpKernel``` class
   * Triggers some events
   * Executes a controller
   * Dispatches other events
+* See ```HttpKernel.php::handle()``` and ```handleRaw()``` for main flow
 
-###  Event Listeners
-[Events and Event Listeners](https://symfony.com/doc/current/event_dispatcher.html)
-### Event Subscribers
+###  Events Listeners
+* [Implementing Domain Events](https://culttt.com/2014/09/22/implementing-domain-events/)
+* [Creating your own Domain Event Dispatcher](https://culttt.com/2014/11/03/creating-domain-event-dispatcher/)
+* [Events and Event Listeners](https://symfony.com/doc/current/event_dispatcher.html)
+* [The EventDispatcher Component](https://symfony.com/doc/current/components/event_dispatcher.html#introduction)
+
 
