@@ -1362,6 +1362,8 @@ class that is bound to the form
 ## APIs
 
 ## Symfony Deep Dive
+* [Create your own PHP Framework](https://symfony.com/doc/current/create_framework/index.html)
+* [The HttpKernel Component](https://symfony.com/doc/current/components/http_kernel.html)
 * The heart of what happens during the _Request - Response_ process in Symfony centers 
 around the ```HttpKernel``` class
 * Drupal, phpBB and other projects use ```HttpKernel``` class
@@ -1371,8 +1373,10 @@ around the ```HttpKernel``` class
   * Executes a controller
   * Dispatches other events
 * See ```HttpKernel.php::handle()``` and ```handleRaw()``` for main flow
+* Use ```$request->attributes->set()``` to add/alter Request info
+  * This can be used to modify controller, add / modify parameters etc.
 
-###  Events Listeners
+###  Event Listeners
 * [Implementing Domain Events](https://culttt.com/2014/09/22/implementing-domain-events/)
 * [Creating your own Domain Event Dispatcher](https://culttt.com/2014/11/03/creating-domain-event-dispatcher/)
 * [Events and Event Listeners](https://symfony.com/doc/current/event_dispatcher.html)
