@@ -38,7 +38,7 @@ Table of Contents
          * [Symfony 3.x (pre Flex)](#symfony-3x-pre-flex)  
          * [Symfony 4.x / Flex](#symfony-4x--flex)  
          * [Routing Wildcards](#routing-wildcards)  
-      * [ParamConversion](#paramconversion)  
+      * [ParamConverter](#paramconverter)  
       * [Twig Templates](#twig-templates)  
          * [Symfony 3.x](#symfony-3x)  
          * [Symfony 4.x  ](#symfony-4x-)  
@@ -391,7 +391,7 @@ bin/console debug:router
 ### Routing Wildcards
 * Example wildcard route: ```@Route("/genus/{genusName}")```  
 
-## ParamConversion
+## ParamConverter
 * [@ParamConverter](https://symfony.com/doc/current/bundles/SensioFrameworkExtraBundle/annotations/converters.html)
 * The ```@ParamConverter``` annotation calls converters to convert request parameters to objects
 * Use in controller methods to _automatically_ query / retrieve a single (i.e ```findOneBy()```) entity / db entry
@@ -1385,7 +1385,7 @@ class that is bound to the form
 * The heart of what happens during the _Request - Response_ process in Symfony centers 
 around the ```HttpKernel``` class
 * Drupal, phpBB and other projects use ```HttpKernel``` class
-* _**At a high level, here's what happens inside Symfony - **_
+* At a high level, here's what happens inside Symfony -
   * Boots
   * Triggers some events
   * Executes a controller
