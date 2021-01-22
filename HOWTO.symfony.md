@@ -375,6 +375,12 @@ bin/console debug:router
 ### Routing Wildcards
 * Example wildcard route: ```@Route("/genus/{genusName}")```  
 
+## ParamConversion
+* [@ParamConverter](https://symfony.com/doc/current/bundles/SensioFrameworkExtraBundle/annotations/converters.html)
+* The ```@ParamConverter``` annotation calls converters to convert request parameters to objects
+* Use in controller methods to _automatically_ query / retrieve a single (i.e ```findOneBy()```) entity / db entry
+* This feature requires ```sensio/framework-extra-bundle``` to be installed
+
 ## Twig Templates
 * See [Creating and Using Templates](https://symfony.com/doc/current/templating.html)
 ### Symfony 3.x
@@ -383,12 +389,12 @@ bin/console debug:router
 ### Symfony 4.x +
 * Twig templates reside in ```templates/```
 
-### Loading assets (css, javascript, images)
+## Loading Assets (css, javascript, images)
 * Use Twig ```{{ asset('..') }}``` function load css, javascript and images
-#### Symfony 3.x  
+### Symfony 3.x  
 * ```web/``` directory is web server document root and **_are publicly accessible_**
 * Files outside of ```web/``` are **_not_** publicly accessible
-#### Symfony 4.x + 
+### Symfony 4.x + 
 * ```public/``` directory is web server document root and **_are publicly accessible_**
 * Files outside of ```public/``` are **_not_** publicly accessible
 
@@ -1020,11 +1026,7 @@ class FortuneCookieRepository extends EntityRepository
     }
 }
 ```
-### ParamConversion
-* [@ParamConverter](https://symfony.com/doc/current/bundles/SensioFrameworkExtraBundle/annotations/converters.html)
-* The ```@ParamConverter``` annotation calls converters to convert request parameters to objects
-* Use in controller methods to _automatically_ query / retrieve a single (i.e ```findOneBy()```) entity / db entry
-* This feature requires ```sensio/framework-extra-bundle``` to be installed
+
 
 ### Doctrine Filters
 * [Doctrine Filters](https://www.doctrine-project.org/projects/doctrine-orm/en/2.6/reference/filters.html)
