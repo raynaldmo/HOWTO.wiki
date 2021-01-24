@@ -372,9 +372,11 @@ composer require symfony/flex
 * Creating a page in Symfony involves two steps -
   * Define a route - **_configuration that specifies the URL_**
   * Define controller that handles the route - **_function that builds the page_**
-* A controller must always return a ```Response()`` object
+* A controller must always return a ```Response()``` object
 * Starting with Symfony 4, _**controllers are configured as services**_
-
+  * A side effect of this is that _controllers can have a constructor_
+  * Services can be injected via the controller's constructor or via auto-wiring / type-hinting 
+    the service class as an argument in the controller method
 ## Routes
 ### Symfony 3.x (pre Flex)
 * In ```dev``` environment routes are loaded from ```app/config/routing_dev.yml```
@@ -456,6 +458,7 @@ bin/console debug:router
 * List Services
   * ```bin/console debug:container```
   * ```bin/console debug:container --types```  # get service id to class mapping
+  * ```bin/console debug:container <service_id> --show-arguments```
   * ```bin/console debug:autowiring```  # get type hints for auto-wiring services
 * List Services for logging
   * ```php bin/console debug:container log```
@@ -1400,4 +1403,7 @@ around the ```HttpKernel``` class
 * [Events and Event Listeners](https://symfony.com/doc/current/event_dispatcher.html)
 * [The EventDispatcher Component](https://symfony.com/doc/current/components/event_dispatcher.html#introduction)
 
-
+### Sub Requests
+* [Sub Requests](https://symfony.com/doc/2.7/components/http_kernel.html#sub-requests)
+* [New in Symfony 2.4: The Request Stack](https://symfony.com/blog/new-in-symfony-2-4-the-request-stack)
+* [Embedding Controllers](https://symfony.com/doc/current/templates.html#embedding-controllers)
