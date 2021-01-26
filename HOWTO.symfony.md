@@ -1385,11 +1385,16 @@ class that is bound to the form
 ## Symfony Deep Dive
 * [Create your own PHP Framework](https://symfony.com/doc/current/create_framework/index.html)
 * [The HttpKernel Component](https://symfony.com/doc/current/components/http_kernel.html)
+* The Symfony framework can be broken up into two main parts
+  * _The Request/Routing/Controller/Response and Event listener_
+  * _The Dependency Injection Container_
+
+### Request - Response
 * The heart of what happens during the _Request - Response_ process in Symfony centers 
 around the ```HttpKernel``` class
 * Drupal, phpBB and other projects use ```HttpKernel``` class
-* At a high level, here's what happens inside Symfony -
-  * Boots
+* At a high level, here's what happens during this process
+  * Symfony Boots
   * Triggers some events
   * Executes a controller
   * Dispatches other events
@@ -1397,13 +1402,15 @@ around the ```HttpKernel``` class
 * Use ```$request->attributes->set()``` to add/alter Request info
   * This can be used to modify controller, add / modify parameters etc.
 
-###  Event Listeners
+####  Event Listeners
 * [Implementing Domain Events](https://culttt.com/2014/09/22/implementing-domain-events/)
 * [Creating your own Domain Event Dispatcher](https://culttt.com/2014/11/03/creating-domain-event-dispatcher/)
 * [Events and Event Listeners](https://symfony.com/doc/current/event_dispatcher.html)
 * [The EventDispatcher Component](https://symfony.com/doc/current/components/event_dispatcher.html#introduction)
 
-### Sub Requests
+#### Sub Requests
 * [Sub Requests](https://symfony.com/doc/2.7/components/http_kernel.html#sub-requests)
 * [New in Symfony 2.4: The Request Stack](https://symfony.com/blog/new-in-symfony-2-4-the-request-stack)
 * [Embedding Controllers](https://symfony.com/doc/current/templates.html#embedding-controllers)
+
+### Dependency Injection Container
