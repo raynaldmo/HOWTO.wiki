@@ -1320,7 +1320,7 @@ class that is bound to the form
 
 ## Security
 * References
-  * [Security](https://symfony.com/doc/3.4/security.html)
+  * [Security](https://symfony.com/doc/current/security.html)
   * [Security Configuration Reference ](https://symfony.com/doc/3.4/reference/configuration/security.html)
 * Security has two big parts: _**Authentication**_ and _**Authorization**_
 * Security and authentication is configured in ```security.yml```
@@ -1334,12 +1334,25 @@ class that is bound to the form
 
 ### Authorization
 * Authorization is concerned with user permissions
-  * i.e once a user is logged in, what pages and our web site resources can he/she use
+* Deals with _User Roles_ and _Access Control_
+  * Once a user is logged in, what pages and our web site resources can he/she use
 
-### Security Setup
-* All configuration is done in ```security.yml```
-
-#### Authentication
+### Symfony 3.x
+#### Create Authentication Facility - User Login
+* Create User Entity class
+```
+class User implements UserInterface {
+ ...
+}
+```
+  * Add User properties / columns with ```@ORM``` annotation
+  * Implement ```UserInterface``` methods
+* Run ```bin/console doctrine:migrations:diff``` and ```bin/console doctrine:migrations:migrate```
+to create user table in database
+* Set up fixture to load dummy users
+  * Run ```bin/console doctrine:fixtures:load``` to load users
+* Create Login Form
+* Configure security related parameters in ```app/config/security.yml```
 * Configure how users will authenticate (i.e login)
   * Options
     * HTTP basic authentication ```http_basic```
@@ -1352,12 +1365,16 @@ class that is bound to the form
   * [Security User Providers](https://symfony.com/doc/current/security/user_provider.html)
   * Use Symfony user provider ```memory```, ```entity```, ```ldap```, ```chain```
   * Use custom _**User Provider**_
-
 * Configure how user password is encoded
   * Symfony comes with built-in ```security.password_encode``` service that encoded passwords
 
-### Tips
-* [Show/Hide Password (JQuery)](https://codepen.io/Sohail05/pen/yOpeBm)
+### Symfony 4.x +
+#### Create Authentication Facility - User Login
+* Run ```composer require security``` to install SecurityBundle (Uses Flex!)
+* Create User Entity class using ```bin/console make:user User```
+* Security settings are in ```config/packages/security.yaml```
+
+
 
 #### Authorization
 * References
@@ -1373,6 +1390,11 @@ class that is bound to the form
   * [Hierarchical Roles](https://symfony.com/doc/3.4/security.html#hierarchical-roles)
 
 
+
+
+### Tips
+* [Show/Hide Password (JQuery)](https://codepen.io/Sohail05/pen/yOpeBm)
+
 ### FOSUserBundle
 * This Bundle is useful for managing users as it provides
   * A User Entity
@@ -1386,8 +1408,8 @@ class that is bound to the form
 * [Create your own PHP Framework](https://symfony.com/doc/current/create_framework/index.html)
 * [The HttpKernel Component](https://symfony.com/doc/current/components/http_kernel.html)
 * The Symfony framework can be broken up into two main parts
-  * _The Request/Routing/Controller/Response and Event listener_
-  * _The Dependency Injection Container_
+  * _**The Request/Routing/Controller/Response and Event Listener**_
+  * _**The Dependency Injection Container**_
 
 ### Request - Response
 * The heart of what happens during the _Request - Response_ process in Symfony centers 
@@ -1414,3 +1436,4 @@ around the ```HttpKernel``` class
 * [Embedding Controllers](https://symfony.com/doc/current/templates.html#embedding-controllers)
 
 ### Dependency Injection Container
+* [The DependencyInjection Component](https://symfony.com/doc/current/components/dependency_injection.html)
