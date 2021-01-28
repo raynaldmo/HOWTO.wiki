@@ -84,43 +84,59 @@ Table of Contents
             * [Resources](#resources-25)  
          * [Miscellaneous Resources](#miscellaneous-resources)
 
-### Drupal 8 Module Development Resources
-[Drupal 8 Documentation](https://www.drupal.org/docs/8)  
-[Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)  
-[Change records for Drupal core](https://www.drupal.org/list-changes/drupal)  
-[API Reference](https://api.drupal.org/api/drupal)  
-[Drupal 8 APIs](https://www.drupal.org/docs/8/api)  
-[Drupal 8 Module Development Guide](https://drupalize.me/series/module-development-guide)   
-[A practical guide to building basic Drupal 8 modules](https://www.drupal.org/docs/8/creating-custom-modules/a-practical-guide-to-building-basic-drupal-8-modules)  
-[Creating custom modules](https://www.drupal.org/docs/8/creating-custom-modules)  
-[Drupal API Tutorials](http://www.jpstacey.info/d8api)  
-[Drupal 8 Activity Cards](https://www.d8cards.com/)  
-[Drupal 8 Activity Cards (Solutions)](https://www.carnaghan.com/series/drupal-8-activity-cards/)  
-[BuildAModule Drupal8 Developer Prep](https://github.com/raynaldmo/drupal8-example/blob/master/Development/BAM-Drupal8-Devel-Prep/NOTES.txt)  
-[Acquia - Building modules with Drupal 8](https://docs.acquia.com/articles/building-drupal-8-modules)  
-[Best practices for handling external libraries in Drupal 8](https://www.drupal.org/node/2605130)  
-[Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/)  
+# Drupal 8 Module Development
+***
+## Resources
+***
+* [Drupal 8 Documentation](https://www.drupal.org/docs/8)  
+* [Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)  
+* [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)  
+* [API Reference](https://api.drupal.org/api/drupal)  
+* [Drupal 8 APIs](https://www.drupal.org/docs/8/api)  
+* [Drupal 8 Module Development Guide](https://drupalize.me/series/module-development-guide)   
+* [A practical guide to building basic Drupal 8 modules](https://www.drupal.org/docs/8/creating-custom-modules/a-practical-guide-to-building-basic-drupal-8-modules)  
+* [Creating custom modules](https://www.drupal.org/docs/8/creating-custom-modules)  
+* [Drupal API Tutorials](http://www.jpstacey.info/d8api)  
+* [Drupal 8 Activity Cards](https://www.d8cards.com/)  
+* [Drupal 8 Activity Cards (Solutions)](https://www.carnaghan.com/series/drupal-8-activity-cards/)  
+* [BuildAModule Drupal8 Developer Prep](https://github.com/raynaldmo/drupal8-example/blob/master/Development/BAM-Drupal8-Devel-Prep/NOTES.txt)  
+* [Acquia - Building modules with Drupal 8](https://docs.acquia.com/articles/building-drupal-8-modules)  
+* [Best practices for handling external libraries in Drupal 8](https://www.drupal.org/node/2605130)  
+* [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/)  
 
-### Installing Drupal
-[drupal-composer/drupal-project](https://github.com/drupal-composer/drupal-project)  
-
-### Object-Oriented PHP
+## Object-Oriented PHP
 ***
 [Learn OOP](http://knpuniversity.com/tracks/oo)  
-[The essentials of Object Oriented PHP](https://leanpub.com/the-essentials-of-object-oriented-php)  
+[The essentials of Object Oriented PHP](https://leanpub.com/the-essentials-of-object-oriented-php)
+
+## Installing Drupal
+***
+[drupal-composer/drupal-project](https://github.com/drupal-composer/drupal-project)  
 
 ### Configuring local site for Development
 ***
+* [Disable Drupal 8 caching during development](https://www.drupal.org/node/2598914)  
 * Setting up settings.local.php
 * Null Cache Service
 * Disabling Twig Cache
 * rebuild.php
 
-#### Resources
-[Disable Drupal 8 caching during development](https://www.drupal.org/node/2598914)  
-
-### Annotations
+## Symfony Components
 ***
+TBD
+
+## Routing (and Controllers)
+***
+* [Routing system overview](https://www.drupal.org/node/2122071)  
+* [Routing API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Routing%21routing.api.php/group/routing/8.4.x)  
+* ControllerBase class provides useful helper methods
+ * keyValue() for key-value storage
+
+## Annotations
+***
+* [Annotations](https://drupalize.me/tutorial/annotations?p=2766)  
+* [A list of all annotations in Drupal 8 core](https://api.drupal.org/api/drupal/core%21core.api.php/group/annotation/8.2.x)  
+* [Annotations-based plugins](https://www.drupal.org/node/1882526)  
 * Annotations are specially-formatted PHP docblock comments used for _**class discovery and metadata description**_
   * Parsed to retrieve metadata and/or provide configuration for PHP classes 
   * Basically is a key-value data structure with nesting support
@@ -131,47 +147,35 @@ Table of Contents
   * Plugins
   * Custom Content and Configuration Entities
 
-#### Resources
-[Annotations](https://drupalize.me/tutorial/annotations?p=2766)  
-[A list of all annotations in Drupal 8 core](https://api.drupal.org/api/drupal/core%21core.api.php/group/annotation/8.2.x)  
-[Annotations-based plugins](https://www.drupal.org/node/1882526)  
-
-### Routing (and Controllers)
+## Menus
 ***
-* ControllerBase class provides useful helper methods
- * keyValue() for key-value storage
-
-#### Resources
-[Routing system overview](https://www.drupal.org/node/2122071)  
-[Routing API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Routing%21routing.api.php/group/routing/8.4.x)  
-
-### Menus
-***
+* [Menu system overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Menu%21menu.api.php/group/menu/8.4.x)  
+* [Menu API](https://www.drupal.org/docs/8/api/menu-api)  
+* [Links: An Overview for Developers](https://drupalize.me/tutorial/links-overview-developers?p=2766)  
+* [Export D8 menu configuration](https://drupal.stackexchange.com/questions/196456/export-d8-menu-configuration)  
+* [Menu Import and Export](https://www.drupal.org/project/menu_export)  
 * Menus are _Configuration Entities_ represented by
-```php 
+```php
 Drupal\system\Entity\Menu
 ```
-
 * Menus can be created through the UI and are an _exportable_ configuration
 * Menu Links are modeled as content entities and use the _Plugin_ system
   * Discoverable via YAML discovery (instead of Annotations)
-  * Defined in  _module_name.links.menu.yml_ file
-  * Can be altered using _hook_menu_links_discovered_alter()_
+  * Defined in  ```module_name.links.menu.yml``` file
+  * Can be altered using ```hook_menu_links_discovered_alter()```
 
-#### Menu Link types 
+### Menu Link types 
 * Local tasks (also known as _Tabs_)
   * Used to group together related links on a page 
     * Example: _Content, Files, Media_ tabs on /admin/content
-  * Defined in _module_name.links.task.yml_ file
-  * Can be altered using _hook_menu_local_tasks_alter()_
-
+  * Defined in ```module_name.links.task.yml``` file
+  * Can be altered using ```hook_menu_local_tasks_alter()```
 * Local actions
   * Local actions are links that relate to a given route 
   * Used for operations
     * Example: _+Add content button_ on /admin/content is an 'Action' link.
-  * Defined in _module_name.links.action.yml_ file
-  * Can be altered using _hook_menu_local_actions_alter()_
-
+  * Defined in ```module_name.links.action.yml``` file
+  * Can be altered using ```hook_menu_local_actions_alter()```
 * Contextual links 
   * Used by the _Contextual module_ to provide  links next to a given component (a render array).
   * Example: Icon with a dropdown that has the Configure block link for blocks
@@ -180,11 +184,6 @@ Drupal\system\Entity\Menu
   * Can be altered by implementing _hook_contextual_links_alter()_
 
 #### Resources
-[Menu system overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Menu%21menu.api.php/group/menu/8.4.x)  
-[Menu API](https://www.drupal.org/docs/8/api/menu-api)  
-[Links: An Overview for Developers](https://drupalize.me/tutorial/links-overview-developers?p=2766)  
-[Export D8 menu configuration](https://drupal.stackexchange.com/questions/196456/export-d8-menu-configuration)  
-[Menu Import and Export](https://www.drupal.org/project/menu_export)  
 
 ### Form API
 ***
