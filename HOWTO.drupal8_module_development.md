@@ -85,9 +85,7 @@ Table of Contents
          * [Miscellaneous Resources](#miscellaneous-resources)
 
 # Drupal 8 Module Development
-***
 ## Resources
-***
 * [Drupal 8 Documentation](https://www.drupal.org/docs/8)  
 * [Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)  
 * [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)  
@@ -105,16 +103,13 @@ Table of Contents
 * [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/)  
 
 ## Object-Oriented PHP
-***
 [Learn OOP](http://knpuniversity.com/tracks/oo)  
 [The essentials of Object Oriented PHP](https://leanpub.com/the-essentials-of-object-oriented-php)
 
 ## Installing Drupal
-***
 [drupal-composer/drupal-project](https://github.com/drupal-composer/drupal-project)  
 
 ### Configuring local site for Development
-***
 * [Disable Drupal 8 caching during development](https://www.drupal.org/node/2598914)  
 * Setting up settings.local.php
 * Null Cache Service
@@ -122,18 +117,15 @@ Table of Contents
 * rebuild.php
 
 ## Symfony Components
-***
 TBD
 
 ## Routing (and Controllers)
-***
 * [Routing system overview](https://www.drupal.org/node/2122071)  
 * [Routing API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Routing%21routing.api.php/group/routing/8.4.x)  
 * ControllerBase class provides useful helper methods
  * keyValue() for key-value storage
 
 ## Annotations
-***
 * [Annotations](https://drupalize.me/tutorial/annotations?p=2766)  
 * [A list of all annotations in Drupal 8 core](https://api.drupal.org/api/drupal/core%21core.api.php/group/annotation/8.2.x)  
 * [Annotations-based plugins](https://www.drupal.org/node/1882526)  
@@ -147,8 +139,10 @@ TBD
   * Plugins
   * Custom Content and Configuration Entities
 
+
+
+
 ## Menus
-***
 * [Menu system overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Menu%21menu.api.php/group/menu/8.4.x)  
 * [Menu API](https://www.drupal.org/docs/8/api/menu-api)  
 * [Links: An Overview for Developers](https://drupalize.me/tutorial/links-overview-developers?p=2766)  
@@ -164,7 +158,7 @@ Drupal\system\Entity\Menu
   * Defined in  ```module_name.links.menu.yml``` file
   * Can be altered using ```hook_menu_links_discovered_alter()```
 
-### Menu Link types 
+### Menu Link Types 
 * Local tasks (also known as _Tabs_)
   * Used to group together related links on a page 
     * Example: _Content, Files, Media_ tabs on /admin/content
@@ -179,63 +173,61 @@ Drupal\system\Entity\Menu
 * Contextual links 
   * Used by the _Contextual module_ to provide  links next to a given component (a render array).
   * Example: Icon with a dropdown that has the Configure block link for blocks
-  * Contextual links are tied to render arrays.
-  * Defined in _module_name.links.contextual.yml_ file
-  * Can be altered by implementing _hook_contextual_links_alter()_
+  * Contextual links are tied to _**Render Arrays**_
+  * Defined in ```module_name.links.contextual.yml``` file
+  * Can be altered by implementing ```hook_contextual_links_alter()```
 
-#### Resources
+## Form API
+* [Introduction to Form API](https://www.drupal.org/node/2117411)  
+* [Drupal 8 API:forms](http://www.jpstacey.info/blog/2016-10-03/drupal-8-api-forms)
+* [ConfirmFormBase](https://www.drupal.org/node/1945416)  
+* [Create Confirmation Form](http://www.ryanwright.me/cookbook/drupal8/form/confirmform)  
 
-### Form API
-***
+## Hooks, Events and Plugins  
+### Overview  
+* Hooks, Events, Plugins (as well as Services) are all ways to extend Drupal functionality
+* Hooks and plugins are _**Drupal specific ways**_ of extending functionality
+* Events and services are the generic Symfony way of extending functionality
 
-#### Resources
-[Introduction to Form API](https://www.drupal.org/node/2117411)  
-[Drupal 8 API:forms](http://www.jpstacey.info/blog/2016-10-03/drupal-8-api-forms)
-[ConfirmFormBase](https://www.drupal.org/node/1945416)  
-[Create Confirmation Form](http://www.ryanwright.me/cookbook/drupal8/form/confirmform)  
+### Hooks
+* Hooks allow custom code to execute for every page request
+* Used to react to actions or conditions, alter forms and existing configuration, 
+and extend Drupal in various ways
+* Each hook has a unique name (example: ```hook_entity_load()```), 
+a defined set of parameters, and a defined return value  
+* Every hook has three parts: name, implementation, definition.
+* Three kinds of Hooks (definitions)
+  * Gather a list of data
+  * Alter existing data
+  * React to an action
+* Core and contrib module define hooks in ```*.api.php``` files
+* Code in these files are hook definitions and are never executed - they're for documentation only
+* Can also find information on hooks by going to api.drupal.com
+* ```ModuleHandler``` class is responsible for invoking module hooks
+* Modules that define hooks can use three methods to trigger hook execution
+  * ```invoke()```
+  * ```invokeAll()```
+  * ```alter()```
 
-### Hooks, Events and Plugins  
-***
-#### Overview  
-Hooks, events, plugins (as well as services) are all ways to extend Drupal functionality.
-* Events and services are the generic Symfony way of extending functionality. 
-* Hooks and plugins are Drupal specific ways of extending functionality
-
- **Hooks**
- * Hooks allow custom code to execute for every page request.
- * Used to react to actions or conditions, alter forms and existing configuration, and extend Drupal in various ways. 
- * Each hook has a unique name (example: hook_entity_load()), a defined set of parameters, and a defined return value.   
- * Every hook has three parts: name, implementation, definition.
- * Three kinds of Hooks (definitions)
-   * Gather a list of data
-    * Alter existing data
-    * React to an action
- * Core and contrib module define hooks in *.api.php files
-   * Code in these files are hook definitions and are never executed. They're for documentation only.
-    * Can also find information on hooks by going to api.drupal.com
- * ModuleHandler class is responsible for invoking module hooks
- * Modules that define hooks can use three methods to trigger hook execution
-   * invoke()
-   * invokeAll()
-   * alter()
-
-**Events**
+### Events
+* [What Are Events?](https://drupalize.me/tutorial/what-are-events?p=2766)  
+* [Drupal Event API documentation ](https://api.drupal.org/api/drupal/core%21core.api.php/group/events/8.4.x)
 * Events are basically the OO version of hooks
 * Events allow various components to interact and communicate with one another
-  * Example: hook_init() is now KernelEvents::REQUEST
+  * Example: ```hook_init()``` is now ```KernelEvents::REQUEST```
 * Drupal Event system is built on [Symfony event dispatcher](http://symfony.com/doc/current/components/event_dispatcher.html)  
   * Implements Mediator design pattern
     * Receive a message from one object, and pass it on to another
-    * Implemented by \Drupal\Component\EventDispatcher\ContainerAwareEventDispatcher
+    * Implemented by ```\Drupal\Component\EventDispatcher\ContainerAwareEventDispatcher```
 * Two things can be done with Events
   * Subscribe to an event
-    * Subscribe to an event in order to notified when the event occurs - then execute custom code.
+    * Subscribe to an event in order to notified when the event occurs - then execute custom code
   * Dispatch a new event when critical actions happen in your code
 * Subscribe to an event
-  * In {module_name}/src/{optional_path}, create a class that implements EventSubscriberInterface
-  * Implement getSubscribedEvents() method
-  * In {module_name}.services.yml file, add service specifying above class and add 'event subscriber' tag
-  * Pass in services (like logger.factory) and/or parameter/arguments to event listener via arguments array in {module_name}.services.yml file
+  * In ```{module_name}/src/{optional_path}```, create a class that implements ```EventSubscriberInterface```
+  * Implement ```getSubscribedEvents()``` method
+  * In ```{module_name}.services.yml``` file, add service specifying above class and add 'event subscriber' tag
+  * Pass in services (like logger.factory) and/or parameter/arguments to event listener via arguments array in ```{module_name}.services.yml``` file
 
 ```bash
 # display current events
@@ -244,20 +236,19 @@ drupal debug:event
 # generate an event subscriber
 drupal generate:event:subscriber (ges)
 ```
-#### Resources
-[What Are Events?](https://drupalize.me/tutorial/what-are-events?p=2766)  
-[Drupal Event API documentation ](https://api.drupal.org/api/drupal/core%21core.api.php/group/events/8.4.x)  
-
-**Plugins**
-* See [Why Plugins ?](https://www.drupal.org/node/1637614) for a good Plugins introduction
+### Plugins
+* [Why Plugins ?](https://www.drupal.org/node/1637614)
+* [Plugin API](https://www.drupal.org/docs/8/api/plugin-api)  
+* [Hooks, Plugins and Events (drupalize.me)](https://drupalize.me/tutorial/what-are-hooks)  
+* [Drupal 8: Hooks, Events, and Event Subscribers](https://www.daggerhart.com/drupal-8-hooks-events-event-subscribers/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_329_03_08_2018)  
+* [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
+* [d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
 * Plugins are one of the main ways a module can add new features
   * Implementing Plugins is required knowledge for module developers
-
 * Plugins provide new functionality (i.e. add new Image style effect) in an extensible OOP way
   * _**Plugins are basically an OOP replacement for D6/D7 info hooks (hook_info)**_
   * Provide a way of implementing interchangeable pieces of functionality
   * Plugin system can be thought of as a _Design Pattern_
-  
 * Drupal functionality that use Plugins
   * Blocks
   * Render API elements
@@ -267,7 +258,6 @@ drupal generate:event:subscriber (ges)
   * Navigation menu items
   * Text filters
   * Views filters, sorting
- 
 * Pieces of the Plugin System
   * Plugin: An individual unit of functionality (One Block, One Field Formatter, One Image effect)
   * Plugin types: Definition of what functionality is provided (Block is a Plugin type, Image Effect is a Plugin type)
@@ -276,11 +266,9 @@ drupal generate:event:subscriber (ges)
     * Factories for instantiation
     * Derivatives
     * Plugin consumer: Custom code that leverages the functionality provided by plugins
-
 * Example use case: Image Styles
   * Plugin type -> Image Effect
   * Plugin Instance -> Effect, Plugin manager -> Selection  a new effect, Consumer -> Actual Image style)
- 
 * Common Plugin types
   * Block: Add a new block that an administrator can place via the block layout UI
   * Field formatter: Add a new option for display data contained in fields of a specific type(s)
@@ -301,7 +289,6 @@ drupal plugin:debug
   block                        Drupal\Core\Block\BlockManager
   ckeditor.plugin              Drupal\ckeditor\CKEditorPluginManager
 ....
-
 ```
 * Creating a new Plugin Type
   * Create a plugin manager, and define it as a service (in service container)
@@ -324,16 +311,17 @@ Available commands for the "generate:plugin" namespace:
 
 ```
 
-#### Resources
-[Plugin API](https://www.drupal.org/docs/8/api/plugin-api)  
-[Hooks, Plugins and Events (drupalize.me)](https://drupalize.me/tutorial/what-are-hooks)  
-[Drupal 8: Hooks, Events, and Event Subscribers](https://www.daggerhart.com/drupal-8-hooks-events-event-subscribers/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_329_03_08_2018)  
-[Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
-[d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
-
-
-### Services and Dependency Injection
-***
+## Services and Dependency Injection
+* [Core Services](https://api.drupal.org/api/drupal/services)  
+* [Structure of a service file](https://www.drupal.org/docs/8/api/services-and-dependency-injection/structure-of-a-service-file)  
+* [Service Container](http://symfony.com/doc/current/service_container.html)  
+* [Services and Dependency Injection Container](https://api.drupal.org/api/drupal/core%21core.api.php/group/container/8.2.x)    
+* [Services and dependency injection in Drupal 8](https://www.drupal.org/node/2133171)  
+* [Drupal 8 Services, Dependency Injection, and decoupling your code](https://github.com/liberatr/nettv)  
+* [Drupal 8 Dependency Injection, Service Container And All That Jazz](https://www.webomelette.com/drupal-8-dependency-injection-service-container-and-all-jazz)  
+* [More Complex Services Using Factories in Drupal 8](https://www.webomelette.com/more-complex-services-using-factories-drupal-8)  
+* [How to pass argument in service with dependency injection](https://drupal.stackexchange.com/questions/232641/how-to-pass-argument-in-service-with-dependency-injection)  
+[Symfony: Introduction to Parameters](http://symfony.com/doc/3.2/service_container/parameters.html)  
 * A service is any PHP class/object that performs a global task or action
   * A class/object that handles sending mail
   * A class/object that handles database CRUD operations
@@ -341,47 +329,40 @@ Available commands for the "generate:plugin" namespace:
 * Services are managed by a service container
   * A service container (also called a dependency injection container) is an object that manages the instantiation of services (i.e. objects) and dependencies (arguments/parameters)
   * Contains references to all available services
-  * Services are defined in CoreServiceProvider.php and core.services.yml files  
+  * Services are defined in ```CoreServiceProvider.php``` and ```core.services.yml``` files  
 * Example core services (Drupal has over 400 core services !)
   * Routing execution
   * Cache handling
   * Reading configuration
 
-  ```bash
+```bash
   # get list of services
   drupal container:debug
-  ```
-* _Dependency injection_ means that if a class needs an object or some configuration we pass it into (inject) the class (via constructor) instead of  globally defining the object or configuration.
+```
+* _Dependency injection_ means that if a class needs an object or some configuration we pass 
+it into (inject) the class (via constructor) instead of  globally defining the 
+object or configuration
 * Using services (objects) and service container seems to add unnecessary complexity but benefits are -
   * Class files are auto-loaded only when object is instantiated - application memory footprint is reduced
-  * Objects can be instantiated (and methods called) without service container but with service container one can easily modify or augment class methods
+  * Objects can be instantiated (and methods called) without service container but with service 
+    container one can easily modify or augment class methods
 * Services are defined in YAML files
   * A user can substitute the class that implements a particular service with another implementation
-  * Core services are defined in CoreServiceProvider.php and core.services.yml.
+  * Core services are defined in ```CoreServiceProvider.php``` and ```core.services.yml```
 * Steps to using a service
-  * Create service : drupal generate:service
+  * Create service : ```drupal generate:service```
   * In your controller use create() method to instantiate service
 * Useful "utility" services
   * logger.factory
   * keyvalue
-* class Drupal is available as a static service container wrapper for legacy and/or procedural code that can't use constructor injection or setter method injection.
-  * Example: \Drupal::logger('module_name')->notice('Message using from global logger');
+* class ```Drupal``` is available as a static service container wrapper for 
+legacy and/or procedural code that can't use constructor injection or setter method injection
+  * Example: ```\Drupal::logger('module_name')->notice('Message using from global logger')```
 
-#### Resources
-[Core Services](https://api.drupal.org/api/drupal/services)  
-[Structure of a service file](https://www.drupal.org/docs/8/api/services-and-dependency-injection/structure-of-a-service-file)  
-[Service Container](http://symfony.com/doc/current/service_container.html)  
-[Services and Dependency Injection Container](https://api.drupal.org/api/drupal/core%21core.api.php/group/container/8.2.x)    
-[Services and dependency injection in Drupal 8](https://www.drupal.org/node/2133171)  
-[Drupal 8 Services, Dependency Injection, and decoupling your code](https://github.com/liberatr/nettv)  
-[Drupal 8 Dependency Injection, Service Container And All That Jazz](https://www.webomelette.com/drupal-8-dependency-injection-service-container-and-all-jazz)  
-[More Complex Services Using Factories in Drupal 8](https://www.webomelette.com/more-complex-services-using-factories-drupal-8)  
-[How to pass argument in service with dependency injection](https://drupal.stackexchange.com/questions/232641/how-to-pass-argument-in-service-with-dependency-injection)  
-[Symfony: Introduction to Parameters](http://symfony.com/doc/3.2/service_container/parameters.html)  
-
-
-### Field Types API
-***
+## Field Types API
+* [Field (Types) API Overview (drupalize.me)](https://drupalize.me/tutorial/field-api-overview?p=2766)  
+* [Field Types API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
+* [FieldTypes, FieldWidgets and FieldFormatters](https://www.drupal.org/docs/8/api/entity-api/fieldtypes-fieldwidgets-and-fieldformatters)  
 * Field Types API is used to **define** _Entity_ fields
   * Out of the box Drupal core provides the following fields (field types)
   * Boolean
@@ -471,40 +452,34 @@ drupal dpl field.formatter
 ...
 
 ```
-#### Resources
-[Field (Types) API Overview (drupalize.me)](https://drupalize.me/tutorial/field-api-overview?p=2766)  
-[Field Types API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
-[FieldTypes, FieldWidgets and FieldFormatters](https://www.drupal.org/docs/8/api/entity-api/fieldtypes-fieldwidgets-and-fieldformatters)  
-
-[Schema API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/schemaapi/8.4.x)  
-* API to handle database schemas.
-* Drupal schema definition is an array structure representing one or more tables and their related keys and indexes  
-
-[Typed Data API](https://www.drupal.org/docs/8/api/typed-data-api)  
-
-[sample_field custom module](https://bitbucket.org/raynaldmo/d8md8v/src/0b752c291a60abd2b4354eda2e8462a05269ccc9/modules/custom/d8devcb/sample_field/?at=master)  
 
 ### Field CRUD
-***
+* [Typed Data API](https://www.drupal.org/docs/8/api/typed-data-api)  
+* [Field API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.module/group/field/8.5.x)  
+* [Create a field in a node entity programmatically on Drupal 8](https://www.drupal8.ovh/en/tutoriels/283/create-a-field-a-node-entity-programmatically-on-drupal-8)  
+* [Field API bulk data deletion](https://api.drupal.org/api/drupal/core%21modules%21field%21field.purge.inc/group/field_purge/8.5.x)  
+* [How load only some node fields?](https://drupal.stackexchange.com/questions/199268/how-load-only-some-node-fields)  
+* [How to properly delete fields, programmatically?](https://drupal.stackexchange.com/questions/177156/how-to-properly-delete-fields-programmatically)  
+* [How do you programmatically delete a field?](https://drupal.stackexchange.com/questions/253710/how-do-you-programmatically-delete-a-field?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa) 
+* [sample_field custom module](https://bitbucket.org/raynaldmo/d8md8v/src/0b752c291a60abd2b4354eda2e8462a05269ccc9/modules/custom/d8devcb/sample_field/?at=master)  
 * Attaches custom data fields to Drupal entities  
 * Allows custom data fields to be attached to Drupal entities  
 * Takes care of storing, loading, editing, and rendering field data  
 
-#### Resources
-[Field API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.module/group/field/8.5.x)  
-[Create a field in a node entity programmatically on Drupal 8](https://www.drupal8.ovh/en/tutoriels/283/create-a-field-a-node-entity-programmatically-on-drupal-8)  
-[Field API bulk data deletion](https://api.drupal.org/api/drupal/core%21modules%21field%21field.purge.inc/group/field_purge/8.5.x)  
-[How load only some node fields?](https://drupal.stackexchange.com/questions/199268/how-load-only-some-node-fields)  
-[How to properly delete fields, programmatically?](https://drupal.stackexchange.com/questions/177156/how-to-properly-delete-fields-programmatically)  
-[How do you programmatically delete a field?](https://drupal.stackexchange.com/questions/253710/how-do-you-programmatically-delete-a-field?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa) 
+## Schema API
+* [Schema API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/schemaapi/8.4.x)  
+* API to handle database schemas
+* Drupal schema definition is an array structure representing one or more tables and 
+their related keys and indexes  
 
+## Data Modeling and Storage
+* [Storing Data in Drupal 8](https://www.palantir.net/blog/d8ftw-storing-data-drupal-8)  
 
-### Data Modeling and Storage
-***
-[Storing Data in Drupal 8](https://www.palantir.net/blog/d8ftw-storing-data-drupal-8)  
-
-### Entities
-***
+## Entities
+* [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
+* [An Introduction to Entities](https://www.drupal.org/node/1261744)  
+* [Drupal 8 Configuration Entities](https://www.drupal.org/node/1818734)  
+* [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)  
 * Drupal calls content and configuration data _**Entities**_
 * Entities (_introduced in Drupal 7_) are objects that are used for persistent storage of content and configuration information.
 * The principal way in which data is constructed is through _Fields_
@@ -513,7 +488,7 @@ drupal dpl field.formatter
   * Content 
   * Configuration
 
-#### Content Entities
+### Content Entities
 * Content Entities are field-able and support _Bundles_
 * A _Bundle_ is the name given to an Entity with fields
 * The ability of adding fields to objects other than _Nodes_ has proven to be useful 
@@ -547,7 +522,7 @@ drupal dpl field.formatter
 * Content Entities are not exportable.
   * Use _Migration_ to transport content from/to different sites/environments
 
-#### Configuration Entities
+### Configuration Entities
 * D8 introduced the concept of "Configuration Entities (Configurables)
   * Configuration Entities are not field-able and represent a configuration within a site.
   * No revision support
@@ -563,20 +538,13 @@ drupal dpl field.formatter
   * Image styles
 * Essentially then _Configuration Entities_ are exportable sets of configuration values
 
-#### Resources
-[Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
-[An Introduction to Entities](https://www.drupal.org/node/1261744)  
-[Drupal 8 Configuration Entities](https://www.drupal.org/node/1818734)  
-[Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)  
-
 ### Entity API (D7)
-***
+* [How to use EntityFieldQuery for Drupal 7](https://www.drupal.org/docs/7/creating-custom-modules/howtos/how-to-use-entityfieldquery-for-drupal-7) 
 * Entity API allows 
   * Definition of  new entity types
   * Augmenting existing entity types
 
-**Terminology**
-
+#### Terminology
 * Entity Type
   * Grouping of like entities
     * Node (Content) entity type
@@ -595,7 +563,7 @@ drupal dpl field.formatter
     * Blog post
     * Custom content
 
-**Example**
+#### Example
 * Node  <------ Entity type
   * Page (Id, Vid, status, Title, Author, Body) <------ Bundle 
   * Article (Id, Vid, status, Title, Author, Body, Image, Tags  <------ Bundle
@@ -618,7 +586,7 @@ drupal dpl field.formatter
   * If faced with having to put information into a custom table consider defining an new _Entity Type_ 
   * New fields can easily be added
 
-**Example modules**
+#### Example Modules
 * D7 Bean Module
   * Allows creation of blocks using Entity system
   * Block type is a Bundle of the "Bean" (Block) Entity type
@@ -645,21 +613,17 @@ hook_entity_info()
 // Classes
 
 ```
-### Resources
-[How to use EntityFieldQuery for Drupal 7](https://www.drupal.org/docs/7/creating-custom-modules/howtos/how-to-use-entityfieldquery-for-drupal-7)  
-
 ### Entity API (D8)
-***
 * _Entities use the Plugin system_
-  * Plugin manager is EntityTypeManager (service) and provides discovery and handling of entities.
+  * Plugin manager is EntityTypeManager (service) and provides discovery and handling of entities
   * ConfigEntityStorage class interacts with the Configuration management system to load/save/delete config entities
 * Entity API integrates seamlessly with the multilingual system to bring fully translatable content and configuration entities
 * D8 entity API has become much more robust than in D7 and offers a layer that reduces the need to query the database directly
 
 #### Content Entities CRUD
-[EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)  
+* [EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)  
 
-##### Use entity_type.manager service (EntityTypeManager)
+#### entity_type.manager service (EntityTypeManager)
 * Querying Entities
 ```php
 $query = \Drupal::entityTypeManager()->getStorage('node')->getQuery();
@@ -727,7 +691,6 @@ $node->set('field_custom', 'some text');
 $node->save();
 
 ```
-
 * Rendering Entities
 ```php
 // Get NodeInterface object $node
@@ -751,13 +714,10 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 
 ```
 #### Content Entity Validation
+* [Symfony Validation](https://symfony.com/doc/3.4/validation.html)  
+* [Drupal 8 Entity Validation and Typed Data Explained](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-explained/)  
+* [Drupal 8 Entity Validation and Typed Data Demonstration](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-demonstration/)  
 * Main idea is to de-couple validation from the Form API (validate functionality)
-
-#### Resources
-[Symfony Validation](https://symfony.com/doc/3.4/validation.html)  
-[Drupal 8 Entity Validation and Typed Data Explained](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-explained/)  
-[Drupal 8 Entity Validation and Typed Data Demonstration](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-demonstration/)  
-
 
 #### Configuration Entities CRUD
 * Examples
@@ -780,9 +740,6 @@ drush entity-updates
 [Drupal 8 Entity API (drupalize.me)](https://drupalize.me/tutorial/entity-api-overview?p=2792)  
 [Entity routing via YAML or via a routing provider is ambiguous in docs](https://www.drupal.org/node/2801409)  
 [Creating a Custom Content Entity](https://www.carnaghan.com/2016/08/creating-custom-content-entity-type/)   
-
-
-
 
 ### Configuration Management for Developers
 ***
