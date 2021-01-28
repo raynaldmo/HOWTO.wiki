@@ -535,13 +535,13 @@ their related keys and indexes
   * Image styles
 * Essentially then _Configuration Entities_ are exportable sets of configuration values
 
-### Entity API (D7)
+## Entity API (D7)
 * [How to use EntityFieldQuery for Drupal 7](https://www.drupal.org/docs/7/creating-custom-modules/howtos/how-to-use-entityfieldquery-for-drupal-7) 
 * Entity API allows 
   * Definition of  new entity types
   * Augmenting existing entity types
 
-#### Terminology
+### Terminology
 * Entity Type
   * Grouping of like entities
     * Node (Content) entity type
@@ -560,7 +560,7 @@ their related keys and indexes
     * Blog post
     * Custom content
 
-#### Example
+### Example
 * Node  <------ Entity type
   * Page (Id, Vid, status, Title, Author, Body) <------ Bundle 
   * Article (Id, Vid, status, Title, Author, Body, Image, Tags  <------ Bundle
@@ -583,7 +583,7 @@ their related keys and indexes
   * If faced with having to put information into a custom table consider defining an new _Entity Type_ 
   * New fields can easily be added
 
-#### Example Modules
+### Example Modules
 * D7 Bean Module
   * Allows creation of blocks using Entity system
   * Block type is a Bundle of the "Bean" (Block) Entity type
@@ -610,17 +610,25 @@ hook_entity_info()
 // Classes
 
 ```
-### Entity API (D8)
+## Entity API (D8)
+* [Entity API](https://www.drupal.org/docs/8/api/entity-api)  
+* [Entity API (api.drupal.org)](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_api/8.4.x)  
+* [Entity API cheat sheet](https://www.metaltoad.com/blog/drupal-8-entity-api-cheat-sheet)  
+* [Entity API cheat sheet (PDF)](https://wizzlern.nl/sites/wizzlern.nl/files/artikel/drupal-content-entity-8.0.pdf)  
+* [Entity CRUD, editing, and view hooks](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_crud/8.4.x)    
+* [Drupal 8 Entity API (drupalize.me)](https://drupalize.me/tutorial/entity-api-overview?p=2792)  
+* [Entity routing via YAML or via a routing provider is ambiguous in docs](https://www.drupal.org/node/2801409)  
+* [Creating a Custom Content Entity](https://www.carnaghan.com/2016/08/creating-custom-content-entity-type/)   
 * _Entities use the Plugin system_
   * Plugin manager is EntityTypeManager (service) and provides discovery and handling of entities
   * ConfigEntityStorage class interacts with the Configuration management system to load/save/delete config entities
 * Entity API integrates seamlessly with the multilingual system to bring fully translatable content and configuration entities
 * D8 entity API has become much more robust than in D7 and offers a layer that reduces the need to query the database directly
 
-#### Content Entities CRUD
+### Content Entities CRUD
 * [EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)  
 
-#### entity_type.manager service (EntityTypeManager)
+### entity_type.manager service (EntityTypeManager)
 * Querying Entities
 ```php
 $query = \Drupal::entityTypeManager()->getStorage('node')->getQuery();
@@ -710,13 +718,13 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 }
 
 ```
-#### Content Entity Validation
+### Content Entity Validation
 * [Symfony Validation](https://symfony.com/doc/3.4/validation.html)  
 * [Drupal 8 Entity Validation and Typed Data Explained](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-explained/)  
 * [Drupal 8 Entity Validation and Typed Data Demonstration](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-demonstration/)  
 * Main idea is to de-couple validation from the Form API (validate functionality)
 
-#### Configuration Entities CRUD
+### Configuration Entities CRUD
 * Examples
   * Configuration Entity type:  [transcode_profile](https://bitbucket.org/raynaldmo/d8dev/src/c8f8540842263b207f5a3dcee189fe3cb789c1d6/modules/custom/drupalizeme/transcode_profile/?at=master), [site_announcement](https://bitbucket.org/raynaldmo/d8dev/src/c8f8540842263b207f5a3dcee189fe3cb789c1d6/modules/custom/d8devcb/site_announcement/?at=master)  
   * Content Entity type:  [message](https://bitbucket.org/raynaldmo/d8dev/src/c8f8540842263b207f5a3dcee189fe3cb789c1d6/modules/custom/d8devcb/message/?at=master)  
@@ -727,20 +735,10 @@ drush entity-updates
 
 ```
 
-
-#### Resources
-[Entity API](https://www.drupal.org/docs/8/api/entity-api)  
-[Entity API (api.drupal.org)](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_api/8.4.x)  
-[Entity API cheat sheet](https://www.metaltoad.com/blog/drupal-8-entity-api-cheat-sheet)  
-[Entity API cheat sheet (PDF)](https://wizzlern.nl/sites/wizzlern.nl/files/artikel/drupal-content-entity-8.0.pdf)  
-[Entity CRUD, editing, and view hooks](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_crud/8.4.x)    
-[Drupal 8 Entity API (drupalize.me)](https://drupalize.me/tutorial/entity-api-overview?p=2792)  
-[Entity routing via YAML or via a routing provider is ambiguous in docs](https://www.drupal.org/node/2801409)  
-[Creating a Custom Content Entity](https://www.carnaghan.com/2016/08/creating-custom-content-entity-type/)   
-
-### Configuration Management for Developers
-***
-_**Introduction**_
+## Configuration Management for Developers
+* [Introducing the Configuration System](https://drupalize.me/tutorial/introducing-configuration-system?p=2458)  
+* [Configuration API](https://www.drupal.org/docs/8/api/configuration-api)  
+* [Configuration Entities](https://www.drupal.org/node/1818734)
 * Configuration System is designed to move configuration between instances of the **same** site
   * Ex: Development site -> Production site
 * Provides a unified way to store configuration
@@ -795,7 +793,7 @@ drush cget system.site name
 'system.site:name': d8dev.dev
 ```
 
-_**Configuration Data Types and Storage**_
+### Configuration Data Types and Storage
 * Five data storage types in Drupal: Content, Session, State, Configuration, Cache
   * Content : Information meant to be displayed on site (articles, blogs, images etc.)
   * Session : Information about user interaction with site (login status etc.)
@@ -805,8 +803,8 @@ _**Configuration Data Types and Storage**_
   * Cache: Site information that is stored elsewhere - exists to speed up data retrieval
 * Two configuration data storage types
   * Simple Configuration - only one instance is allowed
-    * Examples: core/modules/system/config/install/system.site.yml
-                core/modules/user/config/install/user.mail.yml
+    * Examples: ```core/modules/system/config/install/system.site.yml```
+                ```core/modules/user/config/install/user.mail.yml```
   * Configuration Entities
     * Configuration Entities describe a type - more than one configuration entity may be created
     * Allows you to store multiple sets of configuration (going beyond Simple Configuration)  
@@ -822,8 +820,7 @@ _**Configuration Data Types and Storage**_
       * Image styles (core/modules/image/config/install/*)  
       * Code examples [transcode_profile](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/drupalizeme/transcode_profile/?at=master), [site_announcement](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/d8devcb/site_announcement/?at=master)  
 
-
-_**Configuration Schema**_
+### Configuration Schema
   * Configuration schema is used to describe the structure of configuration files
     * Enables enforcement of type consistency and validation
     * Provides a standardized way of handling translation of configurations
@@ -831,11 +828,11 @@ _**Configuration Schema**_
   * See [Configuration schema/metadata](https://www.drupal.org/node/1905070)  
   * Also see [Drupal 8 configuration schema cheat sheet ](https://www.drupal.org/files/ConfigSchemaCheatSheet1.5.pdf)  
 
-_**Default Configuration in a Module**_
+### Default Configuration in a Module
 * Default configuration locations
-  * docroot/modules/my_module/config/install
+  * ```docroot/modules/my_module/config/install```
     * Only read once at module install time
-  * docroot/modules/my_module/config/optional
+  * ```docroot/modules/my_module/config/optional```
     * Use for configuration with dependencies
     * Scanned every time modules are installed
     * Configuration will be applied/installed when dependencies are met
@@ -845,19 +842,30 @@ _**Default Configuration in a Module**_
   * Implement hook_update (handles updating existing sites)
     * See [Updating Configuration in Drupal 8](https://www.drupal.org/node/2535454)  
 
-#### Resources
-[Introducing the Configuration System](https://drupalize.me/tutorial/introducing-configuration-system?p=2458)  
-[Configuration API](https://www.drupal.org/docs/8/api/configuration-api)  
-[Configuration Entities](https://www.drupal.org/node/1818734)
-
-
-### Update API
-***
+## Update API
+* [Update API](https://www.drupal.org/docs/8/api/update-api)  
+* [Hook Update Deploy Tools](https://www.drupal.org/project/hook_update_deploy_tools)  
+* [Write update functions for entity schema updates, automation removed](https://www.drupal.org/node/2554097)  
+* [update.php will not automatically update entity schemas anymore](https://www.drupal.org/node/2554101)  
+* [Automate Drupal site updates with a deployment module](http://befused.com/drupal/site-deployment-module)  
+* [Running Drupal 8 updates partially](https://drupalconsole.com/articles/running-drupal-8-updates-partially)  
+* [Rerunning update hooks in D8](http://bleen.net/blog/rerunning-update-hooks-d8)  
+* [Extending Drupal 8 Fields That Contain Data](https://www.metaltoad.com/blog/extending-drupal-8-fields-contain-data)  
+* [How do I change a field type?](https://drupal.stackexchange.com/questions/208946/how-do-i-change-a-field-type/232663#232663)  
+* [Altering the length of a Drupal 8 text field that contains data](http://www.jpstacey.info/blog/2017-07-21/altering-length-drupal-8-text-field-contains-data)  
+* [hook_update_N](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_update_N/8.5.x)  
+[hook_post_update_NAME](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_post_update_NAME/8.5.x)  
+* [How to rerun hook_post_update_NAME()](https://drupal.stackexchange.com/questions/238682/how-to-rerun-hook-post-update-name)  
 * Update API is used by modules to provide code that will update their "data models"
-* Data model 
-* Modules need to provide code that updates stored data whenever there's a change in its data model. A data model change is any change that makes stored data on an existing site incompatible with that site's updated codebase. In Drupal 8, there are several ways your data model can change, described in the following sections.
+* Data Model - 
+  * Modules should provide code that updates stored data whenever there's a change 
+    in its data model
+  * A data model change is any change that makes stored data on an existing 
+    site incompatible with that site's updated codebase
+  * In Drupal 8, there are several ways your data model can change, 
+    described in the following sections
 
-_**Every Drupal 8 deployment must run through the following command chain without errors.**_
+* Every Drupal 8 deployment must run through the following command chain without errors
 ```
 drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
 ```
@@ -869,25 +877,7 @@ drush updb
 # same as above but do enity schema updates
 # drush updb --entity-updates
 ```
-
-### Resources
-[Update API](https://www.drupal.org/docs/8/api/update-api)  
-[Hook Update Deploy Tools](https://www.drupal.org/project/hook_update_deploy_tools)  
-[Write update functions for entity schema updates, automation removed](https://www.drupal.org/node/2554097)  
-[update.php will not automatically update entity schemas anymore](https://www.drupal.org/node/2554101)  
-[Automate Drupal site updates with a deployment module](http://befused.com/drupal/site-deployment-module)  
-[Running Drupal 8 updates partially](https://drupalconsole.com/articles/running-drupal-8-updates-partially)  
-[Rerunning update hooks in D8](http://bleen.net/blog/rerunning-update-hooks-d8)  
-[Extending Drupal 8 Fields That Contain Data](https://www.metaltoad.com/blog/extending-drupal-8-fields-contain-data)  
-[How do I change a field type?](https://drupal.stackexchange.com/questions/208946/how-do-i-change-a-field-type/232663#232663)  
-[Altering the length of a Drupal 8 text field that contains data](http://www.jpstacey.info/blog/2017-07-21/altering-length-drupal-8-text-field-contains-data)  
-[hook_update_N](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_update_N/8.5.x)  
-[hook_post_update_NAME](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_post_update_NAME/8.5.x)  
-[How to rerun hook_post_update_NAME()](https://drupal.stackexchange.com/questions/238682/how-to-rerun-hook-post-update-name)  
-
-
-### Features Overview
-***
+## Features
 * Features is a module that provides a UI and API for taking different site building components/configuration (content types, views, image styles, taxonomy, roles, permissions, custom modules etc.) and bundles them together into a single custom "features" module. 
   * In essence Features takes a 'package' of site configuration and writes it into code
 * Originally written by "Development Seed" company to bundle functionality for its OpenAtrium 1 distro for D6
@@ -912,7 +902,7 @@ drush updb
   * Exporting database data directly to code can lead to problems with data types (string vs integer etc.)
   * Problems with over-rides and reverts
 
-#### Features (D7)
+### Features (D7)
 * Use strongarm module to include variables table variable in your feature
 * For custom modules, use CTools module to make exportable to Features
   * CTools documentation is provided in CTools module help directory
@@ -923,7 +913,14 @@ drush updb
   * [Debut features](https://www.drupal.org/project/debut)  
   * [Features Override](https://www.drupal.org/project/features_override)
 
-#### Features (D8)
+### Features (D8)
+* [Features for Drupal 8](https://events.drupal.org/losangeles2015/sessions/features-drupal-8)  
+* [An Introduction to the Drupal Features Module (D7)](https://www.ostraining.com/blog/drupal/features/)  
+* [Announcing Features for Drupal 8](https://www.phase2technology.com/blog/announcing-features-for-drupal-8/)  
+* [What's new in Features for Drupal 8?](https://www.drupal.org/node/2404427)  
+* [Features](https://www.drupal.org/project/features)  
+* [The Role of Features in Drupal 8 with Mike Potter - Modules Unraveled Podcast](https://www.youtube.com/watch?v=4SWHj5JhRnA)  
+* [Stop Using Features: A Guide To Drupal 8 Configuration Management](https://www.phase2technology.com/blog/stop-using-features-guide-drupal-8-configuration-management) 
 * Features vs CMI
   * Features
     * Exports configuration into (PHP) code
@@ -943,7 +940,6 @@ drush updb
     * D8 modules provide **initial** configuration "default" values
     * Module configuration changes are (still) done using hook_update_N()- this can lead to configuration being erroneously over-written or changed
     * Uninstalling a module may not remove all of the module's configuration
-
 * Key Features of "Features"
   * Can import, export and detect configuration changes
     * Import means to "revert" feature to match what's in code - overwrite database config
@@ -954,23 +950,20 @@ drush updb
     * Basically a way to group features
   * drush support (same as Drush 7)
   * Separate Features UI module - need not be enabled in PROD sites
-
 * Features violates CMI rules (by necessity)
   * Modules marked as a Feature can be enabled even if it contains existing configuration
   * Module (feature) configuration can be imported to overwrite database (active) configuration
-
 * Overrides
   * How do you merge active (in database) configuration with configuration changes in code ?
     * Currently can only use active configuration OR configuration in code
     * D7 solution was to use Features Overrides module 
     * No current solution for D8 ?
 
-* Features (D8) Summary
-  * Features is used to bundle functionality into re-usable modules
-  * Features module in D8 is a "devel" module - it need not be installed and/or enabled in production site
-  * Implements lots of new functionality for auto-creating "features" modules
-
-#### Drush commands
+### Features (D8) Summary
+* Features is used to bundle functionality into re-usable modules
+* Features module in D8 is a "devel" module - it need not be installed and/or enabled in production site
+* Implements lots of new functionality for auto-creating "features" modules
+* ```drush``` commands
 ```bash
 # list all features
 drush features-list-packages
@@ -1011,7 +1004,7 @@ drush features-export -y oa_my_image
 drush fex -y oa_my_image
 ```
 
-#### Features Workflow
+### Features Workflow
 ```bash
 # Workflow for creating feature
 # Use Drupal GUI to create content type, view, taxonomy etc for feature
@@ -1052,19 +1045,13 @@ drush features-revert-all        # all features
 # clear cache
 drush cc all
 ```
-
-##### Resources
-[Features for Drupal 8](https://events.drupal.org/losangeles2015/sessions/features-drupal-8)  
-[An Introduction to the Drupal Features Module (D7)](https://www.ostraining.com/blog/drupal/features/)  
-[Announcing Features for Drupal 8](https://www.phase2technology.com/blog/announcing-features-for-drupal-8/)  
-[What's new in Features for Drupal 8?](https://www.drupal.org/node/2404427)  
-[Features](https://www.drupal.org/project/features)  
-[The Role of Features in Drupal 8 with Mike Potter - Modules Unraveled Podcast](https://www.youtube.com/watch?v=4SWHj5JhRnA)  
-[Stop Using Features: A Guide To Drupal 8 Configuration Management](https://www.phase2technology.com/blog/stop-using-features-guide-drupal-8-configuration-management) 
-
-
-### Rendering and Render API
-***
+## Rendering and Render API
+* [Render Array Overview](https://www.drupal.org/docs/7/api/render-arrays/render-arrays-overview)  
+* [Render API Overview](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!theme.api.php/group/theme_render/8.2.x)  
+* [Drupal 8 API: render API](http://www.jpstacey.info/blog/2017-02-03/drupal-8-api-render-api)  
+* [The Drupal 8 Render Pipeline](http://www.zyxware.com/articles/drupal-8-render-pipeline)  
+* [Using CKEditor plugins in Drupal 8 | Agaric](http://agaric.com/blogs/using-ckeditor-plugins-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
+* [The Drupal 8 render pipeline](https://www.drupal.org/docs/8/api/render-api/the-drupal-8-render-pipeline)
 * Rendering in Drupal means turning "render" arrays into HTML or other output format for display on web page
 * Rendering is done using the Render API
 * Render API consist of two parts:
@@ -1131,12 +1118,12 @@ drush cc all
   * #attached
   * Element properties are documented in [Form API Reference](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)  
 
-#### Theme Hooks
+### Theme Hooks
 * Using hook_theme and render array #theme property  
   * [Output Content with a Template File](https://drupalize.me/tutorial/output-content-template-file?p=2766)
   * Reference functions: system_theme(), drupal_common_theme()
 
-##### Common theme hooks
+#### Common Theme Hooks
   ```php
   // Examples of using #theme property in render array
   // Example 1 - Lists
@@ -1193,7 +1180,7 @@ drush cc all
   * Use #theme in render array
   * See sample_module_marquee theme hook in [sample_module](https://bitbucket.org/raynaldmo/d8dev/src/5fc3e513e682845ac75645fe2c729d875951457a/modules/custom/d8devcb/sample_module/?at=master)  
 
-#### Form Arrays and Elements
+### Form Arrays and Elements
   * Form arrays are a subset of render arrays - representing HTML forms
   * Form elements are a subset of render elements - representing HTML elements for forms. 
    * Example Form render elements are select list, radio button, text, textarea, input etc.
@@ -1214,39 +1201,23 @@ drush cc all
    ```
   * See [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/8.4.x) for forms, form processing, and form arrays.  
   * See also [Form and render elements](https://api.drupal.org/api/drupal/elements/8.4.x)
-#### Resources
-[Render Array Overview](https://www.drupal.org/docs/7/api/render-arrays/render-arrays-overview)  
-[Render API Overview](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!theme.api.php/group/theme_render/8.2.x)  
-[Drupal 8 API: render API](http://www.jpstacey.info/blog/2017-02-03/drupal-8-api-render-api)  
-[The Drupal 8 Render Pipeline](http://www.zyxware.com/articles/drupal-8-render-pipeline)  
-[Using CKEditor plugins in Drupal 8 | Agaric](http://agaric.com/blogs/using-ckeditor-plugins-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
-[The Drupal 8 render pipeline](https://www.drupal.org/docs/8/api/render-api/the-drupal-8-render-pipeline)  
 
-### JavaScript
-***
-#### Resources
-[Understanding JavaScript behaviors in Drupal](https://www.lullabot.com/articles/understanding-javascript-behaviors-in-drupal)  
-[JavaScript API](https://www.drupal.org/docs/8/api/javascript-api)  
-[JavaScript coding standards](https://www.drupal.org/node/172169)  
+## JavaScript
+* [Understanding JavaScript behaviors in Drupal](https://www.lullabot.com/articles/understanding-javascript-behaviors-in-drupal)  
+* [JavaScript API](https://www.drupal.org/docs/8/api/javascript-api)  
+* [JavaScript coding standards](https://www.drupal.org/node/172169)  
 
-### Ajax
-***
-#### Resources
-[Ajax API](https://api.drupal.org/api/drupal/core%21core.api.php/group/ajax/8.5.x)  
-[How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
+## Ajax
+* [Ajax API](https://api.drupal.org/api/drupal/core%21core.api.php/group/ajax/8.5.x)  
+* [How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
 
+## Logging
+* [How to log messages in Drupal 8](https://drupalize.me/blog/201510/how-log-messages-drupal-8)  
+* [Logging API](https://www.drupal.org/node/2595985#specific-channel)  
+* [Monolog](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-monolog/19/04/2016/10311)  
+* [Logging in Drupal 8](https://www.wellnet.it/en/blog/logging-drupal-8)
 
-### Logging
-***
-#### Resources
-[How to log messages in Drupal 8](https://drupalize.me/blog/201510/how-log-messages-drupal-8)  
-[Logging API](https://www.drupal.org/node/2595985#specific-channel)  
-[Monolog](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-monolog/19/04/2016/10311)  
-[Logging in Drupal 8](https://www.wellnet.it/en/blog/logging-drupal-8)
-
-
-### Cache API
-***
+## Cache API
 * The Cache system provides the API needed to handle the creation, storage, and invalidation of cached data.
 * It's extensible, allowing us to write our own custom cache back-ends (```CacheBackendInterface```)
   * Default back-end is ```DatabaseBackend```
@@ -1256,7 +1227,12 @@ drush cc all
   * Configure via admin/config/development/performance
 * Dynamic Page Cache
 
-#### Cacheability metadata
+### Cacheability Metadata
+* [DRUPAL 8 DEVELOPMENT: CACHING ON](https://www.dx-experts.nl/blog/2017/drupal-8-development-caching)  
+* [Exploring the Cache API in Drupal 8](https://www.sitepoint.com/exploring-cache-api-drupal-8/)  
+* [Drupal 8 API: cache API](http://www.jpstacey.info/blog/2017-01-23/drupal-8-api-cache-api)  
+* [Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
+* [Drupal 8 Cache API examples cheat sheet](https://www.mikecr.it/ramblings/drupal-8-cache/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180503)
 * Uses ```CacheableDependencyInterface``` or ```RefinableCacheableDependencyInterface``` interface
 * Cacheability metadata is used to describe the _thing_ which is rendered with respect to its dynamism.
 * Cacheability metadata consists of 3 properties:
@@ -1267,94 +1243,69 @@ drush cc all
   * Cache max-age
     * For time-sensitive caching, i.e. time dependencies
 
-#### Resources
-[DRUPAL 8 DEVELOPMENT: CACHING ON](https://www.dx-experts.nl/blog/2017/drupal-8-development-caching)  
-[Exploring the Cache API in Drupal 8](https://www.sitepoint.com/exploring-cache-api-drupal-8/)  
-[Drupal 8 API: cache API](http://www.jpstacey.info/blog/2017-01-23/drupal-8-api-cache-api)  
-[Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
-[Drupal 8 Cache API examples cheat sheet](https://www.mikecr.it/ramblings/drupal-8-cache/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180503)
+## Access Control
+* [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys)  
+* [Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)  
+* [Restricting Access to Content in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-restricting-content/)  
 
-### Access Control
-[Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys)  
-[Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)  
-[Restricting Access to Content in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-restricting-content/)  
+## Security
+* [Security in Drupal 8](https://www.drupal.org/docs/8/security)
+_**TBD**_
+  
+## Database API
+_**TBD**_
 
-### Security
-***
+## Batches, Queues and Cron
+* [Drupal 8 Queue API – Powerful Manual and Cron Queueing  Related Topics:](https://www.sitepoint.com/drupal-8-queue-api-powerful-manual-and-cron-queueing/)  
+
+## Installation Profiles
+* [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
+* [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
+
+## Views
+* [How to create views programmatically in Drupal 8](http://subhojit777.in/create-views-programatically-drupal8/)  
+* [Alter an existing view definition](https://drupal.stackexchange.com/questions/214488/alter-an-existing-view-definition)  
+* [Creating a custom Views field in Drupal 8](https://www.webomelette.com/creating-custom-views-field-drupal-8)
+
+## Utility Functions and Classes
+* [Drupal Code Standards: The t() Function](https://drupalize.me/tutorial/drupal-code-standards-t-function?p=2902)  
+* [ Make Strings Translatable](https://drupalize.me/tutorial/make-strings-translatable?p=2512)  
+* [Dynamic strings with placeholders](https://www.drupal.org/docs/7/api/localization-api/dynamic-strings-with-placeholders)  
+* [Translation API](https://www.drupal.org/docs/8/api/translation-api/overview)  
+* [ $this->t() versus t()](https://drupal.stackexchange.com/questions/224665/best-practice-this-t-versus-t/224667)  
+* [UUID API](https://drupal.stackexchange.com/questions/153871/how-can-i-use-the-uuid-api)  
+
+## UUID
+* [UUID Tutorial](https://www.youtube.com/watch?v=VavxBLYL9oI)
+
+## Web Services
+* [Guzzle 6](http://docs.guzzlephp.org/en/latest/overview.html)  
+* [JSON Responses in Guzzle 6](https://blog.jacobemerick.com/web-development/json-responses-in-guzzle-six/)  
+* [Retrieve the whole XML response body with Guzzle 6 HTTP Client](https://stackoverflow.com/questions/31784141/retrieve-the-whole-xml-response-body-with-guzzle-6-http-client)  
+* [JSONPlaceholder -Fake Online REST API for Testing and Prototyping](https://jsonplaceholder.typicode.com/)  
+* [Fetch Remote Data Using Guzzle](https://www.sitepoint.com/watch-fetch-remote-data-using-guzzle/)  
+* [Speak HTTP with Drupal::httpClient](https://drupalize.me/blog/201512/speak-http-drupal-httpclient)  
+* [Building Flexible REST API Clients in Drupal 8 ](https://atendesigngroup.com/blog/building-flexible-rest-api-clients-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170504)  
+* [Capturing Webhooks in Drupal 8](https://atendesigngroup.com/blog/capturing-webhooks-in-drupal-8?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_328_03_01_2018)
+
+## Headless Drupal
+* [RESTFUL WEB SERVICES IN DRUPAL 8: QUICK START GUIDE](https://www.adcisolutions.com/knowledge/restful-web-services-drupal-8-quick-start-guide)  
+* [HOW TO CREATE A HEADLESS DRUPAL SITE](https://www.adcisolutions.com/knowledge/how-create-headless-drupal-site?utm_source=PANTHEON_STRIPPED&utm_medium=PANTHEON_STRIPPED&utm_campaign=PANTHEON_STRIPPED&utm_term=PANTHEON_STRIPPED&utm_content=PANTHEON_STRIPPED) 
+* [Documenting web APIs with the Swagger / OpenAPI specification in Drupal](https://pronovix.com/blog/documenting-web-apis-swagger-openapi-specification-drupal)  
+* [React and Drupal 8 with JSON API 1/3 ](https://colorfield.be/blog/react-and-drupal-8-json-api-1?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170518)  
+* [Contenta  (Decoupled) CMS](https://medium.com/@mateu.aguilo.bosch/contenta-makes-your-content-happy-6f76bbe0cdae)  
+
+## Migrations, Migrate API and importing data into Drupal
 TBD
 
-#### Resources
-[Security in Drupal 8](https://www.drupal.org/docs/8/security)  
+## Debugging
+* [Drupal Site Troubleshooting](https://www.drupal.org/troubleshooting)  
+* [Drush Commands](https://drushcommands.com/)  
+* [Let's debug  in Drupal 8 !](https://blog.liip.ch/archive/2016/06/20/lets-debug-drupal-8.html)  
+* [Drupal 8 Debugging Techniques](https://www.webwash.net/drupal-8-debugging-techniques/)  
+* [How to fix "The following module is missing from the file system..." warning messages](https://www.drupal.org/node/2487215)  
 
-### Database API
-***
-TBD
-
-### Batches, Queues and Cron
-***
-[Drupal 8 Queue API – Powerful Manual and Cron Queueing  Related Topics:](https://www.sitepoint.com/drupal-8-queue-api-powerful-manual-and-cron-queueing/)  
-
-### Installation Profiles
-***
-
-#### Resources
-[DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
-[How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
-
-### Views
-***
-_TBD_
-
-#### Resources
-[How to create views programmatically in Drupal 8](http://subhojit777.in/create-views-programatically-drupal8/)  
-[Alter an existing view definition](https://drupal.stackexchange.com/questions/214488/alter-an-existing-view-definition)  
-
-[Creating a custom Views field in Drupal 8](https://www.webomelette.com/creating-custom-views-field-drupal-8)
-
-### Utility functions and classes
-***
-[Drupal Code Standards: The t() Function](https://drupalize.me/tutorial/drupal-code-standards-t-function?p=2902)  
-[ Make Strings Translatable](https://drupalize.me/tutorial/make-strings-translatable?p=2512)  
-[Dynamic strings with placeholders](https://www.drupal.org/docs/7/api/localization-api/dynamic-strings-with-placeholders)  
-[Translation API](https://www.drupal.org/docs/8/api/translation-api/overview)  
-[ $this->t() versus t()](https://drupal.stackexchange.com/questions/224665/best-practice-this-t-versus-t/224667)  
-[UUID API](https://drupal.stackexchange.com/questions/153871/how-can-i-use-the-uuid-api)  
-
-### UUID
-[UUID Tutorial](https://www.youtube.com/watch?v=VavxBLYL9oI)
-
-### Web services
-***
-[Guzzle 6](http://docs.guzzlephp.org/en/latest/overview.html)  
-[JSON Responses in Guzzle 6](https://blog.jacobemerick.com/web-development/json-responses-in-guzzle-six/)  
-[Retrieve the whole XML response body with Guzzle 6 HTTP Client](https://stackoverflow.com/questions/31784141/retrieve-the-whole-xml-response-body-with-guzzle-6-http-client)  
-[JSONPlaceholder -Fake Online REST API for Testing and Prototyping](https://jsonplaceholder.typicode.com/)  
-[Fetch Remote Data Using Guzzle](https://www.sitepoint.com/watch-fetch-remote-data-using-guzzle/)  
-[Speak HTTP with Drupal::httpClient](https://drupalize.me/blog/201512/speak-http-drupal-httpclient)  
-[Building Flexible REST API Clients in Drupal 8 ](https://atendesigngroup.com/blog/building-flexible-rest-api-clients-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170504)  
-[Capturing Webhooks in Drupal 8](https://atendesigngroup.com/blog/capturing-webhooks-in-drupal-8?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_328_03_01_2018)
-
-### Headless Drupal
-[RESTFUL WEB SERVICES IN DRUPAL 8: QUICK START GUIDE](https://www.adcisolutions.com/knowledge/restful-web-services-drupal-8-quick-start-guide)  
-[HOW TO CREATE A HEADLESS DRUPAL SITE](https://www.adcisolutions.com/knowledge/how-create-headless-drupal-site?utm_source=PANTHEON_STRIPPED&utm_medium=PANTHEON_STRIPPED&utm_campaign=PANTHEON_STRIPPED&utm_term=PANTHEON_STRIPPED&utm_content=PANTHEON_STRIPPED) 
-[Documenting web APIs with the Swagger / OpenAPI specification in Drupal](https://pronovix.com/blog/documenting-web-apis-swagger-openapi-specification-drupal)  
-[React and Drupal 8 with JSON API 1/3 ](https://colorfield.be/blog/react-and-drupal-8-json-api-1?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170518)  
-[Contenta  (Decoupled) CMS](https://medium.com/@mateu.aguilo.bosch/contenta-makes-your-content-happy-6f76bbe0cdae)  
-
-### Migrations, Migrate API and importing data into Drupal
-***
-TBD
-
-### Debugging
-***
-#### Resources
-[Drupal Site Troubleshooting](https://www.drupal.org/troubleshooting)  
-[Drush Commands](https://drushcommands.com/)  
-[Let's debug  in Drupal 8 !](https://blog.liip.ch/archive/2016/06/20/lets-debug-drupal-8.html)  
-[Drupal 8 Debugging Techniques](https://www.webwash.net/drupal-8-debugging-techniques/)  
-[How to fix "The following module is missing from the file system..." warning messages](https://www.drupal.org/node/2487215)  
-
-### Miscellaneous Resources
+## Miscellaneous Resources
 https://packagist.drupal-composer.org  
 https://github.com/drupal-composer/drupal-project  
 https://www.drupal.org/node/2471553  
