@@ -1234,11 +1234,11 @@ What type of relationship is this?
 
 ## Forms
 * References
-  * [Forms](https://symfony.com/doc/3.4/forms.html)
-  * [Form Types Reference](https://symfony.com/doc/3.4/reference/forms/types.html)
-  * [How to Control the Rendering of a Form](https://symfony.com/doc/3.4/form/rendering.html#twig-template-function-reference)
-  * [How to Customize Form Rendering](https://symfony.com/doc/3.4/form/form_customization.html)
-  * [Twig Template Form Function and Variable Reference](https://symfony.com/doc/3.4/reference/forms/twig_reference.html)
+  * [Forms](https://symfony.com/doc/current/forms.html)
+  * [Form Types Reference](https://symfony.com/doc/current/reference/forms/types.html)
+  * [How to Control the Rendering of a Form](https://symfony.com/doc/current/form/rendering.html#twig-template-function-reference)
+  * [How to Customize Form Rendering](https://symfony.com/doc/current/form/form_customization.html)
+  * [Twig Template Form Function and Variable Reference](https://symfony.com/doc/current/reference/forms/twig_reference.html)
 * Forms are built by ```form.factory``` Service
 * Add forms in ```src/AppBundle/Form```
 
@@ -1278,8 +1278,8 @@ twig:
 
 ### Form Validation
 * References
-  * [Validation](https://symfony.com/doc/3.4/validation.html)
-  * [Validation Groups](https://symfony.com/doc/3.4/validation/groups.html)
+  * [Validation](https://symfony.com/doc/current/validation.html)
+  * [Validation Groups](https://symfony.com/doc/current/validation/groups.html)
 
 #### Client side/HTML5 Validation
 * By default Symfony will add ```required='required'``` to all form fields - this enables  
@@ -1321,9 +1321,9 @@ class that is bound to the form
 ## Security
 * References
   * [Security](https://symfony.com/doc/current/security.html)
-  * [Security Configuration Reference ](https://symfony.com/doc/3.4/reference/configuration/security.html)
+  * [Security Configuration Reference ](https://symfony.com/doc/current/reference/configuration/security.html)
 * Security has two big parts: _**Authentication**_ and _**Authorization**_
-* Security and authentication is configured in ```security.yml```
+
 
 ### Authentication 
 * Authentication asks "Who are you?"
@@ -1338,6 +1338,7 @@ class that is bound to the form
   * Once a user is logged in, what pages and our web site resources can he/she use
 
 ### Symfony 3.x
+* Security and authentication is configured in ```security.yml```
 #### Create Authentication Facility - User Login
 * Create User Entity class
 ```
@@ -1371,10 +1372,26 @@ to create user table in database
 ### Symfony 4.x +
 #### Create Authentication Facility - User Login
 * Run ```composer require security``` to install SecurityBundle (Uses Flex!)
-* Create User Entity class using ```bin/console make:user User```
 * Security settings are in ```config/packages/security.yaml```
-
-
+* Create User Entity class using ```bin/console make:user```
+* If needed, update User Entity class using ```bin/console make:entity```
+* Run ```bin/console make:migration``` and ```bin/console doctrine:migrations:migrate```
+to add ```user``` table to database
+* Configure how users will authenticate (i.e login)
+  * Options
+    * HTTP basic authentication ```http_basic```
+    * Login form - ```form_login```
+      * [How to Build a Traditional Login Form](https://symfony.com/doc/current/security/form_login_setup.html)
+      * Use ```bin/console make:auth``` command
+    * OAuth
+    * Custom authentication provider (_**Guard**_ and others)
+      * [How to Create a Custom Authentication System with Guard](https://symfony.com/doc/current/security/guard_authentication.html#building-a-login-form)
+* Configure how users are loaded - _**User Provider**_
+  * [Security User Providers](https://symfony.com/doc/current/security/user_provider.html)
+  * Use Symfony user provider ```memory```, ```entity```, ```ldap```, ```chain```
+  * Use custom _**User Provider**_
+* Configure how user password is encoded
+  * Symfony comes with built-in ```security.password_encode``` service that encoded passwords
 
 #### Authorization
 * References
