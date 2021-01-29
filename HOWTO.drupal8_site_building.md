@@ -41,23 +41,24 @@ Table of Contents
       * [Search](#search-1)  
          * [Useful Modules](#useful-modules)  
 
-# Distributions
+# Drupal 8 Site Building
+## Distributions
 * [Droopler](https://www.droptica.com/droopler/)
 
-# Site Building
-[WebWash](https://www.webwash.net/)  
-[Guardr for Drupal 8: Meeting Enterprise Security Requirements](https://www.mediacurrent.com/blog/guardr-drupal-8-meeting-enterprise-security-requirements?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170518)  
-[The Right Tool for the Job: Content Layout in Drupal 8](https://www.youtube.com/watch?v=r7BpRRgdnqo)  
-[Best Practice Site Architecture in D8](https://pantheon.io/resources/best-practice-drupal-8?utm_medium=Online%20Advertising&utm_source=Weekly%20Drop&utm_content=Drupal%208%20Webinar&utm_ad_group_name=Text&utm_campaign=2018%20Weekly%20Drop)  
-[Page Builder Tools in Drupal 8.5](https://www.ostraining.com/blog/drupal/drupal-85/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_328_03_01_2018)  
-[How to Create a Private, Online Drupal Environment](https://www.ostraining.com/blog/drupal/drupal-8-private-online-development/)  
-[Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
+## Resources
+* [WebWash](https://www.webwash.net/)  
+* [Guardr for Drupal 8: Meeting Enterprise Security Requirements](https://www.mediacurrent.com/blog/guardr-drupal-8-meeting-enterprise-security-requirements?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170518)  
+* [The Right Tool for the Job: Content Layout in Drupal 8](https://www.youtube.com/watch?v=r7BpRRgdnqo)  
+* [Best Practice Site Architecture in D8](https://pantheon.io/resources/best-practice-drupal-8?utm_medium=Online%20Advertising&utm_source=Weekly%20Drop&utm_content=Drupal%208%20Webinar&utm_ad_group_name=Text&utm_campaign=2018%20Weekly%20Drop)  
+* [Page Builder Tools in Drupal 8.5](https://www.ostraining.com/blog/drupal/drupal-85/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_328_03_01_2018)  
+* [How to Create a Private, Online Drupal Environment](https://www.ostraining.com/blog/drupal/drupal-8-private-online-development/)  
+* [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
 
-#### Sample sites
+## Sample Sites
 * [d8tours](https://bitbucket.org/raynaldmo/d8tours)
 
 ## Site Building Steps
-(Use d8sites.local multisite project)
+* (Use d8sites.local multisite project)
 * Plan
 * Install
 * Content
@@ -70,10 +71,26 @@ Table of Contents
 _TBD_
 
 ## Install
-_TBD_
+* Use composer to download code - 
+* [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)
+* Then - 
+* Install the site: https://www.drupal.org/docs/8/install
+  * Read the user guide: https://www.drupal.org/docs/user_guide/en/index.html
+  * Get support: https://www.drupal.org/support
+  * Get involved with the Drupal community:
+      https://www.drupal.org/getting-involved
+  * Remove the plugin that prints this message:
+      composer remove drupal/core-project-message
+  * Homepage: https://www.drupal.org/project/drupal
+  * Support:
+    * docs: https://www.drupal.org/docs/user_guide/en/index.html
+    * chat: https://www.drupal.org/node/314178
+## Installation Profiles
+* [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
+* [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
 
-## Content Types
-***
+## Content
+### Content Types
 _Overview_
 _Terminology_
 #### View Mode
