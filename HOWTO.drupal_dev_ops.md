@@ -23,7 +23,7 @@ cacert.pem	cache		composer.json	composer.lock	keys.dev.pub	keys.tags.pub	vendor
 Raynalds-iMac:~ raynald$ type composer
 composer is aliased to `php /usr/local/bin/composer.phar'
 ```
-## THESE INSTRUCTIONS ARE OBSOLETE - Use [Getting the project](https://hechoendrupal.gitbooks.io/drupal-console/content/en/getting/project.html) for installation instructions
+* THESE INSTRUCTIONS ARE OBSOLETE - Use [Getting the project](https://hechoendrupal.gitbooks.io/drupal-console/content/en/getting/project.html) for installation instructions
 
 ```bash
 # show drupal console version
