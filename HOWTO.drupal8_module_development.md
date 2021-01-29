@@ -125,9 +125,6 @@ TBD
   * Plugins
   * Custom Content and Configuration Entities
 
-
-
-
 ## Menus
 * [Menu system overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Menu%21menu.api.php/group/menu/8.4.x)  
 * [Menu API](https://www.drupal.org/docs/8/api/menu-api)  
@@ -467,9 +464,10 @@ their related keys and indexes
 * [Drupal 8 Configuration Entities](https://www.drupal.org/node/1818734)  
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)  
 * Drupal calls content and configuration data _**Entities**_
+  * Entities are basically how Drupal deals with / models content and configuration data
 * Entities (_introduced in Drupal 7_) are objects that are used for persistent storage of content and configuration information.
 * The principal way in which data is constructed is through _Fields_
-* _Entities then are essentially just a collection of different types of fields which hold various types of data_
+* Entities then are essentially just a collection of different types of fields which hold various types of data
 * There are two types of Entities
   * Content 
   * Configuration
@@ -483,7 +481,7 @@ their related keys and indexes
     * "Everything is a node" meme became "Everything is an Entity" meme
 * Content entities have two types of fields
   * Base Fields 
-    * Defined by Drupal\Core\Field\BaseFieldDefinition
+    * Defined by ```Drupal\Core\Field\BaseFieldDefinition```
     * Base fields exist on all bundles of a given _Entity Type_
   * Configurable Fields
     * Configurable fields are typically created through the UI
