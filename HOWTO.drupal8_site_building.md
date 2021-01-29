@@ -85,6 +85,9 @@ _TBD_
   * Support:
     * docs: https://www.drupal.org/docs/user_guide/en/index.html
     * chat: https://www.drupal.org/node/314178
+* _**Note:**_ If using MAMP-Pro for local development be sure to set "Run server as: User <user_name> other
+otherwise file permissions errors will occur during installation
+
 ## Installation Profiles
 * [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
 * [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
