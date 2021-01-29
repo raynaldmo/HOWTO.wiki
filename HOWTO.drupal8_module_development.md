@@ -93,7 +93,7 @@ Table of Contents
 [The essentials of Object Oriented PHP](https://leanpub.com/the-essentials-of-object-oriented-php)
 
 ## Installing Drupal
-* [drupal-composer/drupal-project](https://github.com/drupal-composer/drupal-project)  
+* [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)  
 
 ### Configuring local site for Development
 * [Disable Drupal 8 caching during development](https://www.drupal.org/node/2598914)  
