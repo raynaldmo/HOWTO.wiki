@@ -77,17 +77,16 @@ _TBD_
 * [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)
 * _**Note:**_ If using MAMP-Pro for local development be sure to set ```"Run server as: User <user_name>```
 otherwise file permissions errors will occur during installation
-* Before installing site, create ```settings.php``` file
+* Install site by pointing browser to ```<site_name>.local/install.php``` ex: ```d8sites.local/install.php```
+* After installation is complete, ```<site_directory>/web/sites/default/settings.php``` file
+should have been created
+* If for some reason settings.php file is NOT created
+  *  Manually create ```settings.php``` file
 ```
-cd <site_directory>/web/sites/default
-cp default.settings.php settings.php
+cp <site_dir>/web/sites/default/default.settings.php <site_dir>/web/sites/default/settings.php
 ```
-* Install site by pointing browser to ```<site_name>.local/install.php``` ex: ```d8sites.local```
-* **Note: 1/29/2021** - For some reason the installation is not updating settings.php with database
-setting and hash_salt
-* Update these manually
-  * In ```settings.php``` file add database credentials using $database[] array
-  * Generate $settings['hash_salt']
+  * Add database credentials using ```$database[]``` array
+  * Generate ```$settings['hash_salt']```
 ```
 # One way to generate hash-salt
  drush php-eval 'echo \Drupal\Component\Utility\Crypt::randomBytesBase64(55) . "\n";'
