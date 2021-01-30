@@ -82,15 +82,15 @@ otherwise file permissions errors will occur during installation
 should have been created
 * If for some reason settings.php file is NOT created
   *  Manually create ```settings.php``` file
-```
-cp <site_dir>/web/sites/default/default.settings.php <site_dir>/web/sites/default/settings.php
-```
+  ```
+  cp <site_dir>/web/sites/default/default.settings.php <site_dir>/web/sites/default/settings.php
+  ```
   * Add database credentials using ```$database[]``` array
   * Generate ```$settings['hash_salt']```
-```
-# One way to generate hash-salt
- drush php-eval 'echo \Drupal\Component\Utility\Crypt::randomBytesBase64(55) . "\n";'
-```
+  ```
+  # One way to generate hash-salt
+  drush php-eval 'echo \Drupal\Component\Utility\Crypt::randomBytesBase64(55) . "\n";'
+  ```
 * Install drupal console
 ```
 composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
