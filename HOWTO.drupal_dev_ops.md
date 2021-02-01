@@ -116,27 +116,6 @@ Use composer-patches project
 * [Drupal Console Documentation](https://drupalconsole.com/docs/en/getting/composer) 
 * [Learning Drupal 8 using Drupal Console](https://drupalize.me/blog/201507/learning-drupal-8-boilerplate-code)  
 * [Introduction to Drush and Drupal Console](https://pantheon.io/introduction-drush-and-drupal-console)  
-* [Drupal Console Cheat Sheet](http://drupalconsole.com/cheatsheet/)  
-* [The DrupalConsole Launcher is a stand-alone full CLI application](https://drupalconsole.com/articles/drupalconsole-launcher-a-stand-alone-full-cli-application)
-
-- Use composer to install
-- Go to https://packagist.org/packages/drupal/console to see drupal console information and versions
-- Click on the version you want to see version specific information
-``` bash
-# command line tools/packages like drupal console should be installed with global keyword
-# composer global show
-# composer global require | install | update <package:version>
-Raynalds-iMac:~ raynald$ pwd
-/Users/raynald
-
-# globally installed packages are stored in ~/.composer
-Raynalds-iMac:~ raynald$ ls .composer/
-cacert.pem	cache		composer.json	composer.lock	keys.dev.pub	keys.tags.pub	vendor
-
-Raynalds-iMac:~ raynald$ type composer
-composer is aliased to `php /usr/local/bin/composer.phar'
-```
-* THESE INSTRUCTIONS ARE OBSOLETE - Use [Getting the project](https://hechoendrupal.gitbooks.io/drupal-console/content/en/getting/project.html) for installation instructions
 
 ```bash
 # show drupal console version
