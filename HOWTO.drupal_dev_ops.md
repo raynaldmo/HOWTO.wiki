@@ -113,7 +113,7 @@ Use composer-patches project
 
 ```
 ## Drupal Console
-* [Drupal Console Documentation](https://hechoendrupal.gitbooks.io/drupal-console/content/en/index.html)  
+* [Drupal Console Documentation](https://drupalconsole.com/docs/en/getting/composer) 
 * [Learning Drupal 8 using Drupal Console](https://drupalize.me/blog/201507/learning-drupal-8-boilerplate-code)  
 * [Introduction to Drush and Drupal Console](https://pantheon.io/introduction-drush-and-drupal-console)  
 * [Drupal Console Cheat Sheet](http://drupalconsole.com/cheatsheet/)  
