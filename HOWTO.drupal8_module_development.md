@@ -1289,7 +1289,8 @@ TBD
 * [Drupal Site Troubleshooting](https://www.drupal.org/troubleshooting)  
 * [Drush Commands](https://drushcommands.com/)  
 * [Let's debug  in Drupal 8 !](https://blog.liip.ch/archive/2016/06/20/lets-debug-drupal-8.html)  
-* [Drupal 8 Debugging Techniques](https://www.webwash.net/drupal-8-debugging-techniques/)  
+* [WebWash: Drupal 8 Debugging Techniques](https://www.webwash.net/drupal-8-debugging-techniques/)  
+* [ WebWash: Debug Site Performance Using Web Profiler in Drupal 8](https://www.webwash.net/debug-site-performance-using-web-profiler-in-drupal-8/)
 * [How to fix "The following module is missing from the file system..." warning messages](https://www.drupal.org/node/2487215)  
 
 ## Miscellaneous Resources
