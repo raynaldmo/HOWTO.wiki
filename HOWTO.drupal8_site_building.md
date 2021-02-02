@@ -55,6 +55,7 @@ Table of Contents
   * Configuration Management Initiative(CMI)
   * Block Types
   * Media Management
+  * Multilingual Support
 
 ### Theming
 * [Drupal 8 Theming Guide](https://drupalize.me/tutorial/what-theme?p=2512) 
@@ -221,10 +222,10 @@ composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
 
 #### View Mode
 
-
-
-## Layout Options
-_**Drupal Layout System Fundamentals**_
+### Layout Options
+* [How to Implement Layouts using Bootstrap Layouts in Drupal 8](https://www.webwash.net/implement-bootstrap-layouts-drupal-8/)  
+* [New in core: a layout builder for Drupal 8.5.0](https://www.previousnext.com.au/blog/new-core-layout-builder-drupal-850)  
+* Drupal Layout System Fundamentals
   * Consists of themes and modules
   * Theme define _regions_.
   * _Blocks_ are then placed in these regions.
@@ -248,57 +249,53 @@ _**Drupal Layout System Fundamentals**_
 * WYSIWYG / CKEditor templates
 * Twig templates
 
-
-#### Resources
-[How to Implement Layouts using Bootstrap Layouts in Drupal 8](https://www.webwash.net/implement-bootstrap-layouts-drupal-8/)  
-[New in core: a layout builder for Drupal 8.5.0](https://www.previousnext.com.au/blog/new-core-layout-builder-drupal-850)  
-
-## Views
-***
-Views is basically a SQL query builder  
-_View Configuration Overview_
-* Select what data to output using a _View Type_
-* Configure how you will output the data using a _Display_
-* Tell Views how to format the data using a _Display Format_
+### Views
+* Views is basically a SQL query builder  
+* _View Configuration Overview_
+  * Select what data to output using a _View Type_
+  * Configure how you will output the data using a _Display_
+  * Tell Views how to format the data using a _Display Format_
 
 #### View Type   
-View Type selects what Views is building a list of
-* Content (most views display content)
-* Content Revisions
-* Comments
-* Log Entries (new in D8)
-* Files
-* Taxonomy Terms
-* Users
-* Custom Blocks
-* Custom Block Revisions
+* View Type selects what Views is building a list of
+  * Content (most views display content)
+  * Content Revisions
+  * Comments
+  * Log Entries (new in D8)
+  * Files
+  * Taxonomy Terms
+  * Users
+  * Custom Blocks
+  * Custom Block Revisions
 * Modules can implement additional view types
-* **Tip:** If your view will use _Relationships_, use _View Type_ that has references to other entities, rather than the View Type that has references to it. This will generate more efficient SQL queries.
+* **Tip:** If your view will use _Relationships_, use _View Type_ that has references to other 
+entities, rather than the View Type that has references to it. This will generate more efficient SQL queries.
 
 #### Displays
-Displays is how Views presents or "packages" your data  
+* Displays is how _**Views**_ presents or "packages" your data  
 * Master
   * Useful when you have two or more displays and want to make a change to all of them.
-  * This display may be hidden (Can always be set to show via settings (/admin/structure/views/settings)
+  * This display may be hidden (Can always be set to show via settings (```/admin/structure/views/settings```)
 * Page
 * Block
 * Attachment
   * A view display that is attached to another view display
-  * Examples
+  * Examples:
     * d8md8v.dev - Available Property Listing (see Selectable Pages and Attachment _Displays_) 
-  * **TIP:** 
-    * Check that filters on the _Attachment_ display and display(s) it's attached to are the same
+    * **TIP:** 
+      * Check that filters on the _Attachment_ display and display(s) it's attached to are the same
 * Embed (new in D8)
   * Used to embed Views output in pages using views_embed_view() function
 * Entity Reference (new in D8)
 * Feed
-  * RSS Feed
+* RSS Feed
 * REST Export (new in D8)
-
-* **Tip:** It's better to have separate views with one or two _Displays_ than have a single view with lots of _Displays_.
+* **Tip:** It's better to have separate views with one or two _Displays_ than have a 
+single view with lots of _Displays_.
 
 #### Display Formats
-Tell Views how to _format_ data. D8 has four built-in Display Formats - modules can add more
+* Tell Views how to _format_ data
+* D8 has four built-in Display Formats - modules can add more
 * Unformatted List
   * Use if output is to be mainly styled using custom CSS
 * HTML List
@@ -306,8 +303,8 @@ Tell Views how to _format_ data. D8 has four built-in Display Formats - modules 
 * Grid
   * Similar to table but uses CSS (not table tag) to form rows and columns - easier to make responsive
 * Table
-  * Generates HTML table - can be more difficult to make responsive
-  * See [How to Add Responsive Tables to Content in Drupal 8](https://drupalize.me/blog/201409/how-add-responsive-tables-content-drupal-8)  
+  * [How to Add Responsive Tables to Content in Drupal 8](https://drupalize.me/blog/201409/how-add-responsive-tables-content-drupal-8)
+  * Generates HTML table - can be more difficult to make responsive 
 
 * Display Contents - tells Views what to display
   * Fields 
@@ -317,26 +314,21 @@ Tell Views how to _format_ data. D8 has four built-in Display Formats - modules 
   * Search 
 
 #### Sorting and Filtering
-Sorting lets you specify the order you want your results to be displayed
+* Sorting lets you specify the order you want your results to be displayed
 * Configure via _SORT CRITERIA_ in Views UI
 * Multilevel sort (sort within sorts)
   * For table _Display Format_ use _Grouping_ to group output by a particular sort criteria
 * Exposed sort fields
   * Displays sort criteria in a select list for users
-
-Filters are a way of selecting information when Views creates a query
+* Filters are a way of selecting information when Views creates a query
 * Filters map to SQL query 'WHERE' clause
 * Configure via FILTER CRITERIA in Views UI
 * Compound (AND/OR logic) filters can be configured
 * For exposed filters use [Better Exposed Filters](https://www.drupal.org/project/better_exposed_filters) for more flexible UI
 
-
 #### Contextual Filters
-Filters require the site builder to:
-* Select the value(s) to filter on and/or expose filter(s) to users  
-
-This can lead to single view with many displays - each with different filter criteria  
-
+* Filters require the site builder to select the value(s) to filter on and/or expose filter(s) to users  
+* This can lead to single view with many displays - each with different filter criteria  
 * Using _Contextual filtering_ is a better way.
 * Contextual filters are like exposed filters but take the filter value from the URL
 * **TIP:**
@@ -347,7 +339,6 @@ from environment in which view is being displayed in.
   * User ID if it's a logged-in user
   * and more
   * This ability makes contextual filters very useful for blocks.
-
 * Contextual Filter Options
   * What the filter should do if there isn't a value in the URL
   * What the filter should do if value is in URL (includes any default value)
@@ -361,7 +352,6 @@ from environment in which view is being displayed in.
   * Displaying as fields
   * Sorting 
   * Filtering
-
 **TIP:**
 If a view is going to use an entity reference (e.g taxonomy term) in contextual filter.
 * Add entity reference via _Relationship_ first - this will make more fields available for  
@@ -386,7 +376,7 @@ contextual filter
   * No Results Behavior
   * Pager
 
-### Advanced View Settings
+#### Advanced View Settings
 * Exposed Form
   * Exposed form in block - puts exposed filters in a block instead of being part of the view
     * **TIP:** If enabled, may need to enable "Use AJAX" 
@@ -405,28 +395,29 @@ contextual filter
   * CSS class
     * Sets CSS class(es) on the outermost div of a View
 
-### Theming Views
+#### Theming Views
 
+#### Cool Views Add-on modules
+* [Views Slideshow](https://www.drupal.org/project/views_slideshow)  
+* [Views Infinite Scroll](https://www.drupal.org/project/views_infinite_scroll)  
+* [Views Accordion](https://www.drupal.org/project/views_accordion)  
+* [Views Field View](https://www.drupal.org/project/views_field_view)  
+* [Simple Timeline](https://www.drupal.org/project/simple_timeline)  
 
-
-### Cool Views Add-on modules
-[Views Slideshow](https://www.drupal.org/project/views_slideshow)  
-[Views Infinite Scroll](https://www.drupal.org/project/views_infinite_scroll)  
-[Views Accordion](https://www.drupal.org/project/views_accordion)  
-[Views Field View](https://www.drupal.org/project/views_field_view)  
-[Simple Timeline](https://www.drupal.org/project/simple_timeline)  
-
-
-## Content Moderation
+### Content Moderation
 [Drupal 8 Content Workflows](subscription_terms_email_view.feature)  
 
-## Media Management
-***
-##### Resources
-[D8 Media Initiative](https://www.drupal.org/project/ideas/issues/2825215)  
-[D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
-[How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)  
-
+### Media Management
+* [D8 Media Initiative](https://www.drupal.org/project/ideas/issues/2825215)  
+* [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
+* [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)  
+* [Media](https://www.drupal.org/project/media)  
+* [Drupal Media](https://github.com/drupal-media)  
+* [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
+* [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
+* [Reusable Images and Files with Media Bundles in Drupal 8](https://www.ostraining.com/blog/drupal/media-bundles/)  
+* [Select Embeddable Media Assets in Drupal 8 with Entity Browser](https://www.ostraining.com/blog/drupal/select-embeddable-media/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_321_01_11_2018)  
+* [Managing Media Assets using Core Media in Drupal 8](https://www.webwash.net/managing-media-assets-using-core-media-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_339_05_17_2018) 
 * Traditionally Drupal has been weak when it comes to Media Management and has left it  
 to contrib modules to handle media assets. 
 * Most used D7 contrib modules are 
@@ -464,7 +455,7 @@ to contrib modules to handle media assets.
     * Entity Embed + URL Embed provide a standardized solution for embedding any entity or remote URL content
     * Creates Embed button in WYSIWYG editor toolbar
  
-### Manage images and videos
+#### Manage Images and Videos
 * Download and enable the following contrib modules
 * Media Entity
   * Creates Media bundles page (/admin/structure/media)  
@@ -478,35 +469,23 @@ to contrib modules to handle media assets.
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 * [Ctools](https://www.drupal.org/project/ctools)  
 
-##### Resources
-[Media](https://www.drupal.org/project/media)  
-[Drupal Media](https://github.com/drupal-media)  
-[How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
-[How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
-[Reusable Images and Files with Media Bundles in Drupal 8](https://www.ostraining.com/blog/drupal/media-bundles/)  
-[Select Embeddable Media Assets in Drupal 8 with Entity Browser](https://www.ostraining.com/blog/drupal/select-embeddable-media/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_321_01_11_2018)  
-[Managing Media Assets using Core Media in Drupal 8](https://www.webwash.net/managing-media-assets-using-core-media-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_339_05_17_2018)  
+#### Image Management
+* [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
+* [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201)  
+* [How to Set Up Responsive Images in Drupal 8](https://www.prometsource.com/blog/how-set-responsive-images-drupal-8)  
 
-## Image Management
-[Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
-[Better image optimisation in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201)  
-[How to Set Up Responsive Images in Drupal 8](https://www.prometsource.com/blog/how-set-responsive-images-drupal-8)  
+### Email Management
+* [Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
 
-
-## Email Management
-
-##### Resources
-[Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
-
-## People
+### People
 _TBD_
 
 ### Search
 
 
-## Manage
+### Manage
 
-### Configuration Management
+#### Configuration Management
 
 ```bash
 # drupal console configuration related commands
@@ -567,5 +546,5 @@ drush cim --preview=diff
 [Search (drupalize.me)](https://drupalize.me/topic/search)  
 
 ### Useful Modules
-[Scheduled Updates](https://www.drupal.org/project/scheduled_updates)  
-[How to Add Menus using Toolbar Menu in Drupal 8](https://www.webwash.net/how-to-add-menus-using-toolbar-menu-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_338_05_10_2018)  
+* [Scheduled Updates](https://www.drupal.org/project/scheduled_updates)  
+* [How to Add Menus using Toolbar Menu in Drupal 8](https://www.webwash.net/how-to-add-menus-using-toolbar-menu-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_338_05_10_2018)  
