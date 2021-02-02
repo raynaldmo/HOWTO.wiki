@@ -42,10 +42,12 @@ Table of Contents
          * [Useful Modules](#useful-modules)  
 
 # Drupal 8 Site Building
+## Drupal Resources
 * [The Best of 2020 Drupal News](http://www.theweeklydrop.com/archive/issue-467)
 * [Drupal 8 Explained](https://bitbucket.org/raynaldmo/d8dev/downloads/Drupal-8-Explained-8.5x11-OSTraining-23-Aug-2017.pdf)  
 * [Top 5 List of Top Ten Lists about Drupal Talent & Careers in the U.S.](https://www.drupaleasy.com/blogs/gwendolyn/2018/01/top-5-list-top-ten-lists-about-drupal-talent-careers-us?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)
 * [Droopler](https://www.droptica.com/droopler/)
+* [WebWash](https://www.webwash.net/)  
 
 ## Drupal 8 Improvements 
 * Drupal introduces some major improvements over Drupal 6/7
@@ -123,6 +125,7 @@ Table of Contents
   * Strongarm
 
 ### Blocks
+* [Transitioning from Drupal 7 to Drupal 8: programatically creating blocks](http://befused.com/drupal/block-programmatically)  
 * There are now Block types
   * Similar to Content types but completely separate
 * Block are fieldable
@@ -150,41 +153,15 @@ Table of Contents
     * Add Full Name field
     * Add description field
   * Place block in region
-
 * Create a custom content type and use view to generate block (Preferred method ?)
   * Create "Featured Adventurer" content type
   * Create "Featured" Adventurer view with block "Display"
   * Place block in region
 
-#### Development
-* Blocks are plugins
- * Easier to program - no hooks
- * Extendable due to OOP
-* Exportable in code
+### Multilingual Support
+* [Drupal 8 Multilingual APIs](https://lingotek.com/ebook-drupal-8-multilingual-apis) 
 
-#### Resources
-* [Transitioning from Drupal 7 to Drupal 8: programatically creating blocks](http://befused.com/drupal/block-programmatically)  
-
-### Content Authoring
-
-#### Resources
-[How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
-[How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
-[Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)
-
-### Mobile and Responsive Features
-
-### Extending and Enhancing Drupal
-
-### Multilingual
-[Drupal 8 Multilingual APIs](https://lingotek.com/ebook-drupal-8-multilingual-apis) 
-
-### Site Building Best Practices
-[Building Websites in Drupal 7 Using Panels](https://drupalize.me/series/building-websites-drupal-7-using-panels)  
-
-
-## Resources
-* [WebWash](https://www.webwash.net/)  
+## Site Building Resources
 * [Guardr for Drupal 8: Meeting Enterprise Security Requirements](https://www.mediacurrent.com/blog/guardr-drupal-8-meeting-enterprise-security-requirements?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170518)  
 * [The Right Tool for the Job: Content Layout in Drupal 8](https://www.youtube.com/watch?v=r7BpRRgdnqo)  
 * [Best Practice Site Architecture in D8](https://pantheon.io/resources/best-practice-drupal-8?utm_medium=Online%20Advertising&utm_source=Weekly%20Drop&utm_content=Drupal%208%20Webinar&utm_ad_group_name=Text&utm_campaign=2018%20Weekly%20Drop)  
@@ -192,23 +169,21 @@ Table of Contents
 * [How to Create a Private, Online Drupal Environment](https://www.ostraining.com/blog/drupal/drupal-8-private-online-development/)  
 * [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
 
-## Sample Sites
-* [d8tours](https://bitbucket.org/raynaldmo/d8tours)
-
 ## Site Building Steps
 * (Use d8sites.local multisite project)
 * Plan
 * Install
-* Content
-* Extend
+* Content Authoring
 * Layout
+* Views
 * People
+* Search
 * Manage
 
-## Plan
+### Plan
 _TBD_
 
-## Install
+### Install
 * [Installing Drupal](https://www.drupal.org/docs/installing-drupal)
 * [A Guided Tour of Drupal's Settings.php](https://www.ostraining.com/blog/drupal/settings-php/)
 * Use composer to download code
@@ -229,38 +204,24 @@ should have been created
   # One way to generate hash-salt
   drush php-eval 'echo \Drupal\Component\Utility\Crypt::randomBytesBase64(55) . "\n";'
   ```
-* Install drupal console
+* Install Drupal Console
 ```
 composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
 ```
 
-## Installation Profiles
+#### Installation Profiles
 * [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
 * [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
 
-## Content
-### Content Types
-_Overview_
-_Terminology_
+### Content / Content Types
+* [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
+* [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
+* [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)
+* [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
+
 #### View Mode
 
-##### Resources
-[Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 
-## Extend
-***
-### Search
-
-
-### Cron
-* Cron is a daemon that executes commands at specified intervals. These commands are called "cron jobs"
-* D7 and D8 implement _"Poor man's cron"_ where cron jobs are triggered when users visit your site
-  * Usually it's better to run the cron daemon on web server
-* Out of the box Drupal Cron doesn't support running individual cron jobs use [Ultimate Cron](https://www.drupal.org/project/ultimate_cron) for this functionality
-
-#### Resources
-[Setting up cron (D7)](https://www.drupal.org/docs/7/setting-up-cron)  
-[Cron automated tasks](https://www.drupal.org/docs/8/cron-automated-tasks)
 
 ## Layout Options
 _**Drupal Layout System Fundamentals**_
@@ -272,6 +233,7 @@ _**Drupal Layout System Fundamentals**_
 * [Context](https://www.drupal.org/project/context)  
   * Allows you to manage contextual conditions and reactions for different portions of your site.
 * [Panels](https://www.drupal.org/project/panels)  
+  * [Building Websites in Drupal 7 Using Panels](https://drupalize.me/series/building-websites-drupal-7-using-panels) 
   * Allows creation of customized layouts. It's a drag and drop content manager that lets you visually design a layout and place content within that layout.
   * Panels is an API and requires an implementing module (_Page Manager_ or _Panelizer_)
 * [Page Manager](https://www.drupal.org/project/page_manager)  
@@ -539,7 +501,11 @@ to contrib modules to handle media assets.
 ## People
 _TBD_
 
+### Search
+
+
 ## Manage
+
 ### Configuration Management
 
 ```bash
@@ -586,7 +552,13 @@ git pull
 # preview and apply changes
 drush cim --preview=diff
 ```
-
+### Cron
+* [Setting up cron (D7)](https://www.drupal.org/docs/7/setting-up-cron)  
+* [Cron automated tasks](https://www.drupal.org/docs/8/cron-automated-tasks)
+* Cron is a daemon that executes commands at specified intervals. These commands are called "cron jobs"
+* D7 and D8 implement _"Poor man's cron"_ where cron jobs are triggered when users visit your site
+  * Usually it's better to run the cron daemon on web server
+* Out of the box Drupal Cron doesn't support running individual cron jobs use [Ultimate Cron](https://www.drupal.org/project/ultimate_cron) for this functionality
 ## Search
 [Building amazing searches with Search API](https://youtu.be/ZVuR9QTBAGY)  
 [Drupal 8 Module of the Week: Search API](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-search-api/29/03/2016/10201)  
