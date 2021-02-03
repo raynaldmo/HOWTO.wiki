@@ -501,10 +501,10 @@ _TBD_
 ```bash
 # drupal console configuration related commands
 # show current configuration
-drupal config:debug
+drupal debug:config
 
 # show specific configuration settings
-drupal config:debug config_form_example.settings
+drupal debug:config config_form_example.settings
 ```
 
 ```bash
