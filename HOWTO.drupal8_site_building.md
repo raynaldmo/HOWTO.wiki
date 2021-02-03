@@ -14,7 +14,7 @@ Table of Contents
             * [Custom Blocks](#custom-blocks)  
          * [Multilingual Support](#multilingual-support)  
       * [Site Building Resources](#site-building-resources)  
-      * [Site Building Steps](#site-building-steps)  
+      * [Site Building Activities](#site-building-activities)  
          * [Plan](#plan)  
          * [Install](#install)  
             * [Installation Profiles](#installation-profiles)  
@@ -175,11 +175,11 @@ Table of Contents
 * [How to Create a Private, Online Drupal Environment](https://www.ostraining.com/blog/drupal/drupal-8-private-online-development/)  
 * [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
 
-## Site Building Steps
+## Site Building Activities
 * (Use d8sites.local multisite project)
 * Plan
 * Install
-* Content Authoring
+* Content / Content Types
 * Layout
 * Views
 * People
