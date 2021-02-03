@@ -1,6 +1,7 @@
 Table of Contents  
 =================  
   
+   * [Table of Contents](#table-of-contents)  
    * [Drupal 8 Site Building](#drupal-8-site-building)  
       * [Drupal Resources](#drupal-resources)  
       * [Drupal 8 Improvements](#drupal-8-improvements)  
@@ -20,6 +21,7 @@ Table of Contents
             * [Installation Profiles](#installation-profiles)  
          * [Content / Content Types](#content--content-types)  
             * [View Mode](#view-mode)  
+         * [Content Moderation](#content-moderation)  
          * [Layout Options](#layout-options)  
          * [Views](#views)  
             * [View Type](#view-type)  
@@ -33,7 +35,6 @@ Table of Contents
             * [Advanced View Settings](#advanced-view-settings)  
             * [Theming Views](#theming-views)  
             * [Cool Views Add-on modules](#cool-views-add-on-modules)  
-         * [Content Moderation](#content-moderation)  
          * [Media Management](#media-management)  
             * [Manage Images and Videos](#manage-images-and-videos)  
             * [Image Management](#image-management)  
@@ -44,17 +45,15 @@ Table of Contents
             * [Configuration Management](#configuration-management)  
          * [Cron](#cron)  
       * [Search](#search-1)  
-         * [Useful Modules](#useful-modules)  
-
-# Drupal 8 Site Building
-## Drupal Resources
+      * [Drupal DevOps](#drupal-devops)  
+# Drupal 8 Resources
 * [The Best of 2020 Drupal News](http://www.theweeklydrop.com/archive/issue-467)
 * [Drupal 8 Explained](https://bitbucket.org/raynaldmo/d8dev/downloads/Drupal-8-Explained-8.5x11-OSTraining-23-Aug-2017.pdf)  
 * [Top 5 List of Top Ten Lists about Drupal Talent & Careers in the U.S.](https://www.drupaleasy.com/blogs/gwendolyn/2018/01/top-5-list-top-ten-lists-about-drupal-talent-careers-us?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)
 * [Droopler](https://www.droptica.com/droopler/)
 * [WebWash](https://www.webwash.net/)  
 
-## Drupal 8 Improvements 
+# Drupal 8 Improvements 
 * Drupal introduces some major improvements over Drupal 6/7
   * Theming
   * Configuration Management Initiative(CMI)
@@ -62,7 +61,7 @@ Table of Contents
   * Media Management
   * Multilingual Support
 
-### Theming
+## Theming
 * [Drupal 8 Theming Guide](https://drupalize.me/tutorial/what-theme?p=2512) 
 * Increased Learnability 
   * Use ```THEMENAME.theme``` instead of ```template.php``
@@ -79,30 +78,30 @@ Table of Contents
 * Fast by default
   * JavaScript and CSS aggregation is turned on by default   
 
-#### HTML5
+### HTML5
 * Markup in D8 core is all HTML5
   * HTML5 tags are used: header, nav, article etc.
   * HTML5 input types are used: phone, date, email etc.
 
-#### CSS Architecture
+### CSS Architecture
 * Based on [SMACSS](https://smacss.com/) (Scalable and Modular Architecture for CSS) and [BEM](http://getbem.com/)  
 * Theme development options (sub-theme or not)
   * Core -> Classy -> Bartik
   * Core -> Classy -> Your-custom-theme
   * Core -> Your-custom-theme
 
-#### Twig
+### Twig
 * Basically a way to output variables inside HTML
 * Replaces ```phptemplate```
 * By default sanitizes all dynamic content
 
-#### Modern best practices for CSS & JS
+### Modern best practices for CSS & JS
 * JavaScript defined and included as libraries
   * Defined in ```system.libraries.yml``` file
 * Inclusion of 3rd party libraries: ```Modernizer```, ```underscore.js```, ```backbone.js```
 * ESLint and coding standards
 
-### Configuration Management Initiative(CMI)
+## Configuration Management Initiative(CMI)
 * [Configuration Management in Drupal 8: The Key Concepts](https://www.lullabot.com/articles/configuration-management-in-drupal-8-the-key-concepts)  
 * [Manage Your Drupal 8 Site Configurations](https://www.adcisolutions.com/knowledge/manage-your-drupal-8-site-configurations?utm_source=PANTHEON_STRIPPED&utm_medium=PANTHEON_STRIPPED&utm_campaign=PANTHEON_STRIPPED&utm_term=PANTHEON_STRIPPED&utm_content=PANTHEON_STRIPPED)  
 * [Configuration Management Gotcha's](https://www.freelock.com/blog/john-locke/2016-12/drupal-8-configuration-management-real-world-workflow-and-gotchas)  
@@ -130,7 +129,7 @@ Table of Contents
 * D6/D7 modules replaced
   * Strongarm
 
-### Blocks
+## Blocks
 * [Transitioning from Drupal 7 to Drupal 8: programatically creating blocks](http://befused.com/drupal/block-programmatically)  
 * A block is essentially a stand-alone container that can be used to house _**any content**_ 
   * A search form
@@ -154,7 +153,7 @@ Table of Contents
   * ```admin/structure/block/block-content```
   * ```admin/structure/block/block-content/types```
 
-#### Custom Blocks
+### Custom Blocks
 * Two approaches in creating a custom block
 * Custom block type (This is equivalent to adding a content type)
   * Navigate to admin/structure/block/block-content/types and click "Add custom block type"
@@ -169,10 +168,10 @@ Table of Contents
   * Create "Featured" Adventurer view with block "Display"
   * Place block in region
 
-### Multilingual Support
+## Multilingual Support
 * [Drupal 8 Multilingual APIs](https://lingotek.com/ebook-drupal-8-multilingual-apis) 
 
-## Site Building Resources
+# Drupal 8 Site Building 
 * [Guardr for Drupal 8: Meeting Enterprise Security Requirements](https://www.mediacurrent.com/blog/guardr-drupal-8-meeting-enterprise-security-requirements?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170518)  
 * [The Right Tool for the Job: Content Layout in Drupal 8](https://www.youtube.com/watch?v=r7BpRRgdnqo)  
 * [Best Practice Site Architecture in D8](https://pantheon.io/resources/best-practice-drupal-8?utm_medium=Online%20Advertising&utm_source=Weekly%20Drop&utm_content=Drupal%208%20Webinar&utm_ad_group_name=Text&utm_campaign=2018%20Weekly%20Drop)  
@@ -556,7 +555,7 @@ drush cim --preview=diff
 [Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)  
 [Search (drupalize.me)](https://drupalize.me/topic/search)  
 
-## Drupal DevOps
+# Drupal DevOps
 * Every Drupal 8 deployment must run through the following command chain without errors
 ```
 drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
@@ -568,8 +567,8 @@ drush updb
 
 # same as above but do enity schema updates
 # drush updb --entity-updates
+```
 
-
-### Useful Modules
+# Useful Modules
 * [Scheduled Updates](https://www.drupal.org/project/scheduled_updates)  
 * [How to Add Menus using Toolbar Menu in Drupal 8](https://www.webwash.net/how-to-add-menus-using-toolbar-menu-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_338_05_10_2018)  
