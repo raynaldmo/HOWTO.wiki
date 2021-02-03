@@ -46,7 +46,6 @@ Table of Contents
       * [Search](#search-1)  
          * [Useful Modules](#useful-modules)  
 
-
 # Drupal 8 Site Building
 ## Drupal Resources
 * [The Best of 2020 Drupal News](http://www.theweeklydrop.com/archive/issue-467)
@@ -227,6 +226,9 @@ composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 
 #### View Mode
+
+### Content Moderation
+TBD
 
 ### Layout Options
 * [How to Implement Layouts using Bootstrap Layouts in Drupal 8](https://www.webwash.net/implement-bootstrap-layouts-drupal-8/)  
@@ -410,8 +412,6 @@ contextual filter
 * [Views Field View](https://www.drupal.org/project/views_field_view)  
 * [Simple Timeline](https://www.drupal.org/project/simple_timeline)  
 
-### Content Moderation
-[Drupal 8 Content Workflows](subscription_terms_email_view.feature)  
 
 ### Media Management
 * [D8 Media Initiative](https://www.drupal.org/project/ideas/issues/2825215)  
