@@ -132,9 +132,14 @@ Table of Contents
 
 ### Blocks
 * [Transitioning from Drupal 7 to Drupal 8: programatically creating blocks](http://befused.com/drupal/block-programmatically)  
-* There are now Block types
+* A block is essentially a stand-alone container that can be used to house _**any content**_ 
+  * A search form
+  * Archive list of content links
+  * Media share buttons / links)
+  * View of some content
+* Drupal 8 introduces _**Block Types**_
   * Similar to Content types but completely separate
-* Block are fieldable
+* Block are _Field-able_
   * Fields can be added to Blocks
   * Different fields can be added to each Block type
   * Fields can be managed
@@ -550,6 +555,20 @@ drush cim --preview=diff
 [How to Implement Faceted search with Solr in Drupal 8](http://valuebound.com/resources/blog/how-to-implement-faceted-search-solr-drupal-8?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
 [Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)  
 [Search (drupalize.me)](https://drupalize.me/topic/search)  
+
+## Drupal DevOps
+* Every Drupal 8 deployment must run through the following command chain without errors
+```
+drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
+```
+
+```
+# apply database updates (same as running update.php)
+drush updb
+
+# same as above but do enity schema updates
+# drush updb --entity-updates
+
 
 ### Useful Modules
 * [Scheduled Updates](https://www.drupal.org/project/scheduled_updates)  
