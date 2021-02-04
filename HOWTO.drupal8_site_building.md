@@ -176,8 +176,6 @@
 * [Best Practice Site Architecture in D8](https://pantheon.io/resources/best-practice-drupal-8?utm_medium=Online%20Advertising&utm_source=Weekly%20Drop&utm_content=Drupal%208%20Webinar&utm_ad_group_name=Text&utm_campaign=2018%20Weekly%20Drop)  
 * [Page Builder Tools in Drupal 8.5](https://www.ostraining.com/blog/drupal/drupal-85/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_328_03_01_2018)  
 * [How to Create a Private, Online Drupal Environment](https://www.ostraining.com/blog/drupal/drupal-8-private-online-development/)  
-* [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
-
 * Building a Drupal site involves the following activities
   * (Use d8sites.local multisite project)
   * Planning
@@ -189,6 +187,25 @@
   * Search
   * Security
   * Management
+
+## Useful Modules
+* [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
+* [Admin Toolbar](https://www.drupal.org/project/admin_toolbar)
+* [Pathauto](https://www.drupal.org/project/pathauto)
+* [Redirect](https://www.drupal.org/project/redirect)
+* [Paragraphs](https://www.drupal.org/project/paragraphs)
+* [Honeypot](https://www.drupal.org/project/honeypot)
+* [Add to Any](https://www.drupal.org/project/addtoany)
+* [Metatag](https://www.drupal.org/project/metatag)
+* [Menu Trail by Path](https://www.drupal.org/project/menu_trail_by_path)
+* [Entity Browser](https://www.drupal.org/project/entity_browser)
+* [File Entity Browser](https://www.drupal.org/project/file_browser)
+* [Block Visibility Groups](https://www.drupal.org/project/block_visibility_groups)
+* [Diff](https://www.drupal.org/project/diff)
+* [Contact Storage](https://www.drupal.org/project/contact_storage)
+* [Webform](https://www.drupal.org/project/webform)
+* [Scheduled Updates](https://www.drupal.org/project/scheduled_updates)  
+* [How to Add Menus using Toolbar Menu in Drupal 8](https://www.webwash.net/how-to-add-menus-using-toolbar-menu-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_338_05_10_2018)  
 
 ## Planning
 _TBD_
@@ -576,5 +593,3 @@ drush updb
 ```
 
 # Useful Modules
-* [Scheduled Updates](https://www.drupal.org/project/scheduled_updates)  
-* [How to Add Menus using Toolbar Menu in Drupal 8](https://www.webwash.net/how-to-add-menus-using-toolbar-menu-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_338_05_10_2018)  
