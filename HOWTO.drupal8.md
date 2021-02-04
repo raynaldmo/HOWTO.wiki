@@ -176,21 +176,22 @@
 * [How to Create a Private, Online Drupal Environment](https://www.ostraining.com/blog/drupal/drupal-8-private-online-development/)  
 * [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
 
-## Site Building Activities
-* (Use d8sites.local multisite project)
-* Plan
-* Install
-* Content / Content Types
-* Layout
-* Views
-* People
-* Search
-* Manage
+* Building a Drupal site involves the following activities
+  * (Use d8sites.local multisite project)
+  * Planning
+  * Installation
+  * Content / Content Type Design
+  * Layout
+  * Views
+  * People
+  * Search
+  * Security
+  * Management
 
-### Plan
+## Planning
 _TBD_
 
-### Install
+## Installation
 * [Installing Drupal](https://www.drupal.org/docs/installing-drupal)
 * [A Guided Tour of Drupal's Settings.php](https://www.ostraining.com/blog/drupal/settings-php/)
 * Use composer to download code
@@ -216,22 +217,22 @@ should have been created
 composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
 ```
 
-#### Installation Profiles
+### Installation Profiles
 * [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
 * [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
 
-### Content / Content Types
+## Content / Content Types
 * [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
 * [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 
-#### View Mode
+### View Mode
 
 ### Content Moderation
 TBD
 
-### Layout Options
+## Layout Options
 * [How to Implement Layouts using Bootstrap Layouts in Drupal 8](https://www.webwash.net/implement-bootstrap-layouts-drupal-8/)  
 * [New in core: a layout builder for Drupal 8.5.0](https://www.previousnext.com.au/blog/new-core-layout-builder-drupal-850)  
 * Drupal Layout System Fundamentals
@@ -258,14 +259,14 @@ TBD
 * WYSIWYG / CKEditor templates
 * Twig templates
 
-### Views
+## Views
 * Views is basically a SQL query builder  
 * _View Configuration Overview_
   * Select what data to output using a _View Type_
   * Configure how you will output the data using a _Display_
   * Tell Views how to format the data using a _Display Format_
 
-#### View Type   
+### View Type   
 * View Type selects what Views is building a list of
   * Content (most views display content)
   * Content Revisions
@@ -280,7 +281,7 @@ TBD
 * **Tip:** If your view will use _Relationships_, use _View Type_ that has references to other 
 entities, rather than the View Type that has references to it. This will generate more efficient SQL queries.
 
-#### Displays
+### Displays
 * Displays is how _**Views**_ presents or "packages" your data  
 * Master
   * Useful when you have two or more displays and want to make a change to all of them.
@@ -302,7 +303,7 @@ entities, rather than the View Type that has references to it. This will generat
 * **Tip:** It's better to have separate views with one or two _Displays_ than have a 
 single view with lots of _Displays_.
 
-#### Display Formats
+### Display Formats
 * Tell Views how to _format_ data
 * D8 has four built-in Display Formats - modules can add more
 * Unformatted List
@@ -322,7 +323,7 @@ single view with lots of _Displays_.
     * Uses Drupal's built-in rendering of the entity and content/entity _Display Mode_
   * Search 
 
-#### Sorting and Filtering
+### Sorting and Filtering
 * Sorting lets you specify the order you want your results to be displayed
 * Configure via _SORT CRITERIA_ in Views UI
 * Multilevel sort (sort within sorts)
@@ -335,7 +336,7 @@ single view with lots of _Displays_.
 * Compound (AND/OR logic) filters can be configured
 * For exposed filters use [Better Exposed Filters](https://www.drupal.org/project/better_exposed_filters) for more flexible UI
 
-#### Contextual Filters
+### Contextual Filters
 * Filters require the site builder to select the value(s) to filter on and/or expose filter(s) to users  
 * This can lead to single view with many displays - each with different filter criteria  
 * Using _Contextual filtering_ is a better way.
@@ -353,7 +354,7 @@ from environment in which view is being displayed in.
   * What the filter should do if value is in URL (includes any default value)
   * Other options that are independent of how the value gets set
 
-#### Relationships
+### Relationships
 * **_Relationships implement SQL JOINs for Views_**
 * Relationships come into play when content has _Entity_ references (taxonomy terms included)  
 * Without a relationship, only the ID of the entity that is referenced can be displayed.  
@@ -367,7 +368,7 @@ If a view is going to use an entity reference (e.g taxonomy term) in contextual 
 contextual filter
 * Then add/configure contextual filter
 
-#### Field Rewrites
+### Field Rewrites
 * In a view, click on a field to bring up modal, open "REWRITE RESULTS" and "REPLACEMENT PATTERNS" drop-downs
 * Options
   * Override the output of this field with custom text
@@ -377,7 +378,7 @@ contextual filter
 * If-then-else conditional rewrites
   * Use when you'd like to display one of two different fields depending on some condition
 
-#### Customizing Views
+### Customizing Views
 * These settings are in the middle column settings in _Views_
   * Display(Page, Block, Attachment, Embed) settings
   * Header
@@ -385,7 +386,7 @@ contextual filter
   * No Results Behavior
   * Pager
 
-#### Advanced View Settings
+### Advanced View Settings
 * Exposed Form
   * Exposed form in block - puts exposed filters in a block instead of being part of the view
     * **TIP:** If enabled, may need to enable "Use AJAX" 
@@ -404,9 +405,9 @@ contextual filter
   * CSS class
     * Sets CSS class(es) on the outermost div of a View
 
-#### Theming Views
+### Theming Views
 
-#### Cool Views Add-on modules
+### Views Add-on modules
 * [Views Slideshow](https://www.drupal.org/project/views_slideshow)  
 * [Views Infinite Scroll](https://www.drupal.org/project/views_infinite_scroll)  
 * [Views Accordion](https://www.drupal.org/project/views_accordion)  
@@ -414,7 +415,7 @@ contextual filter
 * [Simple Timeline](https://www.drupal.org/project/simple_timeline)  
 
 
-### Media Management
+## Media Management
 * [D8 Media Initiative](https://www.drupal.org/project/ideas/issues/2825215)  
 * [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
 * [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)  
@@ -462,7 +463,7 @@ to contrib modules to handle media assets.
     * Entity Embed + URL Embed provide a standardized solution for embedding any entity or remote URL content
     * Creates Embed button in WYSIWYG editor toolbar
  
-#### Manage Images and Videos
+### Manage Images and Videos
 * Download and enable the following contrib modules
 * Media Entity
   * Creates Media bundles page (/admin/structure/media)  
@@ -476,23 +477,23 @@ to contrib modules to handle media assets.
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 * [Ctools](https://www.drupal.org/project/ctools)  
 
-#### Image Management
+### Image Management
 * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
 * [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201)  
 * [How to Set Up Responsive Images in Drupal 8](https://www.prometsource.com/blog/how-set-responsive-images-drupal-8)  
 
-### Email Management
+## Email Management
 * [Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
 
-### People
+## People / Users
 _TBD_
 
-### Search
+## Search
 
 
-### Manage
+## Manage
 
-#### Configuration Management
+### Configuration Management
 
 ```bash
 # drupal console configuration related commands
@@ -538,19 +539,25 @@ git pull
 # preview and apply changes
 drush cim --preview=diff
 ```
-### Cron
+## Cron
 * [Setting up cron (D7)](https://www.drupal.org/docs/7/setting-up-cron)  
 * [Cron automated tasks](https://www.drupal.org/docs/8/cron-automated-tasks)
 * Cron is a daemon that executes commands at specified intervals. These commands are called "cron jobs"
 * D7 and D8 implement _"Poor man's cron"_ where cron jobs are triggered when users visit your site
   * Usually it's better to run the cron daemon on web server
 * Out of the box Drupal Cron doesn't support running individual cron jobs use [Ultimate Cron](https://www.drupal.org/project/ultimate_cron) for this functionality
+
 ## Search
 [Building amazing searches with Search API](https://youtu.be/ZVuR9QTBAGY)  
 [Drupal 8 Module of the Week: Search API](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-search-api/29/03/2016/10201)  
 [How to Implement Faceted search with Solr in Drupal 8](http://valuebound.com/resources/blog/how-to-implement-faceted-search-solr-drupal-8?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
 [Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)  
 [Search (drupalize.me)](https://drupalize.me/topic/search)  
+
+# Drupal Security 
+* https://www.drupal.org/security/secure-configuration  
+* http://resources.infosecinstitute.com/15-security-modules-for-drupal-to-make-website-secure  
+* https://www.drupal.org/node/244924
 
 # Drupal DevOps
 * Every Drupal 8 deployment must run through the following command chain without errors
