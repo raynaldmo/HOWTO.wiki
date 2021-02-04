@@ -253,7 +253,4 @@ drush archive-restore Development/backups/drupal6-example-backup.tar --destinati
 * [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
 * [Maintaining contrib modules using drush qd and PHPStorm](https://www.achieveinternet.com/enterprise-drupal-blogs/maintaining-contrib-modules-using-drush-qd-and-phpstorm)
 
-## Drupal Security 
-* https://www.drupal.org/security/secure-configuration  
-* http://resources.infosecinstitute.com/15-security-modules-for-drupal-to-make-website-secure  
-* https://www.drupal.org/node/244924
+
