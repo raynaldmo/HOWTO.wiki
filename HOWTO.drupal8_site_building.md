@@ -437,8 +437,7 @@ contextual filter
 ## Media Management
 * [D8 Media Initiative](https://www.drupal.org/project/ideas/issues/2825215)  
 * [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
-* [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)    
-* [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
+
 * [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
 * [Reusable Images and Files with Media Bundles in Drupal 8](https://www.ostraining.com/blog/drupal/media-bundles/)  
 * [Select Embeddable Media Assets in Drupal 8 with Entity Browser](https://www.ostraining.com/blog/drupal/select-embeddable-media/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_321_01_11_2018)  
@@ -481,6 +480,9 @@ to contrib modules to handle media assets.
     * Creates Embed button in WYSIWYG editor toolbar
  
 ### Manage Images and Videos
+#### Before Drupal 8.8
+* [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)    
+* [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
 * Download and enable the following contrib modules
 * Media Entity
   * Creates Media bundles page (/admin/structure/media)  
@@ -493,6 +495,11 @@ to contrib modules to handle media assets.
 * [Media Entity Browser](https://www.drupal.org/project/media_entity_browser)  
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 * [Ctools](https://www.drupal.org/project/ctools)  
+
+#### After Drupal 8.8
+* [Learn Drupal 8 Media Module](https://www.ostraining.com/class/learn-drupal-8-media-module/)
+* _**Media Management is now in core !**_
+* Simply install Media and Media Library modules
 
 ### Image Management
 * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
