@@ -498,7 +498,8 @@ to contrib modules to handle media assets.
 #### After Drupal 8.8
 * [Learn Drupal 8 Media Module](https://www.ostraining.com/class/learn-drupal-8-media-module/)
 * _**Media Management is now in core !**_
-* Simply install Media and Media Library modules
+* Install Media and Media Library modules
+* Go to  ```/admin/structure/media``` (Media types) to add media type
 
 ### Image Management
 * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
