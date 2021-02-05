@@ -437,7 +437,6 @@ contextual filter
 ## Media Management
 * [D8 Media Initiative](https://www.drupal.org/project/ideas/issues/2825215)  
 * [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
-
 * [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
 * [Reusable Images and Files with Media Bundles in Drupal 8](https://www.ostraining.com/blog/drupal/media-bundles/)  
 * [Select Embeddable Media Assets in Drupal 8 with Entity Browser](https://www.ostraining.com/blog/drupal/select-embeddable-media/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_321_01_11_2018)  
