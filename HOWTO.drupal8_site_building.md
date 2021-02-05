@@ -437,8 +437,7 @@ contextual filter
 ## Media Management
 * [D8 Media Initiative](https://www.drupal.org/project/ideas/issues/2825215)  
 * [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
-* [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)  
-* [Media](https://www.drupal.org/project/media)  
+* [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)   
 * [Drupal Media](https://github.com/drupal-media)  
 * [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
 * [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
@@ -448,7 +447,7 @@ contextual filter
 * Traditionally Drupal has been weak when it comes to Media Management and has left it  
 to contrib modules to handle media assets. 
 * Most used D7 contrib modules are 
-  * [Media](https://www.drupal.org/project/media)  
+  * [D7 Media](https://www.drupal.org/project/media)  
   * [Scald: Media Management made easy](https://www.drupal.org/project/scald)  
   * Configuring either of the above modules isn't straightforward
 * D8 ships with built-in Media Management
