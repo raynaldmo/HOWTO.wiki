@@ -198,7 +198,6 @@
 * [Add to Any](https://www.drupal.org/project/addtoany)
 * [Metatag](https://www.drupal.org/project/metatag)
 * [Menu Trail by Path](https://www.drupal.org/project/menu_trail_by_path)
-* [Entity Browser](https://www.drupal.org/project/entity_browser)
 * [File Entity Browser](https://www.drupal.org/project/file_browser)
 * [Block Visibility Groups](https://www.drupal.org/project/block_visibility_groups)
 * [Diff](https://www.drupal.org/project/diff)
@@ -435,8 +434,7 @@ contextual filter
 
 ## Media Management
 * [Drupal Media Initiative](https://www.drupal.org/about/strategic-initiatives/media) 
-* [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
-* [Select Embeddable Media Assets in Drupal 8 with Entity Browser](https://www.ostraining.com/blog/drupal/select-embeddable-media/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_321_01_11_2018)  
+
 * Traditionally Drupal has been weak when it comes to Media Management and has left it  
 to contrib modules to handle media assets. 
 * Most used D7 contrib modules are 
@@ -455,6 +453,8 @@ to contrib modules to handle media assets.
 * [Reusable Images and Files with Media Bundles in Drupal 8](https://www.ostraining.com/blog/drupal/media-bundles/)   
 * [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
 * [Managing Media Assets using Core Media in Drupal 8](https://www.webwash.net/managing-media-assets-using-core-media-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_339_05_17_2018)
+* [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
+* [Select Embeddable Media Assets in Drupal 8 with Entity Browser](https://www.ostraining.com/blog/drupal/select-embeddable-media/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_321_01_11_2018)  
 * D8 Media Management components
   * [Media entity](https://www.drupal.org/project/media_entity) 
     * Provides ability to store media / assets 
@@ -503,11 +503,12 @@ to contrib modules to handle media assets.
 ### After Drupal 8.8
 * [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
 * [Learn Drupal 8 Media Module](https://www.ostraining.com/class/learn-drupal-8-media-module/)
-* Media Management is now fully in core
+* [ Managing Media Assets using Core Media in Drupal 8](https://www.webwash.net/managing-media-assets-using-core-media-in-drupal/)
+* Media Management support is now fully in core !
 * Install Media and Media Library modules - _**both modules are in core**_
   * Media module replaces Media Entity module
   * Media Library module replaces Entity Browser module
-  * Media and Media Library modules together provide ability to embed media in content
+  * Media and Media Library modules together replace the Entity Embed module
 * Go to  ```/admin/content/media``` to add media (images, videos, PDF files, etc.)
 * Go to  ```/admin/structure/media``` to add new media type
 
