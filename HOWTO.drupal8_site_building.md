@@ -447,8 +447,8 @@ to contrib modules to handle media assets.
 * Media module maintainers have worked together to bring a unified Media Management solution for D8
 * At a minimum, a Media Management system should:
   * Provide ability to store media / assets
-  * Allow user to easily browse stored media
-  * Allow user to easily embed media into any content
+  * Allow users to easily browse stored media
+  * Allow users to easily embed media into any content
 
 ### Before Drupal 8.8
 * [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)  
@@ -456,7 +456,8 @@ to contrib modules to handle media assets.
 * [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
 * [Managing Media Assets using Core Media in Drupal 8](https://www.webwash.net/managing-media-assets-using-core-media-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_339_05_17_2018)
 * D8 Media Management components
-  * [Media entity](https://www.drupal.org/project/media_entity)  
+  * [Media entity](https://www.drupal.org/project/media_entity) 
+    * Provides ability to store media / assets 
     * _Media entity_ is basically a content type customized for media (files, images, videos, tweets, etc.)
     * Provides a 'base' entity for all media (local files, YouTube videos, Tweets, images etc.)
     * Provides basic functionality to store media/assets
@@ -475,9 +476,11 @@ to contrib modules to handle media assets.
     * Facebook
     * Audio embed field (sandbox)
   * [Entity Browser](https://www.drupal.org/project/entity_browser)  
+    * Allows users to easily browse stored media / assets
     * When embedding an entity (content) via WYSIWYG, brings up a modal or iFrame to browse and select entities
     *  See [Browse Assets using Entity Browser](http://courses.webwash.net/courses/157205/lectures/2806422)  
   * [Entity Embed](https://www.drupal.org/project/entity_embed)
+    * Allows users to easily embed media into any content
     * D8 core comes with basic support for only embedding images via WYSIWYG editor
     * Entity Embed and URL Embed allow _any_ entity (nodes, taxonomy terms, comments, users, profiles, forms, media entities, Tweets, Facebook posts) to be embedded within WYSIWYG editor text area
     * Entity Embed + URL Embed provide a standardized solution for embedding any entity or remote URL content
@@ -500,9 +503,13 @@ to contrib modules to handle media assets.
 ### After Drupal 8.8
 * [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
 * [Learn Drupal 8 Media Module](https://www.ostraining.com/class/learn-drupal-8-media-module/)
-* _**Media Management is now in core !**_
-* Install Media and Media Library modules
-* Go to  ```/admin/structure/media``` (Media types) to add media type
+* Media Management is now fully in core
+* Install Media and Media Library modules - _**both modules are in core**_
+  * Media module replaces Media Entity module
+  * Media Library module replaces Entity Browser module
+  * Media and Media Library modules together provide ability to embed media in content
+* Go to  ```/admin/content/media``` to add media (images, videos, PDF files, etc.)
+* Go to  ```/admin/structure/media``` to add new media type
 
 ### Image Management
 * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
