@@ -447,9 +447,12 @@ to contrib modules to handle media assets.
   * [D7 Media](https://www.drupal.org/project/media)  
   * [Scald: Media Management made easy](https://www.drupal.org/project/scald)  
   * Configuring either of the above modules isn't straightforward
-* D8 ships with built-in Media Management
-* Media module maintainers are working together to bring a unified Media Management solution for D8
-* D8 Media module (vs D7 version) has been architected into smaller components
+* D8 now ships with built-in Media Management
+* Media module maintainers have worked together to bring a unified Media Management solution for D8
+
+### Before Drupal 8.8
+* [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)    
+* [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
 * D8 Media Management components
   * [Media entity](https://www.drupal.org/project/media_entity)  
     * _Media entity_ is basically a content type customized for media (files, images, videos, tweets, etc.)
@@ -478,10 +481,7 @@ to contrib modules to handle media assets.
     * Entity Embed + URL Embed provide a standardized solution for embedding any entity or remote URL content
     * Creates Embed button in WYSIWYG editor toolbar
  
-### Manage Images and Videos
-#### Before Drupal 8.8
-* [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)    
-* [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
+#### Manage Images and Videos
 * Download and enable the following contrib modules
 * Media Entity
   * Creates Media bundles page (/admin/structure/media)  
@@ -495,7 +495,7 @@ to contrib modules to handle media assets.
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 * [Ctools](https://www.drupal.org/project/ctools)  
 
-#### After Drupal 8.8
+### After Drupal 8.8
 * [Learn Drupal 8 Media Module](https://www.ostraining.com/class/learn-drupal-8-media-module/)
 * _**Media Management is now in core !**_
 * Install Media and Media Library modules
