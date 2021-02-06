@@ -434,7 +434,6 @@ contextual filter
 
 ## Media Management
 * [Drupal Media Initiative](https://www.drupal.org/about/strategic-initiatives/media) 
-
 * Traditionally Drupal has been weak when it comes to Media Management and has left it  
 to contrib modules to handle media assets. 
 * Most used D7 contrib modules are 
