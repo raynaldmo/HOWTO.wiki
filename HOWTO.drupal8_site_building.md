@@ -437,7 +437,6 @@ contextual filter
 * [D8 Media Initiative](https://www.drupal.org/project/ideas/issues/2825215)  
 * [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
 * [Select Embeddable Media Assets in Drupal 8 with Entity Browser](https://www.ostraining.com/blog/drupal/select-embeddable-media/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_321_01_11_2018)  
- 
 * Traditionally Drupal has been weak when it comes to Media Management and has left it  
 to contrib modules to handle media assets. 
 * Most used D7 contrib modules are 
@@ -446,6 +445,10 @@ to contrib modules to handle media assets.
   * Configuring either of the above modules isn't straightforward
 * D8 now ships with built-in Media Management
 * Media module maintainers have worked together to bring a unified Media Management solution for D8
+* At a minimum, a Media Management system should:
+  * Provide ability to store media / assets
+  * Allow user to easily browse stored media
+  * Allow user to easily embed media into any content
 
 ### Before Drupal 8.8
 * [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)  
