@@ -433,14 +433,11 @@ contextual filter
 * [Views Field View](https://www.drupal.org/project/views_field_view)  
 * [Simple Timeline](https://www.drupal.org/project/simple_timeline)  
 
-
 ## Media Management
 * [D8 Media Initiative](https://www.drupal.org/project/ideas/issues/2825215)  
-* [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
 * [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
-* [Reusable Images and Files with Media Bundles in Drupal 8](https://www.ostraining.com/blog/drupal/media-bundles/)  
 * [Select Embeddable Media Assets in Drupal 8 with Entity Browser](https://www.ostraining.com/blog/drupal/select-embeddable-media/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_321_01_11_2018)  
-* [Managing Media Assets using Core Media in Drupal 8](https://www.webwash.net/managing-media-assets-using-core-media-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_339_05_17_2018) 
+ 
 * Traditionally Drupal has been weak when it comes to Media Management and has left it  
 to contrib modules to handle media assets. 
 * Most used D7 contrib modules are 
@@ -451,8 +448,10 @@ to contrib modules to handle media assets.
 * Media module maintainers have worked together to bring a unified Media Management solution for D8
 
 ### Before Drupal 8.8
-* [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)    
+* [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)  
+* [Reusable Images and Files with Media Bundles in Drupal 8](https://www.ostraining.com/blog/drupal/media-bundles/)   
 * [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
+* [Managing Media Assets using Core Media in Drupal 8](https://www.webwash.net/managing-media-assets-using-core-media-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_339_05_17_2018)
 * D8 Media Management components
   * [Media entity](https://www.drupal.org/project/media_entity)  
     * _Media entity_ is basically a content type customized for media (files, images, videos, tweets, etc.)
@@ -496,6 +495,7 @@ to contrib modules to handle media assets.
 * [Ctools](https://www.drupal.org/project/ctools)  
 
 ### After Drupal 8.8
+* [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
 * [Learn Drupal 8 Media Module](https://www.ostraining.com/class/learn-drupal-8-media-module/)
 * _**Media Management is now in core !**_
 * Install Media and Media Library modules
