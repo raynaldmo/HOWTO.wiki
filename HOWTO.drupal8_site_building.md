@@ -246,7 +246,8 @@ composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 
-### View Mode
+### Display Modes
+* [Display Modes: View Modes and Form Modes](https://www.drupal.org/node/2511722)
 
 ### Content Moderation
 TBD
