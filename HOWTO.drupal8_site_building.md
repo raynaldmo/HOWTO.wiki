@@ -335,7 +335,6 @@ single view with lots of _Displays_.
 * Table
   * [How to Add Responsive Tables to Content in Drupal 8](https://drupalize.me/blog/201409/how-add-responsive-tables-content-drupal-8)
   * Generates HTML table - can be more difficult to make responsive 
-
 * Display Contents - tells Views what to display
   * Fields 
     * Gives complete control on what will be displayed
