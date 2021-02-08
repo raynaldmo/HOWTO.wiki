@@ -298,7 +298,7 @@ TBD
   * Custom Blocks
   * Custom Block Revisions
 * Modules can implement additional view types
-* **Tip:** If your view will use _Relationships_, use _View Type_ that has references to other 
+* **TIP:** If your view will use _Relationships_, use _View Type_ that has references to other 
 entities, rather than the View Type that has references to it. This will generate more efficient SQL queries.
 
 ### Displays
@@ -320,7 +320,7 @@ entities, rather than the View Type that has references to it. This will generat
 * Feed
 * RSS Feed
 * REST Export (new in D8)
-* **Tip:** It's better to have separate views with one or two _Displays_ than have a 
+* **TIP:** It's better to have separate views with one or two _Displays_ than have a 
 single view with lots of _Displays_.
 
 ### Display Formats
@@ -360,8 +360,7 @@ single view with lots of _Displays_.
 * This can lead to single view with many displays - each with different filter criteria  
 * Using _Contextual filtering_ is a better way.
 * Contextual filters are like exposed filters but take the filter value from the URL
-* **TIP:**
-  * If filter is an entity reference (e.g taxonomy term) then URL value is the entity id 
+* **TIP:** If filter is an entity reference (e.g taxonomy term) then URL value is the entity id 
 * In addition to using a value in URL, contextual filters can create a default value  
 from environment in which view is being displayed in.
   * Node/Entity ID if it's a page
