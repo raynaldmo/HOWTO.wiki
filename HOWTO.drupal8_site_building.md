@@ -375,17 +375,16 @@ from environment in which view is being displayed in.
 
 ### Relationships
 * **_Relationships implement SQL JOINs for Views_**
-* Relationships come into play when content has _Entity_ references (taxonomy terms included)  
-* Without a relationship, only the ID of the entity that is referenced can be displayed.  
+* Relationships come into play when content has _Entity_ references (user, media, taxonomy term etc.)  
+* Without a relationship, only the ID of the entity that is referenced can be displayed
 * When a _Relationship_ is added, all fields of the related entity become available in the View for:
   * Displaying as fields
   * Sorting 
   * Filtering
-**TIP:**
-If a view is going to use an entity reference (e.g taxonomy term) in contextual filter.
-* Add entity reference via _Relationship_ first - this will make more fields available for  
-contextual filter
-* Then add/configure contextual filter
+* **TIP**: If a view is going to use an entity reference (e.g taxonomy term etc.) in contextual filter
+  * Add entity reference via _Relationship_ first - this will make more fields available for  
+    contextual filter
+  * Then add/configure contextual filter
 
 ### Field Rewrites
 * In a view, click on a field to bring up modal, open "REWRITE RESULTS" and "REPLACEMENT PATTERNS" drop-downs
@@ -393,7 +392,6 @@ contextual filter
   * Override the output of this field with custom text
     * **TIP:** If you want to use an arbitrary field in a "REPLACEMENT PATTERNS" for the field that's being rewritten, ensure that field appears _before_ the field being rewritten in the FIELDS section of the view
   * Output this field as a custom link - the field to link to any URL (internal or external)
-
 * If-then-else conditional rewrites
   * Use when you'd like to display one of two different fields depending on some condition
 
