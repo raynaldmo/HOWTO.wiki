@@ -205,6 +205,9 @@
 * [Contact Storage](https://www.drupal.org/project/contact_storage)
 * [Webform](https://www.drupal.org/project/webform)
 * [Scheduled Updates](https://www.drupal.org/project/scheduled_updates)  
+* [Rules](https://www.drupal.org/project/rules)
+  * [Introduction to the Rules Module](https://www.drupaleasy.com/introduction-rules-module)
+  * [Learning the Rules Framework](https://drupalize.me/series/learning-rules-framework-series#:~:text=The%20Rules%20module%20allows%20site,whenever%20certain%20conditions%20are%20met.)
 * [How to Add Menus using Toolbar Menu in Drupal 8](https://www.webwash.net/how-to-add-menus-using-toolbar-menu-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_338_05_10_2018)  
 
 ## Planning
