@@ -261,8 +261,8 @@ TBD
 * [New in core: a layout builder for Drupal 8.5.0](https://www.previousnext.com.au/blog/new-core-layout-builder-drupal-850)  
 * Drupal Layout System Fundamentals
   * Consists of themes and modules
-  * Theme define _regions_.
-  * _Blocks_ are then placed in these regions.
+  * Theme define _regions_
+  * _Blocks_ are then placed in these regions
 * Blocks
   * [Block Visibility Groups](https://www.drupal.org/project/block_visibility_groups)
 * [Context](https://www.drupal.org/project/context)  
@@ -280,6 +280,9 @@ TBD
 * [Paragraphs](https://www.drupal.org/project/paragraphs)  
   * [Flexible Page Layouts and Elements with Paragraphs](https://www.youtube.com/watch?v=7R4Hsf19wCU)  
   * [Paragraphs in Drupal 8](https://www.youtube.com/watch?v=ZkK_w4C2nU4)  
+* [Layout Builder](https://www.drupal.org/docs/8/core/modules/layout-builder)
+  * [OSTraining - Drupal 8 Layout Builder](https://www.ostraining.com/class/drupal-8-layout-builder/)
+  * [Drupalize.me - Learn Drupal's Layout Builder](https://drupalize.me/series/learn-drupals-layout-builder)
 * WYSIWYG / CKEditor templates
 * Twig templates
 
