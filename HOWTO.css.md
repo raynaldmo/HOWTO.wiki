@@ -1516,6 +1516,7 @@ rather than a third-party server or CDN
 
 ### Images
 ***
+* [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
 #### ```<img>``` tag vs ```background-image``` property
 * Using ```<img>``` tag for images is better for accessibility but more difficult to style
 * Using ```background-image``` property for an image makes image easier to position and size
