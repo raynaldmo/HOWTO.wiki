@@ -2251,16 +2251,16 @@ npm install -g sass
 #### Using Sass
 ```bash
 # Compile a single file to CSS 
-node-sass input.scss output.css
+sass style.scss style.css
 
 # Add the --watch flag to tell Sass to automatically recompile the file on change
-node-sass --watch input.scss output.css
+sass --watch style.scss style.css
 
 # Tell Sass to watch a folder
-node-sass --watch sass/ --output css/
+sass --watch scss:css
 
 # Tell Sass to watch multiple folders
-node-sass --watch sass/ sass/components/ --output css/ --source-map true --source-map-contents sass
+sass --watch sass/ sass/components/ --output css/ --source-map true --source-map-contents sass
 ```
 #### Sass Features
 * Variables
