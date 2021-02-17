@@ -2241,7 +2241,7 @@ TBD
 * Scss - _Sassy CSS_
 
 #### Install sass
-* _**NOTE: ```node-sass`` is deprecated. Use ```sass``` instead**_
+* _**NOTE: ```node-sass``` is deprecated. Use ```sass``` instead**_
 ```bash
 # Install sass globally
 npm uninstall -g node-sass
