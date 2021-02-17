@@ -2240,13 +2240,12 @@ TBD
 * Sass - _Syntactically Awesome Stylesheets_
 * Scss - _Sassy CSS_
 
-#### Install node-sass
-* ```node-sass``` is a node package distributed through npm
-* Provides both a command-line interface and a JavaScript API
-
+#### Install sass
+* _**NOTE: ```node-sass`` is deprecated. Use ```sass``` instead**_
 ```bash
-# Install node-sass globally
-npm install node-sass -g
+# Install sass globally
+npm uninstall -g node-sass
+npm install -g sass
 ```
 
 #### Using Sass
