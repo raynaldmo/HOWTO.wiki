@@ -1518,6 +1518,7 @@ rather than a third-party server or CDN
 ***
 * [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
 * [A Guide to Common Aspect Ratios, Image Sizes, and Photograph Sizes](https://www.shutterstock.com/blog/common-aspect-ratios-photo-image-sizes)
+* [2021 Social Media Image Sizes Cheat Sheet](https://makeawebsitehub.com/social-media-image-sizes-cheat-sheet/)
 * Common Web Image Dimensions
   * 1024 x 768 ratio: 1.33
   * 800 x 600 ratio: 1.33
