@@ -1517,6 +1517,17 @@ rather than a third-party server or CDN
 ### Images
 ***
 * [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
+* [A Guide to Common Aspect Ratios, Image Sizes, and Photograph Sizes](https://www.shutterstock.com/blog/common-aspect-ratios-photo-image-sizes)
+* Common Web Image Dimensions
+  * 1024 x 768 ratio: 1.33
+  * 800 x 600 ratio: 1.33
+  * 460 x 309 ratio: 1.49
+  * 320 x 240 ratio: 1.33
+  * 240 x 160 ratio: 1.5
+  * 220 x 148 ratio: 1.49
+  * 160 x 108 ratio: 1.49
+  * 160 x 120 ratio: 1.33
+
 #### ```<img>``` tag vs ```background-image``` property
 * Using ```<img>``` tag for images is better for accessibility but more difficult to style
 * Using ```background-image``` property for an image makes image easier to position and size
