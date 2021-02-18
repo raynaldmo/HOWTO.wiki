@@ -1518,7 +1518,6 @@ rather than a third-party server or CDN
 ***
 * [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
 * [A Guide to Common Aspect Ratios, Image Sizes, and Photograph Sizes](https://www.shutterstock.com/blog/common-aspect-ratios-photo-image-sizes)
-* [2021 Social Media Image Sizes Cheat Sheet](https://makeawebsitehub.com/social-media-image-sizes-cheat-sheet/)
 * Common Web Image Dimensions
   * 1024 x 768 ratio: 1.33
   * 800 x 600 ratio: 1.33
@@ -1528,6 +1527,13 @@ rather than a third-party server or CDN
   * 220 x 148 ratio: 1.49
   * 160 x 108 ratio: 1.49
   * 160 x 120 ratio: 1.33
+
+### Working with Stock Images
+* Use [Unsplash](https://unsplash.com/) for free stock images
+* Scale and crop image using [Croppola](https://croppola.com/)
+  * Use auto-crop to crop to standard 4:3, 16:9 etc aspect ratios
+* Use MacOS Preview and export image at reduced quality to reduce image size
+* _**In the future use GIMP to accomplish all the above**_
 
 #### ```<img>``` tag vs ```background-image``` property
 * Using ```<img>``` tag for images is better for accessibility but more difficult to style
@@ -2098,13 +2104,18 @@ TBD
   the page may break and/or the page may less visually appealing at 
   certain viewport sizes
 * Use the following principles to implement responsive designs
-  * Use media queries - ```@media``` to adjust styles for different screen widths
+  * Structure HTML for responsive design
+    * Use ```<div class="wrapper"></div>``` or ```<main class="wrapper"></main>``` to enclose entire page content
+    * Construct page as a series of rows ```<div class="row"></div>``` or ```<article>``` or ```<section>```
+  * Structure CSS for responsive design
+    *
+  * Use _**Media queries**_ - ```@media``` to adjust styles for different screen widths
   * Use fluid (liquid) layouts
     * Allows containers to scale to different sizes based on the width of the viewport
     * Contrast with a _fixed_ layout where columns are defined using ```pixels``` or ```ems```
     * _**Never fix the width of any container**_
       * Allow containers to grow naturally to 100% (minus padding and/or margin)
-      * Use _**Flexbox**_ for multi-column sections
+      * Use _**Flexbox**_ for multi-column rows / sections
 * Use the viewport meta tag to instruct mobile devices to _**not**_ emulate desktop browser
 
 #### Hardware vs Software (CSS) Pixels
