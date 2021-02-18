@@ -2107,8 +2107,6 @@ TBD
   * Structure HTML for responsive design
     * Use ```<div class="wrapper"></div>``` or ```<main class="wrapper"></main>``` to enclose entire page content
     * Construct page as a series of rows ```<div class="row"></div>``` or ```<article>``` or ```<section>```
-  * Structure CSS for responsive design
-    *
   * Use _**Media queries**_ - ```@media``` to adjust styles for different screen widths
   * Use fluid (liquid) layouts
     * Allows containers to scale to different sizes based on the width of the viewport
@@ -2116,23 +2114,21 @@ TBD
     * _**Never fix the width of any container**_
       * Allow containers to grow naturally to 100% (minus padding and/or margin)
       * Use _**Flexbox**_ for multi-column rows / sections
-* Use the viewport meta tag to instruct mobile devices to _**not**_ emulate desktop browser
-
+* Use the ```viewport``` meta tag to instruct mobile devices to _**not**_ emulate desktop browser
+```
+<head>
+...
+<meta name="viewport" content="width=device-width, initial-scale=1">
+...
+</head>
+```
 #### Hardware vs Software (CSS) Pixels
 * See [mydevice.io](https://www.mydevice.io/) for smartphone/tablet pixels vs css pixels
 
-#### viewport ```<meta>``` tag
-* Used to adjust website to device (smartphone, tablet etc.) viewport
-
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-```
-
 #### Media Queries
-* Allows design changes based on device viewport size (mainly width)
-##### References
 * [MDN - Using Media Queries](https://developer.mozilla.org/en/US/docs/Web/CSS/Media_Queries/Using_media_queries)  
 * [Mobile-First vs Desktop-First Media Queries](https://joegalley.com/articles/mobile-first-vs-desktop-first-media-queries)
+* Allows design changes based on device viewport size (mainly width)
 
 #### Methodology
 * Define content/HTML
