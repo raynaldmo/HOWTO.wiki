@@ -2239,6 +2239,9 @@ TBD
 
 ### Modular CSS
 ***
+#### BEM ([Block, Element, Modifier](https://en.bem.info/methodology/))
+* [BEM For Beginners: Why You Need BEM](https://www.smashingmagazine.com/2018/06/bem-for-beginners/)
+
 #### Media object pattern
 * [The Media Object, A Bunch of Ways](https://css-tricks.com/media-object-bunch-ways/)  
 * Use to position descriptive text alongside an image
