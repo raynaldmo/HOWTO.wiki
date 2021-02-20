@@ -2144,7 +2144,7 @@ TBD
 * _**Styles that apply to desktop display should be outside of any media queries**_
 
 ```css
-/* styles for desktop display - outside of any media queries */
+/* styles for desktop display are outside of any media queries */
 ...
 
 @media (max-width: 48rem) { 
@@ -2171,6 +2171,27 @@ TBD
 * Adjust styles for tablet and mobile display by writing ```min-width``` media queries
 * _**Styles that apply to mobile display should be outside of any media queries**_
 
+```css
+/* styles for mobile display are outside of any media queries */
+...
+
+@media (min-width: 48rem) { 
+  /* styles for tablet display */
+  /* 48rem = 768px */
+  /* start with this width and adjust as necessary */
+  /* viewport width must be at least 48rem for the style(s) to apply
+   * If less than this, style(s) won't apply 
+   */   
+}
+@media (min-width: 64rem) {      
+  /* styles for destop display */
+  /* 64rem = 1024px */
+  /* start with this width and adjust as necessary */
+  /* viewport width must be at least 64rem for the style(s) to apply
+   * If less than this, style(s) won't apply 
+   */   
+}
+```
 #### Responsive Images
 * [MDN - Responsive Images](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images)
 * [How to Build Responsive Images with srcset](https://www.sitepoint.com/how-to-build-responsive-images-with-srcset/)
