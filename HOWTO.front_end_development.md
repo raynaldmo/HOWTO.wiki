@@ -2129,7 +2129,7 @@ TBD
 }
 ```
 
-### Responsive Design
+## Responsive Design
 ***
 * A web page is essentially _**responsive by default**_
   * Before any CSS is applied:
@@ -2157,22 +2157,22 @@ TBD
 ...
 </head>
 ```
-#### Hardware vs Software (CSS) Pixels
+### Hardware vs Software (CSS) Pixels
 * See [mydevice.io](https://www.mydevice.io/) for smartphone/tablet pixels vs css pixels
 
-#### Media Queries
+### Media Queries
 * [MDN - Using Media Queries](https://developer.mozilla.org/en/US/docs/Web/CSS/Media_Queries/Using_media_queries)  
 * [Mobile-First vs Desktop-First Media Queries](https://joegalley.com/articles/mobile-first-vs-desktop-first-media-queries)
 * Allows design changes based on device viewport size (mainly width)
 
-#### Methodology
+### Methodology
 * Define content/HTML
 * Design wireframes
   * Desktop
   * Tablet
   * Mobile
 
-#### Desktop-First Design
+### Desktop-First Design
 * Write styles for desktop display
 * Use browser dev tools to determine breakpoints for tablet and mobile view
 * Adjust styles for tablet and mobile display by writing ```max-width``` media queries
@@ -2200,7 +2200,7 @@ TBD
 }
 
 ```
-#### Mobile-First Design
+### Mobile-First Design
 * Write styles for mobile display
 * Use browser dev tools to determine breakpoints for tablet and desktop view
 * Adjust styles for tablet and mobile display by writing ```min-width``` media queries
@@ -2227,7 +2227,7 @@ TBD
    */   
 }
 ```
-#### Responsive Images
+## Responsive Images
 * [MDN - Responsive Images](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images)
 * [How to Build Responsive Images with srcset](https://www.sitepoint.com/how-to-build-responsive-images-with-srcset/)
 * [TinyPNG (Image compression)](https://tinypng.com/)  
@@ -2284,18 +2284,19 @@ TBD
 * Always specify ```img { max-width: 100%; }``` to ensure images don't overflow
   their container.
 
-#### Responsive Video
+## Responsive Video
 
 
-#### Responsive Tables
+## Responsive Tables
 
 
-### Modular CSS
+# Modular CSS
 ***
-#### BEM ([Block, Element, Modifier](https://en.bem.info/methodology/))
+* ([Block, Element, Modifier](https://en.bem.info/methodology/))
 * [BEM For Beginners: Why You Need BEM](https://www.smashingmagazine.com/2018/06/bem-for-beginners/)
+* [SMACSS](https://smacss.com/)
 
-#### Media object pattern
+## Media Object Pattern
 * [The Media Object, A Bunch of Ways](https://css-tricks.com/media-object-bunch-ways/)  
 * Use to position descriptive text alongside an image
 
@@ -2308,22 +2309,32 @@ TBD
   </div>
 </div>
 ```
-* [SMACSS](https://smacss.com/)  
 
-### Sass
+# Sass
 ***
+* [Sass](http://sass-lang.com/)
+* [SassMeister](https://www.sassmeister.com/)
 * Sass - _Syntactically Awesome Stylesheets_
 * Scss - _Sassy CSS_
 
-#### Install sass
+## Install sass
 * _**NOTE: ```node-sass``` is deprecated. Use ```sass``` instead**_
 ```bash
 # Install sass globally
 npm uninstall -g node-sass
 npm install -g sass
 ```
+## Sass Features
+* Variables
+* Selector Nesting (Nested Rules)
+* Partials and Import
+* Mixins
+  * A Mixin is a fragment of Sass that can easily be applied to another selector
+  * It's a portable set of css properties/values
+* Functions
+* Extend/Inheritance
 
-#### Using Sass
+## Using Sass
 ```bash
 # Compile a single file to CSS 
 sass style.scss style.css
@@ -2337,46 +2348,15 @@ sass --watch scss:css
 # Tell Sass to watch multiple folders
 sass --watch sass/ sass/components/ --output css/ --source-map true --source-map-contents sass
 ```
-#### Sass Features
-* Variables
-* Selector Nesting (Nested Rules)
-* Partials and Import
-* Mixins
-  * A Mixin is a fragment of Sass that can easily be applied to another selector
-  * It's a portable set of css properties/values
-* Functions
-* Extend/Inheritance
 
-#### References
-* [Sass](http://sass-lang.com/)
-* [SassMeister](https://www.sassmeister.com/)
-
-### Modular CSS
-***
-#### BEM ([Block, Element, Modifier](https://en.bem.info/methodology/))
-* [BEM For Beginners: Why You Need BEM](https://www.smashingmagazine.com/2018/06/bem-for-beginners/)
-
-#### SMACSS
-* Class Naming (TBD)
-
-### CSS Pre-processing
-***
-* Sass
-
-### Responsive Design
-***
-
-### Accessibility
+# Accessibility
 ***
 * ARIA
 
-SVG
-***
-
-Canvas
+# Canvas
 ****
 
-### JavaScript Libraries
+# JavaScript Libraries
 ***
 * ```<select>``` box styling and functionality
   * [Selectize.js](https://selectize.github.io/selectize.js/)  
@@ -2385,10 +2365,10 @@ Canvas
   * [FlexSlider](https://woocommerce.com/flexslider/)  
   * [FlexSlider2](http://flexslider.woothemes.com/thumbnail-slider.html)  
 
-### JavaScript Polyfills
+## JavaScript Polyfills
 * Whenever there is some HTML or CSS that's not supported across all browsers and/or versions
   there is usually a _Polyfill_ available to add support
-#### IE Polyfills
+### IE Polyfills
 * ```HTML5shiv``` is a Javscript workaround to provide support for the new HTML5 elements in IE 6-8
 * ```Respond.js``` is a fast polyfill for min/max-width CSS3 Media Queries for IE 6-8
 ```
@@ -2403,20 +2383,20 @@ Canvas
 ...
 </head>
 ```
-#### Other Polyfills
+### Other Polyfills
 * [Placeholders.js](https://jamesallardice.github.io/Placeholders.js/)  
 * [Picturefill](http://scottjehl.github.io/picturefill/)  
 * Use [Modernizr](https://modernizr.com/)
 
-### Automation Tools
+# Automation Tools
 ***
 * Grunt
 * Gulp
 
-### Performance
+# Performance
 ***
 
-### Tools
+# Tools
 ***
 * Use MAC built in screen capture tool to measure width and height of elements, margins, 
   spacing etc.
@@ -2424,8 +2404,10 @@ Canvas
   * Cmd-Shift-4 - select and copy to Desktop
   * Cmd-Ctl-Shift-4 - select and copy to Clipboard
 * Use MAC SIP color-picker tool to select colors on mockup and convert to hex code.
+* Use Whats My Font Chrome extension to identify fonts
+* Use FireShot Chrome extension for screenshots
 
-### Workflow (in Progress)
+# Workflow (in Progress)
 ***
 * **General Notes**
   * Rely on Google search to help resolve issues
@@ -2455,66 +2437,69 @@ Canvas
 * For each component:
   * Style remaining text (paragraphs etc.) - concentrating on typography
 
-
-### CSS Review Questions
+# CSS Review Questions
 ***
+```
 Q1  What are different ways to apply styles to a Web Page?
 A1  
-```Inline CSS:  <p style="color;red; font-size:1em"> Line 1 </p>```
-```Embedded CSS: (In HTML document)  with <style> tag```
-```External style sheet: 
-<link rel="stylesheet" herf="css/style.css"> 
+Inline CSS:  <p style="color;red; font-size:1em"> Line 1 </p>
+Embedded CSS: (In HTML document)  with <style> tag
+External style sheet: 
+<link rel="stylesheet" href="css/style.css"> 
 @import url('css/style.css')
+
+Q2  How does CSS precedence/cascading work?
+A2  Cascade is how CSS resolves conflicts between styles precedence inline, embedded, global
+    (most specific rule wins!)
+    Specificity is a numerical value assign4ed to a selector
+
+Q3  What is a selector, class selector, ID selector?
+A3  A selector is the part of a CSS rule that identifies which element to style
+    Class is an HTML element attribute that can be used as a CSS selector or for Dom scripting.
+    Multiple HTML elements can have the same class attribute.
+    ID is an HTML attribute like class but id must be unique, no two elements can have same id
+
+Q4  What is doctype?
+A4  Basically tells browser how to interpret a document <doctype html>
+
+Q5  What does CSS reset file do?
+A5  Resets all margins, padding etc to 0, normalize sets up reasonable defaults
+
+Q6  Describe Floats?
+A6  Floats are used to position elements horizontally
+    Allows text to float around floated element
+    Also used for columnar layout
+    Used to clear on subsequent element to position it in normal flow
+
+Q7  Z-index is used to control stacking of overlapping elements
+
+Q8  Hide Content 
+    display:none:inline:block <-- element & space disappears
+    visibility:hidden:visible <-- leaves space where element would have been
+
+Q9  Box Model explanation, box-sizing property
+
+Q10 Difference between inline and inline-block?
+    inline-block can have margin, height/widht applied to it
+
+Q11 Responsive Design
+   - Design site such that it adapts to device screen size
+   - Change all widths, margins and padding to percentages
+   - Change font-sizes to rem or em
+   - Use media queries to change layout/styling at appropriate widths
+   - Scalable images
+
+Q12 Difference between position: relative, absolute, fixed
+
+Q13 Selectors
+    - Universal, element, id, class, descendant, grouped, pseudo-class, pseudo-element, 
+    child, general sibling, attribute
+
+Q14 Conditional Inclusion
+     <!-- [if IE 6]>
+       <link href=".....">
+     <! [endif]-->
+
+Q15 How do you achieve a two/three column layout?
+A15 Floats, Flexbox, CSS Grid 
 ```
-	Q2.  How does CSS precedence/cascading work?
-	A2.  - Cascade is how CSS resolves conflicts between styles precedence inline, embedded, global.
-	       (most specific rule wins!)
-	     - Specificity is a numberical value assign4ed to a selector
-
-	Q3.  What is a selector, class selector, ID selector?
-	A3.  - Selector is the part of a CSS rule that identifies which element to sytle
-	     - Class is an HTML element attribute that can be used as a CSS selector or for Dom scripting.
-	       Multiple HTML elements can have the same class attribute.
-	     - ID is an HTML attribute like class but id must be unique, no two elements can have same id.
-
-	Q4.  What is doctype?
-	A4.  Basically tells browser how to interpret a document <doctype html>
-
-	Q5.  What does CSS reset file do?
-	A5.  Resets all margins, padding etc to 0, normalize sets up reasonable defaults.
-
-	Q6.  Describe Floats?
-	A6.  - Floats are used to position elements horizontally, Allows text to float around floated element.
-	     - Also used for columnar layout
-	     - Used to clear on subsequent element to position it in normal flow
-
-	Q7.  Z-index is used to control stacking of overlapping elements.
-
-	Q8.  Hide Content 
-		display:none:inline:block <-- element & space dissapears
-		visibility:hidden:visible <-- leaves space where element would have been
-
-	Q9.  Box Model explanation, box-sizing property
-
-	Q10. Difference between inline and inline-block?
-	     - inline-block can have margin, height/weight applied to it.
-
-	Q11. Responsive Design
-	     - Design site such that it adapts to device screen size.
-	     - Change all widths, margins and padding to (Fluid Grids) percentages.  Change font-sizes to ems.
-	     - Use media quieries to change layout/styling at appropriate widths.
-	     - Scalable images
-
-	Q12. Difference between position: relative, absolute, fixed
-
-	Q13. Selectors: 
-	     - Universal, element, id, class, descendant, grouped, pseudo-class, pseudo-element, 
-	       child, general sibling, attribute
-
-	Q14. Conditional Inclusion
-		<!-- [if IE 6]>
-			<link href=".....">
-		<! [endif]-->
-
-	Q15. How do you achieve a two/three column layout?
-	A15. Float based design
