@@ -2249,9 +2249,6 @@ TBD
 * Always specify ```img { max-width: 100%; }``` to ensure images don't overflow
   their container.
 
-##### References
-
-
 #### Responsive Video
 
 
