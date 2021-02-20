@@ -77,12 +77,24 @@ Canvas
 ### JavaScript Polyfills
 * Whenever there is some HTML or CSS that's not supported across all browsers and/or versions
   there is usually a _Polyfill_ available to add support
+#### IE Polyfills
 * ```HTML5shiv``` is a Javscript workaround to provide support for the new HTML5 elements in IE 6-8
 * ```Respond.js``` is a fast polyfill for min/max-width CSS3 Media Queries for IE 6-8
+```
+<head>
+...
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+...
+<!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+...
+</head>
+```
+#### Other Polyfills
 * [Placeholders.js](https://jamesallardice.github.io/Placeholders.js/)  
 * [Picturefill](http://scottjehl.github.io/picturefill/)  
-
-### Feature Detection
 * Use [Modernizr](https://modernizr.com/)
 
 ### Automation Tools
