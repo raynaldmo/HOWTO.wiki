@@ -125,22 +125,53 @@
             * [References](#references-3)  
          * [CSS Review Questions](#css-review-questions)  
   
+# Front End Development
+* [The Most Detailed PSD to HTML Tutorial](https://1stwebdesigner.com/psd-to-html/amp/#psd-to-html)  
 
+## Required Skills
+* HTML5
+* CSS
+  * Flexbox
+  * CSS Grid
+  * Be able to build a layout (2-column, 3-column etc)
+  * Know how these properties work : ```display, position, z-index, flex, float```
+* JavaScript (ES6)
+  * ``let`` and ```const```
+  * Closures
+  * ES6 Classes
+  * Prototypal Inheritance
+  * Promises
+  * Fetch API
+  * Async Await
+  * Arrow Functions
+  * ES6 Modules
+  * Template Strings
+  * Spread Operator
+* JQuery
+* Git and GitHub (or BitBucket)
+* Package Management
+  * ``npm`` or ``yarn``
+* Linux (command line)
+* WebPack or Parcel
+* Know at least 1 JS Framework (component based)
+  * React.js
+  * Vue.js
+  * etc.
 
-## Cascading Style Sheets (CSS)
+## Optional Skills 
+* SVG or Canvas
+* Gulp or Grunt
+* Service Workers
+* Test Framework
+  * Jasmine
+  * Mocha
+  * etc.
+* Mobile Development
+  * React Native
+
+# Cascading Style Sheets (CSS)
 ***
-* CSS stands for Cascading Style Sheets and is a separate, but complementary, language to HTML. 
-* CSS is used to apply styles to web page content.
-    * Describes how elements should be rendered on screen, on paper, in speech, or on other media
-* CSS 1 - Released in 1996
-* CSS 2 - Released in 1998
-* CSS 3 - In active development
-    * Split into different modules
-* (Use [Code Pen](https://codepen.io) for CSS testing/experimentation)
-
-## References
-***
-* [CSS in Depth](https://www.safaribooksonline.com/library/view/css-in-depth/9781617293450/) 
+* [CSS - The Complete Guide (incl. Flexbox, Grid and Sass)](https://www.packtpub.com/web-development/css-complete-guide-incl-flexbox-grid-and-sass-video)
 * [Cascading Style Sheet](https://developer.mozilla.org/en-US/docs/Web/CSS)  
 * [What's difference between author, user, user-agent styles ?](https://stackoverflow.com/questions/7022344/whats-difference-between-authors-style-readers-style-agents-style-or-aut)  
 * [Can I use - browser capabilities](https://caniuse.com)   
@@ -152,8 +183,15 @@
 * [6 Methods For Vertical Centering With CSS](https://vanseodesign.com/css/vertical-centering/)  
 * [Understanding CSS Layout And The Block Formatting Context](https://www.smashingmagazine.com/2017/12/understanding-css-layout-block-formatting-context/)  
 * [Tools for Web Developers](https://developers.google.com/web/tools)  
-* [CSS - The Complete Guide (incl. Flexbox, Grid and Sass)](https://www.packtpub.com/web-development/css-complete-guide-incl-flexbox-grid-and-sass-video)
-
+* CSS stands for Cascading Style Sheets and is a separate, but complementary, language to HTML. 
+* CSS is used to apply styles to web page content.
+    * Describes how elements should be rendered on screen, on paper, in speech, or on other media
+* CSS 1 - Released in 1996
+* CSS 2 - Released in 1998
+* CSS 3 - In active development
+    * Split into different modules
+* (Use [Code Pen](https://codepen.io) for CSS testing/experimentation)
+ 
 ## CSS Topics
 ***
 * HTML Elements
@@ -174,7 +212,7 @@
 * Pattern Libraries
 * SASS
 
-### HTML Elements 
+## HTML Elements 
 * Elements are the basis of HTML document structure (p, div, img, span, h1)
 * _**Every HTML element generates a box that contains the element's content**_
 * Replaced elements also generate boxes in their display
@@ -190,7 +228,7 @@
 * _**Margins**_ create extra space _**around**_ an element
 * _**Padding**_ creates extra space _**within**_ an element
 
-### Display Roles
+## Display Roles
 * Block level element ```display: block```
   * Expand vertically to hold their contents
   * Generate breaks before and after element box
@@ -208,14 +246,14 @@
    * Same behavior as Inline level elements but accepts all margin 
      properties (top, right, bottom, left) width, height properties
 
-### Including CSS in Page
-#### Inline Style
+## Including CSS in Page
+### Inline Style
 
 ```html
 <!-- style is an HTML attribute -->
 <h1 style="color:white; background-color:#333;">Recipe Finder</h1>
 ```
-#### HTML Style Element ```<style> ```
+### HTML Style Element ```<style> ```
 * styles apply to all ```<header>``` elements on page
 
 ```html
@@ -228,7 +266,7 @@ header {
 </style>
 ```
 
-#### ```@ import```
+### ```@ import```
 * Multiple CSS files loaded via ```@import``` will often take longer to download
     * So in general don't use this method
 
@@ -238,7 +276,7 @@ header {
 </style>
 ```
 
-#### Link Element ```<link>```
+### Link Element ```<link>```
 * Recommended/Best way to include CSS in a web page
 
 ```html
@@ -255,7 +293,7 @@ header {
 </html>
 ```	
 
-### Selectors
+## Selectors
 ***
 * CSS _selector_ defines which portion of HTML document CSS _Rule_ targets
 * _selector_ along with property-value declaration is called a CSS _Rule_
@@ -276,23 +314,23 @@ h1 {
 } 
 ```
 
-#### Basic Selectors
+### Basic Selectors
 
-##### Universal Selector
+#### Universal Selector
 * Selects all elements on a page
 
 ```css
 * {color: green; font-size: 1 em;}
 ```
 
-##### Element Type Selector
+#### Element Type Selector
 * Selects all HTML elements of the given type
 
 ```css
 ul {list-style: none; border: solid 1px #ccc;}
 ```
 
-##### ID Selector
+#### ID Selector
 * Selects HTML elements with given ```id``` attribute
 * Only one element on a page should have a given id
 
@@ -306,7 +344,7 @@ ul {list-style: none; border: solid 1px #ccc;}
 ```html
 <div id="container"> </div>
 ```
-##### Page Linking
+#### Page Linking
 * ID selector can be used for internal page linking
 * In the below example, clicking on the "Intro" link will navigate you to the indicated ```section```
 
@@ -318,7 +356,7 @@ ul {list-style: none; border: solid 1px #ccc;}
 </section>
 ```
 
-##### Class Selector
+#### Class Selector
 * Select HTML elements with given ```class``` attribute
 * Multiple elements on a page can have the same ```class``` attribute
 * Elements can have multiple classes
@@ -2315,6 +2353,111 @@ sass --watch sass/ sass/components/ --output css/ --source-map true --source-map
 #### References
 * [Sass](http://sass-lang.com/)
 * [SassMeister](https://www.sassmeister.com/)
+
+### Modular CSS
+***
+#### BEM ([Block, Element, Modifier](https://en.bem.info/methodology/))
+* [BEM For Beginners: Why You Need BEM](https://www.smashingmagazine.com/2018/06/bem-for-beginners/)
+
+#### SMACSS
+* Class Naming (TBD)
+
+### CSS Pre-processing
+***
+* Sass
+
+### Responsive Design
+***
+
+### Accessibility
+***
+* ARIA
+
+SVG
+***
+
+Canvas
+****
+
+### JavaScript Libraries
+***
+* ```<select>``` box styling and functionality
+  * [Selectize.js](https://selectize.github.io/selectize.js/)  
+  * [Chosen](https://harvesthq.github.io/chosen/)  
+* Flexslider - responsive jQuery based slider
+  * [FlexSlider](https://woocommerce.com/flexslider/)  
+  * [FlexSlider2](http://flexslider.woothemes.com/thumbnail-slider.html)  
+
+### JavaScript Polyfills
+* Whenever there is some HTML or CSS that's not supported across all browsers and/or versions
+  there is usually a _Polyfill_ available to add support
+#### IE Polyfills
+* ```HTML5shiv``` is a Javscript workaround to provide support for the new HTML5 elements in IE 6-8
+* ```Respond.js``` is a fast polyfill for min/max-width CSS3 Media Queries for IE 6-8
+```
+<head>
+...
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+...
+<!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+...
+</head>
+```
+#### Other Polyfills
+* [Placeholders.js](https://jamesallardice.github.io/Placeholders.js/)  
+* [Picturefill](http://scottjehl.github.io/picturefill/)  
+* Use [Modernizr](https://modernizr.com/)
+
+### Automation Tools
+***
+* Grunt
+* Gulp
+
+### Performance
+***
+
+### Tools
+***
+* Use MAC built in screen capture tool to measure width and height of elements, margins, 
+  spacing etc.
+  * Cmd-Shift-3 - take screen-shot of entire screen and copy .png to Desktop
+  * Cmd-Shift-4 - select and copy to Desktop
+  * Cmd-Ctl-Shift-4 - select and copy to Clipboard
+* Use MAC SIP color-picker tool to select colors on mockup and convert to hex code.
+
+### Workflow (in Progress)
+***
+* **General Notes**
+  * Rely on Google search to help resolve issues
+* **Designer Deliverables**
+  * Full page mockups (set of PhotoShop or PDF documents)
+  * Page(s) with typography examples - headings, paragraphs etc.
+  * Page(s) with UI elements - links, buttons etc.
+  * Color palette
+* **Review Mockup**
+  * When looking at a mockup, go through the exercise of putting
+    boxes around sections of the mockup - this is a good way to visualize
+    the various elements that will be needed.
+  * Try to break down the boxes into their smallest component
+  * This is called an _atomic or component based approach_
+* _Write HTML (with no styling)_
+* Create ```sass/``` and ```sass/components/``` directory
+* Create ```styles.scss``` and Sass partials (```_base.scss```, ```_variables.scss```, ```_functions.scss``` etc)
+* Review color palette and assign colors to variables.
+* Style Layout (pass #1)
+* Start at top of page (header) and work down
+* Style topography, colors, spacing
+* For each component:
+  * Identify header(s)
+  * Style headers with font and typography that matches design mockup
+  * Use screen capture tool for measurement and SIP for color matching
+  * Use SMACSS style class names for styling
+* For each component:
+  * Style remaining text (paragraphs etc.) - concentrating on typography
+
 
 ### CSS Review Questions
 ***
