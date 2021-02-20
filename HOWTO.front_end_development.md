@@ -408,10 +408,10 @@ ul {list-style: none; border: solid 1px #ccc;}
 <div class="box box3">box3</div>
 ```
 
-#### Combinators
+### Combinators
 * Lets you combine two or more selectors so you can be more specific in selection
 
-##### Descendant Combinator
+#### Descendant Combinator
 
 ```css
 /* note space between #container and .box selectors */	
@@ -445,7 +445,7 @@ p .blue {color: blue;}
 <p class='message'>Error message<span class=error">This is the error</span></p>
 ```
 				
-##### Child Combinator ```(>)```
+#### Child Combinator ```(>)```
 * Similar to _Descendant Selector_ but targets immediate child elements
 
 ```css
@@ -468,7 +468,7 @@ p .blue {color: blue;}
 </div>							
 ```
 
-##### General Sibling Combinator ```(~)```
+#### General Sibling Combinator ```(~)```
 * Selected elements are _next_ to each other
 
 ```css
@@ -487,7 +487,7 @@ h2 ~ p {
 </div>
 ```
 		
-##### Adjacent Sibling Selector ```(+)```
+#### Adjacent Sibling Selector ```(+)```
 * Almost same as _General Sibling Combinator_ (~) but must be a immediate sibling
 
 ```css				
@@ -507,7 +507,7 @@ p + p {
   <p> Line 5 </p>  <!-- style applies here -->
 </div>
 ```
-#### Compound Selector
+### Compound Selector
 * Multiple _Basic Selectors_ can be combined with one or more other selectors
 
 ```css
@@ -526,7 +526,7 @@ div.is-active.dropdown {display: block;}
 <input type="text" class="class1 class2">
 ```
 
-#### Attribute Selector
+### Attribute Selector
 * Targets elements based on presence and/or value of HTML attributes and is declared using square brackets
 
 ```css
@@ -556,7 +556,7 @@ input[type] {
 }
 ```
 
-#### Pseudo-Class Selector 
+### Pseudo-Class Selector 
 * A _**pseudo-class**_ uses a colon character to _**identify a state**_ that an element might be in
     * Ex: the state of being hovered, or the state of being activated
 
@@ -619,7 +619,7 @@ tbody tr:nth-child(2n + 1) {
 ```		
 * [Basic HTML Table](https://codepen.io/raynaldmo/pen/ppdaQK)
 
-#### Pseudo-Element Selector (single colon ok too)
+### Pseudo-Element Selector (single colon ok too)
 * _**Pseudo-elements**_ are similar to pseudo-classes 
   but instead of selecting elements with a special state, 
   they _**target a certain part of an element**_
@@ -645,7 +645,7 @@ p::first-letter {
 }
 ```
 
-#### Multiple Selectors
+### Multiple Selectors
 * Combine multiple selectors in a single rule set
 * Use commas to separate selectors
 
@@ -700,15 +700,15 @@ p, div, .box {
   }
   ```
 
-### Inheritance, Cascade, Selector Specificity
+## Inheritance, Cascade, Selector Specificity
 ***
-#### Key Concepts
+### Key Concepts
   * Parent styles are generally inherited
   * Multiple rules can apply to one element
   * _**Specificity**_ resolves "multiple rules" conflict
   * Inheritance defaults can be changed - use ```inherit``` keyword for value
 
-#### Inheritance
+### Inheritance
 * _Inheritance_ is mechanism by which some property values are passed on from an element to its descendants
 * Styles are applied to element and descendants
 
@@ -726,18 +726,17 @@ h1 { color:red; }
 are **not** inherited
 * Inherited values have no specificity, universal selector (with zero specificity) can override them
 				
-#### Cascade
+### Cascade
 * In CSS, multiple rules/styles may apply to the same element and all the rules are taken into account in determining the element's final styling
     * This is what is meant by Cascade/Cascading - this may lead to conflicts though
 * _Cascade_ rules is how CSS resolves element styling conflicts
 
 
-#### Selector Specificity
+### Selector Specificity
 * Each selector is assigned a weight
 * In general (along with overall **_Cascade Rules_**), the style specified by the selector with the highest weight gets applied to the element
 
 #### Element Style Determination
-
 * Element style is determined by:
     * Weight (normal and !important)
     * Specificity
@@ -758,7 +757,7 @@ h1 {
 }
 ```
 
-##### Weight
+#### Weight
 * Weight can be normal or !important
 
 ```css
@@ -875,12 +874,12 @@ a:active {
   * Declarations that appear in an imported style sheet are considered to come before all declarations within the style sheet that imports them.
 
 
-### Dimensions, Sizes & Units
+## Dimensions, Sizes & Units
 ***
-#### Properties that take a unit value
+### Properties that take a unit value
 * ```font-size, width, height, padding, border, margin, top, bottom. left, right```
 
-#### Absolute Units
+### Absolute Units
 * These units mostly ignore user settings
 * ```pixels, inches, cm, mm, pt, pica```
 * For web use only ```pixels``` are used
@@ -891,7 +890,7 @@ a:active {
     since the size is fixed (in pixels)
     * Use ```rem``` or ```em``` for font size 
 
-#### Font Relative Units
+### Font Relative Units
 * These units adjust to default font size
 * ```ems``` and ```rems```
 * 1 ```em``` is defined as the font size of the current element
@@ -921,7 +920,7 @@ a:active {
 * The _**exception**_ to the above rules is when a specific desired layout requires
   that a particular property (width etc.) be specified as a fixed size (i.e in ```px```)
 
-#### Percentages
+### Percentages
 * Percentages are also considered relative units
 * _**Three**_ rules to remember concerning percentages
 * Rule #1
@@ -940,7 +939,7 @@ a:active {
   * If no such ancestor element exist, containing block is viewport
   * Percentage value is based on ancestor content width/height
 
-##### Fixes for setting ```height``` to a percentage value
+#### Fixes for setting ```height``` to a percentage value
 * At times specifying ```height``` as a percentage value may not work
 
 ```html
@@ -982,7 +981,7 @@ body {
   background-color: rgba(0,0,0,0.5);
 }
 ```
-#### Viewport Relative Units ```vw & vh```
+### Viewport Relative Units ```vw & vh```
 * Define lengths relative to the browser’s viewport
   * vh   1/100th of the viewport height
   * vw   1/100th of the viewport width
@@ -993,7 +992,7 @@ body {
   * Your image can be inside a long container, but setting the image ```height: 100vh```, makes it exactly the height of the viewport
 * viewport-relative units are a newer feature for most browsers - so there maybe some quirks/bugs
 
-#### Understanding ```min-width, min-height, max-width, max-height``` properties
+### Understanding ```min-width, min-height, max-width, max-height``` properties
 * Use ```max-width``` to constrain content (most commonly images) from getting too wide
   as viewport widens
 * Always use with ```width``` property
@@ -1020,14 +1019,14 @@ body {
 * Use ```min-width``` to constrain content from getting too narrow as viewport narrows
 * Always use with ```width``` property
 
-#### calc()
+### calc()
 * Use ```calc()``` function to calculate CSS property values
 ```css
 /* property: calc(expression) */
 width: calc(100% - 80px);
 ```
 
-#### Summary - Recommended Unit to Use for Different Properties
+### Summary - Recommended Unit to Use for Different Properties
 * ```font-size (root element):  % or don't specify```
 * ```font-size:  rem (em for specific children)```
 * ```padding:    rem```
@@ -1042,7 +1041,7 @@ width: calc(100% - 80px);
 * ```left:       %```
 * ```right:      %```
 
-#### Unit-less Measurements
+### Unit-less Measurements
 
 ```css
 /* Example using line-height */
@@ -1051,7 +1050,7 @@ line-height: 1.7;
 ...
 ```
 
-### Box Model 
+## Box Model 
 ***
 * The _Box Model_ refers to the (usually) invisible rectangular area that is created for each HTML element
 * When you specify the width and/or height of an element, _**you’re setting the content size**_
@@ -1118,7 +1117,7 @@ selector {
 /* shorthand property */
 margin: 20px 10px 10px 30px;
 ```
-#### box-sizing property
+### box-sizing property
 * ```box-sizing``` property controls element width and height calculation
 ```css
  * Set to box-sizing property to content-box to not include border and padding in setting
@@ -1157,7 +1156,7 @@ selector {
 
 ![Box Model - Border Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig02.jpg)  
 
-#### Overflow
+### Overflow
 * When a content block no longer fits its container we get overflow	
 
 _(OVERFLOW MODEL ILLUSTRATION)_
@@ -1171,7 +1170,7 @@ selector {
 }
 
 ```
-#### "Lobotomized owl selector"
+### "Lobotomized owl selector"
 * Use to automatically add top margins to elements throughout a page. This is to ensure
 consistent spacing between stacked elements.
   * This selector targets any element that immediately follows any other element
@@ -1181,13 +1180,14 @@ body * + * {
 }
 ```
 
-#### Resources
+### Resources
 * [Margin vs Padding](https://medium.com/frontendshortcut/margin-vs-padding-c1fc8ea8bfaf)  
 * [How to Center in CSS](http://howtocenterincss.com/)  
 * [How to center things with style in CSS](https://medium.freecodecamp.org/how-to-center-things-with-style-in-css-dc87b7542689)
 
-### Floats
+## Floats
 ***
+* [When To Use Inline-Blocks and When To Use Floats?](https://vanseodesign.com/css/inline-blocks/) 
 * Allows texts/inline elements to flow around floated block elements
 * Pushes elements to left/right as far as it can go
 
@@ -1223,17 +1223,13 @@ img {
 ```
 * [Float image right](https://codepen.io/raynaldmo/pen/mpKZbQ)
 
-#### Resources
-* [When To Use Inline-Blocks and When To Use Floats?](https://vanseodesign.com/css/inline-blocks/) 
-
-
-### Positioning
+## Positioning
 ***
 * _Allows you to place elements exactly where you want_
 * Elements can be made to overlap each other
 * Element position is controlled using ```position``` property
 
-#### Position Static
+### Position Static
 * Element follows normal document flow - this is the default for all elements
 ```css
 div {
@@ -1241,7 +1237,7 @@ div {
 }
 ```
 
-#### Position Fixed
+### Position Fixed
 * Element is completely removed from normal document flow
 * Works the same for block and inline elements
   * Element will behave as an inline-block element
@@ -1268,7 +1264,7 @@ div > footer {
 }
 ```
 
-#### Position Absolute
+### Position Absolute
 * Element is completely removed from normal document flow
 * _**containing block**_ is closest _positioned_ ancestor element
 * If no ancestor element is _positioned_ then ```html``` element becomes
@@ -1300,7 +1296,7 @@ div > footer {
 }
 ```
 
-#### Position Relative
+### Position Relative
 * _**Positioning context is the element itself**_
 * Element is moved from its current position using ```top, left, bottom, right properties```
 * Can be used to make elements overlap
@@ -1328,7 +1324,7 @@ div > footer {
  height: 6.25em;
 }
 ```
-#### Position Sticky
+### Position Sticky
 * Hybrid of ```relative``` and ```fixed``` positioning
 * _**Positioning context is viewport**_
 * When scrolling, element will remain in fixed position (relative to viewport) until
@@ -1355,7 +1351,7 @@ div > footer {
  top: 0;
 }
 ```
-#### z-index
+### z-index
 * z-index property controls the vertical stacking order of elements that overlap
   * Default value is ```auto``` (0)
 * Only works on positioned elements those with a ```position``` value other than ```static```
@@ -1365,11 +1361,10 @@ div > footer {
 * Stacking contexts determines which elements are in front of other elements
   * Stacking context affects the behavior of an element's z-index value
 
-
-
-### Text Fonts
+## Text Fonts
 ***
-#### Generic & Font Families
+* [CSS Font Stack](https://www.cssfontstack.com/)
+### Generic & Font Families
 * Website text can be rendered in literally hundreds of different fonts
 * There are several _**Generic**_ font families ```serif```, ```sans-serif```, ```cursive```, ```monospace``` ```fantasy```
 * Each Generic font family has specific font family variations
@@ -1383,7 +1378,7 @@ div > footer {
   * Courier New, Lucida Bright
 * fantasy
 
-#### Font Selection
+### Font Selection
 * Three options to specify a font
   * No specified font
     * In this instance the browser default will be used
@@ -1397,7 +1392,7 @@ div > footer {
   * Our website server (Use ```@font-face``` CSS rule)
 * _**Best practice is to use Web fonts and not rely on locally installed fonts**_
 
-#### Working with Google Fonts
+### Working with Google Fonts
 * To add Google Fonts to site/page:
 * Navigate to [Google Fonts](https://fonts.google.com/)
 * Search for or select font
@@ -1425,7 +1420,7 @@ body {
 }
 ```
 
-#### Working with ```@font-face``` CSS rule
+### Working with ```@font-face``` CSS rule
 * Use ```@font-face``` rule to import and use custom fonts directly from website server 
 rather than a third-party server or CDN
 * Follow "Working with Google Fonts" section to select font and **download** font files
@@ -1475,7 +1470,7 @@ rather than a third-party server or CDN
   font-weight: 700;
 }
 ```
-#### Font Formats
+### Font Formats
 * There are several types of Font Formats
   * TTF/OTF - TrueType and OpenType (```.ttf```)
   * WOFF - Web Open Font Format (```.woff```)
@@ -1494,8 +1489,7 @@ rather than a third-party server or CDN
 }
 ...
 ```
-
-#### Font Properties
+### Font Properties
 * The following properties can be applied to any text
 * ```font-family```
 * ```font-size```
@@ -1510,31 +1504,24 @@ rather than a third-party server or CDN
 * ```text-shadow```
 
 
-#### Font Shorthand - ```font```
+### Font Shorthand - ```font```
 * Use ```font``` CSS property as a shorthand for 
 ```font-style, font-variant, font-weight, font-stretch, font-size, line-height, font-family```
 * Alternatively, it sets an element's font to a system font.
 ##### Reference
 [MDN - font CSS property](https://developer.mozilla.org/en-US/docs/Web/CSS/font)
 
-#### Web Fonts
+### Web Fonts
 * [Google Fonts](https://fonts.google.com/)  
 * [Adobe Fonts (Typekit)](https://fonts.adobe.com/)
 * [FontSquirrel](https://www.fontsquirrel.com/)
 
-#### References
-* [CSS Font Stack](https://www.cssfontstack.com/)
-* [CSS in Depth - Typography](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/kindle_split_024.html)
-
-### Icon Fonts
+## Icon Fonts
 ***
-#### Font Awesome
 * [Font Awesome](https://fontawesome.com/)  
-
-#### Fontastic
 * [Fontastic](http://fontastic.me/)  
 
-##### Using Fontastic
+### How to use Fontastic
 * Go to https://app.fontastic.me/ and login
 * By default the last created icon font set will be selected
   * For example _FEDFont_
@@ -1546,9 +1533,8 @@ rather than a third-party server or CDN
   * Click Or Install Manually -> Download - This will download zip file
 * Refer to ```front-end-development project``` for example usage  
 
-### Favicon
+## Favicon
 ***
-
 ```
 ...
 <!-- Sample code -->
@@ -1565,12 +1551,12 @@ rather than a third-party server or CDN
 <link href="css/styles.css" rel="stylesheet"/>
 ...
 ```
-### Spinner Graphics
+## Spinner Graphics
 * Use to alert user that an operation (ex Ajax request) is in progress
 * [Ajax Load](http://www.ajaxload.info/)
 * [Preloaders](https://icons8.com/preloaders/)
 
-### Images
+## Images
 ***
 * [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
 * [A Guide to Common Aspect Ratios, Image Sizes, and Photograph Sizes](https://www.shutterstock.com/blog/common-aspect-ratios-photo-image-sizes)
@@ -1591,11 +1577,11 @@ rather than a third-party server or CDN
 * Use MacOS Preview and export image at reduced quality to reduce image size
 * _**In the future use GIMP to accomplish all the above**_
 
-#### ```<img>``` tag vs ```background-image``` property
+### ```<img>``` tag vs ```background-image``` property
 * Using ```<img>``` tag for images is better for accessibility but more difficult to style
 * Using ```background-image``` property for an image makes image easier to position and size
 
-#### Image Styling
+### Image Styling
 * Image with ```<img>``` tag
 * Best practice is to use container a ```<div>``` etc to wrap image
 * Image container must be block or inline-block element for image to respect width or height setting
@@ -1628,7 +1614,7 @@ rather than a third-party server or CDN
 }
 
 ```
-#### Background Images
+### Background Images
 * ```background``` is a shorthand property that sets all background image style properties at once
 * ```color, image, origin, size, repeat method```
 
@@ -1687,7 +1673,7 @@ background-attachment   /* Sets the scrolling behavior of the background image *
 
 * Use ```background-attachment: fixed``` to implement parallax scrolling effect with image
 
-#### Gradients
+### Gradients
 * Gradients let you display smooth transitions between two or more specified colors
 * CSS defines two types of gradients
   * Linear Gradients (goes down/up/left/right/diagonally)
@@ -1702,7 +1688,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 }
 
 ```
-#### Stacking Multiple Background Images
+### Stacking Multiple Background Images
 ```css
 /* Example of stacked gradient, image and background color */
 .hero-image {
@@ -1713,7 +1699,8 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 }
 ```
 
-#### Filters
+### Filters
+* [MDN CSS Filter](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)  
 * ```filter``` property applies graphical effects like blur or color shift to an element
 * Filters are commonly used to adjust the rendering of images, backgrounds, and borders
 
@@ -1726,10 +1713,8 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
  ...
 }
 ```
-##### Reference
-[MDN CSS Filter](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)  
 
-#### Scalable Vector Graphics (SVG)
+## Scalable Vector Graphics (SVG)
 * SVG is basically an image format
 * SVG is different then bitmap image formats like JPEG and GI
   * SVG images can be created and edited with any text editor
@@ -1742,7 +1727,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   * SVG files are pure XML
 * Flash is comparable to SVG but FLASH is proprietary
 
-### Tables
+## Tables
 ***
 
 ```
@@ -1786,7 +1771,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 }
 ```
 
-* Table Styling w/o CSS
+### Table Styling w/o CSS
 ```html
 	<table border="1" align="center" bgcolor="lightblue" cellspacing="3" cellpadding="3" width="75%>
 
@@ -1806,11 +1791,12 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 		.bgcolor - background color for entire table contents
 
 ```
-* Responsive Tables
+### Responsive Tables
+TBD
 
-### Float Based Layouts
+## Float Based Layouts
 ***	 
-#### Centered - Fixed
+### Centered - Fixed
 
 ```
 <!-- HTML -->
@@ -1830,7 +1816,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 }
 ```
 
-#### Two Column
+### Two Column
 ```
 /* HTML */
 <div class="wrapper">
@@ -1876,7 +1862,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 }
 ```
 
-#### Three Column
+### Three Column
 ```		
 		<div class = "wrapper">
 			<div class = "header">
@@ -1905,7 +1891,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 			.nav {width: 2120px; float left; padding:10px}
 ```
 
-#### Three Column Liquid
+### Three Column Liquid
 ```
 		- Same HTML
 		- Use percentages (width) instead of fixed px
@@ -1925,7 +1911,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 				float:left}
 ```
 	
-##### Clearfix 
+### Clearfix 
 * Apply .cf class to parent container of floated elements
 ```
 /* HTML */	
@@ -1944,10 +1930,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   clear: both;
 }
 ```
-
-
-
-##### Summary
+### Summary
 * Floats originally existed to allow text to wrap around an element
   * Over time though it was used to do layout
 * Use a _clearfix_ to contain floated elements.
@@ -1966,9 +1949,8 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 ```
 * Use a _**Grid system**_ to create flexible float based page layouts
 
-### Flexbox
+## Flexbox
 ***
-#### Resources
 * [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 * [Solved by Flexbox](https://philipwalton.github.io/solved-by-flexbox/)  
 * [Don't use flexbox for overall page layout](https://jakearchibald.com/2014/dont-use-flexbox-for-page-layout/)  
@@ -1976,7 +1958,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 * [Flexbox Example 2](https://codepen.io/raynaldmo/pen/XyXorg)  
 * [Flexbox Example 3](https://codepen.io/raynaldmo/pen/MzeBoR)
 
-#### Flexbox Overview
+### Flexbox Overview
 * Flexbox (Flexible Box Layout) is a layout method for laying out elements in rows or columns 
   * Elements "_flex_" to fill additional space and shrink to fit into smaller spaces
 * Removes the need to use floats for layout purposes
@@ -1985,7 +1967,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 * Supports vertical centering and equal height columns
 * _**Supported by all major browsers (partial support in IE10**_)
 
-#### Flexbox Principles
+### Flexbox Principles
 * Use ```display: flex;``` to turn an element to a _flex container_
   * Container children are called _flex items_
 
@@ -2082,7 +2064,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   * Set margins and/or flex values for the flex items where necessary to 
     control their size
 
-#### Summary
+### Summary
 * Use flexbox for versatile, easy-to-control layout of page content
 * Autoprefixer can simplify flexbox support for older browsers
 * Flexbox automatically creates columns of equal height
@@ -2094,14 +2076,14 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
   * Use ```flex``` property to specify combination of flex item sizes
 * Use nested flexboxes to piece together more complicated layouts
 
-  
-
-### Grid System
+## Grid System
 ***
 TBD
 
-### CSS Navigation
+## CSS Navigation
 ***
+* [Vertical orientation](https://codepen.io/raynaldmo/pen/jYKjGr)				
+* [Horizontal orientation](https://codepen.io/raynaldmo/pen/ypEdjb)
 ```
 /* Vertical orientation */
 /* HTML */
@@ -2146,9 +2128,6 @@ TBD
   border-right: none
 }
 ```
-
-* [Vertical orientation](https://codepen.io/raynaldmo/pen/jYKjGr)				
-* [Horizontal orientation](https://codepen.io/raynaldmo/pen/ypEdjb)	
 
 ### Responsive Design
 ***
