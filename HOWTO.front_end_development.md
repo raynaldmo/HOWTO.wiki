@@ -136,6 +136,7 @@
 
 # Front End Development
 * [The Most Detailed PSD to HTML Tutorial](https://1stwebdesigner.com/psd-to-html/amp/#psd-to-html)  
+* [Build a Responsive Website | HTML, CSS Grid, Flexbox & More](https://www.youtube.com/watch?v=p0bGHP-PXD4&feature=youtu.be)
 
 ## Required Skills
 * HTML5
