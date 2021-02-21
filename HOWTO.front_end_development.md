@@ -1946,8 +1946,10 @@ TBD
 * [Don't use flexbox for overall page layout](https://jakearchibald.com/2014/dont-use-flexbox-for-page-layout/)  
 * [Flexbugs](https://github.com/philipwalton/flexbugs)
 * [Basic Flexbox](https://codepen.io/raynaldmo/pen/NWbaGmb)  
+* [Flexbox Example](https://codepen.io/raynaldmo/pen/dggRBX)
 * [Flexbox Example 2](https://codepen.io/raynaldmo/pen/XyXorg)  
 * [Flexbox Example 3](https://codepen.io/raynaldmo/pen/MzeBoR)
+* [Nested Flex Containers](https://codepen.io/raynaldmo/pen/xxRXZOB)
 
 ### Flexbox Overview
 * Flexbox (Flexible Box Layout) is a layout method for laying out elements in rows or columns 
