@@ -1788,7 +1788,6 @@ TBD
 ## Float Based Layouts
 ***	 
 ### Centered - Fixed
-
 ```
 <!-- HTML -->
 <div class="wrapper">
@@ -1924,7 +1923,7 @@ TBD
 ### Summary
 * Floats originally existed to allow text to wrap around an element
   * Over time though it was used to do layout
-* Use a _clearfix_ to contain floated elements.
+* Use a ```clearfix``` class to contain floated elements.
 * Understand the three tricks of a _block formatting context (BFC)_
   * Containing floats
   * Preventing margin collapse 
@@ -1955,7 +1954,7 @@ TBD
 * Removes the need to use floats for layout purposes
   * More predictable and offers far more specific control than floats
 * Removes the need to use ```display: inline-block``` for layout purposes
-* Supports vertical centering and equal height columns
+* Supports _vertical centering and equal height columns_
 * _**Supported by all major browsers (partial support in IE10**_)
 
 ### Flexbox Principles
@@ -2002,6 +2001,8 @@ TBD
     <header>Header</header>
     <section class="row">
       <div class="child child1">Child1</div>
+       <!-- Grand-child is not a flex-item -->
+        <div class="grand-child">Grand-child</div>
       <div class="child child2">Child2</div>
       <div class="child child3">Child3</div>
     </section>
@@ -2009,7 +2010,18 @@ TBD
 </body>
 </html>
 ```
-
+* Flex containers can be nested
+```
+<section class="row">  <!-- Flexbox container -->
+  <div class="child child1">Child1</div>
+  <div class="child child2">Child2</div>
+  <div class="child child3">Child3</div>
+  <aside class="row">  <!-- Flexbox container -->
+   <div class="flex-item">Flex item 1</div>
+    <div class="flex-item">Flex item 2</div>
+  </aside>
+</section>
+```
 * Flex containers have 6 defined properties
   * ```flex-direction```
   * ```flex-wrap```
@@ -2020,7 +2032,7 @@ TBD
 
 ```css
 .container {
-  display: flex;
+  display:         /* flex, inline-flex */
   flex-direction:  /* row, row-reverse, column, column-reverse */
   flex-wrap:       /* no-wrap, wrap, wrap-reverse */
   flex-flow:       /* shorthand for <flex-direction> <flex-wrap> */
@@ -2048,9 +2060,9 @@ TBD
 }
 ```
 
-* In general, to implement a flexbox
+* In general, to implement a _**Flexbox**_
   * Identify a container and its items 
-    * Use ```display: flex;``` on the container
+  * Use ```display: flex;``` on the container
   * Set desired flex property values on the container
   * Set margins and/or flex values for the flex items where necessary to 
     control their size
@@ -2065,6 +2077,7 @@ TBD
     * ```align-items``` or ```align-self``` can vertically center a flex item  inside its flex container
 * Flex Items:
   * Use ```flex``` property to specify combination of flex item sizes
+  * _**Only direct child elements of flex-container are flex items**_
 * Use nested flexboxes to piece together more complicated layouts
 
 ## Grid System
