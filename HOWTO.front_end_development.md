@@ -2060,7 +2060,7 @@ TBD
 * Autoprefixer can simplify flexbox support for older browsers
 * Flexbox automatically creates columns of equal height
 * Flex Container:
-  * Use ``justify-content``` property to control how the flex-items are distributed along the main axis
+  * Use ```justify-content``` property to control how the flex-items are distributed along the main axis
   * Use ```align-items``` property to control how the flex-items are distributed along the cross axis
     * ```align-items``` or ```align-self``` can vertically center a flex item  inside its flex container
 * Flex Items:
