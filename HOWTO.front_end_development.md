@@ -1941,7 +1941,7 @@ TBD
 
 ## Flexbox
 ***
-* [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+* [Flexbox](https://www.w3schools.com/css/css3_flexbox.asp)
 * [Solved by Flexbox](https://philipwalton.github.io/solved-by-flexbox/)  
 * [Don't use flexbox for overall page layout](https://jakearchibald.com/2014/dont-use-flexbox-for-page-layout/)  
 * [Flexbugs](https://github.com/philipwalton/flexbugs)
