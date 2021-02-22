@@ -179,6 +179,10 @@
 * Mobile Development
   * React Native
 
+# Templates
+* [HTML5 site templates](https://html5up.net/)
+* [Responsive Web Design - Templates](https://www.w3schools.com/css/css_rwd_templates.asp)
+
 # Cascading Style Sheets (CSS)
 ***
 * [CSS - The Complete Guide (incl. Flexbox, Grid and Sass)](https://www.packtpub.com/web-development/css-complete-guide-incl-flexbox-grid-and-sass-video)
@@ -2083,9 +2087,27 @@ TBD
   * _**Only direct child elements of flex-container are flex items**_
 * Use nested flexboxes to piece together more complicated layouts
 
-## Grid System
-***
-TBD
+## CSS Grid 
+### Flexbox vs CSS Grid
+* Flexbox was designed for one dimensional layouts, either row or column
+  * Rows and columns _can_ be created by wrapping flex items or nesting flex containers
+   but this isn't best practice though especially for complex layouts
+  * Flexbox is most useful for space distribution for items on the same row or column
+  * A good use-case of Flexbox would be for a horizontal or vertical navbar design
+* CSS Grid is better for working with rows and columns at the same time
+  * Grid aligns items in both dimensions - row and column
+  * Grid is most useful for layouts that require more row / column control i.e complex layouts
+* Flexbox and Grid can be used simultaneously
+
+### CSS Grid Basics
+* [CSS Grid Layout Module](https://www.w3schools.com/css/css_grid.asp)
+* A _**Grid**_ is basically a pattern, used by graphic and web designers to line up design elements
+to help create a consistent flow and symmetrical layouts
+* Grids are broken down into equal width and evenly spaced columns
+* Rows are added as a guide, to line up components horizontally as well
+* Gutters, the space between the rows or columns, are usually added to allow for consistent
+spacing between columns. 
+
 
 ## CSS Navigation
 ***
