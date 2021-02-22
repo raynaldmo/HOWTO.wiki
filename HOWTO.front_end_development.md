@@ -2026,12 +2026,12 @@ TBD
 </section>
 ```
 * Flex containers have 6 defined properties
-  * ```flex-direction```
-  * ```flex-wrap```
-  * ```flex-flow```
-  * ```justify-content```
-  * ```align-items```
-  * ```align-content```
+  * ```flex-direction - defines in which direction (row or column) the container wants to stack the flex items```
+  * ```flex-wrap - specifies whether the flex items should wrap or not```
+  * ```flex-flow - shorthand property for setting both the flex-direction and flex-wrap```
+  * ```justify-content - used to justify the flex items```
+  * ```align-items - used to align the flex items```
+  * ```align-content - used to align the flex lines```
 
 ```css
 .container {
