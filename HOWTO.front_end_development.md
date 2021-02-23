@@ -2102,7 +2102,7 @@ spacing between columns
 
 ### Flexbox vs CSS Grid
 * Flexbox was designed for one dimensional layouts, either row or column
-  * Rows and columns _can_ be created by wrapping flex items or nesting flex containers
+  * Rows and columns _can_ be created by wrapping flex items or nesting flex containers  
    but this isn't best practice though especially for complex layouts
   * Flexbox is most useful for space distribution for items on the same row or column
   * A good use-case of Flexbox would be for a horizontal or vertical navbar design
@@ -2122,7 +2122,7 @@ spacing between columns
   grid-template-columns: auto auto auto auto;
 }
 
-// 4 columns with defined widths, 3 column will auto-fill remaining space in container
+// 4 columns with defined widths, 3rd column will auto-fill remaining space in container
 .grid-container {
   display: grid;
   grid-template-columns: 80px 200px auto 40px;
@@ -2173,8 +2173,8 @@ grid-container {
   grid-gap: 50px 100px; // row gap, column gap
 }
 ```
-
 * The ```grid-template-rows``` property defines the height of each row
+* Use ```grid-template-rows: auto``` to allow row adjust to content
 ```
 // Three columns, row 1 is 80px tall, row 2 is 200px tall
 // content can cause overflow or be hidden due to fixed row height
@@ -2184,18 +2184,23 @@ grid-container {
   grid-template-rows: 80px 200px;
   grid-gap: 10px;
 ```
-* Use ```grid-template-rows: auto``` to allow row adjust to content
-* Use ```justify-content``` to align the whole grid inside the container
+* Use ```justify-content``` property to align the whole grid inside the container
+* Grid item _**total**_ width has to be less than grid container width for 
+```justify-content``` to have any effect
 ```
 .grid-container {
   display: grid;
-  justify-content: space-evenly; // center, space-around
+  justify-content: space-evenly; // center, space-around, start, end
 }
 ```
-* Grid item _**total**_ width has to be less than grid container width for the 
-  ```justify-content``` property to have any effect
+* Use ```align-content``` property to vertically align grid items inside the container
+* Grid item _**total**_ height has to be less than grid container height for
+  ```align-content``` to have any effect
 
-### Grid Item
+### Grid Items
+* A _**Grid Container**_ contains _**Grid Items**_
+* By default, a container has one grid item for each column, in each row
+* You can however style the grid items so that they will span multiple columns and/or rows
 
 
 ## CSS Navigation
@@ -2246,6 +2251,8 @@ grid-container {
   border-right: none
 }
 ```
+### Mobile Navigation
+TBD
 
 ## Responsive Design
 ***
