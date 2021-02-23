@@ -2087,7 +2087,19 @@ TBD
   * _**Only direct child elements of flex-container are flex items**_
 * Use nested flexboxes to piece together more complicated layouts
 
-## CSS Grid 
+## CSS Grid
+***
+* [CSS Grid Layout Module](https://www.w3schools.com/css/css_grid.asp)
+### Grid Basics
+* A _**Grid**_ is basically a pattern, used by graphic and web designers to line up design elements
+to help create a consistent flow and symmetrical layouts
+* Grids are broken down into equal width and evenly spaced columns
+* Rows are added as a guide, to line up components horizontally as well
+* Gutters, the space between the rows or columns, are usually added to allow for consistent
+spacing between columns
+* Page components (HTML markup) are placed into the grid columns
+* Bootstrap uses a grid system
+
 ### Flexbox vs CSS Grid
 * Flexbox was designed for one dimensional layouts, either row or column
   * Rows and columns _can_ be created by wrapping flex items or nesting flex containers
@@ -2099,14 +2111,91 @@ TBD
   * Grid is most useful for layouts that require more row / column control i.e complex layouts
 * Flexbox and Grid can be used simultaneously
 
-### CSS Grid Basics
-* [CSS Grid Layout Module](https://www.w3schools.com/css/css_grid.asp)
-* A _**Grid**_ is basically a pattern, used by graphic and web designers to line up design elements
-to help create a consistent flow and symmetrical layouts
-* Grids are broken down into equal width and evenly spaced columns
-* Rows are added as a guide, to line up components horizontally as well
-* Gutters, the space between the rows or columns, are usually added to allow for consistent
-spacing between columns. 
+### Grid Container
+* A Grid Layout must have a parent element with the ```display: grid``` or ```display: inline-grid```
+* _Direct child element(s)_ of the _**grid container**_ automatically becomes a _**grid item**_
+* Use  ```grid-template-columns``` property to fix the number of columns in grid container
+```
+// 4 columns evenly spaced
+.grid-container {
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+}
+
+// 4 columns with defined widths, 3 column will auto-fill remaining space in container
+.grid-container {
+  display: grid;
+  grid-template-columns: 80px 200px auto 40px;
+}
+
+```
+* Example 3x3 grid
+```
+/* Nine grid items */
+<div class="grid-container">
+  <div class="grid-item">1</div>
+  <div class="grid-item">2</div>
+  <div class="grid-item">3</div>  
+  <div class="grid-item">4</div>
+  <div class="grid-item">5</div>
+  <div class="grid-item">6</div>  
+  <div class="grid-item">7</div>
+  <div class="grid-item">8</div>
+  <div class="grid-item">9</div>  
+</div>
+
+.grid-container {
+  display: grid;
+  // three columns - use auto to automatically size grid items to fill container
+  grid-template-columns: auto auto auto;
+  background-color: #2196F3;
+  padding: 10px;
+}
+
+/* the nine grid items will be arranged in a 3x3 configuration */
+.grid-item {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  padding: 20px;
+  font-size: 30px;
+  text-align: center;
+}
+```
+* Adjust column and/or gap size by using ```grid-column-gap, grid-row-gap  or grid-gap```
+```
+.grid-container {
+  display: grid;
+  grid-column-gap: 1rem;
+}
+
+grid-container {
+  display: grid;
+  grid-gap: 50px 100px; // row gap, column gap
+}
+```
+
+* The ```grid-template-rows``` property defines the height of each row
+```
+// Three columns, row 1 is 80px tall, row 2 is 200px tall
+// content can cause overflow or be hidden due to fixed row height
+.grid-container {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: 80px 200px;
+  grid-gap: 10px;
+```
+* Use ```grid-template-rows: auto``` to allow row adjust to content
+* Use ```justify-content``` to align the whole grid inside the container
+```
+.grid-container {
+  display: grid;
+  justify-content: space-evenly; // center, space-around
+}
+```
+* Grid item _**total**_ width has to be less than grid container width for the 
+  ```justify-content``` property to have any effect
+
+### Grid Item
 
 
 ## CSS Navigation
