@@ -2112,7 +2112,7 @@ spacing between columns
 * Flexbox and Grid can be used simultaneously
 
 ### Grid Container
-* A Grid Layout must have a parent element with the ```display: grid``` or ```display: inline-grid```
+* A Grid Layout must have a parent element with  ```display: grid``` or ```display: inline-grid```
 * _Direct child element(s)_ of the _**grid container**_ automatically becomes a _**grid item**_
 * Use  ```grid-template-columns``` property to fix the number of columns in grid container
 ```
@@ -2174,15 +2174,16 @@ grid-container {
 }
 ```
 * The ```grid-template-rows``` property defines the height of each row
-* Use ```grid-template-rows: auto``` to allow row adjust to content
+* Use ```grid-template-rows: auto``` to allow row to automatically adjust to content
 ```
 // Three columns, row 1 is 80px tall, row 2 is 200px tall
-// content can cause overflow or be hidden due to fixed row height
+// content overflow or be cut-off due to fixed row height
 .grid-container {
   display: grid;
   grid-template-columns: auto auto auto;
   grid-template-rows: 80px 200px;
   grid-gap: 10px;
+}
 ```
 * Use ```justify-content``` property to align the whole grid inside the container
 * Grid item _**total**_ width has to be less than grid container width for 
@@ -2201,7 +2202,18 @@ grid-container {
 * A _**Grid Container**_ contains _**Grid Items**_
 * By default, a container has one grid item for each column, in each row
 * You can however style the grid items so that they will span multiple columns and/or rows
+* Use ```grid-column``` property defines on which column(s) to place an item
+  * Defines where the item will start, and where the item will end
+  * ```grid-column``` is shorthand ```grid-column-start``` and ```grid-column-end``` properties
+```
+.item1 {
+  grid-column: 1 / 5;
+}
 
+.item1 {
+  grid-column: 1 / span 3;
+}
+```
 
 ## CSS Navigation
 ***
