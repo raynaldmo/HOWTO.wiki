@@ -2202,7 +2202,7 @@ grid-container {
 * A _**Grid Container**_ contains _**Grid Items**_
 * By default, a container has one grid item for each column, in each row
 * You can however style the grid items so that they will span multiple columns and/or rows
-* Use ```grid-column``` property defines on which column(s) to place an item
+* Use ```grid-column``` property to define on which column(s) to place an item
   * Defines where the item will start, and where the item will end
   * ```grid-column``` is shorthand ```grid-column-start``` and ```grid-column-end``` properties
 ```
@@ -2214,6 +2214,12 @@ grid-container {
   grid-column: 1 / span 3;
 }
 ```
+* Use ```grid-row``` property to define on which rows(s) to place an item
+* ```grid-area``` property is a shorthand property for the 
+  * ```grid-row-start```
+  * ```grid-column-start```
+  * ```grid-row-end```
+  * ```grid-column-end``` properties
 
 ## CSS Navigation
 ***
