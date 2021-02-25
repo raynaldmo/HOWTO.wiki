@@ -2090,7 +2090,7 @@ TBD
 ## CSS Grid
 ***
 * [CSS Grid Layout Module](https://www.w3schools.com/css/css_grid.asp)
-* [CSS Grid Layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout)
+* [Basic Concepts of Grid Layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout/Basic_Concepts_of_Grid_Layout)
 * [Chrome Dev Tools - Inspect CSS Grid](https://developers.google.com/web/tools/chrome-devtools/css/grid)
 ### Grid Basics
 * A _**Grid**_ is basically a pattern, used by graphic and web designers to line up design elements
@@ -2116,6 +2116,19 @@ spacing between columns
 ### Grid Container
 * A Grid Layout must have a parent element with  ```display: grid``` or ```display: inline-grid```
 * _Direct child element(s)_ of the _**grid container**_ automatically becomes a _**grid item**_
+### Grid Container Properties
+```
+display: // grid, inline-grid
+grid-template-columns
+grid-template-rows
+grid-template-areas
+grid-column-gap
+grid-row-gap
+grid-gap
+justify-content
+align-content
+
+```
 * Use  ```grid-template-columns``` property to set the number of columns in grid container
 ```
 // 4 columns evenly spaced
@@ -2204,7 +2217,16 @@ grid-container {
 * A _**Grid Container**_ contains _**Grid Items**_
 * By default, a container has one grid item for each column, in each row
 * You can however style the grid items so that they will span multiple columns and/or rows
-
+### Grid Item Properties
+```
+grid-column
+grid-column-start
+grid-column-end
+grid-row
+grid-row-start
+grid-row-end
+grid-area
+```
 ### Grid Item Positioning
 * Use ```grid-column``` property to define on which column(s) to place an item
   * Defines where the item will start, and where the item will end
@@ -2350,6 +2372,8 @@ TBD
 
 ## Responsive Design
 ***
+* Responsive design is designing a website such that it looks good on devices of various sizes 
+and is usable in those devices
 * A web page is essentially _**responsive by default**_
   * Before any CSS is applied:
     * Block-level elements are no wider than the viewport
@@ -2382,7 +2406,10 @@ TBD
 ### Media Queries
 * [MDN - Using Media Queries](https://developer.mozilla.org/en/US/docs/Web/CSS/Media_Queries/Using_media_queries)  
 * [Mobile-First vs Desktop-First Media Queries](https://joegalley.com/articles/mobile-first-vs-desktop-first-media-queries)
-* Allows design changes based on device viewport size (mainly width)
+* Media Queries are used to modify the CSS of a site depending on qualities such as
+  * viewport size
+  * device type
+  * media type (screen, print)
 
 ### Methodology
 * Define content/HTML
