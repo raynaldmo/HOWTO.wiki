@@ -2090,6 +2090,8 @@ TBD
 ## CSS Grid
 ***
 * [CSS Grid Layout Module](https://www.w3schools.com/css/css_grid.asp)
+* [CSS Grid Layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout)
+* [Chrome Dev Tools - Inspect CSS Grid](https://developers.google.com/web/tools/chrome-devtools/css/grid)
 ### Grid Basics
 * A _**Grid**_ is basically a pattern, used by graphic and web designers to line up design elements
 to help create a consistent flow and symmetrical layouts
@@ -2114,7 +2116,7 @@ spacing between columns
 ### Grid Container
 * A Grid Layout must have a parent element with  ```display: grid``` or ```display: inline-grid```
 * _Direct child element(s)_ of the _**grid container**_ automatically becomes a _**grid item**_
-* Use  ```grid-template-columns``` property to fix the number of columns in grid container
+* Use  ```grid-template-columns``` property to set the number of columns in grid container
 ```
 // 4 columns evenly spaced
 .grid-container {
@@ -2129,7 +2131,7 @@ spacing between columns
 }
 
 ```
-* Example 3x3 grid
+### Example 3x3 Grid
 ```
 /* Nine grid items */
 <div class="grid-container">
@@ -2202,24 +2204,98 @@ grid-container {
 * A _**Grid Container**_ contains _**Grid Items**_
 * By default, a container has one grid item for each column, in each row
 * You can however style the grid items so that they will span multiple columns and/or rows
+
+### Grid Item Positioning
 * Use ```grid-column``` property to define on which column(s) to place an item
   * Defines where the item will start, and where the item will end
   * ```grid-column``` is shorthand ```grid-column-start``` and ```grid-column-end``` properties
 ```
 .item1 {
-  grid-column: 1 / 5;
+  grid-column: 1 / 2;
 }
 
 .item1 {
-  grid-column: 1 / span 3;
+  grid-column: 1 / span 2;
 }
 ```
 * Use ```grid-row``` property to define on which rows(s) to place an item
+ * Defines where the item will start, and where the item will end
+  * ```grid-row``` is shorthand ```grid-row-start``` and ```grid-row-end``` properties
+```
+.item1 {
+  grid-row: 1 / 2;
+}
+
+.item1 {
+  grid-row: 1 / span 2;
+}
+```
+
 * ```grid-area``` property is a shorthand property for the 
   * ```grid-row-start```
   * ```grid-column-start```
   * ```grid-row-end```
   * ```grid-column-end``` properties
+
+### 12 Column Grid
+```
+<!-- HTML -->
+<div class="container">
+  <header>
+    <h1>header</h1>
+  </header>
+   <nav>
+     <ul>
+       <li>nav item</li>
+       <li>nav item</li>
+       <li>nav item</li>
+       <li>nav item</li>
+     </ul>
+   </nav>
+  <main id="main-content">
+    <h2>main content</h2>
+  </main>
+  <aside>
+    <h2>sidebar</h2>
+  </aside>
+  <footer>
+    <h2>footer</h2>
+  </footer>
+
+/* CSS */
+.container > * {
+  padding: 20px;
+}
+.container {
+  display: grid;
+  grid-template-columns: repeat(12,minmax(0, 1fr));
+  max-width: 1200px;
+  margin: 0 auto;
+  color: white;
+  font-family: helvetica, arial, sans-serif;
+}
+
+header {
+  background: skyblue;
+  grid-column: 1 / span 12;
+}
+main {
+  background: slategray;
+  grid-column: 4 / 10;
+}
+nav {
+  background: cadetblue;
+  grid-column: 1 / 4;
+}
+aside {
+  background: seagreen;
+  grid-column: 10 / 13;
+}
+footer {
+  background: darkslateblue;
+  grid-column: 1 / span 12;
+}
+```
 
 ## CSS Navigation
 ***
