@@ -380,7 +380,6 @@ echo $f;             // 0
   offer _**native**_ Unicode support
 * Compare to JavaScript where ```String``` type is 16-bit Unicode character
 * There is no byte type in PHP, string type fills this role
-
 * String literal can be specified in four different ways
   * Single quoted
   * Double quoted
