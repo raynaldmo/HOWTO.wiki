@@ -2211,6 +2211,7 @@ grid-container {
   grid-gap: 10px;
 }
 ```
+* Use ```grid-template-areas``` to define areas of the grid that can be referenced by name
 * Use ```justify-content``` property to align the whole grid inside the container
 * Grid item _**total**_ width has to be less than grid container width for 
 ```justify-content``` to have any effect
