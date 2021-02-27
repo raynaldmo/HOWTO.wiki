@@ -1954,6 +1954,7 @@ TBD
 * [Flexbox Example 2](https://codepen.io/raynaldmo/pen/XyXorg)  
 * [Flexbox Example 3](https://codepen.io/raynaldmo/pen/MzeBoR)
 * [Nested Flex Containers](https://codepen.io/raynaldmo/pen/xxRXZOB)
+* [2 Column Flexbox](https://codepen.io/raynaldmo/pen/LQeQzZ?editors=1100)
 
 ### Flexbox Overview
 * Flexbox (Flexible Box Layout) is a layout method for laying out elements in rows or columns 
@@ -2100,7 +2101,7 @@ to help create a consistent flow and symmetrical layouts
 * Gutters, the space between the rows or columns, are usually added to allow for consistent
 spacing between columns
 * Page components (HTML markup) are placed into the grid columns
-* Bootstrap uses a grid system
+* Bootstrap uses a _**Grid System**_
 
 ### Flexbox vs CSS Grid
 * Flexbox was designed for one dimensional layouts, either row or column
@@ -2119,14 +2120,17 @@ spacing between columns
 ### Grid Container Properties
 ```
 display: // grid, inline-grid
-grid-template-columns
+grid-template-columns: px, %, repeat(), fr
 grid-template-rows
 grid-template-areas
 grid-column-gap
 grid-row-gap
 grid-gap
 justify-content
+justify-items
 align-content
+align-items
+grid-auto-flow
 
 ```
 * Use  ```grid-template-columns``` property to set the number of columns in grid container
@@ -2143,6 +2147,13 @@ align-content
   grid-template-columns: 80px 200px auto 40px;
 }
 
+// 4 columns using fractional unit (fr)
+// fr is a new unit
+// It's a unit of measurement based on a fraction of the unused space in the grid container
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr);
+}
 ```
 ### Example 3x3 Grid
 ```
@@ -2226,6 +2237,8 @@ grid-row
 grid-row-start
 grid-row-end
 grid-area
+justify-self
+align-self
 ```
 ### Grid Item Positioning
 * Use ```grid-column``` property to define on which column(s) to place an item
@@ -2258,6 +2271,9 @@ grid-area
   * ```grid-column-start```
   * ```grid-row-end```
   * ```grid-column-end``` properties
+
+### Grid Rainbow
+* [Grid Rainbow](https://codepen.io/raynaldmo/pen/PobQPqQ)
 
 ### 12 Column Grid
 ```
@@ -2318,6 +2334,7 @@ footer {
   grid-column: 1 / span 12;
 }
 ```
+
 
 ## CSS Navigation
 ***
