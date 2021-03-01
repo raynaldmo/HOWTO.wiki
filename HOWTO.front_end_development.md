@@ -1564,6 +1564,8 @@ rather than a third-party server or CDN
   * 220 x 148 ratio: 1.49
   * 160 x 108 ratio: 1.49
   * 160 x 120 ratio: 1.33
+### Dummy Image Generator
+* [Dynamic Dummy Image Generator](https://dummyimage.com/)
 
 ### Working with Stock Images
 * Use [Unsplash](https://unsplash.com/) for free stock images
@@ -2093,6 +2095,7 @@ TBD
 * [CSS Grid Layout Module](https://www.w3schools.com/css/css_grid.asp)
 * [Basic Concepts of Grid Layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout/Basic_Concepts_of_Grid_Layout)
 * [Chrome Dev Tools - Inspect CSS Grid](https://developers.google.com/web/tools/chrome-devtools/css/grid)
+* [How to combine Flexbox and CSS grids for efficient layouts](https://getflywheel.com/layout/combine-flexbox-and-css-grids-for-layouts-how-to/)
 ### Grid Basics
 * A _**Grid**_ is basically a pattern, used by graphic and web designers to line up design elements
 to help create a consistent flow and symmetrical layouts
