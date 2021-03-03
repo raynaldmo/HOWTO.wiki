@@ -24,7 +24,6 @@
   * Implements responsive features
 * Classy
   * _TBD_
-
 * Stark
 * _TBD_
 
