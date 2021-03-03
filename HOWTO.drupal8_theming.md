@@ -79,12 +79,10 @@ regions:
   * CSS files  (in css directory)
   * JavaScript files (in js directory)
   * Image files (in images directory)
-
 * (*.theme file)
   * Each theme can have one *.theme file
   * Contains PHP functions
   * Can be used to manipulate dynamic content of template files
-
 * TWIG template files (*.html.twig)
   * Located in theme _templates_ directory
   * Provides the layout and HTML markup of your theme
@@ -118,21 +116,17 @@ regions:
 
 * Page wrapper (page.html.twig)
   * Contains the content generally found between the body tags of an HTML document
-
 * Header (region.html.twig)
   * Maps to _Header_ region
   * Contains header content of web page
   * Can be part of the page.html.twig template or in a region specified within our *.info.yml file
-
 * Content
   * Maps to _Content_ region
   * Generally contains main page content. This can consist of multiple subcontent regions, such as nodes and comments. Nodes and comments each have their own respective templates referred to as node.html.twig and comment.html.twig.
-
 * Sidebar
   * Maps to _Sidebar_ regions
   * Contains blocks of content. Blocks are either created by the end user or by Drupal itself
   * Content within blocks generally reside within block.html.twig.
-
 * Footer
   * Maps to _Footer_ region 
   * Contains HTML content as well as blocks of content
