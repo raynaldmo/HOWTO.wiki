@@ -202,6 +202,7 @@
 * [File Entity Browser](https://www.drupal.org/project/file_browser)
 * [Block Visibility Groups](https://www.drupal.org/project/block_visibility_groups)
 * [Diff](https://www.drupal.org/project/diff)
+* [Asset Injector](https://www.drupal.org/project/asset_injector)
 * [Contact Storage](https://www.drupal.org/project/contact_storage)
 * [Webform](https://www.drupal.org/project/webform)
 * [Scheduled Updates](https://www.drupal.org/project/scheduled_updates)  
