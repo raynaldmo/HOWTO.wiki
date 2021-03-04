@@ -1,23 +1,17 @@
-## Drupal 8 Theming Guide
+# Drupal 8 Theming
+* [Theming Drupal 8](https://www.drupal.org/docs/8/theming)  
+* [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)  
+* [Work with Drupal Themes and Front-End](https://drupalize.me/drupal-themer)  
+* [Styling the WYSIWYG Editor in Drupal 8](https://www.lullabot.com/articles/styling-the-wysiwyg-editor-in-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171116)  
+* [Getting Started with Bootstrap in Drupal 8](https://www.webwash.net/getting-started-bootstrap-drupal-8/)  
 
-#### Resources
-[Theming Drupal 8](https://www.drupal.org/docs/8/theming)  
-[CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)  
-[Work with Drupal Themes and Front-End](https://drupalize.me/drupal-themer)  
-[Styling the WYSIWYG Editor in Drupal 8](https://www.lullabot.com/articles/styling-the-wysiwyg-editor-in-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171116)  
-[Getting Started with Bootstrap in Drupal 8](https://www.webwash.net/getting-started-bootstrap-drupal-8/)  
-
-#### Pre-built Themes
-* [Introducing Vardot's New Drupal 8 Website](https://www.vardot.com/blog/introducing-vardots-new-drupal-8-website)  
-* [Top 10 Free Drupal Themes](https://www.vardot.com/blog/top-10-free-drupal-themes)  
-* [HTML5 UP - HTML5 site templates](https://html5up.net/)
-
-
-### What is a theme ?
+## What is a Theme ?
 * Presentational layer to content
 * Consists of HTML markup, CSS JavaScript and assets (images, video, audio)
 
-#### Example Themes
+## Theme Types
+### Core Themes
+* Drupal core comes with a few themes. These are suitable for very basic sites
 * Bartik
   * Integrates with color module to provide COLOR SCHEME page/selection
   * Good example of how to create a custom theme
@@ -25,30 +19,50 @@
 * Classy
   * _TBD_
 * Stark
-* _TBD_
 
-#### Theme Administration
+### Contributed Standard Themes
+* [Introducing Vardot's New Drupal 8 Website](https://www.vardot.com/blog/introducing-vardots-new-drupal-8-website)  
+* [Top 10 Free Drupal Themes](https://www.vardot.com/blog/top-10-free-drupal-themes)  
+* [HTML5 UP - HTML5 site templates](https://html5up.net/)
+* These are free themes that have been contributed by the Drupal community
+
+### Contributed Starter and Base Themes
+* [Bootstrap 3](https://www.drupal.org/project/bootstrap)
+* These are contributed themes designed to be used as a starting point for a custom subtheme
+
+### Custom Themes
+* Custom themes are created as a subtheme of a _Starter_ or _Base_ theme
+* Most sites use a custom theme to create a custom look and feel
+
+### Contributed Administration Themes
+* [Adminimal - Responsive Administration Theme](https://www.drupal.org/project/adminimal_theme)
+* Themes that are displayed only in administration sections of a site
+
+### Premium Themes
+* Pre-made themes available for purchase
+
+# Theme Administration
 * _TBD_
 * Installing new themes
 * Appearance Settings etc.
 * Logo, favicon etc.
 
-#### Theme Components
-1. *.info.yml file
-2. *.libraries.yml file
-3. CSS, JS and media (image, video, audio) files
-4. *.theme file
-5. TWIG Template files (*.html.twig)
-6. Regions
+# Theme Components (example theme)
+* ```example.info.yml``` file
+* ```example.libraries.yml``` file
+*  CSS, JS and media (image, video, audio) files
+* ```example.theme``` file
+* TWIG Template files (```page.html.twig``` etc)
+* _Regions_
 
-##### Files
-* (*.info.yml)
+## Theme Files
+* ```example.info.yml```
   * Located in theme _root_ directory
   * Provides metadata (name, type, base theme etc.) for theme  
   * 'libraries' key is used to specify CSS and JS files to use  
 
 ```yaml
-# Example info.yml file
+# example.info.yml file
 name: Example
 description: 'An Example theme.'
 type: theme
@@ -72,26 +86,25 @@ regions:
   sidebar_second: 'Sidebar second'
   footer: 'Footer'
 ```
-* (*.libraries.yml)
-  * libraries.yml file is used to specify location of CSS and JS files
-
+* ```example.libraries.yml```
+  * Used to specify location of CSS and JS files
 * CSS, JS and media files (non-Drupal specific)
   * CSS files  (in css directory)
   * JavaScript files (in js directory)
   * Image files (in images directory)
-* (*.theme file)
-  * Each theme can have one *.theme file
+* ```example.theme``` file
+  * Each theme can have one ```*.theme``` file
   * Contains PHP functions
   * Can be used to manipulate dynamic content of template files
-* TWIG template files (*.html.twig)
+* TWIG template files (```*.html.twig```)
   * Located in theme _templates_ directory
   * Provides the layout and HTML markup of your theme
   * Consists of HTML and TWIG template syntax for dynamic elements
 
-##### Regions
+## Regions
 * Regions are areas of a page into which content can be placed
 * Content is assigned to regions via blocks
-* Themes define regions in the *.info.yml file
+* Themes define regions in the ```*.info.yml``` file
 * Regions give your site layout, and your markup its structure
 * More...
 
@@ -108,12 +121,10 @@ regions:
   * core/modules/comment/templates
   * core/modules/block/templates
 
-
 ![](https://www.safaribooksonline.com/library/view/drupal-8-theming/9781782168737/graphics/B00672_03_01.jpg)  
 
 * HTML wrapper (html.html.twig)
   * Contains the top-level HTML markup, including title, metadata, style sheets, and scripts
-
 * Page wrapper (page.html.twig)
   * Contains the content generally found between the body tags of an HTML document
 * Header (region.html.twig)
@@ -131,8 +142,8 @@ regions:
   * Maps to _Footer_ region 
   * Contains HTML content as well as blocks of content
 
-### Theme Development
-#### Set up local develop environment
+# Theme Development
+## Set up local develop environment
 * Local environment should be setup to:
   * Disable CSS/JS aggregation
   * Disable render and page cache
