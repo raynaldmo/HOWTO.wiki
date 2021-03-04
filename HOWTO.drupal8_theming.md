@@ -102,12 +102,37 @@ regions:
   * Consists of HTML and TWIG template syntax for dynamic elements
 
 ## Regions
-* Regions are areas of a page into which content can be placed
-* Content is assigned to regions via blocks
+* Regions (Header, Main Menu, Status, Content, Left Sidebar, Right Sidebar, Footer etc.) 
+are areas of a page into which content can be placed
+* Content is assigned to regions via content _Blocks_ 
+* Blocks are individual pieces of a site’s content
+  * Page title
+  * Main navigation
+  * Search form
+  * User account form / status
+  * Main page content
+  * Footer menu
+  * Custom view
+  * Custom content
+  * etc.
+* Content can then be displayed via various Display / View Modes and _Content Layout modules_
+  * Example Content Layout modules are _**Layout Builder**_, _**Display Suite**_, _**Panels**_
 * Themes define regions in the ```*.info.yml``` file
+* Sample set of regions
+* _Note:_ ```page_top``` and ```page_bottom``` don't appear in Block layout page (```admin/structure/block```)
+but are required
+```
+regions:
+  header: Header
+  content: Content
+  sidebar_first: Sidebar First
+  footer: Footer
+  page_top: Page top
+  page_bottom: Page bottom
+```
 * Regions give your site layout, and your markup its structure
-* More...
-
+* Drupal assigns default regions for a theme if none are defined in the theme's ```info.yml``` file
+* If any region is defined in info.yml all re
 ##### TWIG Templates
 * Template files are responsible for the HTML markup of every page generated 
 * Files have .html.twig extension
