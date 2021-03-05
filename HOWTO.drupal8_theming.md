@@ -57,9 +57,9 @@
 
 ## Theme Files
 * ```example.info.yml```
-  * Located in theme _root_ directory
-  * Provides metadata (name, type, base theme etc.) for theme  
-  * 'libraries' key is used to specify CSS and JS files to use  
+* Located in theme _root_ directory
+* Provides metadata (name, type, base theme etc.) for theme  
+* ```libraries``` key is used to specify CSS and JS files to load 
 
 ```yaml
 # example.info.yml file
@@ -92,6 +92,7 @@ regions:
   * CSS files  (in css directory)
   * JavaScript files (in js directory)
   * Image files (in images directory)
+  * Drupal provides assets like ```jQuery``` in ```core/assets/vendor/``` directory
 * ```example.theme``` file
   * Each theme can have one ```*.theme``` file
   * Contains PHP functions
@@ -105,7 +106,8 @@ regions:
 * Regions (Header, Main Menu, Status, Content, Left Sidebar, Right Sidebar, Footer etc.) 
 are areas of a page into which content can be placed
 * Content is assigned to regions via content _Blocks_ 
-* Blocks are individual pieces of a site’s content
+* Blocks contain individual pieces of a site’s content
+* Block examples:
   * Page title
   * Main navigation
   * Search form
@@ -114,12 +116,13 @@ are areas of a page into which content can be placed
   * Footer menu
   * Custom view
   * Custom content
+  * Custom block
   * etc.
 * Content can then be displayed via various Display / View Modes and _Content Layout modules_
   * Example Content Layout modules are _**Layout Builder**_, _**Display Suite**_, _**Panels**_
 * Themes define regions in the ```*.info.yml``` file
 * Sample set of regions
-* _Note:_ ```page_top``` and ```page_bottom``` don't appear in Block layout page (```admin/structure/block```)
+  * _Note:_ ```page_top``` and ```page_bottom``` don't appear in Block layout page (```admin/structure/block```)
 but are required
 ```
 regions:
@@ -132,19 +135,19 @@ regions:
 ```
 * Regions give your site layout, and your markup its structure
 * Drupal assigns default regions for a theme if none are defined in the theme's ```info.yml``` file
-* If any region is defined in info.yml all re
-##### TWIG Templates
-* Template files are responsible for the HTML markup of every page generated 
-* Files have .html.twig extension
-* Composed of standard HTML markup and tokens used by the Twig template engine to represent dynamic content that will be substituted into the HTML markup when the template is used
+* If any region is defined in ```info.yml``` all desired regions must be defined
 
-#### Regions and Templates
+## TWIG Templates
+* Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
+* Composed of standard HTML markup and tokens used by the Twig template engine 
+to represent dynamic content that will be substituted into the HTML markup when the template is used
 
+## Regions and Templates
 * TWIG template files are located at: 
-  * core/modules/system/templates
-  * core/modules/node/templates
-  * core/modules/comment/templates
-  * core/modules/block/templates
+  * ```core/modules/system/templates```
+  * ```core/modules/node/templates```
+  * ```core/modules/comment/templates```
+  * ```core/modules/block/templates```
 
 ![](https://www.safaribooksonline.com/library/view/drupal-8-theming/9781782168737/graphics/B00672_03_01.jpg)  
 
@@ -229,7 +232,7 @@ services:
 drush cr all
 ```
 
-#### Creating Themes
+## Creating Themes
 * There a two approaches to creating themes
   * Starter Theme
   * Sub-theme
