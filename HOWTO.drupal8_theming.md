@@ -4,6 +4,7 @@
 * [Work with Drupal Themes and Front-End](https://drupalize.me/drupal-themer)  
 * [Styling the WYSIWYG Editor in Drupal 8](https://www.lullabot.com/articles/styling-the-wysiwyg-editor-in-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171116)  
 * [Getting Started with Bootstrap in Drupal 8](https://www.webwash.net/getting-started-bootstrap-drupal-8/)  
+* [How to Use Google Webfonts in Your Drupal 8 Site](https://www.ostraining.com/blog/drupal/google-webfonts/)
 
 ## What is a Theme ?
 * Presentational layer to content
@@ -47,22 +48,22 @@
 * Appearance Settings etc.
 * Logo, favicon etc.
 
-# Theme Components (example theme)
-* ```example.info.yml``` file
-* ```example.libraries.yml``` file
+# Theme Components
+* ```THEME.info.yml``` file
+* ```THEME.libraries.yml``` file
 *  CSS, JS and media (image, video, audio) files
-* ```example.theme``` file
+* ```THEME.theme``` file
 * TWIG Template files (```page.html.twig``` etc)
 * _Regions_
 
 ## Theme Files
-* ```example.info.yml```
+* ```THEME.info.yml```
 * Located in theme _root_ directory
 * Provides metadata (name, type, base theme etc.) for theme  
 * ```libraries``` key is used to specify CSS and JS files to load 
 
 ```yaml
-# example.info.yml file
+# THEME.info.yml file
 name: Example
 description: 'An Example theme.'
 type: theme
@@ -86,21 +87,29 @@ regions:
   sidebar_second: 'Sidebar second'
   footer: 'Footer'
 ```
-* ```example.libraries.yml```
+* ```THEME.libraries.yml```
   * Used to specify location of CSS and JS files
 * CSS, JS and media files (non-Drupal specific)
   * CSS files  (in css directory)
   * JavaScript files (in js directory)
   * Image files (in images directory)
   * Drupal provides assets like ```jQuery``` in ```core/assets/vendor/``` directory
-* ```example.theme``` file
-  * Each theme can have one ```*.theme``` file
-  * Contains PHP functions
+* ```THEME.theme``` file
+  * Each theme can have one ```THEME.theme``` file
+  * Contains theme specific PHP functions, preprocess functions and hooks
+    * All can be used to over-ride core functionality
+  * Replaces ```template.php``` in previous Drupal versions
   * Can be used to manipulate dynamic content of template files
 * TWIG template files (```*.html.twig```)
   * Located in theme _templates_ directory
   * Provides the layout and HTML markup of your theme
   * Consists of HTML and TWIG template syntax for dynamic elements
+* ```THEME.breakpoints.yml``` file
+  * Used to add media queries for different viewports (mobile, tablet, desktop) etc.
+* When using breakpoints optionally setup Responsive Images support
+  * Enable Core / Responsive Image module 
+  * Go to ```admin/config/media/responsive-image-style``` to configure Image styles
+  * Labels will be those defined in ```THEME.breakpoints.yml``` file
 
 ## Regions
 * Regions (Header, Main Menu, Status, Content, Left Sidebar, Right Sidebar, Footer etc.) 
@@ -120,7 +129,7 @@ are areas of a page into which content can be placed
   * etc.
 * Content can then be displayed via various Display / View Modes and _Content Layout modules_
   * Example Content Layout modules are _**Layout Builder**_, _**Display Suite**_, _**Panels**_
-* Themes define regions in the ```*.info.yml``` file
+* Themes define regions in the ```THEME.info.yml``` file
 * Sample set of regions
   * _Note:_ ```page_top``` and ```page_bottom``` don't appear in Block layout page (```admin/structure/block```)
 but are required
@@ -134,8 +143,8 @@ regions:
   page_bottom: Page bottom
 ```
 * Regions give your site layout, and your markup its structure
-* Drupal assigns default regions for a theme if none are defined in the theme's ```info.yml``` file
-* If any region is defined in ```info.yml``` all desired regions must be defined
+* Drupal assigns default regions for a theme if none are defined in ```THEME.info.yml```
+* If any region is defined in ```THEME.info.yml``` all desired regions must be defined
 
 ## TWIG Templates
 * Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
@@ -151,24 +160,33 @@ to represent dynamic content that will be substituted into the HTML markup when 
 
 ![](https://www.safaribooksonline.com/library/view/drupal-8-theming/9781782168737/graphics/B00672_03_01.jpg)  
 
-* HTML wrapper (html.html.twig)
+* HTML wrapper ```(html.html.twig)```
   * Contains the top-level HTML markup, including title, metadata, style sheets, and scripts
-* Page wrapper (page.html.twig)
+* Page wrapper ```(page.html.twig)```
   * Contains the content generally found between the body tags of an HTML document
-* Header (region.html.twig)
+* Header ```(region.html.twig)```
   * Maps to _Header_ region
   * Contains header content of web page
-  * Can be part of the page.html.twig template or in a region specified within our *.info.yml file
+  * Can be part of the ```page.html.twig``` template or in a region specified within ```THEME.info.yml```
 * Content
   * Maps to _Content_ region
-  * Generally contains main page content. This can consist of multiple subcontent regions, such as nodes and comments. Nodes and comments each have their own respective templates referred to as node.html.twig and comment.html.twig.
+  * Generally contains main page content
+  * Can consist of multiple sub-content regions, such as nodes and comments
+  * Nodes and comments each have their own respective templates ```node.html.twig``` and ```comment.html.twig```
 * Sidebar
   * Maps to _Sidebar_ regions
-  * Contains blocks of content. Blocks are either created by the end user or by Drupal itself
-  * Content within blocks generally reside within block.html.twig.
+  * Contains blocks of content
+  * Blocks are either created by the end user or by Drupal itself
+  * Content within blocks generally reside within ```block.html.twig```
 * Footer
   * Maps to _Footer_ region 
   * Contains HTML content as well as blocks of content
+
+### TWIG Template Overrides
+* Any existing template can be over-ridden
+* Inspect content and see which template is being used
+* Copy (and optionally rename) template to THEME/templates folder
+* Modify template per design requirements
 
 # Theme Development
 ## Set up local develop environment
@@ -176,18 +194,18 @@ to represent dynamic content that will be substituted into the HTML markup when 
   * Disable CSS/JS aggregation
   * Disable render and page cache
   * Enable Twig debugging
-* Steps
-1. Copy sites/example.settings.local.php to sites/default/settings.local.php
-2. In sites/default/settings.php, enable the following lines:
+## Steps
+* Copy ```sites/example.settings.local.php``` to ```sites/default/settings.local.php```
+* In ```sites/default/settings.php```, enable the following lines:
 
-```php
+```
 if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
    include $app_root . '/' . $site_path . '/settings.local.php';
 }
 ```
-3. In sites/default/settings.local.php, configure the following:
+* In ```sites/default/settings.local.php```, configure the following:
 
-```php
+```
 /**
  * Disable CSS and JS aggregation.
  */
@@ -211,12 +229,12 @@ $settings['cache']['bins']['dynamic_page_cache'] = 'cache.backend.null';
  */
 $settings['extension_discovery_scan_tests'] = FALSE;
 ```
-4. At this point all site accesses will grab new copy of all files 
+* At this point all site accesses will grab new copy of all files 
   * No need to clear Drupal cache to see changes
-  * In some instances may need to navigate to /core/rebuild.php to fix any issues
+  * In some instances may need to navigate to ```core/rebuild.php``` to fix some issues
 
-5. In sites/development.services.yml add twig.config parameters to enable TWIG debugging
-```yaml
+* In ```sites/development.services.yml``` add ```twig.config``` parameters to enable TWIG debugging
+```
 parameters:
   http.response.debug_cacheability_headers: true
   twig.config:
@@ -227,34 +245,33 @@ services:
   cache.backend.null:
     class: Drupal\Core\Cache\NullBackendFactory
 ```
-6. Clear/rebuild cache
-```bash
+* Clear/rebuild cache
+```
 drush cr all
 ```
 
-## Creating Themes
+# Creating Themes
 * There a two approaches to creating themes
   * Starter Theme
   * Sub-theme
 
-#### Starter Theme
+## Starter Theme
 * Leverage CSS framework like Bootstrap
 * No base theme is used so no need to worry about overriding
 and markup (CSS, JS)
 * Use mockups (for pages, content etc.) as a guide
 
-##### Steps
+### Workflow
 1. Create theme folder (i.e themes/custom/tweet)
 2. Add screenshot image for theme
-3. Create .info.yml file
+3. Create ```THEME.info.yml``` file
 4. Install theme and set as default theme
-
 5. Incorporate Bootstrap (or other CSS framework) files  
 * Download and install files (css, js, fonts) in themes/custom/tweet  
-* Create *.libraries.yml file  
-* Add libraries file reference to *.info.yml file  
+* Create ```THEME.libraries.yml``` file  
+* Add libraries file reference to ```THEME.info.yml``` file  
 
-6. Define regions and add to *.info.yml file
+6. Define regions and add to ```THEME.info.yml```
 * Create a region for each row in layout
 
 ##### Example: Implement home page with Jumbotron
@@ -279,9 +296,8 @@ function tweet_preprocess_block(&$variables) {
 
 }
 ```
-#### Sub Theme
-
-##### Steps
+## Sub Theme
+### Workflow
 1. Create theme folder (i.e themes/custom/sassy)
 2. Add screenshot image for theme
 3. Create .info.yml file
