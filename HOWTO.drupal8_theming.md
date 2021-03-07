@@ -147,6 +147,7 @@ regions:
 * If any region is defined in ```THEME.info.yml``` all desired regions must be defined
 
 ## TWIG Templates
+* [Twig in Drupal](https://www.drupal.org/docs/theming-drupal/twig-in-drupal)
 * Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
 * Composed of standard HTML markup and tokens used by the Twig template engine 
 to represent dynamic content that will be substituted into the HTML markup when the template is used
@@ -185,16 +186,17 @@ to represent dynamic content that will be substituted into the HTML markup when 
 ### TWIG Template Overrides
 * Any existing template can be over-ridden
 * Inspect content and see which template is being used
-* Copy (and optionally rename) template to THEME/templates folder
+* Copy (and optionally rename) template to ```THEME/templates``` folder
 * Modify template per design requirements
 
-# Theme Development
+# Theme Development Setup
+* [Debugging compiled Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-compiled-twig-templates)
+
 ## Set up local develop environment
 * Local environment should be setup to:
   * Disable CSS/JS aggregation
   * Disable render and page cache
   * Enable Twig debugging
-## Steps
 * Copy ```sites/example.settings.local.php``` to ```sites/default/settings.local.php```
 * In ```sites/default/settings.php```, enable the following lines:
 
@@ -248,6 +250,12 @@ services:
 * Clear/rebuild cache
 ```
 drush cr all
+```
+## Use Twig ```dump()``` to show variables
+```
+{{ dump() }}
+{{ dump(var) }}
+{{ dump(base_path) }}
 ```
 
 # Creating Themes
