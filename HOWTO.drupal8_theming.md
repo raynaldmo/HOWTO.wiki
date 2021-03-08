@@ -29,6 +29,10 @@
 
 ### Contributed Starter and Base Themes
 * [Bootstrap 3](https://www.drupal.org/project/bootstrap)
+* [Adaptive Theme 2.0](https://www.drupal.org/project/at_theme)
+* [Omega 5](https://www.drupal.org/project/omega)
+* [FortyTwo](https://www.drupal.org/project/fortytwo)
+* [LightShip - A Smaller-stack Drupal 8 Starter Theme](https://devcollaborative.com/blog/lightship-smaller-stack-drupal-8-starter-theme)
 * These are contributed themes designed to be used as a starting point for a custom subtheme
 
 ### Custom Themes
@@ -306,26 +310,23 @@ function tweet_preprocess_block(&$variables) {
 ```
 ## Sub Theme
 ### Workflow
-1. Create theme folder (i.e themes/custom/sassy)
-2. Add screenshot image for theme
-3. Create .info.yml file
-* Setting ```base theme:classy``` means that the subtheme will inherit all the 
-configuration and files from the base theme (classy)
-4. Use ```libraries-override``` key in *.info.yml file to override css/js
+* Choose / Install base theme (BASETHEME)
+* Create theme folder (i.e themes/custom/SUBTHEME)
+* Create ```SUBTHEME.info.yml``` file
+  * Set ```base theme:BASETHEME``` to inherit from BASETHEME
+* Use ```libraries-override``` key in ```SUBTHEME.info.yml``` file to override CSS and JavaScript
 * Example below overrides classy message.css with sassy version (not shown)
-
-```yaml
+```
 # sassy.info.yml
 name: Sassy
 type: theme
 description: 'A Classy sub theme but a little more Sassy'
 core: 8.x
 base theme: classy
-
 libraries-override:
   classy/messages: sassy/messages
 ```
-```yaml
+```
 # sassy.libraries.yml
 messages:
   version: VERSION
@@ -334,7 +335,7 @@ messages:
       css/messages.css: {}
 ```
 
-#### Sample theme project (and workflow)
+### Sample theme project (and workflow)
 * See [Drupal 8 Theming with Twig](https://www.safaribooksonline.com/library/view/drupal-8-theming/9781782168737/)  
 
 _**Steps**_
