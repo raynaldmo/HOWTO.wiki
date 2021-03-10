@@ -29,6 +29,9 @@
 
 ### Contributed Starter and Base Themes
 * [Bootstrap 3](https://www.drupal.org/project/bootstrap)
+  * Requires these downloads also
+    * [bootstrap-sass](https://github.com/twbs/bootstrap-sass)
+    * [drupal-bootstrap-styles](https://github.com/unicorn-fail/drupal-bootstrap-styles)
 * [Adaptive Theme 2.0](https://www.drupal.org/project/at_theme)
 * [Omega 5](https://www.drupal.org/project/omega)
 * [FortyTwo](https://www.drupal.org/project/fortytwo)
