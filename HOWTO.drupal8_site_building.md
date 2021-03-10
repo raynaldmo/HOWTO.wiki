@@ -63,7 +63,7 @@
 ## Theming
 * [Drupal 8 Theming Guide](https://drupalize.me/tutorial/what-theme?p=2512) 
 * Increased Learnability 
-  * Use ```THEMENAME.theme``` instead of ```template.php``
+  * Use ```THEMENAME.theme``` instead of ```template.php```
   * No more ```hook_process```
 * New Twig theme engine doesn't require PHP knowledge
   * Twig syntax is similar to other templating languages syntax 
