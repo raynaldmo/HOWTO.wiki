@@ -268,26 +268,66 @@ drush cr all
 # Creating Themes
 * There a two approaches to creating themes
   * Starter Theme
-  * Sub-theme
+  * Sub-Theme
 
 ## Starter Theme
 * Leverage CSS framework like Bootstrap
-* No base theme is used so no need to worry about overriding
-and markup (CSS, JS)
-* Use mockups (for pages, content etc.) as a guide
+* No base theme is used so no need to worry about overriding and markup (CSS, JS)
 
-### Workflow
-1. Create theme folder (i.e themes/custom/tweet)
-2. Add screenshot image for theme
-3. Create ```THEME.info.yml``` file
-4. Install theme and set as default theme
-5. Incorporate Bootstrap (or other CSS framework) files  
-* Download and install files (css, js, fonts) in themes/custom/tweet  
-* Create ```THEME.libraries.yml``` file  
-* Add libraries file reference to ```THEME.info.yml``` file  
+## Sub-Theme
+* Theme inherits from a base theme (```classy```, ```bootstrap``` etc.)
+* Choose / Install base theme (BASETHEME)
+* In ```SUBTHEME.info.yml``` set base theme to inherit from
+```
+...
+base theme: classy
+...
+```
+## Page Mockup Review
+* Mockup should provide
+  * HTML/CSS/JavaScript files
+  * Images
+  * YouTube video links
+  * Logo
+  * favicon
+* For each page (Home, Products, Services, Contact, Search etc.)
+  * Identify page layout (note differences page to page)
+  * Identify regions needed
+  * Note user experience features and characteristics
+    * Fonts
+    * Menu type, Fixed header, sticky header etc
+    * Search box behavior
+    * Slideshow ,carousel,
+    * Icons
+    * Animations
+    * Footer design
+* Identify content types
+* Identify taxonomy categories / terms
+* Identify views
+* Select Layout tool (_**Layout Builder**_, _**Display Suite**_, _**Paragraphs**_, _**Panels**_)
 
-6. Define regions and add to ```THEME.info.yml```
-* Create a region for each row in layout
+## Sub-Theme Implementation
+* Choose / Install base theme
+* Create theme folder (i.e themes/custom/SUBTHEME)
+* Create ```SUBTHEME.info.yml``` file
+* If required, incorporate Bootstrap (or other CSS framework) files   
+* Create ```SUBTHEME.libraries.yml``` file  
+* Add libraries file references to ```SUBTHEME.info.yml``` file 
+* Copy (or create) site logo, favicon, screenshot image to folder
+* Copy mockup CSS and JS to ```css/``` and ```js/``` folders
+  * May want to organize CSS and JS files into subdirectories
+    * ```css/base```, ```css/layout```, ```css/components``` etc.
+    * ```js/components```, etc.
+* Add desired regions to ```SUBTHEME.info.yml```
+* Install theme and set as default theme
+
+## Site Building
+* Create content types
+* Create taxonomy categories / terms
+* Create views
+
+## Implement Templates
+
 
 ##### Example: Implement home page with Jumbotron
 1. Implement templates for home page, regions
@@ -313,10 +353,8 @@ function tweet_preprocess_block(&$variables) {
 ```
 ## Sub Theme
 ### Workflow
-* Choose / Install base theme (BASETHEME)
-* Create theme folder (i.e themes/custom/SUBTHEME)
-* Create ```SUBTHEME.info.yml``` file
-  * Set ```base theme:BASETHEME``` to inherit from BASETHEME
+
+
 * Use ```libraries-override``` key in ```SUBTHEME.info.yml``` file to override CSS and JavaScript
 * Example below overrides classy message.css with sassy version (not shown)
 ```
@@ -336,34 +374,9 @@ messages:
   css:
     theme:
       css/messages.css: {}
-```
+``` 
 
-### Sample theme project (and workflow)
-* See [Drupal 8 Theming with Twig](https://www.safaribooksonline.com/library/view/drupal-8-theming/9781782168737/)  
 
-_**Steps**_
-1. Review page mockups 
-* _Mockups should provide all html/css/javascript files_
-* For each page (home, interior, contact, search etc.)
-  * Identify page layout (note differences page to page)
-  * Identify regions needed
-  * Note user experience features and characteristics
-    * Examples:
-      * Fixed header
-      * Search box behavior
-      * Full page "slider"
-      * Icons
-2. Create pages, content types, views, taxonomy terms
-* Create content types
-  * Headlines
-  * Landing page
-  * Post
-  * Team
-* Create views
-
-* Create categories (taxonomy)
-
-* Create Pages
 
 3. Follow Steps 1 - 6 for _**Starter Theme**_
 4. Add images and other needed assets
