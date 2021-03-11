@@ -6,6 +6,10 @@
 * [Getting Started with Bootstrap in Drupal 8](https://www.webwash.net/getting-started-bootstrap-drupal-8/)  
 * [How to Use Google Webfonts in Your Drupal 8 Site](https://www.ostraining.com/blog/drupal/google-webfonts/)
 
+## Courses
+* [OSTraining - How to Design Drupal 8  Themes](https://www.ostraining.com/class/d8-themes/)
+* [Practical Drupal Theming](https://drupalizeme.thinkific.com/courses/practical-drupal-theming?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_477_03_11_2021)
+
 ## What is a Theme ?
 * Presentational layer to content
 * Consists of HTML markup, CSS JavaScript and assets (images, video, audio)
