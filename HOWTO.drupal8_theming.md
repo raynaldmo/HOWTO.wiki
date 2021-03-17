@@ -310,12 +310,13 @@ base theme: classy
 * Identify views
 * Select Layout tool (_**Layout Builder**_, _**Display Suite**_, _**Paragraphs**_, _**Panels**_)
 
-## Sub-Theme Implementation
+## Sub-Theme Setup
 * Choose / Install base theme
 * Create theme folder (i.e themes/custom/SUBTHEME)
 * Create ```SUBTHEME.info.yml``` file
 * If required, incorporate Bootstrap (or other CSS framework) files   
 * Create ```SUBTHEME.libraries.yml``` file  
+  * Add Google fonts, FontAwesome, Javascript Libraries
 * Add libraries file references to ```SUBTHEME.info.yml``` file 
 * Copy (or create) site logo, favicon, screenshot image to folder
 * Copy mockup CSS and JS to ```css/``` and ```js/``` folders
@@ -326,11 +327,13 @@ base theme: classy
 * Install theme and set as default theme
 
 ## Site Building
+* Configure content paths with Pathauto
 * Create content types
-* Create taxonomy categories / terms
+* Create taxonomy categories / terms (if required)
+* Generate sample content
 * Create views
 
-## Implement Templates
+## Sub-Theme Template Implementation
 
 
 ##### Example: Implement home page with Jumbotron
