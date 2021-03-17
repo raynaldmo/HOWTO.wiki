@@ -220,6 +220,8 @@ _TBD_
 * [A Guided Tour of Drupal's Settings.php](https://www.ostraining.com/blog/drupal/settings-php/)
 * Use composer to download code
 * [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)
+* _**Note: **_As of the release of Drupal 8.8.0 - the recommend composer template changed from 
+```drupal-composer/drupal-project``` to the officially supported: ```drupal/recommended-project```
 * _**Note:**_ If using MAMP-Pro for local development be sure to set ```"Run server as: User <user_name>```
 otherwise file permissions errors will occur during installation
 * Install site by pointing browser to ```<site_name>.local/install.php``` ex: ```d8sites.local/install.php```
