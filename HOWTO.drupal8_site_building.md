@@ -41,10 +41,8 @@
       * [Cron](#cron)  
       * [Search](#search-1)  
    * [Drupal Security](#drupal-security)  
-   * [Drupal DevOps](#drupal-devops)  
-   * [Useful Modules](#useful-modules)  
+   * [Drupal DevOps](#drupal-devops)   
   
-
 # Drupal 8 Resources
 * [The Best of 2020 Drupal News](http://www.theweeklydrop.com/archive/issue-467)
 * [Drupal 8 Explained](https://bitbucket.org/raynaldmo/d8dev/downloads/Drupal-8-Explained-8.5x11-OSTraining-23-Aug-2017.pdf)  
@@ -606,6 +604,7 @@ drush cim --preview=diff
 * https://www.drupal.org/node/244924
 
 # Drupal DevOps
+* [Deploying a Composer-managed Drupal application to a hosting environment.](https://drupalize.me/tutorial/deploy-hosting-environment?p=3233)
 ## Update Drupal core
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
 * Every Drupal 8 deployment must run through the following command chain without errors
@@ -620,5 +619,5 @@ drush updb
 # same as above but do enity schema updates
 # drush updb --entity-updates
 ```
+## Applying Patches
 
-# Useful Modules
