@@ -333,7 +333,15 @@ base theme: classy
 * Generate sample content
 * Create views
 
-## Sub-Theme Template Implementation
+## Sub-Theme Template Overrides
+
+## Use SMACSS standard to organize CSS files
+* [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)
+* Use Mockup CSS files and organize according to SMACSS standard
+* Minimum set of files
+  * ```base.css```
+  * ```layout.css```
+  * ```component.css```
 
 
 ##### Example: Implement home page with Jumbotron
