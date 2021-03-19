@@ -49,6 +49,8 @@
 * [Top 5 List of Top Ten Lists about Drupal Talent & Careers in the U.S.](https://www.drupaleasy.com/blogs/gwendolyn/2018/01/top-5-list-top-ten-lists-about-drupal-talent-careers-us?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)
 * [Droopler](https://www.droptica.com/droopler/)
 * [WebWash](https://www.webwash.net/)  
+* [Drupal E-commerce](https://www.adcisolutions.com/knowledge/how-create-ecommerce-website-drupal?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_478_03_18_2021)
+
 
 # Drupal 8 Improvements 
 * Drupal introduces some major improvements over Drupal 6/7
