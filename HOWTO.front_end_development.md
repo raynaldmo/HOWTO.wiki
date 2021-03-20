@@ -1582,6 +1582,11 @@ rather than a third-party server or CDN
 * Image with ```<img>``` tag
 * Best practice is to use container a ```<div>``` etc to wrap image
 * Image container must be block or inline-block element for image to respect width or height setting
+```
+<div class='image-container'>
+  <img src=image.png alt="Image">
+</div>
+```
 ```css
 /* Constrain image to a certain height */
 .image-container {
@@ -1607,7 +1612,7 @@ rather than a third-party server or CDN
 
 /* Image height will automatically scale to maintain original aspect ratio */
 .image {
-  width: 100%;
+  max-width: 100%;
 }
 
 ```
