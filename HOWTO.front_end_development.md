@@ -1580,8 +1580,11 @@ rather than a third-party server or CDN
 
 ### Image Styling
 * Image with ```<img>``` tag
-* Best practice is to use container a ```<div>``` etc to wrap image
-* Image container must be block or inline-block element for image to respect width or height setting
+* Best practice is to always use container (```<div>``` or other element) to wrap image
+* Image container must be block or inline-block element (for image to honor width or height setting)
+* To have image automatically adjust to viewport dimensions and maintain correct aspect ratio
+  * Don't add ```width``` and ``height``` attributes to ```<img>``` tag
+  * Set ```img { max-width: 100%; }``` 
 ```
 <div class='image-container'>
   <img src=image.png alt="Image">
@@ -1611,7 +1614,7 @@ rather than a third-party server or CDN
 }
 
 /* Image height will automatically scale to maintain original aspect ratio */
-.image {
+img {
   max-width: 100%;
 }
 
