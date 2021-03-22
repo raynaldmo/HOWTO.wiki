@@ -2097,6 +2097,8 @@ TBD
   * Use ```flex``` property to specify combination of flex item sizes
   * _**Only direct child elements of flex-container are flex items**_
 * Use nested flexboxes to piece together more complicated layouts
+* When using flexbox media queries will most likely still be necessary to make content look  
+good as viewport width changes
 
 ## CSS Grid
 ***
