@@ -181,6 +181,8 @@
 
 # Templates
 * [HTML5 site templates](https://html5up.net/)
+* [Free Bootstrap Templates](https://bootstrapmade.com/)
+* [BootstrapMade Multi Theme](https://bootstrapmade.com/demo/Multi/)
 * [Responsive Web Design - Templates](https://www.w3schools.com/css/css_rwd_templates.asp)
 
 # Cascading Style Sheets (CSS)
