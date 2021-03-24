@@ -106,6 +106,9 @@ regions:
   * Image files (in images directory)
   * Drupal provides assets like ```jQuery``` in ```core/assets/vendor/``` directory
 * ```THEME.theme``` file
+  * [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
+  * [How to use Hooks for building Drupal 8 themes](https://www.hook42.com/blog/how-use-hooks-building-drupal-8-themes)
+  * [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
   * Each theme can have one ```THEME.theme``` file
   * Contains theme specific PHP functions, preprocess functions and hooks
     * All can be used to over-ride core functionality
