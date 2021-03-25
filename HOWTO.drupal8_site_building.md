@@ -170,6 +170,13 @@
 ## Multilingual Support
 * [Drupal 8 Multilingual APIs](https://lingotek.com/ebook-drupal-8-multilingual-apis) 
 
+# Drupal 8 Distributions
+* [Drupal 8: Should I choose a distribution or just stick with vanilla?](https://medium.com/@sjencina/drupal-8-should-i-choose-a-distribution-or-just-stick-with-vanilla-8d37544e48a7)
+* [Varbase: The Ultimate Drupal CMS Starter Kit (Bootstrap Ready)](https://www.drupal.org/project/varbase)
+
+# Drupal 8 E-commerce
+* [Ecwid Ecommerce Shopping Cart](https://www.drupal.org/project/ecwid_shopping_cart)
+
 # Drupal 8 Site Building 
 * [Webwash - Drupal 8 Site Building Master Class](https://www.webwash.net/product/drupal-site-building-masterclass/)
 * [Guardr for Drupal 8: Meeting Enterprise Security Requirements](https://www.mediacurrent.com/blog/guardr-drupal-8-meeting-enterprise-security-requirements?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170518)  
