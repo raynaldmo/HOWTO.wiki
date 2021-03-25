@@ -26,7 +26,6 @@
 * Stark
 
 ### Contributed Standard Themes
-* [Introducing Vardot's New Drupal 8 Website](https://www.vardot.com/blog/introducing-vardots-new-drupal-8-website)  
 * [Top 10 Free Drupal Themes](https://www.vardot.com/blog/top-10-free-drupal-themes)  
 * [HTML5 UP - HTML5 site templates](https://html5up.net/)
 * These are free themes that have been contributed by the Drupal community
