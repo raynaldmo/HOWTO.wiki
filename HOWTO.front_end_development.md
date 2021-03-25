@@ -1919,21 +1919,29 @@ TBD
 ```
 	
 ### Clearfix 
-* Apply .cf class to parent container of floated elements
+* Apply ```clearfix``` class to _**parent container**_ of floated elements
 ```
 /* HTML */	
-<div class="main cf">
+<div class="main clearfix">
 <div class="left"> Content </div>
 <div class = "right"> Content </div>
 </div>
 
 /* CSS */
-.cf:before, .cf:after {
-  Content:   "   "
+.left {
+  float: left;
+}
+
+.right {
+  float: right;
+}
+
+.clearfix:before, .clearfix:after {
+  Content: " ";
   display:table
 }
 
-.cf:after {
+.clearfix:after {
   clear: both;
 }
 ```
