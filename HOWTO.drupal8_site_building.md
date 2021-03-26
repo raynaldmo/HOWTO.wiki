@@ -171,6 +171,16 @@
 # Drupal 8 Distributions
 * [Drupal 8: Should I choose a distribution or just stick with vanilla?](https://medium.com/@sjencina/drupal-8-should-i-choose-a-distribution-or-just-stick-with-vanilla-8d37544e48a7)
 * [Varbase: The Ultimate Drupal CMS Starter Kit (Bootstrap Ready)](https://www.drupal.org/project/varbase)
+## Lightning
+### DDEV Installation
+```
+# d8lighta is the <project-name>
+mkdir d8lighta
+cd d8lighta
+ddev config --project-name d8lighta --docroot . --project-type php
+ddev start
+ddev composer create acquia/lightning-project --no-interaction
+```
 
 # Drupal 8 E-commerce
 * [Ecwid Review: Ecommerce For Any Website](https://www.websitetooltester.com/en/reviews/ecwid-review/)
@@ -257,6 +267,12 @@ composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
 ### Installation Profiles
 * [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
 * [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
+
+### Site build Automations (with ddev)
+* Install vanilla site
+* Use script to install all modules and themes
+* Use script to enable required modules
+* Import config (for any custom setup that I did)
 
 ## Content / Content Types
 * [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
