@@ -173,6 +173,7 @@
 * [Varbase: The Ultimate Drupal CMS Starter Kit (Bootstrap Ready)](https://www.drupal.org/project/varbase)
 
 # Drupal 8 E-commerce
+* [Ecwid Review: Ecommerce For Any Website](https://www.websitetooltester.com/en/reviews/ecwid-review/)
 * [Ecwid Ecommerce Shopping Cart](https://www.drupal.org/project/ecwid_shopping_cart)
 * [Ecwid for Drupal 8](https://support.ecwid.com/hc/en-us/articles/360008289160-Ecwid-for-Drupal-8)
 * [Drupal E-commerce](https://www.adcisolutions.com/knowledge/how-create-ecommerce-website-drupal?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_478_03_18_2021)
