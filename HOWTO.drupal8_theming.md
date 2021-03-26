@@ -105,9 +105,6 @@ regions:
   * Image files (in images directory)
   * Drupal provides assets like ```jQuery``` in ```core/assets/vendor/``` directory
 * ```THEME.theme``` file
-  * [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
-  * [How to use Hooks for building Drupal 8 themes](https://www.hook42.com/blog/how-use-hooks-building-drupal-8-themes)
-  * [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
   * Each theme can have one ```THEME.theme``` file
   * Contains theme specific PHP functions, preprocess functions and hooks
     * All can be used to over-ride core functionality
@@ -201,6 +198,27 @@ to represent dynamic content that will be substituted into the HTML markup when 
 * Inspect content and see which template is being used
 * Copy (and optionally rename) template to ```THEME/templates``` folder
 * Modify template per design requirements
+
+### Pre-process Functions
+* [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
+* [How to use Hooks for building Drupal 8 themes](https://www.hook42.com/blog/how-use-hooks-building-drupal-8-themes)
+* [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
+* TWIG template files use variables to output data from the database
+* Additional and custom data can be added (or modified) to a template using pre-process functions (Hooks)
+* Pre-process functions are located in ```THEME.theme``` file
+* Example: Add container class to page.html.twig template
+```
+// file: THEME.theme
+<?php
+
+/**
+ * Implements hook_preprocess_page()
+ */
+function THEME_preprocess_page(&$variables) {
+    // add to classes
+    $variables['attributes']['class'][] = 'container';
+}
+```
 
 # Theme Development Setup
 * [Debugging compiled Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-compiled-twig-templates)
