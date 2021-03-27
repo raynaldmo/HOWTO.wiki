@@ -168,6 +168,9 @@
 ## Multilingual Support
 * [Drupal 8 Multilingual APIs](https://lingotek.com/ebook-drupal-8-multilingual-apis) 
 
+# Drupal 8 / 9 Hosting
+* [Cloudways Review  – How it Differs from Traditional Web Hosting](https://www.coralnodes.com/cloudways-hosting-review/)
+
 # Drupal 8 Distributions
 * [Drupal 8: Should I choose a distribution or just stick with vanilla?](https://medium.com/@sjencina/drupal-8-should-i-choose-a-distribution-or-just-stick-with-vanilla-8d37544e48a7)
 * [Varbase: The Ultimate Drupal CMS Starter Kit (Bootstrap Ready)](https://www.drupal.org/project/varbase)
