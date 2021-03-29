@@ -270,6 +270,7 @@ composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
 ### Installation Profiles
 * [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
 * [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
+* [Install Profile Generator](https://www.drupal.org/project/install_profile_generator)
 
 ### Site build Automations (with ddev)
 * Install vanilla site
