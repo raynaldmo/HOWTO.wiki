@@ -241,9 +241,7 @@ ddev drush cex
 * [Page Builder Tools in Drupal 8.5](https://www.ostraining.com/blog/drupal/drupal-85/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_328_03_01_2018)  
 * [How to Create a Private, Online Drupal Environment](https://www.ostraining.com/blog/drupal/drupal-8-private-online-development/)  
 * Building a Drupal site involves the following activities
-  * (Use d8sites.local multisite project)
   * Planning
-  * Installation
   * Content / Content Type Design
   * Layout
   * Views
