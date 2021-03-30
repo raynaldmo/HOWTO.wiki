@@ -295,10 +295,16 @@ drush cr all
   * Sub-Theme
 
 ## Starter Theme
-* Leverage CSS framework like Bootstrap
-* _**No base theme is used**_
+* Useful for Leveraging a CSS framework like Bootstrap
+* No base theme is used
+* In ```THEME.info.yml``` set base theme to ```false```
+```
+...
+base theme: false
+...
+```
 * This allows full control over theme assets (CSS, JS) and Twig templates
-* Removes need to override any existing markup that a base theme may include
+* Removes need to override any existing markup (TWIG template files) from a base theme
 
 ## Sub-Theme
 * Theme inherits from a base theme (```classy```, ```bootstrap``` etc.)
@@ -309,6 +315,9 @@ drush cr all
 base theme: classy
 ...
 ```
+* Leverages markup and default classes of a good base theme like classy
+* Disadvantage is that a lot of markup (TWIG template files) may need to be overridden
+
 ## Page Mockup Review
 * Mockup should provide
   * HTML/CSS/JavaScript files
