@@ -201,7 +201,7 @@ composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
 ## Installation with ```ddev-site-install``` script
 * Creates a vanilla Drupal 8 / 9 sites with a handful of useful contrib modules
 * Run ddev-site-install script
-* After site is successfully built - update 
+* After site is successfully built - update ```settings.ddev.php``` file
   * Remove comment at top of ```settings.ddev.php``` file - this will prevent ddev from modifying this file
   * In ```settings.ddev.php``` set  ```$settings['config_sync_directory'] = 'sites/default/config/sync'```
 * Export initial database
@@ -218,11 +218,11 @@ ddev drush cex
 * [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
 * [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
 * [Install Profile Generator](https://www.drupal.org/project/install_profile_generator)
-_**TBD**_
+* _**TBD**_
 
 ## Distribution Installation
 * [Drupal 8: Should I choose a distribution or just stick with vanilla?](https://medium.com/@sjencina/drupal-8-should-i-choose-a-distribution-or-just-stick-with-vanilla-8d37544e48a7)
-_**TBD**_
+* _**TBD**_
 
 # Drupal 8 / 9 Hosting
 * [Cloudways Review  – How it Differs from Traditional Web Hosting](https://www.coralnodes.com/cloudways-hosting-review/)
