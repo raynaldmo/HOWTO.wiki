@@ -6,11 +6,7 @@
 * [Sharing your DDEV-Local site via a public URL using "ddev share" and ngrok](https://www.drupaleasy.com/blogs/ultimike/2019/06/sharing-your-ddev-local-site-public-url-using-ddev-share-and-ngrok)
 
 ## Drupal Composer
-[Drupal Composer](http://drupal-composer.org/)  
-[Using Composer](https://www.drupal.org/docs/develop/using-composer)  
-[Tips for Managing Drupal 8 projects with Composer](https://www.jeffgeerling.com/blog/2017/tips-managing-drupal-8-projects-composer)  
-[Composer and Drupal are still strange bedfellows](https://www.jeffgeerling.com/blog/2017/composer-and-drupal-are-still-strange-bedfellows)  
-[Drupal 8 Composer Best Practices](https://www.lullabot.com/articles/drupal-8-composer-best-practices?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
+
 [Drupal 8 Composer and Configuration Management](https://www.ostraining.com/class/composer/)  
 [Using Composer to debug issues updating Drupal core](https://previousnext.com.au/blog/using-composer-debug-issues-updating-drupal-core?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170817)  
 [THE SPECIAL CASE OF THE “DEV” STABILITY FLAG: FUNTIMES WITH COMPOSER!](https://blog.kalamuna.com/news/special-case-dev-stability-flag-funtimes-composer?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
@@ -19,101 +15,7 @@
 [USING `COMPOSER OUTDATED` TO MANAGE DRUPAL DEPENDENCIES](https://chromatichq.com/blog/using-composer-outdated-manage-drupal-dependencies?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_332_03_29_2018)  
 [Composer Tutorial](https://github.com/david-hernandez/composer-tutorial)
 
-### Version patterns
-* Latest stable version that is greater than or equal to 1.0
-  * Use ^1.0
-* Always dev version (ignore stable versions)
-  * Use 1.x-dev
-* Exact version
-  * Use 1.14 etc.
 
-### Caret (^) vs Tilde (~)
-* Tilde only allows the last specified number to change
-* Caret follows semantic versioning, so everything after the
-"major" version number can change
-* Example 1
-  * ~1.0 could go up to 1.99
-  * ^1.0 could go up to 1.99
-* Example 2
-  * ~1.0.0 could go up to 1.0.99
-  * ^1.0.0 could go up to 1.99.99 <==== Semantic versioning
-* Example 3
-  * ~8.3 won't go to 8.4.0
-  * ^8.3 will go to 8.4.x, 8.5.x, etc. to 8.9xxx
-
-Both operators tell Composer 'use at least this version or higher', but the ~ says "stay within the same minor release (8.3.x)", while the ^ says "stay within the same major release (all releases up to, but not including, 9.0.0)".
-
-* For Drupal modules use Caret when specifying versions
-
-### Adding a new module
-```bash 
-# Download and add version 1.0 or whatever is the latest release in 
-# the 8.x-1.x release series 
-# (including alpha/beta releases, if there hasn't been a stable release yet)
-composer require drupal/modulename:^1.0
-
-# Download and add specific version
-composer require drupal/modulename:1.0
-
-# Download and add at specific Git commit
-composer require "drupal/modulename:dev-1.x#dfa710e"
-
-# Download and install dev version
-composer require "drupal/modulename:1.x-dev"
-
-# Download and install latest in 1.0 series but not
-# version 1.17
-composer require "drupal/modulename:^1.0 != 1.17"
-
-```
-### Updating modules
-
-```bash
-# See what modules need updating.
-composer outdated
-
-# Update those modules specifically
-composer update drupal/modulename --with-dependencies.
-```
-
-### Removing modules
-
-```bash
-# Un-install module first
-drush pmu -y modulename
-
-# Remove module and module dependencies from composer.json composer.lock and filesystem
-composer remove drupal/modulename
-```
-
-### Regenerate lock file
-
-```bash
-# Validate composer.json file
-composer validate
-
-# After updating a module with composer update drupal/modulename --with-dependencies
-composer update nothing OR
-composer update --lock
-
-```
-### Development dependencies
-
-```bash
-# Use --dev flag. Module will be put in require-dev section
-composer require --dev drupal/modulename
-
-# When deploying code to production use --no-dev flag
-composer install --no-dev
-
-```
-
-### Patching modules
-
-```bash
-Use composer-patches project
-
-```
 ## Drupal Console
 * [Drupal Console Documentation](https://drupalconsole.com/docs/en/getting/composer) 
 * [Learning Drupal 8 using Drupal Console](https://drupalize.me/blog/201507/learning-drupal-8-boilerplate-code)  
