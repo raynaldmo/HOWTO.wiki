@@ -168,22 +168,64 @@
 ## Multilingual Support
 * [Drupal 8 Multilingual APIs](https://lingotek.com/ebook-drupal-8-multilingual-apis) 
 
+# Drupal 8 / 9 Installation
+* [Installing Drupal](https://www.drupal.org/docs/installing-drupal)
+* [A Guided Tour of Drupal's Settings.php](https://www.ostraining.com/blog/drupal/settings-php/)
+* Use composer to download code
+* [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)
+* _**Note:**_ As of the release of Drupal 8.8.0 - the recommend composer template changed from  
+```drupal-composer/drupal-project``` to the officially supported ```drupal/recommended-project```
+```
+composer create-project drupal/recommended-project my_site_name_dir
+```
+* _**Note:**_ If using MAMP-Pro for local development be sure to set ```"Run server as: User <user_name>```
+otherwise file permissions errors will occur during installation
+* Install site by pointing browser to ```<site_name>.local/install.php``` ex: ```d8sites.local/install.php```
+* After installation is complete, ```<site_directory>/web/sites/default/settings.php``` file
+should have been created
+* If for some reason settings.php file is NOT created
+  *  Manually create ```settings.php``` file
+  ```
+  cp <site_dir>/web/sites/default/default.settings.php <site_dir>/web/sites/default/settings.php
+  ```
+  * Add database credentials using ```$database[]``` array
+  * Generate ```$settings['hash_salt']```
+  ```
+  # One way to generate hash-salt
+  drush php-eval 'echo \Drupal\Component\Utility\Crypt::randomBytesBase64(55) . "\n";'
+  ```
+* Install Drupal Console
+```
+composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
+```
+## Installation with ```ddev-site-install``` script
+* Creates a vanilla Drupal 8 / 9 sites with a handful of useful contrib modules
+* Run ddev-site-install script
+* After site is successfully built - update 
+  * Remove comment at top of ```settings.ddev.php``` file - this will prevent ddev from modifying this file
+  * In ```settings.ddev.php``` set  ```$settings['config_sync_directory'] = 'sites/default/config/sync'```
+* Export initial database
+```
+ddev export-db --file=Development/db/db-03-29-21.sql.gz
+```
+* Export initial configuration
+```
+# Configuration will be exported to web/sites/default/config/sync/
+ddev drush cex
+```
+  
+## Installation with RNJ Profile
+* [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
+* [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
+* [Install Profile Generator](https://www.drupal.org/project/install_profile_generator)
+_**TBD**_
+
+## Distribution Installation
+* [Drupal 8: Should I choose a distribution or just stick with vanilla?](https://medium.com/@sjencina/drupal-8-should-i-choose-a-distribution-or-just-stick-with-vanilla-8d37544e48a7)
+_**TBD**_
+
 # Drupal 8 / 9 Hosting
 * [Cloudways Review  – How it Differs from Traditional Web Hosting](https://www.coralnodes.com/cloudways-hosting-review/)
-
-# Drupal 8 Distributions
-* [Drupal 8: Should I choose a distribution or just stick with vanilla?](https://medium.com/@sjencina/drupal-8-should-i-choose-a-distribution-or-just-stick-with-vanilla-8d37544e48a7)
-* [Varbase: The Ultimate Drupal CMS Starter Kit (Bootstrap Ready)](https://www.drupal.org/project/varbase)
-## Lightning
-### DDEV Installation
-```
-# d8lighta is the <project-name>
-mkdir d8lighta
-cd d8lighta
-ddev config --project-name d8lighta --docroot . --project-type php
-ddev start
-ddev composer create acquia/lightning-project --no-interaction
-```
 
 # Drupal 8 E-commerce
 * [Ecwid Review: Ecommerce For Any Website](https://www.websitetooltester.com/en/reviews/ecwid-review/)
@@ -235,48 +277,6 @@ ddev composer create acquia/lightning-project --no-interaction
 
 ## Planning
 _TBD_
-
-## Drupal Core Installation
-* [Installing Drupal](https://www.drupal.org/docs/installing-drupal)
-* [A Guided Tour of Drupal's Settings.php](https://www.ostraining.com/blog/drupal/settings-php/)
-* Use composer to download code
-* [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)
-* _**Note:**_ As of the release of Drupal 8.8.0 - the recommend composer template changed from  
-```drupal-composer/drupal-project``` to the officially supported ```drupal/recommended-project```
-```
-composer create-project drupal/recommended-project my_site_name_dir
-```
-* _**Note:**_ If using MAMP-Pro for local development be sure to set ```"Run server as: User <user_name>```
-otherwise file permissions errors will occur during installation
-* Install site by pointing browser to ```<site_name>.local/install.php``` ex: ```d8sites.local/install.php```
-* After installation is complete, ```<site_directory>/web/sites/default/settings.php``` file
-should have been created
-* If for some reason settings.php file is NOT created
-  *  Manually create ```settings.php``` file
-  ```
-  cp <site_dir>/web/sites/default/default.settings.php <site_dir>/web/sites/default/settings.php
-  ```
-  * Add database credentials using ```$database[]``` array
-  * Generate ```$settings['hash_salt']```
-  ```
-  # One way to generate hash-salt
-  drush php-eval 'echo \Drupal\Component\Utility\Crypt::randomBytesBase64(55) . "\n";'
-  ```
-* Install Drupal Console
-```
-composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
-```
-
-### Installation Profiles
-* [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
-* [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
-* [Install Profile Generator](https://www.drupal.org/project/install_profile_generator)
-
-### Site build Automations (with ddev)
-* Install vanilla site
-* Use script to install all modules and themes
-* Use script to enable required modules
-* Import config (for any custom setup that I did)
 
 ## Content / Content Types
 * [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
