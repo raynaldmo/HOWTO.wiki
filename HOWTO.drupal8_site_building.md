@@ -213,6 +213,12 @@ ddev export-db --file=Development/db/db-03-29-21.sql.gz
 # Configuration will be exported to web/sites/default/config/sync/
 ddev drush cex
 ```
+# Perform initial commit
+```
+git init
+git add .
+git ci -m "Initial commit"
+```
   
 ## Installation with RNJ Profile
 * [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
