@@ -296,7 +296,9 @@ drush cr all
 
 ## Starter Theme
 * Leverage CSS framework like Bootstrap
-* No base theme is used so no need to worry about overriding and markup (CSS, JS)
+* _**No base theme is used**_
+* This allows full control over theme assets (CSS, JS) and Twig templates
+* Removes need to override any existing markup that a base theme may include
 
 ## Sub-Theme
 * Theme inherits from a base theme (```classy```, ```bootstrap``` etc.)
