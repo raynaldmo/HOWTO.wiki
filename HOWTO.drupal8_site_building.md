@@ -638,9 +638,122 @@ drush cim --preview=diff
 * https://www.drupal.org/node/244924
 
 # Drupal DevOps
+## Composer
+* [Drupal Composer](http://drupal-composer.org/)  
+* [Using Composer](https://www.drupal.org/docs/develop/using-composer)  
+* [Tips for Managing Drupal 8 projects with Composer](https://www.jeffgeerling.com/blog/2017/tips-managing-drupal-8-projects-composer)  
+* [Composer and Drupal are still strange bedfellows](https://www.jeffgeerling.com/blog/2017/composer-and-drupal-are-still-strange-bedfellows)  
+* [Drupal 8 Composer Best Practices](https://www.lullabot.com/articles/drupal-8-composer-best-practices?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
 * [Deploying a Composer-managed Drupal application to a hosting environment.](https://drupalize.me/tutorial/deploy-hosting-environment?p=3233)
-## Update Drupal core
+### Version patterns
+* Latest stable version that is greater than or equal to 1.0
+  * Use ^1.0
+* Always dev version (ignore stable versions)
+  * Use 1.x-dev
+* Exact version
+  * Use 1.14 etc.
+
+### Caret (^) vs Tilde (~)
+* Tilde only allows the last specified number to change
+* Caret follows semantic versioning, so everything after the
+"major" version number can change
+* Example 1
+  * ~1.0 could go up to 1.99
+  * ^1.0 could go up to 1.99
+* Example 2
+  * ~1.0.0 could go up to 1.0.99
+  * ^1.0.0 could go up to 1.99.99 <==== Semantic versioning
+* Example 3
+  * ~8.3 won't go to 8.4.0
+  * ^8.3 will go to 8.4.x, 8.5.x, etc. to 8.9xxx
+* Both operators tell Composer 'use at least this version or higher', but the ~ says "stay within the same minor release (8.3.x)", while the ^ says "stay within the same major release (all releases up to, but not including, 9.0.0)".
+* _**For Drupal modules use Caret when specifying versions**_
+
+### Adding a New Module
+```bash 
+# Download and add version 1.0 or whatever is the latest release in 
+# the 8.x-1.x release series 
+# (including alpha/beta releases, if there hasn't been a stable release yet)
+composer require drupal/modulename:^1.0
+
+# Download and add specific version
+composer require drupal/modulename:1.0
+
+# Download and add at specific Git commit
+composer require "drupal/modulename:dev-1.x#dfa710e"
+
+# Download and install dev version
+composer require "drupal/modulename:1.x-dev"
+
+# Download and install latest in 1.0 series but not
+# version 1.17
+composer require "drupal/modulename:^1.0 != 1.17"
+
+```
+### Updating Modules
+```bash
+# See what modules need updating.
+composer outdated
+
+# Update those modules specifically
+composer update drupal/modulename --with-dependencies
+```
+### Removing Modules
+```bash
+# Un-install module first
+drush pmu -y modulename
+
+# Remove module and module dependencies from composer.json composer.lock and filesystem
+composer remove drupal/modulename
+```
+
+### Development Dependencies
+```bash
+# Use --dev flag. Module will be put in require-dev section
+composer require --dev drupal/modulename
+
+# When deploying code to production use --no-dev flag
+composer install --no-dev
+```
+
+### Patching Modules
+
+```bash
+Use composer-patches project
+
+```
+### Regenerate Lock File
+```bash
+# Validate composer.json file
+composer validate
+
+# After updating a module with composer update drupal/modulename --with-dependencies
+composer update nothing OR
+composer update --lock
+```
+### Updating Drupal Core
+* [Releases for Drupal Core](https://www.drupal.org/project/drupal/releases)
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
+* Update to latest stable release
+```
+# Check to see latest release
+composer outdated "drupal/*"
+
+# Update to latest release
+composer update drupal/core "drupal/core-*" --with-all-dependencies
+drush updb
+drush entity-updates
+drush cr
+```
+* Update to a specific release
+```
+composer require 'drupal/core-recommended:^8.9' --update-with-all-dependencies 
+OR dev release
+
+composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies
+```
+
+## Deployment
 * Every Drupal 8 deployment must run through the following command chain without errors
 ```
 drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
