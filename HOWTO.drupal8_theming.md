@@ -337,7 +337,7 @@ base theme: false
 
 ## Sub-Theme
 * Theme inherits from a base theme (```classy```, ```bootstrap``` etc.)
-* Choose / Install base theme (BASETHEME)
+* Choose and Install base theme (BASETHEME)
 * In ```SUBTHEME.info.yml``` set base theme to inherit from
 ```
 ...
@@ -386,7 +386,7 @@ base theme: classy
 * Add libraries file references to ```SUBTHEME.info.yml``` file 
 * Copy (or create) site logo, favicon, screenshot image to folder
 * Copy mockup CSS and JS to ```css/``` and ```js/``` folders
-* Use _**SMACSS **_standard to organize CSS files
+* Use _**SMACSS**_ standard to organize CSS files
   * [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)
   * Minimum set of files ```base.css```, ```layout.css```, ```component.css```
   * Organize CSS and JS files into subdirectories
