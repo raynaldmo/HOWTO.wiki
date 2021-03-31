@@ -318,7 +318,8 @@ base theme: classy
 * Leverages markup and default classes of a good base theme like classy
 * Disadvantage is that a lot of markup (TWIG template files) may need to be overridden
 
-## Page Mockup Review
+## Design Mockup Review
+* After deciding to implement Starter theme or Sub-theme for a particular design, perform a _Mockup Review_
 * Mockup should provide
   * HTML/CSS/JavaScript files
   * Images
@@ -327,7 +328,7 @@ base theme: classy
   * favicon
 * For each page (Home, Products, Services, Contact, Search etc.)
   * Identify page layout (note differences page to page)
-  * Identify regions needed
+  * _Identify regions needed_
   * Note user experience features and characteristics
     * Fonts
     * Menu type, Fixed header, sticky header etc
@@ -341,66 +342,28 @@ base theme: classy
 * Identify views
 * Select Layout tool (_**Layout Builder**_, _**Display Suite**_, _**Paragraphs**_, _**Panels**_)
 
-## Sub-Theme Setup
+## Starter Theme Implementation
+
+
+
+## Sub-Theme Implementation
 * Choose / Install base theme
 * Create theme folder (i.e themes/custom/SUBTHEME)
 * Create ```SUBTHEME.info.yml``` file
+  * Set ```base theme: BASETHEME```
 * If required, incorporate Bootstrap (or other CSS framework) files   
 * Create ```SUBTHEME.libraries.yml``` file  
   * Add Google fonts, FontAwesome, Javascript Libraries
 * Add libraries file references to ```SUBTHEME.info.yml``` file 
 * Copy (or create) site logo, favicon, screenshot image to folder
 * Copy mockup CSS and JS to ```css/``` and ```js/``` folders
-  * May want to organize CSS and JS files into subdirectories
+* Use _**SMACSS **_standard to organize CSS files
+  * [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)
+  * Minimum set of files ```base.css```, ```layout.css```, ```component.css```
+  * Organize CSS and JS files into subdirectories
     * ```css/base```, ```css/layout```, ```css/components``` etc.
     * ```js/components```, etc.
 * Add desired regions to ```SUBTHEME.info.yml```
-* Install theme and set as default theme
-
-## Site Building
-* Configure content paths with Pathauto
-* Create content types
-* Create taxonomy categories / terms (if required)
-* Generate sample content
-* Create views
-
-## Sub-Theme Template Overrides
-
-## Use SMACSS standard to organize CSS files
-* [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)
-* Use Mockup CSS files and organize according to SMACSS standard
-* Minimum set of files
-  * ```base.css```
-  * ```layout.css```
-  * ```component.css```
-
-
-##### Example: Implement home page with Jumbotron
-1. Implement templates for home page, regions
-* (Copy base templates from core/modules/system/templates)
-* page--front.html.twig (take into account regions that should show on front page)
-* region--jumbotron.html.twig
-* region--featured.html.twig
-
-2. Implement _template_preprocess_block_ hook to style blocks
-```php
-function tweet_preprocess_block(&$variables) {
-  // kint($variables);
-  // Add layout class to Featured Blocks
-  $featured = array('block-customblockone','block-customblocktwo','block-customblockthree');
-  $id = $variables['attributes']['id'];
-
-  // If block id matches list - add class
-  if(in_array($id, $featured)) {
-    $variables['attributes']['class'][] = 'col-md-4';
-  }
-
-}
-```
-## Sub Theme
-### Workflow
-
-
 * Use ```libraries-override``` key in ```SUBTHEME.info.yml``` file to override CSS and JavaScript
 * Example below overrides classy message.css with sassy version (not shown)
 ```
@@ -421,292 +384,13 @@ messages:
     theme:
       css/messages.css: {}
 ``` 
-
-
-
-3. Follow Steps 1 - 6 for _**Starter Theme**_
-4. Add images and other needed assets
-
-5. Make sure TWIG debugging is on so you can see what templates are being used
-and get template file name suggestions
-
-6. Create HTML wrapper (html.html.twig)
-  * copy ```core/modules/system/templates/html.html.twig``` to theme ```templates/``` directory
-  * Add entry for _**Google Fonts**_ in *.libraries.yml  
-    * (Mockup uses Google Fonts)
-  * Code html.html.twig to match home page mockup
-
-7. Theme Home page
-* By default, Drupal uses ```core/modules/system/templates/page.html.twig``` template to render regions 
-  * Regions are defined in *.info.yml
-```yaml
-...
-regions:
-  header_top: 'Header Top'
-  header: 'Header'
-  primary_menu: 'Primary menu'
-  secondary_menu: 'Secondary menu'
-  page_top: 'Page top'
-  page_bottom: 'Page bottom'
-  highlighted: Highlighted
-  headline: 'Headline'
-  breadcrumb: Breadcrumb
-  before_content: 'Before Content'
-  content: Content
-  sidebar_first: 'Sidebar first'
-  sidebar_second: 'Sidebar second'
-  after_content: 'After Content'
-  footer_first: 'Footer first'
-  footer_second: 'Footer second'
-  footer_third: 'Footer third'
-  footer_bottom_left: 'Footer Bottom Left'
-  footer_bottom_right: 'Footer Bottom Right'
-```
-* Create static version of home page
-  * Copy ```core/modules/system/templates/page.html.twig``` to ```themes/custom/octo/templates```
-  * Rename ```page.html.twig``` to ```page--front.html.twig```
-  * Copy Mockup home page ```index.html``` to ```page--front.html.twig```
-
-**In the steps below we will (in general):**
-1. Replace each static chunk of HTML in index.html page with a block
-2. Place the block in the appropriate region
-3. Write the Twig template code for the block
-
-* Implement Header Top region
-  * This region holds social media icons
-  * Create custom block (Social Icons) to hold social media icons
-  * Social icons use Font Awesome library
-  * Download and install Font Awesome library to ```themes/custom/octo/vendor/font-awesome```
-  * Place Social Icons block in _Header Top region_
-  * Update ```page--front.html.twig``` to render ```page.header_top```
-```twig
-<div class="header-top">
-    <div class="container">
-      {{ page.header_top }}
-    </div>
-</div>
-```
-* Implement Header Region
-  * This region holds logo, menu bar and search box (form)
-  * Upload logo to ```site/default/files/logo.png```
-  * Place (system defined) _Site branding_ block in _Header region_
-  * Update ```page--front.html.twig``` to render ```page.header```
-```twig
- <div class="header-nav container">
-    {{ page.header }}
-```  
-  * Use ```block--system-branding-block.html.twig``` to render Site Branding block
-    * Copy ```core/modules/system/templates/block--system-branding-block.html.twig``` 
-      to ```themes/custom/octo/templates/```
-    * Write Twig template for ```block--system-branding-block.html.twig```
-
-* Implement Search Form in Header Region
-  * copy ```core/modules/block/templates/block.html.twig``` to 
-    ```themes/custom/octo/templates/block--search-form-block.html.twig```
-  * Write Twig template for ```block--search-form-block.html.twig```
-  * Add JavaScript in ```octo.js``` for click effect on _Search icon_
-  * Copy ```core/modules/system/templates/input.html.twig``` to
-    ```themes/custom/octo/input-search.html.twig```
-  * Write Twig template for ```themes/custom/octo/input-search.html.twig```
-
-* Implement Navigation Menu in Header Region
-  * Use Main _navigation menu block_ and place it in _Primary menu region_
-  * In page--front.html.twig add ```twig{{ page.primary_menu }}``` variable 
-   directly below ```{{ page.header }}``` variable
-  * copy ```core/modules/system/template/menu.html.twig``` to 
-    ```themes/octo/templates/menu--main.html.twig```
-  * Add Bootstrap classes to ```<ul>``` element
-```twig
-<ul{{ attributes.addClass('nav nav-pills nav-main') }}>
-```
-* Implement Primary Menu Block template in Header Region
-  * copy ```core/modules/system/template/block--system-menu-block.html.twig``` to 
-    ```themes/octo/templates/```
-  * Write Twig template for ```block--system-menu-block.html.twig```
-
-* Implement sticky header
-  * Add _Sticky Header_ JavaScript to ```octo.js```
-
-* Implement Headline Region
-  * Create Headlines content and _Headlines_ view (Block)
-  * Place Headlines block in Headline region
-  * Add ```{{ page.headline }}``` variable to ```page--front.html.twig```
-  * Add flexslider, and scroll-to JS libraries
-
-* Implement Before Content Region
-  * Create Our services custom block
-    * Copy and paste OurServices.txt into custom block
-  * Create Our features custom block
-    * Copy and paste OurFeatures.txt into custom block
-  * Add Add ```{{ page.before_content }}``` variable to ```page--front.html.twig```
-
-* Implement Footer Regions
-  * Create custom blocks Newsletter, About Us, Contact Us and CopyRight
-  * Re-use Social Icons block
-  * Place blocks in appropriate Regions
-  * Add variables ```page.footer_first```, ```page.footer_second```, ```page.footer_third```
-    ```page.footer_bottom_left```, ```page.footer_bottom_right``` to
-    ```page--front.html.twig```
-
-8. Theme About Us page
-* Use _Landing page_ and _Team_ content types
-* Identify page structure/layout and sections
-  * Page header
-  * Page title
-  * Main content
-  * Team member listing -> Implies a view (using Block display)
-  * Page footer
-
-_**In the steps below we will (in general):**_
-1. Replace each static chunk of HTML in about-us.html page with a block
-2. Place the block in the appropriate region
-3. Write the Twig template code for the block
-
-* Navigate to About Us and note that ```core/modules/system/templates/page.html.twig```
-is the Twig Template used
-* Copy ```core/modules/system/templates/page.html.twig``` to ```themes/custom/octo/templates/```
-* Copy  ```page--front.html.twig <header> markup to page.html.twig``` 
-  * Also add ```{{ page.content }}```
-```twig
-<header class="header" role="banner">
-  <div class="header-top">
-    <div class="container">
-      {{ page.header_top }}
-    </div>
-  </div>
-
-  <div class="header-nav container">
-    {{ page.header}}
-    {{ page.primary_menu }}
-  </div>
-</header>
-
-    {{ page.content }}
-```
-* Implement page title
-  * Every content type has a _Title field_, which identifies the node being displayed
-    * In Drupal 8, the title field has its own block called _Page title_
-  * Copy ```<h1>About Us</h1>``` title (and containers) from ```about-us.html``` to ```page.html.twig```
-  * Add ```title_bar: 'Title Bar'``` region to ```octo.info.yml```
-  * Place Page title block into Title Bar region
-  * Copy ```core/modules/block/templates/block.html.twig``` to 
-    ```themes/custom/octo/templates/block--page-title-block.html.twig```
-  * Add Twig template code to block--page-title-block.html.twig 
-
-* Implement main page structure
-  * Main page structure is anything below the global header and page title 
-    and anything above the global footer
-  * Copy the following template code to ```page.html.twig```
-```twig
-<main role="main" class="main">
-  <div class="layout-content">
-    {{ page.title_bar }}
-    {{ page.before_content }}
-    <div id="content" class="content full">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12">
-            {{ page.content }}
-          </div>
-        </div>
-      </div>
-    </div>
-    {{ page.after_content }}
-  </div>
-</main>
-```
-  * To match the mockup add ```landing``` class to node content
-    * Copy ```core/modules/node/templates node.html.twig``` to 
-      ```themes/custom/octo/templates/node--landing-page.html.twig```
-    * Add the following template code
-```twig
-{% set classes = ['landing'] %}
-
-<article{{ attributes.addClass(classes) }}>
-  <div{{ content_attributes }}>
-    {{ content }}
-  </div>
-</article>
-```
-* Implement Team members Section  
-_**Steps**_
-1. Review structural markup of team members section in preparation for creating a new Drupal View
-2. Look at various methods to theme View content
-3. Assign custom View block to a new region and limit the page visibility to About Us page
-
-  * Create Team content and _Team Members_ view
-  * Place _Team Members_ view in _After Content_ region
-  * Theme _Team Members_ view
-    * See [Formatting Views with CSS](https://www.safaribooksonline.com/library/view/drupal-8-theming/9781782168737/ch07s06.html) in [ Drupal 8 Theming with Twig](https://www.safaribooksonline.com/library/view/drupal-8-theming/9781782168737/)  
-
-* Refactor After Content region
-  * Copy ```core/modules/system/templates/region.html.twig``` to 
-    ```themes/custom/octo/templates/region--after-content.html.twig```
-  * Add the following Twig template code
-
-```twig
-{% set classes = ['region','region-' ~ region|clean_class,] %}
-
-{% if content %}
-  <div{{ attributes.addClass(classes) }}>
-    <div class="container">
-      {{ content }}
-    </div>
-  </div>
-{% endif %}
-```
-* Add global footer
-  * Copy ```<footer>``` section from ```page--front.html.twig``` to ```page.html.twig```
-* Add Login/Logout link to Main navigation menu
-  *  See [How to add a Login / Logout link in Main navigation menu](https://drupal.stackexchange.com/questions/206601/how-to-add-a-login-logout-link-in-main-navigation-menu)  
-
-8. Theme Blog Listing Page
-* Identify page structure/layout and sections
-  * Blog teaser
-    * Consists of one or more images, post metadata, title, text, taxonomy terms
-    * This is repeated content - use views and custom view modes to recreate this section
-  * Categories listing - use views
-  * Popular/Recent blog posts - looks complex but can use views to implement
-  * About Us - use custom block
-
-* Create _Post_ content type
-  * Create _Listing_ display (view) mode
-* Create _Post Listing view_
-  * For view, use Listing view mode instead of fields (FORMAT -> Show -> Content -> Listing)
-    * Using a content type view mode is more flexible than using fields
-    as we can manage the fields we want to display from the content type itself
-* Place _Post Listing view_ in Content block
-
-* Implement Node template (use static page ```blog.html``` as reference)
-  * To match Blog listing mockup we need to add post date, author, and comment count
-  * Inspect markup for _blog page_ **(it's a node!)** and note/use file name suggestion
-  ```node--post--listing.html.twig```
-  * copy core/modules/node/templates/node.html.twig to 
-    ```themes/custom/octo/templates/node--post--listing.html.twig```
-  * Add this initial code to ```node--post--listing.html.twig```
-```twig
-{% set classes = ['post', 'post--listing'] %}
-
-<article{{ attributes.addClass(classes) }}>
-  {{ content }}
-</article>
-```
-* Implement post image slider
-  * _Note: I changed image field name from field_image to field_post_image_
-  * Copy ```core/modules/system/templates/field.html.twig``` to
-  ```themes/custom/octo/templates/field--node--field--post-image--post.html.twig```
-  * Using ```blog.html``` as reference implement twig code for 
-  ```field--node--field-post-image--post.html.twig```  
-  * Add Owl Carousel css and js to octo.libraries
-  * Add Owl Carousel code to octo.js
-  * Add ```{{ attach_library('octo/owl-carousel') }}``` to 
-  ```node--post--listing.html.twig``` - this ensures that Owl Carousel javascript
-  is loaded only on the node post listing page (and no other pages)
-
-* Finish adding to ```node--post--listing.html.twig``` template to match mockup.
-  * Add and style date
-  * Add and style post title and teaser
-  * Add post metadata (author, categories, comment count)
-
-
-
+* Install theme and set as default theme
+* Perform site building
+  * Configure content paths with ```pathauto```
+  * Create content types
+  * Create taxonomy categories / terms (if required)
+  * Generate sample content
+  * Create Views
+* Implement Design Page-by-Page
+  * Incorporate Mockup CSS / JS into page layout and components
+  * Over-ride page / region / block templates as necessary
