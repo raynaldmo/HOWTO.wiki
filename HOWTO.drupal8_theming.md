@@ -228,13 +228,14 @@ to represent dynamic content that will be substituted into the HTML markup when 
 * Copy (and optionally rename) template to ```THEME/templates``` folder
 * Modify template per design requirements
 
-### Pre-process Functions
+### Preprocess Functions
 * [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
 * [How to use Hooks for building Drupal 8 themes](https://www.hook42.com/blog/how-use-hooks-building-drupal-8-themes)
 * [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
 * TWIG template files use variables to output data from the database
-* Additional and custom data can be added (or modified) to a template using pre-process functions (Hooks)
-* Pre-process functions are located in ```THEME.theme``` file
+* A preprocess function can create or modify variables and render arrays before they’re rendered and/or passed to a  
+TWIG template
+* Preprocess functions are located in ```THEME.theme``` file
 * Example: Add container class to page.html.twig template
 ```
 // file: THEME.theme
