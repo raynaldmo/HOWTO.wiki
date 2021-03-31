@@ -11,7 +11,6 @@
       * [Multilingual Support](#multilingual-support)  
    * [Drupal 8 / 9 Installation](#drupal-8--9-installation)  
       * [Installation with ddev-site-install script](#installation-with-ddev-site-install-script)  
-   * [Perform initial commit](#perform-initial-commit)  
       * [Installation with RNJ Profile](#installation-with-rnj-profile)  
       * [Distribution Installation](#distribution-installation)  
    * [Drupal 8 / 9 Hosting](#drupal-8--9-hosting)  
@@ -233,7 +232,7 @@ ddev export-db --file=Development/db/db-03-29-21.sql.gz
 # Configuration will be exported to web/sites/default/config/sync/
 ddev drush cex
 ```
-# Perform initial commit
+* Perform initial commit
 ```
 git init
 git add .
