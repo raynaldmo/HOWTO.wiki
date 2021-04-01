@@ -28,8 +28,7 @@
       * [Sub-Theme Implementation](#sub-theme-implementation)  
 
 # Drupal 8 Theming
-* [Theming Drupal 8](https://www.drupal.org/docs/8/theming)  
-* [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)  
+
 * [Work with Drupal Themes and Front-End](https://drupalize.me/drupal-themer)  
 * [Styling the WYSIWYG Editor in Drupal 8](https://www.lullabot.com/articles/styling-the-wysiwyg-editor-in-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171116)  
 * [Getting Started with Bootstrap in Drupal 8](https://www.webwash.net/getting-started-bootstrap-drupal-8/)  
@@ -86,6 +85,11 @@
 * Installing new themes
 * Appearance Settings etc.
 * Logo, favicon etc.
+
+# Theme System Overview
+* [Theming Drupal 8](https://www.drupal.org/docs/8/theming)  
+* [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)  
+* [Theme System APIs](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.0.x)
 
 # Theme Components
 * ```THEME.info.yml``` file
@@ -222,13 +226,13 @@ to represent dynamic content that will be substituted into the HTML markup when 
   * Maps to _Footer_ region 
   * Contains HTML content as well as blocks of content
 
-### TWIG Template Overrides
+## TWIG Template Overrides
 * Any existing template can be over-ridden
 * Inspect content and see which template is being used
 * Copy (and optionally rename) template to ```THEME/templates``` folder
 * Modify template per design requirements
 
-### Preprocess Functions
+## Preprocess Functions
 * [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
 * [How to use Hooks for building Drupal 8 themes](https://www.hook42.com/blog/how-use-hooks-building-drupal-8-themes)
 * [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
@@ -249,7 +253,6 @@ function THEME_preprocess_page(&$variables) {
     $variables['attributes']['class'][] = 'container';
 }
 ```
-
 # Theme Development Setup
 * [Debugging compiled Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-compiled-twig-templates)
 
