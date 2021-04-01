@@ -10,13 +10,14 @@
          * [Contributed Administration Themes](#contributed-administration-themes)  
          * [Premium Themes](#premium-themes)  
    * [Theme Administration](#theme-administration)  
+   * [Theme System Overview](#theme-system-overview)  
    * [Theme Components](#theme-components)  
       * [Theme Files](#theme-files)  
       * [Regions](#regions)  
       * [TWIG Templates](#twig-templates)  
       * [Regions and Templates](#regions-and-templates)  
-         * [TWIG Template Overrides](#twig-template-overrides)  
-         * [Pre-process Functions](#pre-process-functions)  
+      * [TWIG Template Overrides](#twig-template-overrides)  
+      * [Preprocess Functions](#preprocess-functions)  
    * [Theme Development Setup](#theme-development-setup)  
       * [Set up local develop environment](#set-up-local-develop-environment)  
       * [Use Twig dump() to show variables](#use-twig-dump-to-show-variables)  
@@ -26,6 +27,7 @@
       * [Design Mockup Review](#design-mockup-review)  
       * [Starter Theme Implementation](#starter-theme-implementation)  
       * [Sub-Theme Implementation](#sub-theme-implementation)  
+
 
 # Drupal 8 Theming
 
