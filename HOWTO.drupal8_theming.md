@@ -432,3 +432,136 @@ messages:
 * Implement Design Page-by-Page
   * Incorporate Mockup CSS / JS into page layout and components
   * Over-ride page / region / block templates as necessary
+
+### Example Sub-Theme Implementation (eg theme)
+```
+* **Design Theme for Elegant Gardens website**
+* Page mockups and assets are located in ```Development/mockups/eg```
+* This design uses a Sub-theme based on ```classy``` base theme
+
+### Page Mockup Review
+* **_Mockups_** should provide all html/css/javascript files_
+* For each page (home, products, services, contact, search etc.)
+  * Identify page layout (note differences page to page)
+  * Identify regions needed
+  * Is page responsive ?
+  * Note user experience features and characteristics
+    * Fonts
+    * Fixed header
+    * Search box behavior
+    * Full page "slider"
+    * Icons
+    * Animations
+* Identify content types
+* Identify taxonomy categories / terms
+* Identify views
+* Select Layout tool (_**Layout Builder**_, _**Display Suite**_, _**Paragraphs**_, _**Panels**_)
+      
+#### Responsive
+* Site doesn't appear to take responsive design into  consideration
+   
+#### Navigation
+* Horizontal, selected link is highlighted
+* Logo is svg file
+* Doesn't adjust for smaller screen sizes
+
+#### Home Page
+* Header image
+* Three columns of content, middle column has a set of links
+* Probably can just create a front page and use custom css to produce the columns ?
+  * Also consider creating a Landing Page content type
+  * Use a block for each column ?
+* **Note:** Author uses Banner content type and blocks for home / front page but  
+doesn't explain this decision
+           
+#### Services Page
+* Need to create Services content type
+* Need to create page view to show services in a grid
+
+#### Blog Page
+* Create Blog content type
+  * Uses sprites for author, post date, comments icon
+  * Replace with font-awesome icons ?
+* Two column page design, use block view for archive list
+* **Note:** Author decided to use basic _Article_ content type for blog
+  
+#### Contact Page
+* Use standard Contact form
+* Will need custom css styling
+
+### Sub-Theme Setup
+* Create ```themes/custom/eg``` folder
+* Create ```eg.info.yml``` file
+* Create ```eg.libraries.yml``` file
+  * Add google fonts
+* Copy mockup ```screenshot.png, logo.svg and favicon.ico``` to theme folder
+* Copy ```Development/mockups/eg/css/styles.css``` to theme ```css/base/```
+* Decide on and add desired regions to ```eg.info.html```
+  * Author doesn't explain why he chose these particular regions
+* _At this point enough of the sub-theme iniital work is done - move to  
+initial site building phase_
+
+### Site Building
+#### Create content types
+* Service Content type
+* Banner Content - for site front page
+* Article (Blog) Content type
+* _Generate various content before working on templates_
+  * Articles
+  * Banner
+  * Services
+  
+#### Create Views  
+* Create Services Page view
+* Create Article / Blog page view
+* **Note:** Author uses fields option to build Blog view
+* Construct Home Page as a set of blocks
+  * Create "Work" block view
+    * This is a view for articles tagged with work
+    * Note: The need for this view wasn't very obvious from the analysis of the  
+    mockup
+  * Create "Banner View" block view
+  * Create "Who" custom block
+  * Create "My Philosophy" custom block
+  * Place blocks in appropriate regions
+* **_Note:_** Not sure why author didn't use built-in Front page view for the front page
+
+#### Contact form
+* Create contact form
+* Add contact form link to main navigation menu
+
+### Sub-Theme Template Overrides
+* Create ```web/themes/custom/eg/templates/page--front.html.twig``` from  
+```web/core/themes/classy/templates/layout/page.html.twig```
+* Note: At this point suthor has us copy CSS files he built  
+  BUT DOESN'T EXPLAIN HOW THEY WERE BUILT!! 
+* This is really a lot of the work of integrating the Mockup CSS into the theme  
+  
+### END OF COURSE
+  
+### My Additions
+* Replace floats with flexbox -- DONE
+* Add and style Article page  -- DONE
+* Review CKEditor config and style content with CKEditor 
+* Implement responsive navigation bar / site header - DONE but revisit
+* Make site responsive -- DONE
+* Add Blog Image style and Responsive Image style -- DONE
+* Use font-awesome for Article / Blog icons  -- DONE
+* Style and get search box working  -- TODO
+  * Re-style search box button
+   * Fix search form border - doesn't look right on FF
+* Add footer regions and style -- DONE
+  * Use footer-mockup.png  -- TODO
+  * Add social media icons -- DONE
+* Fix block region demonstration page  -- DONE
+* Review and set up Responsive Images  -- DONE
+* Check site on all browsers and mobile devices
+  * Use ngrok
+* Use layout builder to style Article and Service content -- TODO
+* Add and style pagers for Blog and Services page -- TODO
+* Investigate Smart Trim module -- TODO
+* Center content on mobile and tablet views
+* Experiment with e-commerce solutions  
+
+
+```
