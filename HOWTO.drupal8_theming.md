@@ -243,6 +243,8 @@ to represent dynamic content that will be substituted into the HTML markup when 
 * A preprocess function can create or modify variables and render arrays before they’re rendered and/or passed to a  
 TWIG template
 * Preprocess functions are located in ```THEME.theme``` file
+* Note: Preprocess template functions are located in ```web/core/includes/theme.inc``` -  
+Otherwise search for ```template_preprocess_HOOK_NAME``` (e.g. ```theme_preprocess_node``` etc.)
 * Example: Add container class to page.html.twig template
 ```
 // file: THEME.theme
