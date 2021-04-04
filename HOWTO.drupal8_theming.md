@@ -434,13 +434,14 @@ messages:
   * Over-ride page / region / block templates as necessary
 
 ### Example Sub-Theme Implementation (eg theme)
+* From  _**OSTraining - How to Design Drupal 8 Themes**_
 ```
-* **Design Theme for Elegant Gardens website**
+* Design Theme for fictional Elegant Gardens website
 * Page mockups and assets are located in ```Development/mockups/eg```
 * This design uses a Sub-theme based on ```classy``` base theme
 
 ### Page Mockup Review
-* **_Mockups_** should provide all html/css/javascript files_
+* Mockups should provide all html/css/javascript files_
 * For each page (home, products, services, contact, search etc.)
   * Identify page layout (note differences page to page)
   * Identify regions needed
@@ -455,7 +456,7 @@ messages:
 * Identify content types
 * Identify taxonomy categories / terms
 * Identify views
-* Select Layout tool (_**Layout Builder**_, _**Display Suite**_, _**Paragraphs**_, _**Panels**_)
+* Select Layout tool (Layout Builder, isplay Suite, Paragraphs, Panels)
       
 #### Responsive
 * Site doesn't appear to take responsive design into  consideration
@@ -471,7 +472,7 @@ messages:
 * Probably can just create a front page and use custom css to produce the columns ?
   * Also consider creating a Landing Page content type
   * Use a block for each column ?
-* **Note:** Author uses Banner content type and blocks for home / front page but  
+* Note: Author used Banner content type and blocks for home / front page but  
 doesn't explain this decision
            
 #### Services Page
@@ -483,7 +484,7 @@ doesn't explain this decision
   * Uses sprites for author, post date, comments icon
   * Replace with font-awesome icons ?
 * Two column page design, use block view for archive list
-* **Note:** Author decided to use basic _Article_ content type for blog
+* Note: Author decided to use basic Article content type for blog instead of Blog content type
   
 #### Contact Page
 * Use standard Contact form
@@ -514,7 +515,7 @@ initial site building phase_
 #### Create Views  
 * Create Services Page view
 * Create Article / Blog page view
-* **Note:** Author uses fields option to build Blog view
+* Note: Author uses fields option to build Blog view
 * Construct Home Page as a set of blocks
   * Create "Work" block view
     * This is a view for articles tagged with work
@@ -537,9 +538,7 @@ initial site building phase_
   BUT DOESN'T EXPLAIN HOW THEY WERE BUILT!! 
 * This is really a lot of the work of integrating the Mockup CSS into the theme  
   
-### END OF COURSE
-  
-### My Additions
+### Misc Additions
 * Replace floats with flexbox -- DONE
 * Add and style Article page  -- DONE
 * Review CKEditor config and style content with CKEditor 
@@ -562,6 +561,5 @@ initial site building phase_
 * Investigate Smart Trim module -- TODO
 * Center content on mobile and tablet views
 * Experiment with e-commerce solutions  
-
 
 ```
