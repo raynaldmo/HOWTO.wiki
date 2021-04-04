@@ -433,14 +433,14 @@ messages:
   * Incorporate Mockup CSS / JS into page layout and components
   * Over-ride page / region / block templates as necessary
 
-### Example Sub-Theme Implementation (eg theme)
+### Example Design Mockup Review and Sub-Theme Implementation (_**eg**_ theme)
 * From  _**OSTraining - How to Design Drupal 8 Themes**_
 ```
 * Design Theme for fictional Elegant Gardens website
 * Page mockups and assets are located in ```Development/mockups/eg```
 * This design uses a Sub-theme based on ```classy``` base theme
 
-### Page Mockup Review
+### Design Mockup Review
 * Mockups should provide all html/css/javascript files_
 * For each page (home, products, services, contact, search etc.)
   * Identify page layout (note differences page to page)
@@ -490,7 +490,7 @@ doesn't explain this decision
 * Use standard Contact form
 * Will need custom css styling
 
-### Sub-Theme Setup
+### Sub-Theme Implementation
 * Create ```themes/custom/eg``` folder
 * Create ```eg.info.yml``` file
 * Create ```eg.libraries.yml``` file
