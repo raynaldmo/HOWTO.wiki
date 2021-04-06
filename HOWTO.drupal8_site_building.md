@@ -346,6 +346,7 @@ TBD
 
 ## Views
 * [Custom Sorting in Drupal Tutorial](https://evolvingweb.ca/blog/custom-sorting-drupal-tutorial)
+* [Custom Sort Drupal Content with the Draggable Views Module](https://www.metaltoad.com/blog/custom-sort-drupal-content-draggable-views-module)
 * Views is basically a SQL query builder  
 * _View Configuration Overview_
   * Select what data to output using a _View Type_
