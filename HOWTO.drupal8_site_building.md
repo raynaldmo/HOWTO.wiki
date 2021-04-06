@@ -345,6 +345,7 @@ TBD
 * Twig templates
 
 ## Views
+* [Custom Sorting in Drupal Tutoria](https://evolvingweb.ca/blog/custom-sorting-drupal-tutorial)
 * Views is basically a SQL query builder  
 * _View Configuration Overview_
   * Select what data to output using a _View Type_
