@@ -1516,7 +1516,8 @@ rather than a third-party server or CDN
 ## Icon Fonts
 ***
 * [Font Awesome](https://fontawesome.com/) 
-* [The complete Font Awesome 4.7.0 icon reference](https://fontawesome.com/v4.7.0/cheatsheet/) 
+* [Font Awesome Examples](https://fontawesome.com/v4.7.0/examples/)
+* [Font Awesome 4.7.0 Cheatsheet](https://fontawesome.com/v4.7.0/cheatsheet/) 
 * [Fontastic](http://fontastic.me/)  
 
 ### How to use Fontastic
