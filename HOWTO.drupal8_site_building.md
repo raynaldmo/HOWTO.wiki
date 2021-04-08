@@ -344,6 +344,9 @@ TBD
 * WYSIWYG / CKEditor templates
 * Twig templates
 
+## Forms
+* [How to Create a Contact Form with Webform in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-create-a-contact-form/)
+
 ## Views
 * [Custom Sorting in Drupal Tutorial](https://evolvingweb.ca/blog/custom-sorting-drupal-tutorial)
 * [Custom Sort Drupal Content with the Draggable Views Module](https://www.metaltoad.com/blog/custom-sort-drupal-content-draggable-views-module)
@@ -587,6 +590,11 @@ to contrib modules to handle media assets.
 
 ## Email Management
 * [Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
+
+## Social Media
+* [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links)
+* [AddToAny Share Buttons](https://www.drupal.org/project/addtoany)
+* [How to add Social Media Icons to a Drupal 8 Website](https://opensenselabs.com/blog/tech/add-social-media-icon-drupal-8)
 
 ## People / Users
 _TBD_
