@@ -297,6 +297,7 @@ git ci -m "Initial commit"
   * [Learning the Rules Framework](https://drupalize.me/series/learning-rules-framework-series#:~:text=The%20Rules%20module%20allows%20site,whenever%20certain%20conditions%20are%20met.)
 * [How to Add Menus using Toolbar Menu in Drupal 8](https://www.webwash.net/how-to-add-menus-using-toolbar-menu-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_338_05_10_2018)  
 * [Masquerade](https://www.drupal.org/project/masquerade)
+* [Entityqueue](https://www.drupal.org/project/entityqueue)
 
 ## Planning
 _TBD_
@@ -349,6 +350,7 @@ TBD
 
 ## Views
 * [Custom Sorting in Drupal Tutorial](https://evolvingweb.ca/blog/custom-sorting-drupal-tutorial)
+  * Uses [Entityqueue](https://www.drupal.org/project/entityqueue)
 * [Custom Sort Drupal Content with the Draggable Views Module](https://www.metaltoad.com/blog/custom-sort-drupal-content-draggable-views-module)
 * Views is basically a SQL query builder  
 * _View Configuration Overview_
