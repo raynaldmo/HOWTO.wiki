@@ -298,6 +298,7 @@ git ci -m "Initial commit"
 * [How to Add Menus using Toolbar Menu in Drupal 8](https://www.webwash.net/how-to-add-menus-using-toolbar-menu-in-drupal-8/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_338_05_10_2018)  
 * [Masquerade](https://www.drupal.org/project/masquerade)
 * [Entityqueue](https://www.drupal.org/project/entityqueue)
+* [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links)
 
 ## Planning
 _TBD_
