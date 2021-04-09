@@ -89,6 +89,7 @@
 * Logo, favicon etc.
 
 # Theme System Overview
+* [Drupal 8 Theming Fundamentals](https://www.lullabot.com/articles/drupal-8-theming-fundamentals-part-1)
 * [Theming Drupal 8](https://www.drupal.org/docs/8/theming)  
 * [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)  
 * [Theme System APIs](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.0.x)
@@ -193,6 +194,8 @@ regions:
 
 ## TWIG Templates
 * [Twig in Drupal](https://www.drupal.org/docs/theming-drupal/twig-in-drupal)
+* [An Introduction to Twig in Drupal 8 Themes](https://www.ostraining.com/blog/drupal/twig/)
+* [Twig Tricks You Need To Know](https://www.unleashed-technologies.com/blog/twig-tricks-you-need-know)
 * Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
 * Composed of standard HTML markup and tokens used by the Twig template engine 
 to represent dynamic content that will be substituted into the HTML markup when the template is used
