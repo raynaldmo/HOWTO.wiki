@@ -58,7 +58,7 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 
 ```twig
 # Print associative array value
-# page = [ sidebar_right => '<div>content</div>' ]
+# $page = [ 'sidebar_right' => '<div>content</div>' ];
 {{ page.sidebar_right }}
 
 # Print indexed array value
