@@ -92,6 +92,7 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 * Use ```{% %}``` delimiter
 
 #### Setting variables
+* [Set Tag](https://twig.symfony.com/doc/1.x/tags/set.html)
 * Use ```set``` tag
 
 ```twig
