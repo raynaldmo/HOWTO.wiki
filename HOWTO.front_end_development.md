@@ -2521,6 +2521,7 @@ and is usable in those devices
 * [How to Build Responsive Images with srcset](https://www.sitepoint.com/how-to-build-responsive-images-with-srcset/)
 * [TinyPNG (Image compression)](https://tinypng.com/)  
 * [The anatomy of responsive images](https://jakearchibald.com/2015/anatomy-of-responsive-images/)  
+* [Video - Responsive Images in Drupal 8](https://www.youtube.com/watch?v=OnFqYg2D1is)
 * Best practice is to create multiple images for different viewport sizes
 * Important to reduce image size for mobile devices
   * Example: phone: 560x373 35K, tablet: 800x533 62k, desktop: 1280x853 272K
