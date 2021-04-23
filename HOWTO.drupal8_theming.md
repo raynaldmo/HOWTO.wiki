@@ -247,13 +247,14 @@ to represent dynamic content that will be substituted into the HTML markup when 
 * A preprocess function can be used to create or modify variables and render arrays before they’re 
 rendered and/or passed to a  TWIG template
 * Preprocess functions are located in ```THEME.theme``` file
-* Note: Preprocess functions for several components are located in ```web/core/includes/theme.inc```  
+* _**Note:**_ Preprocess functions for several components are located in ```web/core/includes/theme.inc```  
 * You can also search for ```template_preprocess_HOOK_NAME``` (e.g. ```theme_preprocess_node``` etc.)
 
 ### Example Preprocess Functions
 ```
 // file: THEME.theme
 <?php
+use Drupal\Component\Render\FormattableMarkup;
 
 /**
  * Implements hook_preprocess_page()
@@ -262,7 +263,6 @@ function THEME_preprocess_page(&$variables) {
     // Add container class to page.html.twig template
     $variables['attributes']['class'][] = 'container';
 }
-use Drupal\Component\Render\FormattableMarkup;
 
 /**
  * Implements hook_preprocess_block().
