@@ -244,12 +244,13 @@ to represent dynamic content that will be substituted into the HTML markup when 
 * [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
 * [Adding classes to Drupal Link field ](https://imalabya.co/adding-classes-drupal-link-field)
 * TWIG template files use variables to output data from the database
-* A preprocess function can create or modify variables and render arrays before they’re rendered and/or passed to a  
-TWIG template
+* A preprocess function can be used to create or modify variables and render arrays before they’re 
+rendered and/or passed to a  TWIG template
 * Preprocess functions are located in ```THEME.theme``` file
-* Note: Preprocess template functions are located in ```web/core/includes/theme.inc``` -  
-Otherwise search for ```template_preprocess_HOOK_NAME``` (e.g. ```theme_preprocess_node``` etc.)
-* Example: Add container class to page.html.twig template
+* Note: Preprocess functions for several components are located in ```web/core/includes/theme.inc```  
+* You can also search for ```template_preprocess_HOOK_NAME``` (e.g. ```theme_preprocess_node``` etc.)
+
+### Example Preprocess Functions
 ```
 // file: THEME.theme
 <?php
@@ -258,8 +259,78 @@ Otherwise search for ```template_preprocess_HOOK_NAME``` (e.g. ```theme_preproce
  * Implements hook_preprocess_page()
  */
 function THEME_preprocess_page(&$variables) {
-    // add to classes
+    // Add container class to page.html.twig template
     $variables['attributes']['class'][] = 'container';
+}
+use Drupal\Component\Render\FormattableMarkup;
+
+/**
+ * Implements hook_preprocess_block().
+ */
+function tweet_preprocess_block(&$variables) {
+
+  // dsm($variables);
+
+  // Add layout class to Featured Blocks
+  $featured = array('block-customblockone','block-customblocktwo','block-customblockthree');
+
+  $id = $variables['attributes']['id'];
+
+  // If block id matches list - add class
+  if(in_array($id, $featured)) {
+    $variables['attributes']['class'][] = 'col-md-4';
+  }
+
+}
+/**
+ * Implements hook_preprocess_field().
+ */
+function tweet_preprocess_field__block_content__hero(&$variables) {
+    // dsm($variables);
+    // $variables['my_date'] = '<h3>'. date("Y-m-d") . '</h3>';
+}
+
+/**
+ * Implements hook_preprocess_field().
+ */
+function tweet_preprocess_field__block_content__field_learn_more__hero(&$vars) {
+  // <p><a class="btn btn-primary btn-lg" href="#" role="button">Learn more &gt;&gt;</a></p>
+
+  // dsm($vars);
+
+  $vars['items'][0]['content']['#options']['attributes']['class'][] = 'btn btn-primary btn-lg';
+  $vars['items'][0]['content']['#options']['attributes']['role'] = 'button';
+
+  $title = $vars['items'][0]['content']['#title'];
+  $title = new FormattableMarkup(
+    '@title&nbsp;&nbsp;<span style="font-size:0.7em;" class="glyphicon glyphicon-forward" aria-hidden="true"></span>', [
+    '@title' => $title,
+  ]);
+
+  $vars['items'][0]['content']['#title'] = $title;
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function tweet_preprocess_node(&$variables) {
+  // dsm($variables);
+
+  // Get the node's content type
+  $type = $variables['node']->getType();
+
+  // Get its view mode
+  $mode = $variables['view_mode'];
+
+  // Make sure we have a class array
+  if (!isset($variables['attributes']['class'])) {
+    $variables['attributes']['class'] = [];
+  }
+
+  // Add our classes
+  $variables['attributes']['class'][] = 'node--type-' . $type; // ex: node--type-article
+  $variables['attributes']['class'][] = 'node--mode-' . $mode; // ex: node--mode-teaser
+  $variables['attributes']['class'][] = 'node--type-' . $type . '--mode-' . $mode; // ex: node--type-article--mode-teaser
 }
 ```
 # Theme Development Setup
