@@ -267,7 +267,7 @@ function THEME_preprocess_page(&$variables) {
 /**
  * Implements hook_preprocess_block().
  */
-function tweet_preprocess_block(&$variables) {
+function THEME_preprocess_block(&$variables) {
 
   // dsm($variables);
 
@@ -285,7 +285,7 @@ function tweet_preprocess_block(&$variables) {
 /**
  * Implements hook_preprocess_field().
  */
-function tweet_preprocess_field__block_content__hero(&$variables) {
+function THEME_preprocess_field__block_content__hero(&$variables) {
     // dsm($variables);
     // $variables['my_date'] = '<h3>'. date("Y-m-d") . '</h3>';
 }
@@ -293,7 +293,7 @@ function tweet_preprocess_field__block_content__hero(&$variables) {
 /**
  * Implements hook_preprocess_field().
  */
-function tweet_preprocess_field__block_content__field_learn_more__hero(&$vars) {
+function THEME_preprocess_field__block_content__field_learn_more__hero(&$vars) {
   // <p><a class="btn btn-primary btn-lg" href="#" role="button">Learn more &gt;&gt;</a></p>
 
   // dsm($vars);
@@ -313,7 +313,7 @@ function tweet_preprocess_field__block_content__field_learn_more__hero(&$vars) {
 /**
  * Implements hook_preprocess_node().
  */
-function tweet_preprocess_node(&$variables) {
+function THEME_preprocess_node(&$variables) {
   // dsm($variables);
 
   // Get the node's content type
