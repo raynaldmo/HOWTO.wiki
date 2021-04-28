@@ -88,12 +88,16 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 {{ content.field_image.0['#item'].height }} {# Height attribute #}
 
 ```
-### Control Structures
-* Use ```{% %}``` delimiter
+### Twig Tags
+* [Twig Tags](https://twig.symfony.com/doc/2.x/tags/index.html#tags)
+*  Twig tags are used inside the  ```{% %}``` delimiter (e.g ```{% if online == false %} .... {% endif %}```) 
 
-#### Setting variables
+### Setting Variables
 * [Set Tag](https://twig.symfony.com/doc/1.x/tags/set.html)
 * Use ```set``` tag
+
+### Control Structures
+* Use ```{% %}``` delimiter
 
 ```twig
 {% set string_var = 'string1' %}
