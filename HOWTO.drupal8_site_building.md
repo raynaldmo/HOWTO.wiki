@@ -682,6 +682,7 @@ drush cim --preview=diff
 * [Composer and Drupal are still strange bedfellows](https://www.jeffgeerling.com/blog/2017/composer-and-drupal-are-still-strange-bedfellows)  
 * [Drupal 8 Composer Best Practices](https://www.lullabot.com/articles/drupal-8-composer-best-practices?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
 * [Deploying a Composer-managed Drupal application to a hosting environment.](https://drupalize.me/tutorial/deploy-hosting-environment?p=3233)
+* [Commit your Composer-managed files to version control ](http://www.noreiko.com/blog/commit-your-composer-managed-files-version-control)
 ### Version patterns
 * Latest stable version that is greater than or equal to 1.0
   * Use ^1.0
