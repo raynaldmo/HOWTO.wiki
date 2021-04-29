@@ -28,12 +28,11 @@
       * [Starter Theme Implementation](#starter-theme-implementation)  
       * [Sub-Theme Implementation](#sub-theme-implementation)  
 
-
 # Drupal 8 Theming
-
 * [Work with Drupal Themes and Front-End](https://drupalize.me/drupal-themer)  
 * [Styling the WYSIWYG Editor in Drupal 8](https://www.lullabot.com/articles/styling-the-wysiwyg-editor-in-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171116)  
 * [Getting Started with Bootstrap in Drupal 8](https://www.webwash.net/getting-started-bootstrap-drupal-8/)  
+* [How to Use Bootstrap 4 in Drupal 8/9 with Bootstrap Barrio](https://www.ostraining.com/blog/drupal/how-to-use-bootstrap-4-in-drupal-8-9-with-bootstrap-barrio/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_484_04_29_2021)
 * [How to Use Google Webfonts in Your Drupal 8 Site](https://www.ostraining.com/blog/drupal/google-webfonts/)
 
 ## Courses
