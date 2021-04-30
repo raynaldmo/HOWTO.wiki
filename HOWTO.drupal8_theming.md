@@ -198,6 +198,7 @@ regions:
 * [Twig Tricks You Need To Know](https://www.unleashed-technologies.com/blog/twig-tricks-you-need-know)
 * [Using Attributes in Templates](https://www.drupal.org/docs/8/theming-drupal-8/using-attributes-in-templates)
 * [Twig template no file name suggestions](https://www.drupal.org/forum/support/theme-development/2019-06-06/twig-template-no-file-name-suggestions)
+* [How to Craft Custom Theme Hook Suggestions & Templates](https://www.dannyenglander.com/blog/drupal-8-theming-tutorial-how-craft-custom-theme-hook-suggestions-and-templates/)
 * Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
 * Composed of standard HTML markup and tokens used by the Twig template engine 
 to represent dynamic content that will be substituted into the HTML markup when the template is used
