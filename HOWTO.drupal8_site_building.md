@@ -348,6 +348,8 @@ TBD
 
 ## Forms
 * [How to Create a Contact Form with Webform in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-create-a-contact-form/)
+* [Getting Started with Webform in Drupal 8](https://www.webwash.net/getting-started-webform-drupal-8/)
+* [Placing the Contact form in a block in Drupal 8](https://www.peacog.com/drupal-blog/placing-contact-form-block-drupal-8)
 
 ## Views
 * [Custom Sorting in Drupal Tutorial](https://evolvingweb.ca/blog/custom-sorting-drupal-tutorial)
