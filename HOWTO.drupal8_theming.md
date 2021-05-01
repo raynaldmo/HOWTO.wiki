@@ -257,6 +257,7 @@ rendered and/or passed to a  TWIG template
 // file: THEME.theme
 <?php
 use Drupal\Component\Render\FormattableMarkup;
+use Drupal\Core\Form\FormStateInterface;
 
 /**
  * Implements hook_preprocess_page()
@@ -334,6 +335,26 @@ function THEME_preprocess_node(&$variables) {
   $variables['attributes']['class'][] = 'node--mode-' . $mode; // ex: node--mode-teaser
   $variables['attributes']['class'][] = 'node--type-' . $type . '--mode-' . $mode; // ex: node--type-article--mode-teaser
 }
+
+/**
+ * Implements hook_form_FORM_ID_alter
+ */
+function THEME_form_user_register_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Add alterations specific to the user registration form
+  // FORM_ID is the CSS id of the form
+  // In this example id = user-registration-form
+  // In the function name convert "-" (hyphens) in form id to "_"  (underscores)
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if ($form_id == 'user_register_form') {
+    // Modify form
+  }
+}
+
 ```
 # Theme Development Setup
 * [Debugging compiled Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-compiled-twig-templates)
