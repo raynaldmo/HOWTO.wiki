@@ -204,7 +204,7 @@ regions:
 to represent dynamic content that will be substituted into the HTML markup when the template is used
 
 ## Regions and Templates
-* TWIG template files are located at: 
+* Core TWIG template files are located at: 
   * ```core/modules/system/templates```
   * ```core/modules/node/templates```
   * ```core/modules/comment/templates```
