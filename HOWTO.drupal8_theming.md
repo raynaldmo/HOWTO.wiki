@@ -199,6 +199,8 @@ regions:
 * [Using Attributes in Templates](https://www.drupal.org/docs/8/theming-drupal-8/using-attributes-in-templates)
 * [Twig template no file name suggestions](https://www.drupal.org/forum/support/theme-development/2019-06-06/twig-template-no-file-name-suggestions)
 * [How to Craft Custom Theme Hook Suggestions & Templates](https://www.dannyenglander.com/blog/drupal-8-theming-tutorial-how-craft-custom-theme-hook-suggestions-and-templates/)
+* [Change a normal submit 'input' type to 'button' type with button tag](https://drupal.stackexchange.com/questions/226491/change-a-normal-submit-input-type-to-button-type-with-button-tag)
+* [How do I write a template file for a specific input field?](https://drupal.stackexchange.com/questions/237461/how-do-i-write-a-template-file-for-a-specific-input-field)
 * Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
 * Composed of standard HTML markup and tokens used by the Twig template engine 
 to represent dynamic content that will be substituted into the HTML markup when the template is used
