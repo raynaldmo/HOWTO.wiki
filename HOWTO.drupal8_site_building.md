@@ -253,6 +253,8 @@ git ci -m "Initial commit"
 ## Cloudways
 * [Cloudways Review  – How it Differs from Traditional Web Hosting](https://www.coralnodes.com/cloudways-hosting-review/)
 * [How to Install Drupal on DigitalOcean ](https://www.cloudways.com/blog/install-drupal-on-digitalocean/)
+* [Guide to Connecting to Your Application Using SSH/SFTP](https://support.cloudways.com/how-to-connect-to-your-application-using-sftp-ssh/)
+* [ Set Up SSH Keys](https://support.cloudways.com/how-to-access-your-server-using-ssh-keys/)
 
 # Drupal 8 E-commerce
 * [Ecwid Review: Ecommerce For Any Website](https://www.websitetooltester.com/en/reviews/ecwid-review/)
