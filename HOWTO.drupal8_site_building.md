@@ -250,7 +250,9 @@ git ci -m "Initial commit"
 * _**TBD**_
 
 # Drupal 8 / 9 Hosting
+## Cloudways
 * [Cloudways Review  – How it Differs from Traditional Web Hosting](https://www.coralnodes.com/cloudways-hosting-review/)
+* [How to Install Drupal on DigitalOcean ](https://www.cloudways.com/blog/install-drupal-on-digitalocean/)
 
 # Drupal 8 E-commerce
 * [Ecwid Review: Ecommerce For Any Website](https://www.websitetooltester.com/en/reviews/ecwid-review/)
