@@ -799,6 +799,21 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 ```
 
 ## Deployment
+### Initial Deployment
+* Create site using ```ddev-site-install.sh``` script
+* Launch site
+* Launch PhpStorm
+* Check ```.gitignore``` and ```settings.xxx.php``` files
+* Check and export initial configuration
+  * ```ddev drush cst```
+  * ```ddev drush cex```
+* Export initial db snapshot
+  * ```ddev export-db --file=Development/db/05-18-2021.sql.gz```
+* Commit initial file snapshot to git
+* git init
+* git add .
+* git ci -m "Initial commit"
+
 * Every Drupal 8 deployment must run through the following command chain without errors
 ```
 drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
