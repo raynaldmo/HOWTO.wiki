@@ -817,6 +817,7 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
   * Create Bitbucket repo
   * Use _git over SSH_
   * Go to Personal settings and add public SSH key (```id_rsa.pub```)
+    * [Set up an SSH key](https://support.atlassian.com/bitbucket-cloud/docs/set-up-an-ssh-key/)
     * **NOTE:** Public key may have already been added
 * Push initial commit to BB repo
   * ```git remote add origin git@bitbucket.org:rmompoint/elite-crossing-hoa.git```
