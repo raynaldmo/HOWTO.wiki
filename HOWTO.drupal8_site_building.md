@@ -189,6 +189,7 @@
 
 # Drupal 8 / 9 Installation
 * [Installing Drupal](https://www.drupal.org/docs/installing-drupal)
+* [Drupal core release cycle: major, minor, and patch releases](https://www.drupal.org/about/core/policies/core-release-cycles/schedule)
 * [A Guided Tour of Drupal's Settings.php](https://www.ostraining.com/blog/drupal/settings-php/)
 * Use composer to download code
 * [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)
