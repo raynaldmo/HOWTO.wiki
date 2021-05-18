@@ -799,7 +799,7 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 ```
 
 ## Deployment
-### Initial Deployment
+### Initial Site Deployment
 * Create local site using ```ddev-site-install.sh``` script
 * Launch local site
 * Launch PhpStorm and create project for site
@@ -823,7 +823,7 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
   * ```git remote -v```
   * ```git push -u origin master```
 
-
+### Site Updates
 * Every Drupal 8 deployment must run through the following command chain without errors
 ```
 drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
