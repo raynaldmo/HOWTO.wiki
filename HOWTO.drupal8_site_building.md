@@ -800,9 +800,9 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 
 ## Deployment
 ### Initial Deployment
-* Create site using ```ddev-site-install.sh``` script
-* Launch site
-* Launch PhpStorm
+* Create local site using ```ddev-site-install.sh``` script
+* Launch local site
+* Launch PhpStorm and create project for site
 * Check ```.gitignore``` and ```settings.xxx.php``` files
 * Check and export initial configuration
   * ```ddev drush cst```
@@ -810,9 +810,19 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 * Export initial db snapshot
   * ```ddev export-db --file=Development/db/05-18-2021.sql.gz```
 * Commit initial file snapshot to git
-* git init
-* git add .
-* git ci -m "Initial commit"
+  * ```git init```
+  * ```git add .```
+  * ```git ci -m "Initial commit"```
+* Login to Bitbucket
+  * Create Bitbucket repo
+  * Use _git over SSH_
+  * Go to Personal settings and add public SSH key (```id_rsa.pub```)
+    * **NOTE:** Public key may have already been added
+* Push initial commit to BB repo
+  * ```git remote add origin git@bitbucket.org:rmompoint/elite-crossing-hoa.git```
+  * ```git remote -v```
+  * ```git push -u origin master```
+
 
 * Every Drupal 8 deployment must run through the following command chain without errors
 ```
