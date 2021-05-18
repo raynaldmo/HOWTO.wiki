@@ -813,7 +813,7 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
   * ```git init```
   * ```git add .```
   * ```git ci -m "Initial commit"```
-* Login to Bitbucket
+* Login to Bitbucket (BB)
   * Create Bitbucket repo
   * Use _git over SSH_
   * Go to Personal settings and add public SSH key (```id_rsa.pub```)
@@ -822,6 +822,13 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
   * ```git remote add origin git@bitbucket.org:rmompoint/elite-crossing-hoa.git```
   * ```git remote -v```
   * ```git push -u origin master```
+* Login to Cloudways
+  * Create new application (website) Custom/PHP
+  * Open SSH session
+  * Go to Application Management -> Deployment Via Git
+    * Generate SSH Public key and add to BB repo
+    * Click Start Deployment to pull in code from BB repo
+
 
 ### Site Updates
 * Every Drupal 8 deployment must run through the following command chain without errors
