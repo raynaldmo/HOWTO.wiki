@@ -825,12 +825,21 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
   * ```git push -u origin master```
 * Login to Cloudways
   * Create new application (website) Custom/PHP
-  * Open SSH session
   * Go to Application Management -> Deployment Via Git
     * Generate SSH Public key and add to BB repo
     * Click Start Deployment to pull in code from BB repo
+* SSH into Cloudways server
+  * Rename web/sites/default/settings.prod.php to settings.php
+  * In settings.php fill in database credentials
+  * Change ```settings.php``` permissions to Read Only
+* From local shell copy initial database snapshot
+  * ```scp 05-18-2021.sql.gz rnjwebdesign@161.35.236.59://home/master/applications/bxwvzrnywd/private_html/Development/db```
+* From Cloudways server shell import database
+  * 
 
 
+* After site is up, run security check
+* Malware scanner ?
 ### Site Updates
 * Every Drupal 8 deployment must run through the following command chain without errors
 ```
