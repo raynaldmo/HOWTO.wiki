@@ -858,6 +858,8 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
   * Go to Application Management -> Access Details -> Application URL
   * Launch site via given URL: ```http://phpstack-xxxxxx-yyyyyyy.cloudwaysapps.com/web```
 
+### Launch Live Site
+* [How Do I Take My Website Live from Cloudways?](https://support.cloudways.com/how-do-i-take-my-website-live-from-cloudways/)
 
 * After site is up, run security check
 * Malware scanner ?
