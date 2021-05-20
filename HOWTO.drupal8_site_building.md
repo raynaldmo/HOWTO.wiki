@@ -800,14 +800,8 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 ```
 
 ## Deployment
-### Initial Site Deployment - V1
-* Create new site on Cloudways
-  * Add Applications -> PHP -> Custom App
-  * SSH into server and run ```composer create-project drupal/recommended-project:DRUPAL_VERSION .```
-  * Go to Application Management -> Access Details -> Application URL
-    * Launch site via given URL: ```http://phpstack-xxxxxx-yyyyyyy.cloudwaysapps.com/web/core/install.php```
-    * NOTE: For Drupal 9, MariaDB version must be 10.4+ 2)
-    * Update settings.php to set config directory to ```sites/default/config/sync```
+### Initial Site Deployment
+* **ON LOCAL MACHINE**
 * Create local site (with the same DRUPAL_VERSION) using ```ddev-site-install.sh``` script
 * Launch local site
 * Launch PhpStorm and create project for site
@@ -815,6 +809,7 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 * In ```settings.ddev.php``` 
   * Delete ```@file``` annotation
   * Change configuration directory to ```sites/default/config/sync```
+* Create ```settings.prod.php``` file
 * Check and export initial configuration
   * ```ddev drush cex```
   * ```ddev drush cst```
@@ -822,97 +817,53 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
   * ```ddev export-db --file=Development/db/05-18-2021.sql.gz```
 * Commit initial file snapshot to git
   * ```git init```
+  * ```git config user.email ray.mompoint@rnjwebdesign.com```
   * ```git add .```
   * ```git ci -m "Initial commit"```
 * Login to Bitbucket (BB)
   * Create Bitbucket repo
   * Use _git over SSH_
-  * Go to Personal settings and add public SSH key (```id_rsa.pub```)
+  * Add public key is for Git SSH access from local machine
     * [Set up an SSH key](https://support.atlassian.com/bitbucket-cloud/docs/set-up-an-ssh-key/)
-    * This public key is for Git access from local machine
     * **NOTE:** public key may have already been added
+    * Go to Personal settings and add public SSH key (```id_rsa.pub```)
 * Push initial commit to BB repo
-  * ```git remote add origin git@bitbucket.org:rmompoint/elite-crossing-hoa.git```
+  * ```git remote add origin git@bitbucket.org:rmompoint/<site-name>.git```
   * ```git remote -v```
   * ```git push -u origin master```
-* On Cloudways server
-  * Go to Application Management -> Deployment Via Git
-    * Generate SSH public key and add to BB repo
-    * This public key pair is for Git access from Cloudways server
-    * Click Start Deployment to pull in code from BB repo
-* SSH into Cloudways server - go to site ```public_html``` directory
-  * Check site status with drush
-    * ```alias drush='vendor/drush/drush/drush'```
-    * Run ```drush st``` 
-  * Import initial configuration
-    * ```drush cst```
-    * ```drush cim```
-
-### Initial Site Deployment - V2
-* **On Cloudways server**
+* **On CLOUDWAYS SERVER**
 * Create new site
   * Add Applications -> PHP -> Custom App
-  * SSH into server and run ```composer create-project drupal/recommended-project:DRUPAL_VERSION .```
-  * Go to Application Management -> Access Details -> Application URL
-    * Launch site via given URL: ```http://phpstack-xxxxxx-yyyyyyy.cloudwaysapps.com/web/core/install.php```
-    * NOTE: For Drupal 9, MariaDB version must be 10.4+ 2)
-    * Update settings.php to set config directory to ```sites/default/config/sync```
-* Export new site database
-  * Go to Application Management -> Access Details
-  * Click Launch Database Manager
-  * Export - Output: gzip, Format: SQL
-* Commit initial file snapshot to git
-  * Copy ```.gitignore``` file from local machine to server site ```public_html``` directory
-    * scp .gitignore <user-name>@<server-ip-address>://home/master/applications/<site-name>/public_html/
-  * ```git init```
-  * ```git add .```
-  * ```git ci -m "Initial commit"```
-
-
-
-* Launch PhpStorm and create project for site
-* Check that ```.gitignore``` is correct
-* In ```settings.ddev.php``` 
-  * Delete ```@file``` annotation
-  * Change configuration directory to ```sites/default/config/sync```
-* Check and export initial configuration
-  * ```ddev drush cex```
-  * ```ddev drush cst```
-* Export initial db snapshot
-  * ```ddev export-db --file=Development/db/05-18-2021.sql.gz```
-* Commit initial file snapshot to git
-  * ```git init```
-  * ```git add .```
-  * ```git ci -m "Initial commit"```
-* Login to Bitbucket (BB)
-  * Create Bitbucket repo
-  * Use _git over SSH_
-  * Go to Personal settings and add public SSH key (```id_rsa.pub```)
-    * [Set up an SSH key](https://support.atlassian.com/bitbucket-cloud/docs/set-up-an-ssh-key/)
-    * This public key is for Git access from local machine
-    * **NOTE:** public key may have already been added
-* Push initial commit to BB repo
-  * ```git remote add origin git@bitbucket.org:rmompoint/elite-crossing-hoa.git```
-  * ```git remote -v```
-  * ```git push -u origin master```
-* On Cloudways server
   * Go to Application Management -> Deployment Via Git
     * Generate SSH public key and add to BB repo
     * This public key pair is for Git access from Cloudways server
-    * Click Start Deployment to pull in code from BB repo
-* SSH into Cloudways server - go to site ```public_html``` directory
-  * Check site status with drush
-    * ```alias drush='vendor/drush/drush/drush'```
-    * Run ```drush st``` 
-  * Import initial configuration
-    * ```drush cst```
-    * ```drush cim```
-
+    * Click START DEPLOYMENT to pull in code from BB repo
+* SSH into Cloudways server
+  * Go to site directory
+  * Copy settings.prod.php to settings.php
+  * Fill in database credentials in settings.php
+* Import initial database snapshot
+  * Go to Application Management -> Access Details
+  * Click LAUNCH DATABASE MANAGER
+  * Click Import
+  * Browse for mm-dd-yyyy.sql.gz file (will be under Local machine site Development/db directory)
+  * Click Execute
+* Check site status with drush
+  * ```alias drush='vendor/drush/drush/drush'```
+  * ```drush cr```
+  * ```drush st``` 
+  * ```drush cst```
+  * ```drush updbst```
+* Launch production site
+  * Go to Application Management -> Access Details -> Application URL
+  * Launch site via given URL: ```http://phpstack-xxxxxx-yyyyyyy.cloudwaysapps.com/web```
 
 
 * After site is up, run security check
 * Malware scanner ?
+
 ### Site Updates
+* [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
 * Every Drupal 8 deployment must run through the following command chain without errors
 ```
 drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
