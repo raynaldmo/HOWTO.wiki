@@ -860,9 +860,20 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 
 ### Launch Live Site
 * [How Do I Take My Website Live from Cloudways?](https://support.cloudways.com/how-do-i-take-my-website-live-from-cloudways/)
-
-* After site is up, run security check
-* Malware scanner ?
+* Steps to Complete:
+  * Register Domain name, Map Domain & Manage DNS Records
+    * Use [namecheap](https://namecheap.com) to register domain name
+    * Use [whatmydns.net](https://www.whatsmydns.net/) to check domain name propagation to DNS
+  * Secure Site Using HTTPS
+  * Configure Email
+  * Set up and configure CDN
+  
+* Security check
+* Malware scanner
+* SEO 
+* Backup
+* Spam Control
+* CDN
 
 ### Site Updates
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
