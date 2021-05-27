@@ -350,6 +350,7 @@ TBD
   * [OSTraining - Drupal 8 Layout Builder](https://www.ostraining.com/class/drupal-8-layout-builder/)
   * [Drupalize.me - Learn Drupal's Layout Builder](https://drupalize.me/series/learn-drupals-layout-builder)
   * [Bootstrap Layout Builder](https://www.drupal.org/project/bootstrap_layout_builder)
+  * [Layout Builder vs. Paragraphs](https://evolvingweb.ca/blog/designing-flexible-content-model-drupal-layout-builder-paragraphs)
 * WYSIWYG / CKEditor templates
 * Twig templates
 
