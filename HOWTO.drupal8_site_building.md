@@ -305,6 +305,7 @@ git ci -m "Initial commit"
 * [Masquerade](https://www.drupal.org/project/masquerade)
 * [Entityqueue](https://www.drupal.org/project/entityqueue)
 * [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links)
+* [Single Page Site](https://www.drupal.org/project/single_page_site)
 
 ## Planning
 _TBD_
