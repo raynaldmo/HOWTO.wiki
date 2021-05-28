@@ -601,7 +601,7 @@ to contrib modules to handle media assets.
 * [How to Set Up Responsive Images in Drupal 8](https://www.prometsource.com/blog/how-set-responsive-images-drupal-8)  
 * [Setup Responsive Images in Drupal 8 - A Step-by-Step Guide](https://www.specbee.com/blogs/setup-responsive-images-drupal-8-step-step-guide)
 * [Video - Responsive Images in Drupal 8](https://www.youtube.com/watch?v=OnFqYg2D1is)
-
+* [How To Manage Image Styles for Media in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-media-image-styles/)
 ## Email Management
 * [Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
 
