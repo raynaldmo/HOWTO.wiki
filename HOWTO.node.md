@@ -1,3 +1,7 @@
+## References
+* [A Beginner’s Guide to npm, the Node Package Manager](https://www.sitepoint.com/npm-guide/)
+* [Installing Multiple Versions of Node.js Using nvm](https://www.sitepoint.com/quick-tip-multiple-versions-node-nvm/) 
+
 ## Installation
 ***
 ### OSX
@@ -21,5 +25,5 @@ node -v
 npm -v
 ```
 
-##### References
-* [Installing Multiple Versions of Node.js Using nvm](https://www.sitepoint.com/quick-tip-multiple-versions-node-nvm/)  
+
+ 
