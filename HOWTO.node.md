@@ -1,6 +1,7 @@
 ## References
 * [A Beginner’s Guide to npm, the Node Package Manager](https://www.sitepoint.com/npm-guide/)
 * [Installing Multiple Versions of Node.js Using nvm](https://www.sitepoint.com/quick-tip-multiple-versions-node-nvm/) 
+* [Your First Week With Node.js, 2nd Edition](https://www.sitepoint.com/premium/books/your-first-week-with-node-js-2nd-edition/read/1)
 
 ## Installation
 ***
