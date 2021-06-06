@@ -1224,7 +1224,6 @@ or invoked, any number of times
   * Stored as elements of an array
   * Passed as arguments to functions
   * Returned from functions
-
 * Function definitions can be nested within other functions, and have access to
 any variables that were in scope where the function was defined
   * This means that JavaScript functions are _**closures**_
