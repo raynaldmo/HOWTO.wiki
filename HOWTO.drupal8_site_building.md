@@ -306,6 +306,7 @@ git ci -m "Initial commit"
 * [Entityqueue](https://www.drupal.org/project/entityqueue)
 * [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links)
 * [Single Page Site](https://www.drupal.org/project/single_page_site)
+* [Recreate Block Content](https://www.drupal.org/project/recreate_block_content)
 
 ## Planning
 _TBD_
@@ -879,6 +880,9 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 
 ### Site Updates
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
+* Be careful exporting custom blocks !
+  * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
+  * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
 * Every Drupal 8 deployment must run through the following command chain without errors
 ```
 drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
