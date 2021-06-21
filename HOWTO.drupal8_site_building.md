@@ -249,7 +249,7 @@ git ci -m "Initial commit"
 
 ## Distribution Installation
 * [Drupal 8: Should I choose a distribution or just stick with vanilla?](https://medium.com/@sjencina/drupal-8-should-i-choose-a-distribution-or-just-stick-with-vanilla-8d37544e48a7)
-* _**TBD**_
+* [Introducing the Rain Install Profile for Drupa](https://www.mediacurrent.com/blog/introducing-rain-install-profile-drupal)
 
 # Drupal 8 / 9 Hosting
 ## Cloudways
@@ -766,10 +766,35 @@ composer install --no-dev
 ```
 
 ### Patching Modules
-
-```bash
-Use composer-patches project
-
+* [ cweagans / composer-patches ](https://github.com/cweagans/composer-patches)
+* [Composer-Patches: The Dependency You Never Knew You Needed ](https://www.mediacurrent.com/blog/composer-patches-dependency-your-project-needs/)
+* Steps
+  * Check that ```cweagans/composer-patches``` is installed
+  * Add patch to ```composer.json extra/patches``` section
+  * Run 
+    * ```composer validate``` - check that ```composer.json``` file is ok (no syntax errors)
+    * ```composer update nothing``` - preserves current module/package version
+    * ```composer update drupal/[module/package]``` - may not preserve module/package version
+* Sample patch
+```
+    "extra": {
+        "drupal-scaffold": {
+            "locations": {
+                "web-root": "web/"
+            }
+        },
+     ...
+        "patches" : {
+            "drupal/webform" : {
+                "#3196635: WebformSubmissionDevelGenerate::validateDrushParams($args) must be compatible with Drupal\\devel_generate  (https://www.drupal.org/project/webform/issues/3196635)":"https://www.drupal.org/files/issues/2021-02-04/3196635-2.patch"
+            }
+        },
+        "composer-exit-on-patch-failure": true
+    },
+    "require-dev": {
+        "drupal/devel": "^4.1"
+    }
+    ...       
 ```
 ### Regenerate Lock File
 ```bash
