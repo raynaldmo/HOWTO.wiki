@@ -740,15 +740,21 @@ composer require "drupal/modulename:^1.0 != 1.17"
 
 ```
 ### Updating Modules
-```bash
-# See what modules need updating.
-composer outdated
-
-# Update those modules specifically
-composer update drupal/modulename --with-dependencies
+* See what modules need updating
+```
+composer outdated "drupal/*"
+```
+* Update those specific modules
+```
+composer update drupal/<module-1> --with-dependencies
+composer update drupal/<module-2> --with-dependencies
+...
+drush updb --entity-updates
+drush cex
+drush cr
 ```
 ### Removing Modules
-```bash
+```
 # Un-install module first
 drush pmu -y modulename
 
@@ -797,8 +803,8 @@ composer install --no-dev
     ...       
 ```
 ### Regenerate Lock File
-```bash
-# Validate composer.json file
+```
+# Validate ```composer.json``` file
 composer validate
 
 # After updating a module with composer update drupal/modulename --with-dependencies
@@ -808,23 +814,26 @@ composer update --lock
 ### Updating Drupal Core
 * [Releases for Drupal Core](https://www.drupal.org/project/drupal/releases)
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
-* Update to latest stable release
+* Check to see latest release
+  * ```composer outdated "drupal/*"```
+* Update to _**latest stable release**_
 ```
-# Check to see latest release
-composer outdated "drupal/*"
-
-# Update to latest release
 composer update drupal/core "drupal/core-*" --with-all-dependencies
-drush updb
-drush entity-updates
+drush updb --entity-updates
+drush cex
 drush cr
 ```
-* Update to a specific release
+* Update to _**a specific release**_
 ```
-composer require 'drupal/core-recommended:^8.9' --update-with-all-dependencies 
-OR dev release
+# Standard release
+composer require 'drupal/core-recommended:^8.9.16' --update-with-all-dependencies
 
+# dev release
 composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies
+
+drush updb --entity-updates
+drush cex
+drush cr
 ```
 
 ## Deployment
