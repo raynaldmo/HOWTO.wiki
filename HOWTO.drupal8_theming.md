@@ -357,8 +357,18 @@ function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
     // Modify form
   }
 }
-
 ```
+# Theming Views
+* Views will most likely need custom styling
+* Three ways to approach this
+  * Use the Drupal Views UI
+    * Remove default classes
+    * Add your own custom classes
+    * Add basic styling to field output
+    * Rewrite field output (with custom markup)
+* Modify views template files
+* Create your own template files specific to your view
+
 # Theme Development Setup
 * [Debugging compiled Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-compiled-twig-templates)
 
