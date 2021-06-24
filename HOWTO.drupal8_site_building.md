@@ -610,6 +610,7 @@ to contrib modules to handle media assets.
 
 ## Social Media
 * [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links)
+  * [Social Media Links Field: views plugin missing](https://www.drupal.org/project/social_media_links/issues/2975770#comment-12652102)
 * [AddToAny Share Buttons](https://www.drupal.org/project/addtoany)
 * [How to add Social Media Icons to a Drupal 8 Website](https://opensenselabs.com/blog/tech/add-social-media-icon-drupal-8)
 
