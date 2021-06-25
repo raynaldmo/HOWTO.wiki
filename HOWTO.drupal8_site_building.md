@@ -357,6 +357,9 @@ TBD
 * WYSIWYG / CKEditor templates
 * Twig templates
 
+## Menus
+* [How to add a Login / Logout link in Main navigation menu](https://drupal.stackexchange.com/questions/206601/how-to-add-a-login-logout-link-in-main-navigation-menu)
+
 ## Forms
 * [How to Create a Contact Form with Webform in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-create-a-contact-form/)
 * [Getting Started with Webform in Drupal 8](https://www.webwash.net/getting-started-webform-drupal-8/)
