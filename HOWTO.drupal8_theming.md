@@ -248,6 +248,7 @@ to represent dynamic content that will be substituted into the HTML markup when 
 * [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
   * [function hook_theme_suggestions_HOOK_alter](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!theme.api.php/function/hook_theme_suggestions_HOOK_alter/9.2.x)
 * [Adding classes to Drupal Link field ](https://imalabya.co/adding-classes-drupal-link-field)
+* [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 * TWIG template files use variables to output data from the database
 * A preprocess function can be used to create or modify variables and render arrays before they’re 
 rendered and/or passed to a  TWIG template
