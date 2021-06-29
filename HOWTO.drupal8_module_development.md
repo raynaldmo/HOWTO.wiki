@@ -1241,6 +1241,7 @@ _**TBD**_
   
 ## Database API
 _**TBD**_
+* [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 
 ## Batches, Queues and Cron
 * [Drupal 8 Queue API – Powerful Manual and Cron Queueing  Related Topics:](https://www.sitepoint.com/drupal-8-queue-api-powerful-manual-and-cron-queueing/)  
