@@ -90,7 +90,30 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 ```
 ### Twig Tags
 * [Twig Tags](https://twig.symfony.com/doc/2.x/tags/index.html#tags)
-*  Twig tags are used inside the  ```{% %}``` delimiter (e.g ```{% if online == false %} .... {% endif %}```) 
+```twig
+    apply
+    autoescape
+    block
+    deprecated
+    do
+    embed
+    extends
+    filter
+    flush
+    for
+    from
+    if
+    import
+    include
+    macro
+    sandbox
+    set
+    spaceless
+    use
+    verbatim
+    with
+```
+* Twig tags are used inside the  ```{% %}``` delimiter (e.g ```{% if online == false %} .... {% endif %}```) 
 
 ### Setting Variables
 * [Set Tag](https://twig.symfony.com/doc/1.x/tags/set.html)
