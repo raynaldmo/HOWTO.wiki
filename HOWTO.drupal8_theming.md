@@ -197,6 +197,7 @@ regions:
 * [An Introduction to Twig in Drupal 8 Themes](https://www.ostraining.com/blog/drupal/twig/)
 * [Twig Tricks You Need To Know](https://www.unleashed-technologies.com/blog/twig-tricks-you-need-know)
 * [Using Attributes in Templates](https://www.drupal.org/docs/8/theming-drupal-8/using-attributes-in-templates)
+* [How do you add a class to a Twig template in Drupal 8?](https://befused.com/drupal/twig-addclass)
 * [Twig template no file name suggestions](https://www.drupal.org/forum/support/theme-development/2019-06-06/twig-template-no-file-name-suggestions)
 * [How to Craft Custom Theme Hook Suggestions & Templates](https://www.dannyenglander.com/blog/drupal-8-theming-tutorial-how-craft-custom-theme-hook-suggestions-and-templates/)
 * [Change a normal submit 'input' type to 'button' type with button tag](https://drupal.stackexchange.com/questions/226491/change-a-normal-submit-input-type-to-button-type-with-button-tag)
