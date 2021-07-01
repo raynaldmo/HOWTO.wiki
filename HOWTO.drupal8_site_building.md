@@ -366,6 +366,7 @@ TBD
 * [Placing the Contact form in a block in Drupal 8](https://www.peacog.com/drupal-blog/placing-contact-form-block-drupal-8)
 
 ## Views
+* [How to Use the Views Module in Drupa](https://www.ostraining.com/class/views/)
 * [Custom Sorting in Drupal Tutorial](https://evolvingweb.ca/blog/custom-sorting-drupal-tutorial)
   * Uses [Entityqueue](https://www.drupal.org/project/entityqueue)
 * [Custom Sort Drupal Content with the Draggable Views Module](https://www.metaltoad.com/blog/custom-sort-drupal-content-draggable-views-module)
