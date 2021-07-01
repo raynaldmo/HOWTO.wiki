@@ -159,14 +159,16 @@ regions:
 
 ## Regions
 * Regions (Header, Main Menu, Status, Content, Left Sidebar, Right Sidebar, Footer etc.) 
-are areas of a page into which content can be placed
+_**are areas of a page into which content can be placed**_
+  * Regions are defined in a theme's ```THEME.info.yml``` file
 * Content is assigned to regions via content _Blocks_ 
-* Blocks contain individual pieces of a site’s content
+* _**Blocks contain individual pieces of a site’s content**_
 * Block examples:
-  * Page title
+  * Site Branding (logo, site name)
   * Main navigation
   * Search form
   * User account form / status
+  * Page title
   * Main page content
   * Footer menu
   * Custom view
