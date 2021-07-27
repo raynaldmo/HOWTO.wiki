@@ -10,6 +10,7 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 [Twig in Drupal 8](https://www.drupal.org/docs/8/theming/twig)  
 [Twig coding standards (drupal.org)](https://www.drupal.org/docs/develop/coding-standards/twig-coding-standards)    
 [Drupal Code Standards: Twig](https://drupalize.me/tutorial/drupal-code-standards-twig?p=2902)  
+
 ### Twig Delimiters
 
 ```twig
@@ -119,14 +120,15 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 * [Set Tag](https://twig.symfony.com/doc/1.x/tags/set.html)
 * Use ```set``` tag
 
-### Control Structures
-* Use ```{% %}``` delimiter
-
 ```twig
 {% set string_var = 'string1' %}
 {% set array_var = [1, 2] %}
 {% set array_var = ['zero' => 0, 'one' => 1] %}
 ```
+
+### Control Structures
+* Use ```{% %}``` delimiter
+
 #### Conditional Statements
 * Use ```if else elseif endif``` tags
 
@@ -216,28 +218,29 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 </ul>
 
 ```
+### White Space Control
+* [Better White Space Control in Twig Templates](https://symfony.com/blog/better-white-space-control-in-twig-templates)
 
-#### Filters
-[Filters - Modifying Variables In Twig Templates](https://www.drupal.org/docs/8/theming/twig/filters-modifying-variables-in-twig-templates)  
+### Filters
+* [Filters - Modifying Variables In Twig Templates](https://www.drupal.org/docs/8/theming/twig/filters-modifying-variables-in-twig-templates)  
 
-#### Functions
-[Functions - In Twig Templates](https://www.drupal.org/docs/8/theming/twig/functions-in-twig-templates)  
+### Functions
+* [Functions - In Twig Templates](https://www.drupal.org/docs/8/theming/twig/functions-in-twig-templates)  
 
-#### Template Inheritance
+### Template Inheritance
 * Template inheritance allows you to build a base _**skeleton**_ template that contains all the common elements of your site and defines blocks that child templates can override.
 
-[Template Inheritance](https://twig.symfony.com/doc/2.x/templates.html#template-inheritance)  
+* [Template Inheritance](https://twig.symfony.com/doc/2.x/templates.html#template-inheritance)  
 
-#### Including other Templates
+### Including other Templates
 * Use ```include()``` function to add template code/markup to specific pages
 * Template code/markup that should be added to all pages should be added in base template
+* [Including other Templates](https://twig.symfony.com/doc/2.x/templates.html#including-other-templates)
 
-[Including other Templates](https://twig.symfony.com/doc/2.x/templates.html#including-other-templates)
-
-#### Resources
-[Twig – the Most Popular Stand-Alone PHP Template Engine](https://www.sitepoint.com/twig-popular-stand-alone-php-template-engine/)  
-[Drupalize.me: Twig Templating](https://drupalize.me/videos/twig-basics?p=1899)  
-[Drupalize.me: Twig in Drupal](https://drupalize.me/tutorial/twig-drupal?p=2512)  
-[Twig in Drupal 8](https://www.drupal.org/docs/8/theming/twig)  
-[Twig coding standards](https://www.drupal.org/node/1823416)  
-[OSTraining "How to Use the Twig Template video course"](https://bitbucket.org/raynaldmo/twig-tutorial)  
+### Resources
+* [Twig – the Most Popular Stand-Alone PHP Template Engine](https://www.sitepoint.com/twig-popular-stand-alone-php-template-engine/)  
+* [Drupalize.me: Twig Templating](https://drupalize.me/videos/twig-basics?p=1899)  
+* [Drupalize.me: Twig in Drupal](https://drupalize.me/tutorial/twig-drupal?p=2512)  
+* [Twig in Drupal 8](https://www.drupal.org/docs/8/theming/twig)  
+* [Twig coding standards](https://www.drupal.org/node/1823416)  
+* [OSTraining "How to Use the Twig Template video course"](https://bitbucket.org/raynaldmo/twig-tutorial)  
