@@ -381,10 +381,10 @@ function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   * Home page by default points to _Frontpage_ view - ```admin/structure/views/view/frontpage```
   * Template ```page--front.html.twig``` is normally used to render home page and renders  
    _Frontpage_ view
-  * This view appears in Content region (```page.content```) -> _Main page content block_
+  * This view is rendered via Content region (```page.content```) -> _Main page content_ block
 * In a lot of cases though ```page--front.html.twig``` is constructed to not render  _Frontpage_ view  
 but instead renders selected regions (and the assigned blocks) 
-  * Main content region ```page.content``` and its blocks may not necessarily be rendered
+* Main content region ```page.content``` and its blocks may not necessarily be rendered
 
 ## Content Page
 * Pages that display a content type (_Article_ content, _Page_ content, other content types)
