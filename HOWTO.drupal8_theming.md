@@ -374,7 +374,16 @@ function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
 * Create your own template files specific to your view
 
 # Page Construction
-## Home Page
+## Home / Front Page
+* By default:
+  * Site's home page is set to ```http(s)://<site-name>/node```
+    * Set in ```admin/config/system/site-information```
+  * Home page by default points to _Frontpage_ view - ```admin/structure/views/view/frontpage```
+  * Template ```page--front.html.twig``` is normally used to render home page and renders  
+   _Frontpage_ view
+  * This view appears in Content region (page.content) -> Main page content block
+* In a lot of cases though ```page--front.html.twig``` is customized to render certain 
+regions (and the assigned blocks) and not necessarily show the main content region ```page.content```
 
 ## Content Page
 
