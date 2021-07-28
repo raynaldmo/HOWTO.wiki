@@ -373,6 +373,15 @@ function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
 * Modify views template files
 * Create your own template files specific to your view
 
+# Page Construction
+## Home Page
+
+## Content Page
+
+## View Page
+
+## Contact Page
+
 # Theme Development Setup
 * [Debugging compiled Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-compiled-twig-templates)
 
