@@ -381,15 +381,30 @@ function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   * Home page by default points to _Frontpage_ view - ```admin/structure/views/view/frontpage```
   * Template ```page--front.html.twig``` is normally used to render home page and renders  
    _Frontpage_ view
-  * This view appears in Content region (page.content) -> Main page content block
-* In a lot of cases though ```page--front.html.twig``` is customized to render certain 
-regions (and the assigned blocks) and not necessarily show the main content region ```page.content```
+  * This view appears in Content region (```page.content```) -> _Main page content block_
+* In a lot of cases though ```page--front.html.twig``` is constructed to not render  _Frontpage_ view  
+but instead renders selected regions (and the assigned blocks) 
+  * Main content region ```page.content``` and its blocks may not necessarily be rendered
 
 ## Content Page
+* Pages that display a content type (_Article_ content, _Page_ content, other content types)
+* _Page_ template ```page.html.twig``` is typically used 
+* _Node _template is used
+  * node.html.twig 
+  * node--page.html.twig
+  * etc
+* Content is rendered via Content region (```page.content```) -> _Main page content_ block
+* Other regions (and assigned blocks) can also be added
 
 ## View Page
+* Page created from a view
+* _Page_ template ```page.html.twig``` is typically used 
+* _View_ template (```views-view.html.twig```)  along with a  _Node _template is used
+* Content is rendered via Content region (```page.content```) -> _Main page content_ block
 
 ## Contact Page
+
+## Webform
 
 # Theme Development Setup
 * [Debugging compiled Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-compiled-twig-templates)
