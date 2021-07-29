@@ -365,6 +365,7 @@ TBD
 * [How to Create a Contact Form with Webform in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-create-a-contact-form/)
 * [Getting Started with Webform in Drupal 8](https://www.webwash.net/getting-started-webform-drupal-8/)
 * [Placing the Contact form in a block in Drupal 8](https://www.peacog.com/drupal-blog/placing-contact-form-block-drupal-8)
+* [Contact Storage Messages View](https://www.drupal.org/node/2718407)
 
 ## Views
 * [How to Use the Views Module in Drupa](https://www.ostraining.com/class/views/)
