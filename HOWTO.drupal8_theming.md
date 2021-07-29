@@ -388,22 +388,32 @@ but instead renders selected regions (and the assigned blocks)
 
 ## Content Page
 * Pages that display a content type (_Article_ content, _Page_ content, other content types)
-* _Page_ template ```page.html.twig``` is typically used 
+* _Page_ template ```page.html.twig``` is used by default
 * _Node_ template is used
   * ```node.html.twig```
   * ```node--page.html.twig```
   * etc
-* Content is rendered via Content region (```page.content```) -> _Main page content_ block
+* Node content is rendered via Content region (```page.content```) -> _Main page content_ block
 * Other regions (and their assigned blocks) can also be added
 
 ## View Page
 * Page created from a view
-* _Page_ template ```page.html.twig``` is typically used 
+* _Page_ template ```page.html.twig``` is used by default
 * _View_ template (```views-view.html.twig```)  along with a  _Node _template is used
-* Content is rendered via Content region (```page.content```) -> _Main page content_ block
+* View content is rendered via Content region (```page.content```) -> _Main page content_ block
 * Other regions (and their assigned blocks) can also be added
 
 ## Contact Page
+* Applies if using core Contact Form module (```admin/structure/contact```)
+* _Page_ template ```page.html.twig``` is used by default
+* Template ```core/modules/system/templates/form.html.twig``` is used by default to render contact form
+* Form content is rendered via Content region (```page.content```) -> _Main page content_ block
+* Other regions (and their assigned blocks) can also be added
+
+## Search Page
+* _Page_ template ```page.html.twig``` is used by default
+* Templates ```core/modules/system/templates/form.html.twig``` and ```core/modules/system/templates/item-list.html.twig``` are  
+used by default
 
 ## Webform
 
