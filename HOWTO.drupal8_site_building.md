@@ -624,7 +624,7 @@ to contrib modules to handle media assets.
 _TBD_
 
 ## Search
-
+* [How to Create a Search Page in Drupal 8](https://www.webwash.net/how-to-create-a-search-page-in-drupal-8/)
 
 ## Manage
 
