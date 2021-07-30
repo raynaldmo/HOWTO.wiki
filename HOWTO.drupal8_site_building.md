@@ -626,6 +626,8 @@ _TBD_
 ## Search
 * [ Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)
 * [How to Create a Search Page in Drupal 8](https://www.webwash.net/how-to-create-a-search-page-in-drupal-8/)
+* Search page configuration is located at ```admin/config/search/pages```
+* Drupal creates two search pages by default ```search/node``` and ```search/user```
 
 ## Manage
 
