@@ -244,6 +244,23 @@
 * _**Margins**_ create extra space _**around**_ an element
 * _**Padding**_ creates extra space _**within**_ an element
 
+## HTML Element Attributes
+* HTML elememt attributes provide additional information about HTML elements
+* All HTML elements can have attributes
+* Attributes provide additional information about elements
+* Attributes are always specified in the start tag
+* Attributes usually come in name/value pairs like: name="value"
+* Example attributes:
+ * ```id```
+ * ```class```
+ * ```title```
+ * ```src```
+ * ```style```
+ * ```src```
+ * ```width```
+ * ```height```
+ * ```href```
+
 ## Display Roles
 * Block level element ```display: block```
   * Expand vertically to hold their contents
