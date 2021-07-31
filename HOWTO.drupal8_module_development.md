@@ -463,11 +463,10 @@ their related keys and indexes
 * [An Introduction to Entities](https://www.drupal.org/node/1261744)  
 * [Drupal 8 Configuration Entities](https://www.drupal.org/node/1818734)  
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)  
-* Drupal calls content and configuration data _**Entities**_
-  * Entities are basically how Drupal deals with / models content and configuration data
-* Entities (_introduced in Drupal 7_) are objects that are used for persistent storage of content and configuration information.
+* Drupal calls _Content_ and _Configuration_ data _**Entities**_
+* Entities are basically how Drupal handles content and configuration data
 * The principal way in which data is constructed is through _Fields_
-* Entities then are essentially just a collection of different types of fields which hold various types of data
+* Entities are therefore  a collection of different types of fields which hold various types of data
 * There are two types of Entities
   * Content 
   * Configuration
