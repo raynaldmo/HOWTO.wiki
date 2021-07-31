@@ -356,7 +356,7 @@ TBD
   * [Bootstrap Layout Builder](https://www.drupal.org/project/bootstrap_layout_builder)
   * [Layout Builder vs. Paragraphs](https://evolvingweb.ca/blog/designing-flexible-content-model-drupal-layout-builder-paragraphs)
 * WYSIWYG / CKEditor templates
-* Twig templates
+* [Twig Templates](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#twig-templates)
 
 ## Menus
 * [How to add a Login / Logout link in Main navigation menu](https://drupal.stackexchange.com/questions/206601/how-to-add-a-login-logout-link-in-main-navigation-menu)
