@@ -368,7 +368,7 @@ TBD
 * [Contact Storage Messages View](https://www.drupal.org/node/2718407)
 
 ## Views
-* [How to Use the Views Module in Drupa](https://www.ostraining.com/class/views/)
+* [How to Use the Views Module in Drupal](https://www.ostraining.com/class/views/)
 * [Custom Sorting in Drupal Tutorial](https://evolvingweb.ca/blog/custom-sorting-drupal-tutorial)
   * Uses [Entityqueue](https://www.drupal.org/project/entityqueue)
 * [Custom Sort Drupal Content with the Draggable Views Module](https://www.metaltoad.com/blog/custom-sort-drupal-content-draggable-views-module)
