@@ -336,27 +336,35 @@ TBD
 * Blocks
   * [Block Visibility Groups](https://www.drupal.org/project/block_visibility_groups)
 * [Context](https://www.drupal.org/project/context)  
-  * Allows you to manage contextual conditions and reactions for different portions of your site.
+  * Allows you to manage contextual conditions and reactions for different portions of your site
+* [Paragraphs](https://www.drupal.org/project/paragraphs)  
+  * [Flexible Page Layouts and Elements with Paragraphs](https://www.youtube.com/watch?v=7R4Hsf19wCU)  
+  * [Paragraphs in Drupal 8](https://www.youtube.com/watch?v=ZkK_w4C2nU4)
+
+## Twig Templates  
+* [Twig Templates](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#twig-templates)
+* Using a custom Twig template for layout gives complete control of the layout - but requires  
+theming expertise
+
+## UI Based Layout Options
+* Using a UI based Layout tool requires no theming expertise but provides less flexibility than using a 
+custom Twig template
+* [Layout Builder](https://www.drupal.org/docs/8/core/modules/layout-builder)
+  * [OSTraining - Drupal 8 Layout Builder](https://www.ostraining.com/class/drupal-8-layout-builder/)
+  * [Drupalize.me - Learn Drupal's Layout Builder](https://drupalize.me/series/learn-drupals-layout-builder)
+  * [Bootstrap Layout Builder](https://www.drupal.org/project/bootstrap_layout_builder)
+  * [Layout Builder vs. Paragraphs](https://evolvingweb.ca/blog/designing-flexible-content-model-drupal-layout-builder-paragraphs)
+* [Display Suite](https://www.drupal.org/project/ds)  
+  * Allows you to take full control over how your content is displayed using a drag and drop interface. Arrange your nodes, views, comments, user data etc. the way you want.
 * [Panels](https://www.drupal.org/project/panels)  
   * [Building Websites in Drupal 7 Using Panels](https://drupalize.me/series/building-websites-drupal-7-using-panels) 
   * Allows creation of customized layouts. It's a drag and drop content manager that lets you visually design a layout and place content within that layout.
   * Panels is an API and requires an implementing module (_Page Manager_ or _Panelizer_)
 * [Page Manager](https://www.drupal.org/project/page_manager)  
   *  Enables the creation of new pages, and allows placing blocks within that page.
-* [Panelizer](https://www.drupal.org/project/panelizer)  
+  * [Panelizer](https://www.drupal.org/project/panelizer)  
   * Allows you to use panels on any _Entity_ type
-* [Display Suite](https://www.drupal.org/project/ds)  
-  * Allows you to take full control over how your content is displayed using a drag and drop interface. Arrange your nodes, views, comments, user data etc. the way you want.
-* [Paragraphs](https://www.drupal.org/project/paragraphs)  
-  * [Flexible Page Layouts and Elements with Paragraphs](https://www.youtube.com/watch?v=7R4Hsf19wCU)  
-  * [Paragraphs in Drupal 8](https://www.youtube.com/watch?v=ZkK_w4C2nU4)  
-* [Layout Builder](https://www.drupal.org/docs/8/core/modules/layout-builder)
-  * [OSTraining - Drupal 8 Layout Builder](https://www.ostraining.com/class/drupal-8-layout-builder/)
-  * [Drupalize.me - Learn Drupal's Layout Builder](https://drupalize.me/series/learn-drupals-layout-builder)
-  * [Bootstrap Layout Builder](https://www.drupal.org/project/bootstrap_layout_builder)
-  * [Layout Builder vs. Paragraphs](https://evolvingweb.ca/blog/designing-flexible-content-model-drupal-layout-builder-paragraphs)
 * WYSIWYG / CKEditor templates
-* [Twig Templates](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#twig-templates)
 
 ## Menus
 * [How to add a Login / Logout link in Main navigation menu](https://drupal.stackexchange.com/questions/206601/how-to-add-a-login-logout-link-in-main-navigation-menu)
