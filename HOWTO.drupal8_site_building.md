@@ -341,12 +341,15 @@ TBD
   * [Flexible Page Layouts and Elements with Paragraphs](https://www.youtube.com/watch?v=7R4Hsf19wCU)  
   * [Paragraphs in Drupal 8](https://www.youtube.com/watch?v=ZkK_w4C2nU4)
 
-## Twig Templates  
+### Twig Templates  
 * [Twig Templates](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#twig-templates)
 * Using a custom Twig template for layout gives complete control of the layout - but requires  
 theming expertise
 
-## UI Based Layout Options
+### WYSIWYG / CKEditor Templates
+_TBD_
+
+### UI Based Layout Options
 * Using a UI based Layout tool requires no theming expertise but provides less flexibility than using a 
 custom Twig template
 * [Layout Builder](https://www.drupal.org/docs/8/core/modules/layout-builder)
@@ -364,7 +367,7 @@ custom Twig template
   *  Enables the creation of new pages, and allows placing blocks within that page.
   * [Panelizer](https://www.drupal.org/project/panelizer)  
   * Allows you to use panels on any _Entity_ type
-* WYSIWYG / CKEditor templates
+
 
 ## Menus
 * [How to add a Login / Logout link in Main navigation menu](https://drupal.stackexchange.com/questions/206601/how-to-add-a-login-logout-link-in-main-navigation-menu)
