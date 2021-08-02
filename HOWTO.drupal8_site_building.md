@@ -854,8 +854,8 @@ drush cr
 * Update to _**a specific release**_
 ```
 # Standard release
-composer require 'drupal/core-recommended:^8.9.16' --update-with-all-dependencies --dry-run
-composer require 'drupal/core-recommended:^8.9.16' --update-with-all-dependencies
+composer require 'drupal/core-recommended:8.9.16' --update-with-all-dependencies --dry-run
+composer require 'drupal/core-recommended:8.9.16' --update-with-all-dependencies
 
 # dev release
 composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies --dry-run
