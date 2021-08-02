@@ -712,6 +712,13 @@ drush cim --preview=diff
 * https://www.drupal.org/node/244924
 
 # Drupal DevOps
+## ddev
+
+## Drush
+* Drupal 9 requires Drush version 10+
+* Install Drush using composer ```composer require drush/drush```
+* _**ddev**_ uses drush version installed by composer ```(vendor/drush/drush/drush)```
+
 ## Composer
 * [Drupal Composer](http://drupal-composer.org/)  
 * [Using Composer](https://www.drupal.org/docs/develop/using-composer)  
