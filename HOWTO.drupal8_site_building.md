@@ -838,6 +838,7 @@ composer update nothing OR
 composer update --lock
 ```
 ### Updating Drupal Core
+* [Drupal Core Release Schedule](https://www.drupal.org/about/core/policies/core-release-cycles/schedule)
 * [Releases for Drupal Core](https://www.drupal.org/project/drupal/releases)
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
 * Check to see latest release
