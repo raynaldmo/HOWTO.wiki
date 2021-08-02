@@ -772,8 +772,8 @@ composer outdated "drupal/*"
 ```
 * Update those specific modules
 ```
-composer update drupal/<module-1> --with-dependencies
-composer update drupal/<module-2> --with-dependencies
+composer update drupal/<module> --with-dependencies --dry-run
+composer update drupal/<module> --with-dependencies
 ...
 drush updb --entity-updates
 drush cex
@@ -844,6 +844,7 @@ composer update --lock
   * ```composer outdated "drupal/*"```
 * Update to _**latest stable release**_
 ```
+composer update drupal/core "drupal/core-*" --with-all-dependencies --dry-run
 composer update drupal/core "drupal/core-*" --with-all-dependencies
 drush updb --entity-updates
 drush cex
@@ -852,9 +853,11 @@ drush cr
 * Update to _**a specific release**_
 ```
 # Standard release
+composer require 'drupal/core-recommended:^8.9.16' --update-with-all-dependencies --dry-run
 composer require 'drupal/core-recommended:^8.9.16' --update-with-all-dependencies
 
 # dev release
+composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies --dry-run
 composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies
 
 drush updb --entity-updates
