@@ -901,7 +901,7 @@ drush cr
   * ```ddev export-db --file=Development/db/05-18-2021.sql.gz```
 * Commit initial file snapshot to git
   * ```git init```
-  * ```git config user.email ray.mompoint@rnjwebdesign.com```
+  * ```git config user.email <username>@company.com```
   * ```git add .```
   * ```git ci -m "Initial commit"```
 * Login to Bitbucket (BB)
@@ -912,7 +912,7 @@ drush cr
     * **NOTE:** public key may have already been added
     * Go to Personal settings and add public SSH key (```id_rsa.pub```)
 * Push initial commit to BB repo
-  * ```git remote add origin git@bitbucket.org:rmompoint/<site-name>.git```
+  * ```git remote add origin git@bitbucket.org:<user-name>/<site-name>.git```
   * ```git remote -v```
   * ```git push -u origin master```
 * **On CLOUDWAYS SERVER**
