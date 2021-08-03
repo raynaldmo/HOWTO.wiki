@@ -907,7 +907,7 @@ drush cr
 * Login to Bitbucket (BB)
   * Create Bitbucket repo
   * Use _git over SSH_
-  * Add public key is for Git SSH access from local machine
+  * Add public key for Git SSH access from local machine
     * [Set up an SSH key](https://support.atlassian.com/bitbucket-cloud/docs/set-up-an-ssh-key/)
     * **NOTE:** public key may have already been added
     * Go to Personal settings and add public SSH key (```id_rsa.pub```)
@@ -920,7 +920,7 @@ drush cr
   * Add Applications -> PHP -> Custom App
   * Go to Application Management -> Deployment Via Git
     * Generate SSH public key and add to BB repo
-    * This public key pair is for Git access from Cloudways server
+    * This public key is for Git access from Cloudways server
     * Click START DEPLOYMENT to pull in code from BB repo
 * SSH into Cloudways server
   * Go to site directory
