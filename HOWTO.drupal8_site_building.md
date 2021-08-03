@@ -670,7 +670,7 @@ otherwise file permissions errors will occur during installation
 * Install site by pointing browser to ```<site_name>.local/install.php``` ex: ```d8sites.local/install.php```
 * After installation is complete, ```<site_directory>/web/sites/default/settings.php``` file
 should have been created
-* If for some reason settings.php file is NOT created
+* If for some reason ```settings.php``` file is NOT created
   *  Manually create ```settings.php``` file
   ```
   cp <site_dir>/web/sites/default/default.settings.php <site_dir>/web/sites/default/settings.php
@@ -691,6 +691,7 @@ composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
 * After site is successfully built - update ```settings.ddev.php``` file
   * Remove comment at top of ```settings.ddev.php``` file - this will prevent ddev from modifying this file
   * In ```settings.ddev.php``` set  ```$settings['config_sync_directory'] = 'sites/default/config/sync'```
+* Update ```settings.prod.php``` ```$settings['hash_salt']``` with value in ```settings.ddev.php```
 * Export initial database
 ```
 ddev export-db --file=Development/db/db-03-29-21.sql.gz
@@ -924,13 +925,13 @@ drush cr
     * Click START DEPLOYMENT to pull in code from BB repo
 * SSH into Cloudways server
   * Go to site directory
-  * Copy settings.prod.php to settings.php
-  * Fill in database credentials in settings.php
+  * Copy ```settings.prod.php``` to ```settings.php```
+  * Fill in database credentials in ```settings.php```
 * Import initial database snapshot
   * Go to Application Management -> Access Details
   * Click LAUNCH DATABASE MANAGER
   * Click Import
-  * Browse for mm-dd-yyyy.sql.gz file (will be under Local machine site Development/db directory)
+  * Browse for ```mm-dd-yyyy.sql.gz``` file (will be under Local machine site ```Development/db``` directory)
   * Click Execute
 * Check site status with drush
   * ```alias drush='vendor/drush/drush/drush'```
