@@ -187,76 +187,6 @@
 ## Multilingual Support
 * [Drupal 8 Multilingual APIs](https://lingotek.com/ebook-drupal-8-multilingual-apis) 
 
-# Drupal 8 / 9 Installation
-* [Installing Drupal](https://www.drupal.org/docs/installing-drupal)
-* [Drupal core release cycle: major, minor, and patch releases](https://www.drupal.org/about/core/policies/core-release-cycles/schedule)
-* [A Guided Tour of Drupal's Settings.php](https://www.ostraining.com/blog/drupal/settings-php/)
-* Use composer to download code
-* [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)
-* _**Note:**_ As of the release of Drupal 8.8.0 - the recommend composer template changed from  
-```drupal-composer/drupal-project``` to the officially supported ```drupal/recommended-project```
-```
-composer create-project drupal/recommended-project:VERSION <directory>
-composer create-project drupal/recommended-project:9.1.8 .
-```
-* _**Note:**_ If using MAMP-Pro for local development be sure to set ```"Run server as: User <user_name>```
-otherwise file permissions errors will occur during installation
-* Install site by pointing browser to ```<site_name>.local/install.php``` ex: ```d8sites.local/install.php```
-* After installation is complete, ```<site_directory>/web/sites/default/settings.php``` file
-should have been created
-* If for some reason settings.php file is NOT created
-  *  Manually create ```settings.php``` file
-  ```
-  cp <site_dir>/web/sites/default/default.settings.php <site_dir>/web/sites/default/settings.php
-  ```
-  * Add database credentials using ```$database[]``` array
-  * Generate ```$settings['hash_salt']```
-  ```
-  # One way to generate hash-salt
-  drush php-eval 'echo \Drupal\Component\Utility\Crypt::randomBytesBase64(55) . "\n";'
-  ```
-* Install Drupal Console
-```
-composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
-```
-## Installation with ```ddev-site-install``` script
-* Creates a vanilla Drupal 8 / 9 sites with a handful of useful contrib modules
-* Run ddev-site-install script
-* After site is successfully built - update ```settings.ddev.php``` file
-  * Remove comment at top of ```settings.ddev.php``` file - this will prevent ddev from modifying this file
-  * In ```settings.ddev.php``` set  ```$settings['config_sync_directory'] = 'sites/default/config/sync'```
-* Export initial database
-```
-ddev export-db --file=Development/db/db-03-29-21.sql.gz
-```
-* Export initial configuration
-```
-# Configuration will be exported to web/sites/default/config/sync/
-ddev drush cex
-```
-* Perform initial commit
-```
-git init
-git add .
-git ci -m "Initial commit"
-```
-  
-## Installation with RNJ Profile
-* [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
-* [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
-* [Install Profile Generator](https://www.drupal.org/project/install_profile_generator)
-* _**TBD**_
-
-## Distribution Installation
-* [Drupal 8: Should I choose a distribution or just stick with vanilla?](https://medium.com/@sjencina/drupal-8-should-i-choose-a-distribution-or-just-stick-with-vanilla-8d37544e48a7)
-* [Introducing the Rain Install Profile for Drupa](https://www.mediacurrent.com/blog/introducing-rain-install-profile-drupal)
-
-# Drupal 8 / 9 Hosting
-## Cloudways
-* [Cloudways Review  – How it Differs from Traditional Web Hosting](https://www.coralnodes.com/cloudways-hosting-review/)
-* [How to Install Drupal on DigitalOcean ](https://www.cloudways.com/blog/install-drupal-on-digitalocean/)
-* [Guide to Connecting to Your Application Using SSH/SFTP](https://support.cloudways.com/how-to-connect-to-your-application-using-sftp-ssh/)
-* [ Set Up SSH Keys](https://support.cloudways.com/how-to-access-your-server-using-ssh-keys/)
 
 # Drupal 8 E-commerce
 * [Ecwid Review: Ecommerce For Any Website](https://www.websitetooltester.com/en/reviews/ecwid-review/)
@@ -712,7 +642,69 @@ drush cim --preview=diff
 * https://www.drupal.org/node/244924
 
 # Drupal DevOps
-## ddev
+## Local Development
+* [Installing Drupal](https://www.drupal.org/docs/installing-drupal)
+* [Drupal core release cycle: major, minor, and patch releases](https://www.drupal.org/about/core/policies/core-release-cycles/schedule)
+* [A Guided Tour of Drupal's Settings.php](https://www.ostraining.com/blog/drupal/settings-php/)
+* Use composer to download code
+* [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)
+* _**Note:**_ As of the release of Drupal 8.8.0 - the recommend composer template changed from  
+```drupal-composer/drupal-project``` to the officially supported ```drupal/recommended-project```
+```
+composer create-project drupal/recommended-project:VERSION <directory>
+composer create-project drupal/recommended-project:9.1.8 .
+```
+* _**Note:**_ If using MAMP-Pro for local development be sure to set ```"Run server as: User <user_name>```
+otherwise file permissions errors will occur during installation
+* Install site by pointing browser to ```<site_name>.local/install.php``` ex: ```d8sites.local/install.php```
+* After installation is complete, ```<site_directory>/web/sites/default/settings.php``` file
+should have been created
+* If for some reason settings.php file is NOT created
+  *  Manually create ```settings.php``` file
+  ```
+  cp <site_dir>/web/sites/default/default.settings.php <site_dir>/web/sites/default/settings.php
+  ```
+  * Add database credentials using ```$database[]``` array
+  * Generate ```$settings['hash_salt']```
+  ```
+  # One way to generate hash-salt
+  drush php-eval 'echo \Drupal\Component\Utility\Crypt::randomBytesBase64(55) . "\n";'
+  ```
+* Install Drupal Console
+```
+composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
+```
+### Installation with ```ddev-site-install``` script
+* Creates a vanilla Drupal 8 / 9 sites with a handful of useful contrib modules
+* Run ddev-site-install script
+* After site is successfully built - update ```settings.ddev.php``` file
+  * Remove comment at top of ```settings.ddev.php``` file - this will prevent ddev from modifying this file
+  * In ```settings.ddev.php``` set  ```$settings['config_sync_directory'] = 'sites/default/config/sync'```
+* Export initial database
+```
+ddev export-db --file=Development/db/db-03-29-21.sql.gz
+```
+* Export initial configuration
+```
+# Configuration will be exported to web/sites/default/config/sync/
+ddev drush cex
+```
+* Perform initial commit
+```
+git init
+git add .
+git ci -m "Initial commit"
+```
+  
+### Installation with RNJ Profile
+* [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
+* [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
+* [Install Profile Generator](https://www.drupal.org/project/install_profile_generator)
+* _**TBD**_
+
+### Distribution Installation
+* [Drupal 8: Should I choose a distribution or just stick with vanilla?](https://medium.com/@sjencina/drupal-8-should-i-choose-a-distribution-or-just-stick-with-vanilla-8d37544e48a7)
+* [Introducing the Rain Install Profile for Drupa](https://www.mediacurrent.com/blog/introducing-rain-install-profile-drupal)
 
 ## Drush
 * Drupal 9 requires Drush version 10+
@@ -874,8 +866,13 @@ drush updb --entity-updates
 drush cex
 drush cr
 ```
-
 ## Deployment
+* Use Cloudways Cloud Hosting
+* [Cloudways Review  – How it Differs from Traditional Web Hosting](https://www.coralnodes.com/cloudways-hosting-review/)
+* [How to Install Drupal on DigitalOcean ](https://www.cloudways.com/blog/install-drupal-on-digitalocean/)
+* [Guide to Connecting to Your Application Using SSH/SFTP](https://support.cloudways.com/how-to-connect-to-your-application-using-sftp-ssh/)
+* [ Set Up SSH Keys](https://support.cloudways.com/how-to-access-your-server-using-ssh-keys/)
+
 ### Initial Site Deployment
 * **ON LOCAL MACHINE**
 * Create local site (with the same DRUPAL_VERSION) using ```ddev-site-install.sh``` script
