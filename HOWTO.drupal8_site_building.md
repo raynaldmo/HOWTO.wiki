@@ -557,13 +557,26 @@ to contrib modules to handle media assets.
 ### Image Management
 * [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
 * [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
+* [Image Cropping in Drupal with the Focal Point Module](https://www.youtube.com/watch?v=VomfkogYOjc)
 * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
-* [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201)  
+* [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201) 
+
+### Image Styles
+* [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html) 
+* [How To Manage Image Styles for Media in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-media-image-styles/)
+* Image styles allow you to upload a single image but display it in several ways
+* Each display variation, or _Image Style_, is the result of applying one or more effects to the original image
+
+### Responsive Image Styles
+* [Responsive Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-responsive.html)
 * [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8)
 * [How to Set Up Responsive Images in Drupal 8](https://www.prometsource.com/blog/how-set-responsive-images-drupal-8)  
 * [Setup Responsive Images in Drupal 8 - A Step-by-Step Guide](https://www.specbee.com/blogs/setup-responsive-images-drupal-8-step-step-guide)
 * [Video - Responsive Images in Drupal 8](https://www.youtube.com/watch?v=OnFqYg2D1is)
-* [How To Manage Image Styles for Media in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-media-image-styles/)
+* The Responsive Image module (included in Drupal core) provides responsive image styles  
+  * Allows you to configure images hat are specifically sized for different screen sizes
+  * Useful (for example) to make site load faster on mobile devices because image sizes are optimized for smaller screen
+ 
 ## Email Management
 * [Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
 
