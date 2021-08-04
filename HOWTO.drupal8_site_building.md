@@ -561,13 +561,13 @@ to contrib modules to handle media assets.
 * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
 * [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201) 
 
-### Image Styles
+#### Image Styles
 * [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html) 
 * [How To Manage Image Styles for Media in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-media-image-styles/)
 * Image styles allow you to upload a single image but display it in several ways
 * Each display variation, or _Image Style_, is the result of applying one or more effects to the original image
 
-### Responsive Image Styles
+#### Responsive Image Styles
 * [Responsive Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-responsive.html)
 * [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8)
 * [How to Set Up Responsive Images in Drupal 8](https://www.prometsource.com/blog/how-set-responsive-images-drupal-8)  
