@@ -786,7 +786,8 @@ composer outdated "drupal/*"
 composer update drupal/<module> --with-dependencies --dry-run
 composer update drupal/<module> --with-dependencies
 ...
-drush updb --entity-updates
+drush updb --entity-updates  # Drupal version < 8.7
+drush updb --entity-updates  # Drupal version >= 8.7
 drush cex
 drush cr
 ```
