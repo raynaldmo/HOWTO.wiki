@@ -971,10 +971,18 @@ $ cw-rsync-files <remote_host_user_name> <remote_host_ip> <site_name>
 * CDN
 
 ### Site Updates
+#### Core, Themes and Modules
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
 * Be careful exporting custom blocks !
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
   * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
+
+#### Database and Configuration
+```drush updatedb -y; drush config-import -y;
+
+#### Content
+TBD
+
 * Every Drupal 8 deployment must run through the following command chain without errors
 ```
 drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
@@ -987,5 +995,4 @@ drush updb
 # same as above but do enity schema updates
 # drush updb --entity-updates
 ```
-## Applying Patches
 
