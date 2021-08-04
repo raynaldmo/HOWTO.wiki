@@ -945,10 +945,13 @@ drush cr
   * Launch site via given URL: ```http://phpstack-xxxxxx-yyyyyyy.cloudwaysapps.com/web```
 * Sync files from local to production
   * [How To Use Rsync to Sync Local and Remote Directories](https://www.digitalocean.com/community/tutorials/how-to-use-rsync-to-sync-local-and-remote-directories)
-  * From local site
-    * ```cd web/sites/default``` directory
-    * ```rsync -azPnv files/ username@remotehost_ip:/home/master/applications/sitename/public_html/web/sites/default/files  # dry run```
-    * ```rsync -azPv files/ username@remotehost_ip:/home/master/applications/sitename/public_html/web/sites/default/files```
+  * From local site run cw-rsync-files.sh from Drupal root directory
+```
+$ cd <drupal_root_dir>
+$ ls
+Development	README.md	composer.json	composer.lock	vendor		web
+$ cw-rsync-files <remote_host_user_name> <remote_host_ip> <site_name>
+``
 
 ### Launch Live Site
 * [How Do I Take My Website Live from Cloudways?](https://support.cloudways.com/how-do-i-take-my-website-live-from-cloudways/)
