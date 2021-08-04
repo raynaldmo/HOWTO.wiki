@@ -951,7 +951,7 @@ $ cd <drupal_root_dir>
 $ ls
 Development	README.md	composer.json	composer.lock	vendor		web
 $ cw-rsync-files <remote_host_user_name> <remote_host_ip> <site_name>
-``
+```
 
 ### Launch Live Site
 * [How Do I Take My Website Live from Cloudways?](https://support.cloudways.com/how-do-i-take-my-website-live-from-cloudways/)
