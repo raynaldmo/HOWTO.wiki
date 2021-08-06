@@ -413,8 +413,8 @@ but instead renders selected regions (and the assigned blocks)
 
 ## Search Page
 * _Page_ template ```page.html.twig``` is used by default
-* Templates ```core/modules/system/templates/form.html.twig``` and ```core/modules/system/templates/item-list.html.twig``` are  
-used by default
+* Templates ```core/modules/system/templates/form.html.twig``` and ```core/modules/system/templates/item-list.html.twig```  
+are used by default
 
 ## Webform
 
