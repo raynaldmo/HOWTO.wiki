@@ -310,6 +310,9 @@ custom Twig template
   * [Panelizer](https://www.drupal.org/project/panelizer)  
   * Allows you to use panels on any _Entity_ type
 
+## CKEditor
+* [Buttons not appearing for CKEditor](https://www.drupal.org/project/drupal/issues/2649546)
+  * See explanation #4
 
 ## Menus
 * [How to add a Login / Logout link in Main navigation menu](https://drupal.stackexchange.com/questions/206601/how-to-add-a-login-logout-link-in-main-navigation-menu)
