@@ -257,6 +257,7 @@ _TBD_
 ## Content / Content Types
 * [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
 * [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
+* [How to Install CKEditor Plugins in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-install-ckeditor-plugins-in-drupal-8/)
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 
