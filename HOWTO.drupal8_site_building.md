@@ -250,6 +250,8 @@
 * [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links)
 * [Single Page Site](https://www.drupal.org/project/single_page_site)
 * [Recreate Block Content](https://www.drupal.org/project/recreate_block_content)
+* [Calendar](https://www.drupal.org/project/calendar)
+  * [How to Create a Calendar in Drupal 8](https://www.ostraining.com/blog/drupal/d8-calendar/)
 
 ## Planning
 _TBD_
