@@ -917,6 +917,7 @@ drush cr
   * Delete ```@file``` annotation
   * Change configuration directory to ```sites/default/config/sync```
 * Create ```settings.prod.php``` file
+* _**IMPORTANT:**_ Configure Config Split module _before_ initial config export
 * Check and export initial configuration
   * ```ddev drush cex```
   * ```ddev drush cst```
