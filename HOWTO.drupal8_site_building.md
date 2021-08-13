@@ -669,7 +669,8 @@ drush cim --preview=diff
 [Search (drupalize.me)](https://drupalize.me/topic/search)  
 
 # Drupal Security 
-* https://www.drupal.org/security/secure-configuration  
+* [Securing your site](https://www.drupal.org/security/secure-configuration)
+* [Useful Tips for Securing your Drupal Site](https://www.ostraining.com/blog/drupal/useful-tips-for-securing-your-drupal-site/)
 * http://resources.infosecinstitute.com/15-security-modules-for-drupal-to-make-website-secure  
 * https://www.drupal.org/node/244924
 
