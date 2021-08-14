@@ -206,12 +206,11 @@
 * [Drupal E-commerce](https://www.adcisolutions.com/knowledge/how-create-ecommerce-website-drupal?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_478_03_18_2021)
 
 # Drupal 8 Site Building 
-* [Webwash - Drupal 8 Site Building Master Class](https://www.webwash.net/product/drupal-site-building-masterclass/)
-* [Guardr for Drupal 8: Meeting Enterprise Security Requirements](https://www.mediacurrent.com/blog/guardr-drupal-8-meeting-enterprise-security-requirements?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170518)  
+* [Webwash - Drupal 8 Site Building Master Class](https://www.webwash.net/product/drupal-site-building-masterclass/) 
 * [The Right Tool for the Job: Content Layout in Drupal 8](https://www.youtube.com/watch?v=r7BpRRgdnqo)  
 * [Best Practice Site Architecture in D8](https://pantheon.io/resources/best-practice-drupal-8?utm_medium=Online%20Advertising&utm_source=Weekly%20Drop&utm_content=Drupal%208%20Webinar&utm_ad_group_name=Text&utm_campaign=2018%20Weekly%20Drop)  
 * [Page Builder Tools in Drupal 8.5](https://www.ostraining.com/blog/drupal/drupal-85/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_328_03_01_2018)  
-* [How to Create a Private, Online Drupal Environment](https://www.ostraining.com/blog/drupal/drupal-8-private-online-development/)  
+ 
 * Building a Drupal site involves the following activities
   * Planning
   * Content / Content Type Design
@@ -675,10 +674,11 @@ drush cim --preview=diff
 * [Securing your site](https://www.drupal.org/security/secure-configuration)
 * [Securing file permissions and ownership D8/D9](https://www.drupal.org/docs/security-in-drupal/securing-file-permissions-and-ownership)
 * [ Securing file permissions and ownership D6/D7](https://www.drupal.org/node/244924)
+* [How to Create a Private, Online Drupal Environment](https://www.ostraining.com/blog/drupal/drupal-8-private-online-development/) 
+* [Guardr for Drupal 8: Meeting Enterprise Security Requirements](https://www.mediacurrent.com/blog/guardr-drupal-8-meeting-enterprise-security-requirements?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170518) 
 * To prevent _HTTP Host header spoofing_ see
   * [Trusted Host settings](https://www.drupal.org/node/1992030)
   * [Where Is the base_url Option in Drupal 8?](https://x-team.com/blog/base_url-drupal-8/)
-* http://resources.infosecinstitute.com/15-security-modules-for-drupal-to-make-website-secure  
 
 # Drupal DevOps
 ## Local Development
