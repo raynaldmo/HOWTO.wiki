@@ -672,8 +672,8 @@ drush cim --preview=diff
 # Drupal Security
 * [Useful Tips for Securing your Drupal Site](https://www.ostraining.com/blog/drupal/useful-tips-for-securing-your-drupal-site/)
 * [Securing your site](https://www.drupal.org/security/secure-configuration)
-* [Securing file permissions and ownership D8/D9](https://www.drupal.org/docs/security-in-drupal/securing-file-permissions-and-ownership)
-* [ Securing file permissions and ownership D6/D7](https://www.drupal.org/node/244924)
+* [Securing file permissions and ownership - D8/D9 version](https://www.drupal.org/docs/security-in-drupal/securing-file-permissions-and-ownership)
+* [ Securing file permissions and ownership - D6/D7 version](https://www.drupal.org/node/244924)
 * [How to Create a Private, Online Drupal Environment](https://www.ostraining.com/blog/drupal/drupal-8-private-online-development/) 
 * [Guardr for Drupal 8: Meeting Enterprise Security Requirements](https://www.mediacurrent.com/blog/guardr-drupal-8-meeting-enterprise-security-requirements?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170518) 
 * To prevent _HTTP Host header spoofing_ see
