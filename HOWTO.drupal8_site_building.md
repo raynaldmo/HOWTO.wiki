@@ -673,6 +673,9 @@ drush cim --preview=diff
 * [Useful Tips for Securing your Drupal Site](https://www.ostraining.com/blog/drupal/useful-tips-for-securing-your-drupal-site/)
 * http://resources.infosecinstitute.com/15-security-modules-for-drupal-to-make-website-secure  
 * https://www.drupal.org/node/244924
+* To prevent _HTTP Host header spoofing_ see
+  * [Trusted Host settings](https://www.drupal.org/node/1992030)
+  * [Where Is the base_url Option in Drupal 8?](https://x-team.com/blog/base_url-drupal-8/)
 
 # Drupal DevOps
 ## Local Development
