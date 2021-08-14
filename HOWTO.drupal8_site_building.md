@@ -250,6 +250,8 @@
 * [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links)
 * [Single Page Site](https://www.drupal.org/project/single_page_site)
 * [Recreate Block Content](https://www.drupal.org/project/recreate_block_content)
+* [Configuration Split](https://www.drupal.org/project/config_split)
+  * [Set up and Use Configuration Split Module](https://drupalize.me/tutorial/set-and-use-configuration-split-module?p=2458)
 * [Calendar](https://www.drupal.org/project/calendar)
   * [How to Create a Calendar in Drupal 8](https://www.ostraining.com/blog/drupal/d8-calendar/)
 
@@ -668,14 +670,15 @@ drush cim --preview=diff
 [Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)  
 [Search (drupalize.me)](https://drupalize.me/topic/search)  
 
-# Drupal Security 
-* [Securing your site](https://www.drupal.org/security/secure-configuration)
+# Drupal Security
 * [Useful Tips for Securing your Drupal Site](https://www.ostraining.com/blog/drupal/useful-tips-for-securing-your-drupal-site/)
-* http://resources.infosecinstitute.com/15-security-modules-for-drupal-to-make-website-secure  
-* https://www.drupal.org/node/244924
+* [Securing your site](https://www.drupal.org/security/secure-configuration)
+* [Securing file permissions and ownership D8/D9](https://www.drupal.org/docs/security-in-drupal/securing-file-permissions-and-ownership)
+* [ Securing file permissions and ownership D6/D7](https://www.drupal.org/node/244924)
 * To prevent _HTTP Host header spoofing_ see
   * [Trusted Host settings](https://www.drupal.org/node/1992030)
   * [Where Is the base_url Option in Drupal 8?](https://x-team.com/blog/base_url-drupal-8/)
+* http://resources.infosecinstitute.com/15-security-modules-for-drupal-to-make-website-secure  
 
 # Drupal DevOps
 ## Local Development
