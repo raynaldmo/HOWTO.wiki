@@ -671,6 +671,8 @@ drush cim --preview=diff
 
 # Drupal Security
 * [Useful Tips for Securing your Drupal Site](https://www.ostraining.com/blog/drupal/useful-tips-for-securing-your-drupal-site/)
+* [How to Keep Drupal 8 Sites Safe](https://www.ostraining.com/class/drupal-8-security/)
+* [A Security Checklist for Drupal 8 Sites with Private Data](https://www.lullabot.com/articles/security-checklist-drupal-8-sites-private-data)
 * [Securing your site](https://www.drupal.org/security/secure-configuration)
 * [Securing file permissions and ownership - D8/D9 version](https://www.drupal.org/docs/security-in-drupal/securing-file-permissions-and-ownership)
 * [ Securing file permissions and ownership - D6/D7 version](https://www.drupal.org/node/244924)
