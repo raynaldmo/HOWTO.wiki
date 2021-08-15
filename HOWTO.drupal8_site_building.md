@@ -719,10 +719,16 @@ composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
 ### Installation with ```ddev-site-install``` script
 * Creates a vanilla Drupal 8 / 9 sites with a handful of useful contrib modules
 * Run ddev-site-install script
-* After site is successfully built - update ```settings.ddev.php``` file
-  * Remove comment at top of ```settings.ddev.php``` file - this will prevent ddev from modifying this file
-  * In ```settings.ddev.php``` set  ```$settings['config_sync_directory'] = 'sites/default/config/sync'```
+* After site is successfully built
+  * Create PhpStorm project for site
+  * Update ```settings.ddev.php``` file
+    * Remove comment at top of ```settings.ddev.php``` file - this will prevent ddev from modifying this file
+    * Set  ```$settings['config_sync_directory'] = 'sites/default/config/sync'```
+    * Add ```$config['config_split.config_split.development']['status'] = TRUE;```
 * Update ```settings.prod.php``` ```$settings['hash_salt']``` with value in ```settings.ddev.php```
+* Check that ```settings.php``` and ```settings.local.php``` look ok
+* Execute ```ddev drush st and  ddev drush cr```
+* Login to site and check all applicable modules are enabled and configured
 * Export initial database
 ```
 ddev export-db --file=Development/db/db-03-29-21.sql.gz
