@@ -1010,7 +1010,9 @@ $ cw-rsync-files <remote_host_user_name> <remote_host_ip> <site_name>
   * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
 
 #### Database and Configuration
-```drush updatedb -y; drush config-import -y;
+```
+drush updatedb -y; drush config-import -y;
+```
 
 #### Content
 TBD
@@ -1018,8 +1020,6 @@ TBD
 * Every Drupal 8 deployment must run through the following command chain without errors
 ```
 drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
-```
-
 ```
 # apply database updates (same as running update.php)
 drush updb
