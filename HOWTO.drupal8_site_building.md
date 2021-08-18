@@ -683,84 +683,7 @@ drush cim --preview=diff
   * [Trusted Host settings](https://www.drupal.org/node/1992030)
   * [Where Is the base_url Option in Drupal 8?](https://x-team.com/blog/base_url-drupal-8/)
 
-# Drupal DevOps
-## Local Development
-* [Installing Drupal](https://www.drupal.org/docs/installing-drupal)
-* [Drupal core release cycle: major, minor, and patch releases](https://www.drupal.org/about/core/policies/core-release-cycles/schedule)
-* [A Guided Tour of Drupal's Settings.php](https://www.ostraining.com/blog/drupal/settings-php/)
-* Use composer to download code
-* [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)
-* _**Note:**_ As of the release of Drupal 8.8.0 - the recommend composer template changed from  
-```drupal-composer/drupal-project``` to the officially supported ```drupal/recommended-project```
-```
-composer create-project drupal/recommended-project:VERSION <directory>
-composer create-project drupal/recommended-project:9.1.8 .
-```
-* _**Note:**_ If using MAMP-Pro for local development be sure to set ```"Run server as: User <user_name>```
-otherwise file permissions errors will occur during installation
-* Install site by pointing browser to ```<site_name>.local/install.php``` ex: ```d8sites.local/install.php```
-* After installation is complete, ```<site_directory>/web/sites/default/settings.php``` file
-should have been created
-* If for some reason ```settings.php``` file is NOT created
-  *  Manually create ```settings.php``` file
-  ```
-  cp <site_dir>/web/sites/default/default.settings.php <site_dir>/web/sites/default/settings.php
-  ```
-  * Add database credentials using ```$database[]``` array
-  * Generate ```$settings['hash_salt']```
-  ```
-  # One way to generate hash-salt
-  drush php-eval 'echo \Drupal\Component\Utility\Crypt::randomBytesBase64(55) . "\n";'
-  ```
-* Install Drupal Console
-```
-composer require drupal/console:~1.0 --prefer-dist --optimize-autoloader
-```
-### Installation with ```ddev-site-install``` script
-* Creates a vanilla Drupal 8 / 9 sites with a handful of useful contrib modules
-* Run ddev-site-install script
-* After site is successfully built
-  * Create PhpStorm project for site
-  * Update ```settings.ddev.php``` file
-    * Remove comment at top of ```settings.ddev.php``` file - this will prevent ddev from modifying this file
-    * Set  ```$settings['config_sync_directory'] = 'sites/default/config/sync'```
-    * Add ```$config['config_split.config_split.development']['status'] = TRUE;```
-* Update ```settings.prod.php``` ```$settings['hash_salt']``` with value in ```settings.ddev.php```
-* Check that ```settings.php``` and ```settings.local.php``` look ok
-* Execute ```ddev drush st and  ddev drush cr```
-* Login to site and check all applicable modules are enabled and configured
-* Export initial database
-```
-ddev export-db --file=Development/db/db-03-29-21.sql.gz
-```
-* Export initial configuration
-```
-# Configuration will be exported to web/sites/default/config/sync/
-ddev drush cex
-```
-* Perform initial commit
-```
-git init
-git add .
-git ci -m "Initial commit"
-```
-  
-### Installation with RNJ Profile
-* [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
-* [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
-* [Install Profile Generator](https://www.drupal.org/project/install_profile_generator)
-* _**TBD**_
-
-### Distribution Installation
-* [Drupal 8: Should I choose a distribution or just stick with vanilla?](https://medium.com/@sjencina/drupal-8-should-i-choose-a-distribution-or-just-stick-with-vanilla-8d37544e48a7)
-* [Introducing the Rain Install Profile for Drupa](https://www.mediacurrent.com/blog/introducing-rain-install-profile-drupal)
-
-## Drush
-* Drupal 9 requires Drush version 10+
-* Install Drush using composer ```composer require drush/drush```
-* _**ddev**_ uses drush version installed by composer ```(vendor/drush/drush/drush)```
-
-## Composer
+# Composer
 * [Drupal Composer](http://drupal-composer.org/)  
 * [Using Composer](https://www.drupal.org/docs/develop/using-composer)  
 * [Tips for Managing Drupal 8 projects with Composer](https://www.jeffgeerling.com/blog/2017/tips-managing-drupal-8-projects-composer)  
@@ -768,7 +691,8 @@ git ci -m "Initial commit"
 * [Drupal 8 Composer Best Practices](https://www.lullabot.com/articles/drupal-8-composer-best-practices?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
 * [Deploying a Composer-managed Drupal application to a hosting environment.](https://drupalize.me/tutorial/deploy-hosting-environment?p=3233)
 * [Commit your Composer-managed files to version control ](http://www.noreiko.com/blog/commit-your-composer-managed-files-version-control)
-### Version patterns
+
+## Version patterns
 * Latest stable version that is greater than or equal to 1.0
   * Use ^1.0
 * Always dev version (ignore stable versions)
@@ -776,7 +700,7 @@ git ci -m "Initial commit"
 * Exact version
   * Use 1.14 etc.
 
-### Caret (^) vs Tilde (~)
+## Caret (^) vs Tilde (~)
 * Tilde only allows the last specified number to change
 * Caret follows semantic versioning, so everything after the
 "major" version number can change
@@ -792,7 +716,7 @@ git ci -m "Initial commit"
 * Both operators tell Composer 'use at least this version or higher', but the ~ says "stay within the same minor release (8.3.x)", while the ^ says "stay within the same major release (all releases up to, but not including, 9.0.0)".
 * _**For Drupal modules use Caret when specifying versions**_
 
-### Adding a New Module
+## Adding a New Module
 ```bash 
 # Download and add version 1.0 or whatever is the latest release in 
 # the 8.x-1.x release series 
@@ -811,9 +735,8 @@ composer require "drupal/modulename:1.x-dev"
 # Download and install latest in 1.0 series but not
 # version 1.17
 composer require "drupal/modulename:^1.0 != 1.17"
-
 ```
-### Updating Modules
+## Updating Modules
 * See what modules need updating
 ```
 composer outdated "drupal/*"
@@ -828,7 +751,7 @@ drush updb --entity-updates  # Drupal version >= 8.7
 drush cex
 drush cr
 ```
-### Removing Modules
+## Removing Modules
 ```
 # Un-install module first
 drush pmu -y modulename
@@ -837,7 +760,7 @@ drush pmu -y modulename
 composer remove drupal/modulename
 ```
 
-### Development Dependencies
+## Development Dependencies
 ```bash
 # Use --dev flag. Module will be put in require-dev section
 composer require --dev drupal/modulename
@@ -846,7 +769,7 @@ composer require --dev drupal/modulename
 composer install --no-dev
 ```
 
-### Patching Modules
+## Patching Modules
 * [ cweagans / composer-patches ](https://github.com/cweagans/composer-patches)
 * [Composer-Patches: The Dependency You Never Knew You Needed ](https://www.mediacurrent.com/blog/composer-patches-dependency-your-project-needs/)
 * Steps
@@ -877,7 +800,7 @@ composer install --no-dev
     }
     ...       
 ```
-### Regenerate Lock File
+## Regenerate Lock File
 ```
 # Validate ```composer.json``` file
 composer validate
@@ -886,7 +809,7 @@ composer validate
 composer update nothing OR
 composer update --lock
 ```
-### Updating Drupal Core
+## Updating Drupal Core
 * [Drupal Core Release Schedule](https://www.drupal.org/about/core/policies/core-release-cycles/schedule)
 * [Releases for Drupal Core](https://www.drupal.org/project/drupal/releases)
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
@@ -911,126 +834,6 @@ composer require 'drupal/core-recommended:8.9.16' --update-with-all-dependencies
 # dev release
 composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies --dry-run
 composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies
-
-drush updb --entity-updates
-drush cex
-drush cr
-```
-## Deployment
-* Use Cloudways Cloud Hosting
-* [Cloudways Review  – How it Differs from Traditional Web Hosting](https://www.coralnodes.com/cloudways-hosting-review/)
-* [How to Install Drupal on DigitalOcean ](https://www.cloudways.com/blog/install-drupal-on-digitalocean/)
-* [Guide to Connecting to Your Application Using SSH/SFTP](https://support.cloudways.com/how-to-connect-to-your-application-using-sftp-ssh/)
-* [ Set Up SSH Keys](https://support.cloudways.com/how-to-access-your-server-using-ssh-keys/)
-
-### Initial Site Deployment
-* **ON LOCAL MACHINE**
-* Create local site (with the same DRUPAL_VERSION) using ```ddev-site-install.sh``` script
-* Launch local site
-* Launch PhpStorm and create project for site
-* Check that ```.gitignore``` is correct
-* In ```settings.ddev.php``` 
-  * Delete ```@file``` annotation
-  * Change configuration directory to ```sites/default/config/sync```
-* Create ```settings.prod.php``` file
-* _**IMPORTANT:**_ Configure Config Split module _before_ initial config export
-* Check and export initial configuration
-  * ```ddev drush cex```
-  * ```ddev drush cst```
-* Export initial db snapshot
-  * ```ddev export-db --file=Development/db/05-18-2021.sql.gz```
-* Commit initial file snapshot to git
-  * ```git init```
-  * ```git config user.email <username>@company.com```
-  * ```git add .```
-  * ```git ci -m "Initial commit"```
-* Login to Bitbucket (BB)
-  * Create Bitbucket repo
-  * Use _git over SSH_
-  * Add public key for Git SSH access from local machine
-    * [Set up an SSH key](https://support.atlassian.com/bitbucket-cloud/docs/set-up-an-ssh-key/)
-    * **NOTE:** public key may have already been added
-    * Go to Personal settings and add public SSH key (```id_rsa.pub```)
-* Push initial commit to BB repo
-  * ```git remote add origin git@bitbucket.org:<user-name>/<site-name>.git```
-  * ```git remote -v```
-  * ```git push -u origin master```
-* **On CLOUDWAYS SERVER**
-* Create new site
-  * Add Applications -> PHP -> Custom App
-  * Go to Application Management -> Deployment Via Git
-    * Generate SSH public key and add to BB repo
-    * This public key is for Git access from Cloudways server
-    * Click START DEPLOYMENT to pull in code from BB repo
-* SSH into Cloudways server
-  * Go to site directory
-  * Copy ```settings.prod.php``` to ```settings.php```
-  * Fill in database credentials in ```settings.php```
-* Import initial database snapshot
-  * Go to Application Management -> Access Details
-  * Click LAUNCH DATABASE MANAGER
-  * Click Import
-  * Browse for ```mm-dd-yyyy.sql.gz``` file (will be under Local machine site ```Development/db``` directory)
-  * Click Execute
-* Check site status with drush
-  * ```alias drush='vendor/drush/drush/drush'```
-  * ```drush cr```
-  * ```drush st``` 
-  * ```drush cst```
-  * ```drush updbst```
-* Launch production site
-  * Go to Application Management -> Access Details -> Application URL
-  * Launch site via given URL: ```http://phpstack-xxxxxx-yyyyyyy.cloudwaysapps.com/web```
-* Sync files from local to production
-  * [How To Use Rsync to Sync Local and Remote Directories](https://www.digitalocean.com/community/tutorials/how-to-use-rsync-to-sync-local-and-remote-directories)
-  * From local site run cw-rsync-files.sh from Drupal root directory
-```
-$ cd <drupal_root_dir>
-$ ls
-Development	README.md	composer.json	composer.lock	vendor		web
-$ cw-rsync-files <remote_host_user_name> <remote_host_ip> <site_name>
 ```
 
-### Launch Live Site
-* [How Do I Take My Website Live from Cloudways?](https://support.cloudways.com/how-do-i-take-my-website-live-from-cloudways/)
-* Steps to Complete:
-  * Register Domain name, Map Domain & Manage DNS Records
-    * Use [namecheap](https://namecheap.com) to register domain name
-    * Use [whatmydns.net](https://www.whatsmydns.net/) to check domain name propagation to DNS
-  * Secure Site Using HTTPS
-  * Configure Email
-  * Set up and configure CDN
-  
-* Security check
-* Malware scanner
-* SEO 
-* Backup
-* Spam Control
-* CDN
-
-### Site Updates
-#### Core, Themes and Modules
-* [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
-* Be careful exporting custom blocks !
-  * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
-  * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
-
-#### Database and Configuration
-```
-drush updatedb -y; drush config-import -y;
-```
-
-#### Content
-TBD
-
-* Every Drupal 8 deployment must run through the following command chain without errors
-```
-drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
-```
-# apply database updates (same as running update.php)
-drush updb
-
-# same as above but do enity schema updates
-# drush updb --entity-updates
-```
 
