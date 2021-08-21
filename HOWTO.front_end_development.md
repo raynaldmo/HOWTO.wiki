@@ -1673,6 +1673,11 @@ background-clip         /* Defines whether background extends underneath border 
 background-attachment   /* Sets the scrolling behavior of the background image */
 ```
 * Use ```background-size and background-position``` to control position and cropping within image container
+* ```background-size: contain``` is like zoom fit
+  * ```contain``` adjusts image size to match the larger dimension among width and height
+* ```background cover``` is like zoom fill
+  * ```cover``` adjusts image size to match the smaller dimension among width and height
+* See [CSS background image to fit width, height should auto-scale in proportion](https://stackoverflow.com/questions/9262861/css-background-image-to-fit-width-height-should-auto-scale-in-proportion)
 
 ```css
 /* Make image fill container and center image */
