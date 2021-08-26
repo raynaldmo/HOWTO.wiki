@@ -1,3 +1,5 @@
+
+
 ## Resources
 [GitHub Git repo](https://github.com/git/git)  
 [Git Extras](https://github.com/tj/git-extras)  
@@ -63,7 +65,6 @@ _Diagram of Object Store Objects_
 
 
 #### Git Branches
-
 
 
 #### Configuration Files
@@ -1062,6 +1063,17 @@ git filter-branch
 # consistency check of working dir and object store
 git fsck
 ```
+
+## Drupal Git
+* [Drupal.org - Getting Involved Guide](https://www.drupal.org/getting-involved-guide)  
+* [Getting started with Git on Drupal.ort](https://www.drupal.org/node/1013552)  
+* [Patches](https://www.drupal.org/patch)  
+* [Making a Drupal patch with Git](https://www.drupal.org/node/707484)  
+* [Git Best Practices: Upgrading the Patch Process](https://www.lullabot.com/articles/git-best-practices-upgrading-the-patch-process)  
+* [Advanced patch contributor guide](https://www.drupal.org/node/1054616)  
+* [Applying and Creating Patches with Git](https://drupalize.me/videos/applying-and-creating-patches-git?p=1173)  
+* [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
+* [Maintaining contrib modules using drush qnd and PHPStorm](https://www.achieveinternet.com/enterprise-drupal-blogs/maintaining-contrib-modules-using-drush-qd-and-phpstorm)
 
 ```bash
 - Some terminologies:
