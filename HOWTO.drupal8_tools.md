@@ -101,60 +101,8 @@ The following articles provided fodder for this solution:
 * http://www.jpstacey.info/blog/2014-04-07/switching-between-drush-major-versions  
 * http://docs.drush.org/en/master/install/  
 
-### Import and Export Drupal site database
-``` bash
-Raynalds-iMac:drupal6-devel raynald$ pwd
-/Users/raynald/PhpStormProjects/drupal6-devel
 
-Raynalds-iMac:drupal6-devel raynald$ drush sql-dump --gzip --result-file=Development/backups/drupal6-devel.sql
-    Database dump saved to Development/backups/drupal6-devel.sql.gz                                                                                   [success]
 
-Raynalds-iMac:drupal6-devel raynald$ ll -h Development/backups/drupal6-devel.sql*
--rw-r--r--  1 raynald  staff   348K Jun 26 20:20 Development/backups/drupal6-devel.sql.gz
 
-```
-#### Import
-
-``` bash
-# run all commands from site's Drupal root directory
-Raynald-Mompoints-MacBook-Pro:drupal6-devel Raynald$ pwd
-/Users/Raynald/PhpstormProjects/drupal6-devel
-
-# drop existing database
-Raynald-Mompoints-MacBook-Pro:drupal6-devel Raynald$ drush sql-drop
-Do you really want to drop all tables in the database drupal6-devel? (y/n): y
-
-# create new database
-Raynald-Mompoints-MacBook-Pro:drupal6-devel Raynald$ drush sql-create
-Creating database drupal6-devel. Any possible existing database will be dropped!
-Do you really want to continue? (y/n): y
-
-# unzip database file
-Raynald-Mompoints-MacBook-Pro:drupal6-devel Raynald$ gzip -d -k Development/backups/drupal6-devel.sql.gz
-
-# import database
-Raynald-Mompoints-MacBook-Pro:drupal6-devel Raynald$ drush sqlc < Development/backups/drupal6-devel.sql
-
-```
-
-####  Export / Archive
-``` bash
-drush ard --destination=Development/backups/drupal6-example-backup.tar --tar-options="--exclude=.git"
-Archive saved to /Users/raynald/PhpStormProjects/drupal6-example/Development/backups/drupal6-example-backup.tar
-
-#### Restore archive
-drush archive-restore Development/backups/drupal6-example-backup.tar --destination="/var/www/d6-robots.example.com/public_html" --overwrite --db-url=mysql://root:root@127.0.0.1/d6-robots.example.com
-```
-
-## Drupal Git
-* [Drupal.org - Getting Involved Guide](https://www.drupal.org/getting-involved-guide)  
-* [Getting started with Git on Drupal.ort](https://www.drupal.org/node/1013552)  
-* [Patches](https://www.drupal.org/patch)  
-* [Making a Drupal patch with Git](https://www.drupal.org/node/707484)  
-* [Git Best Practices: Upgrading the Patch Process](https://www.lullabot.com/articles/git-best-practices-upgrading-the-patch-process)  
-* [Advanced patch contributor guide](https://www.drupal.org/node/1054616)  
-* [Applying and Creating Patches with Git](https://drupalize.me/videos/applying-and-creating-patches-git?p=1173)  
-* [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
-* [Maintaining contrib modules using drush qd and PHPStorm](https://www.achieveinternet.com/enterprise-drupal-blogs/maintaining-contrib-modules-using-drush-qd-and-phpstorm)
 
 
