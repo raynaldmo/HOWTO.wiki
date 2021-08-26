@@ -1,6 +1,8 @@
 Table of Contents  
 =================  
-      * [Resources](#resources)  
+  
+   * [Table of Contents](#table-of-contents)  
+   * [Resources](#resources)  
       * [Tips](#tips)  
       * [Git Concepts](#git-concepts)  
          * [Git Repository (repo)](#git-repository-repo)  
