@@ -81,7 +81,7 @@ Table of Contents
 * [A practical guide to building basic Drupal 8 modules](https://www.drupal.org/docs/8/creating-custom-modules/a-practical-guide-to-building-basic-drupal-8-modules)  
 * [Creating custom modules](https://www.drupal.org/docs/8/creating-custom-modules)  
 * [Drupal API Tutorials](http://www.jpstacey.info/d8api)  
-* [Drupal 8 Activity Cards](https://www.d8cards.com/)  
+* [d8 Cards](http://www.tanay.co.in/www.d8cards.com)
 * [Drupal 8 Activity Cards (Solutions)](https://www.carnaghan.com/series/drupal-8-activity-cards/)  
 * [BuildAModule Drupal8 Developer Prep](https://github.com/raynaldmo/drupal8-example/blob/master/Development/BAM-Drupal8-Devel-Prep/NOTES.txt)  
 * [Acquia - Building modules with Drupal 8](https://docs.acquia.com/articles/building-drupal-8-modules)  
