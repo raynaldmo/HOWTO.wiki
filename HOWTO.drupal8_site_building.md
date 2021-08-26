@@ -679,7 +679,16 @@ drush cim --preview=diff
   * [Trusted Host settings](https://www.drupal.org/node/1992030)
   * [Where Is the base_url Option in Drupal 8?](https://x-team.com/blog/base_url-drupal-8/)
 
-# Composer
+# Drupal Multisite
+
+
+# Drupal Development and Tools
+## DDEV-Local
+* [DDEV-Local](https://ddev.readthedocs.io/en/latest/)
+* [DDEV Drupal Multisite](https://github.com/drud/ddev-contrib/tree/master/recipes/drupal8-multisite)
+* [Sharing your DDEV-Local site via a public URL using "ddev share" and ngrok](https://www.drupaleasy.com/blogs/ultimike/2019/06/sharing-your-ddev-local-site-public-url-using-ddev-share-and-ngrok)
+
+## Drupal Composer
 * [Drupal Composer](http://drupal-composer.org/)  
 * [Using Composer](https://www.drupal.org/docs/develop/using-composer)  
 * [Tips for Managing Drupal 8 projects with Composer](https://www.jeffgeerling.com/blog/2017/tips-managing-drupal-8-projects-composer)  
@@ -687,8 +696,13 @@ drush cim --preview=diff
 * [Drupal 8 Composer Best Practices](https://www.lullabot.com/articles/drupal-8-composer-best-practices?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
 * [Deploying a Composer-managed Drupal application to a hosting environment.](https://drupalize.me/tutorial/deploy-hosting-environment?p=3233)
 * [Commit your Composer-managed files to version control ](http://www.noreiko.com/blog/commit-your-composer-managed-files-version-control)
+* [Using Composer to debug issues updating Drupal core](https://previousnext.com.au/blog/using-composer-debug-issues-updating-drupal-core?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170817)  
+* [THE SPECIAL CASE OF THE “DEV” STABILITY FLAG: FUNTIMES WITH COMPOSER!](https://blog.kalamuna.com/news/special-case-dev-stability-flag-funtimes-composer?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
+* [DRUPAL COMPOSER RECIPES](https://www.amazeelabs.com/en/drupal-composer-recipes)  
+* [Updating drupal/core with Composer - but Drupal core doesn't update](https://www.jeffgeerling.com/blog/2018/updating-drupalcore-composer-drupal-core-doesnt-update?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_332_03_29_2018)  
+* [USING `COMPOSER OUTDATED` TO MANAGE DRUPAL DEPENDENCIES](https://chromatichq.com/blog/using-composer-outdated-manage-drupal-dependencies?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_332_03_29_2018)  
 
-## Version patterns
+### Version patterns
 * Latest stable version that is greater than or equal to 1.0
   * Use ^1.0
 * Always dev version (ignore stable versions)
@@ -696,7 +710,7 @@ drush cim --preview=diff
 * Exact version
   * Use 1.14 etc.
 
-## Caret (^) vs Tilde (~)
+### Caret (^) vs Tilde (~)
 * Tilde only allows the last specified number to change
 * Caret follows semantic versioning, so everything after the
 "major" version number can change
@@ -712,7 +726,7 @@ drush cim --preview=diff
 * Both operators tell Composer 'use at least this version or higher', but the ~ says "stay within the same minor release (8.3.x)", while the ^ says "stay within the same major release (all releases up to, but not including, 9.0.0)".
 * _**For Drupal modules use Caret when specifying versions**_
 
-## Adding a New Module
+### Adding a New Module
 ```bash 
 # Download and add version 1.0 or whatever is the latest release in 
 # the 8.x-1.x release series 
@@ -732,7 +746,7 @@ composer require "drupal/modulename:1.x-dev"
 # version 1.17
 composer require "drupal/modulename:^1.0 != 1.17"
 ```
-## Updating Modules
+### Updating Modules
 * See what modules need updating
 ```
 composer outdated "drupal/*"
@@ -747,7 +761,7 @@ drush updb --entity-updates  # Drupal version >= 8.7
 drush cex
 drush cr
 ```
-## Removing Modules
+### Removing Modules
 ```
 # Un-install module first
 drush pmu -y modulename
@@ -756,7 +770,7 @@ drush pmu -y modulename
 composer remove drupal/modulename
 ```
 
-## Development Dependencies
+### Development Dependencies
 ```bash
 # Use --dev flag. Module will be put in require-dev section
 composer require --dev drupal/modulename
@@ -765,7 +779,7 @@ composer require --dev drupal/modulename
 composer install --no-dev
 ```
 
-## Patching Modules
+### Patching Modules
 * [ cweagans / composer-patches ](https://github.com/cweagans/composer-patches)
 * [Composer-Patches: The Dependency You Never Knew You Needed ](https://www.mediacurrent.com/blog/composer-patches-dependency-your-project-needs/)
 * Steps
@@ -796,7 +810,7 @@ composer install --no-dev
     }
     ...       
 ```
-## Regenerate Lock File
+### Regenerate Lock File
 ```
 # Validate ```composer.json``` file
 composer validate
@@ -805,7 +819,7 @@ composer validate
 composer update nothing OR
 composer update --lock
 ```
-## Updating Drupal Core
+### Updating Drupal Core
 * [Drupal Core Release Schedule](https://www.drupal.org/about/core/policies/core-release-cycles/schedule)
 * [Releases for Drupal Core](https://www.drupal.org/project/drupal/releases)
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
@@ -831,5 +845,49 @@ composer require 'drupal/core-recommended:8.9.16' --update-with-all-dependencies
 composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies --dry-run
 composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies
 ```
+
+## Drupal Console
+* [Drupal Console Documentation](https://drupalconsole.com/docs/en/getting/composer) 
+* [Learning Drupal 8 using Drupal Console](https://drupalize.me/blog/201507/learning-drupal-8-boilerplate-code)  
+* [Introduction to Drush and Drupal Console](https://pantheon.io/introduction-drush-and-drupal-console)  
+
+## Drush
+* [Drush - GitHub](https://github.com/drush-ops/drush)  
+* [Drush  - GitHub/releases](https://github.com/drush-ops/drush/releases)  
+* [Drush aliases](https://github.com/drush-ops/drush/blob/master/examples/example.aliases.drushrc.php)  
+* [Switching Drush Versions](https://www.lullabot.com/articles/switching-drush-versions)
+* [Debugging Drush commands with Xdebug and PHPStorm](https://www.lullabot.com/articles/debugging-drush-commands-with-xdebug-and-phpstorm)  
+
+### Export Site Database
+``` bash
+# run from site <project_root> e.g public_html/
+drush sql-dump --gzip --result-file=Development/db/08-01-2021.sql
+```
+#### Import Site Database
+``` bash
+# run from site <project_root> e.g public_html/
+# drop existing database
+drush sql-drop
+
+# create new database
+drush sql-create
+
+# unzip exported database file
+gzip -d -k Development/db/08-01-2021.sql.gz
+
+# import database
+drush sqlc < Development/backups/08-01-2021.sql
+
+```
+
+####  Export / Import Archive
+``` bash
+drush ard --destination=Development/backups/08-01-2021-backup.tar --tar-options="--exclude=.git"
+
+#### Restore archive
+drush archive-restore Development/backups/08-01-2021-backup.tar --destination="<project_root>" --overwrite --db-url=mysql://<db_user>:<db_passwd>@localhost/<db_name>
+```
+
+
 
 
