@@ -1,8 +1,6 @@
 
 Table of Contents  
 =================  
-  
-   * [Table of Contents](#table-of-contents)  
    * [Drupal 8 Resources](#drupal-8-resources)  
    * [Drupal 8 Improvements](#drupal-8-improvements)  
       * [Theming](#theming)  
