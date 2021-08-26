@@ -1,6 +1,5 @@
 Table of Contents  
 =================  
-  
       * [Resources](#resources)  
       * [Tips](#tips)  
       * [Git Concepts](#git-concepts)  
