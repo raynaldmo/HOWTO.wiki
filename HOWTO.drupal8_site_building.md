@@ -687,7 +687,8 @@ drush cim --preview=diff
   * [Where Is the base_url Option in Drupal 8?](https://x-team.com/blog/base_url-drupal-8/)
 
 # Drupal Multisite
-
+* [Multisite Drupal](https://www.drupal.org/docs/multisite-drupal)
+* [Drupal 8: Multi-Site Configuration With Configuration Split](https://www.hashbangcode.com/article/drupal-8-multi-site-configuration-configuration-split)
 
 # Drupal Development and Tools
 ## DDEV-Local
@@ -861,7 +862,8 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 ## Drush
 * [Drush - GitHub](https://github.com/drush-ops/drush)  
 * [Drush  - GitHub/releases](https://github.com/drush-ops/drush/releases)  
-* [Drush aliases](https://github.com/drush-ops/drush/blob/master/examples/example.aliases.drushrc.php)  
+* [Drush Site Aliases (D8+)](https://drupalize.me/tutorial/drush-site-aliases?p=2458)
+* [Drush aliases (D6/D7)](https://github.com/drush-ops/drush/blob/master/examples/example.aliases.drushrc.php)  
 * [Switching Drush Versions](https://www.lullabot.com/articles/switching-drush-versions)
 * [Debugging Drush commands with Xdebug and PHPStorm](https://www.lullabot.com/articles/debugging-drush-commands-with-xdebug-and-phpstorm)  
 
