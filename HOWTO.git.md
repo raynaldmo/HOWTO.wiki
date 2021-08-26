@@ -41,7 +41,7 @@ Table of Contents
             * [Utility functions](#utility-functions)  
       * [Drupal Git](#drupal-git)  
 
-## Resources
+# Resources
 [GitHub Git repo](https://github.com/git/git)  
 [Git Extras](https://github.com/tj/git-extras)  
 [giteveryday Manual Page](https://www.kernel.org/pub/software/scm/git/docs/giteveryday.html#PARTICIPANT)  
