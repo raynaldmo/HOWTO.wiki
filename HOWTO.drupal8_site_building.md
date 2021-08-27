@@ -878,14 +878,11 @@ drush sql:dump --gzip --result-file=../Development/db/08-01-2021.sql
 # drop existing database
 drush sql-drop
 
-# create new database
+# create new database (if necessary)
 drush sql-create
 
-# unzip exported database file
-gzip -d -k Development/db/08-01-2021.sql.gz
-
 # import database
-drush sqlc < Development/backups/08-01-2021.sql
+gunzip -c Development/db/08-27-2021.sql.gz | ddev drush sqlc
 
 ```
 ###  Export / Import Archive
