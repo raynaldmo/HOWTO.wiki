@@ -870,7 +870,7 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 ### Export Site Database
 ``` bash
 # run from site <project_root> e.g public_html/
-drush sql-dump --gzip --result-file=Development/db/08-01-2021.sql
+drush sql:dump --gzip --result-file=../Development/db/08-01-2021.sql
 ```
 ### Import Site Database
 ``` bash
@@ -888,11 +888,10 @@ gzip -d -k Development/db/08-01-2021.sql.gz
 drush sqlc < Development/backups/08-01-2021.sql
 
 ```
-
 ###  Export / Import Archive
 ``` bash
 drush ard --destination=Development/backups/08-01-2021-backup.tar --tar-options="--exclude=.git"
-
+```
 #### Restore archive
 drush archive-restore Development/backups/08-01-2021-backup.tar --destination="<project_root>" --overwrite --db-url=mysql://<db_user>:<db_passwd>@localhost/<db_name>
 ```
