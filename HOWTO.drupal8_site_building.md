@@ -689,6 +689,7 @@ drush cim --preview=diff
 # Drupal Multisite
 * [Multisite Drupal](https://www.drupal.org/docs/multisite-drupal)
 * [Drupal 8: Multi-Site Configuration With Configuration Split](https://www.hashbangcode.com/article/drupal-8-multi-site-configuration-configuration-split)
+* [Config Split: A Guide to Conditional Configuration in Drupal 9](https://mikemadison.net/blog/2020/8/5/config-split-a-guide-to-conditional-configuration-in-drupal-9)
 
 # Drupal Development and Tools
 ## DDEV-Local
