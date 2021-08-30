@@ -766,7 +766,7 @@ composer update drupal/<module> --with-dependencies --dry-run
 composer update drupal/<module> --with-dependencies
 ...
 drush updb --entity-updates  # Drupal version < 8.7
-drush updb --entity-updates  # Drupal version >= 8.7
+drush updb                   # Drupal version >= 8.7
 drush cex
 drush cr
 ```
@@ -861,11 +861,12 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
 * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
 * After any core / module / theme update always run
-  * drush cst
-  * drush updbst
-  * drush cim
-  * druh updb
- 
+  * ```drush updbst```
+  * ```druh updb```
+  * ```drush cst```
+  * ```drush cex```
+* Commit code to git
+
 #### Content
 * Use rsync script
 
