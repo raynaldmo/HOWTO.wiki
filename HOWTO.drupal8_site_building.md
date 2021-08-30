@@ -855,6 +855,20 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies
 ```
 
+### Site Updates
+#### Core, Themes and Modules
+* Be careful exporting custom blocks !
+  * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
+* Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
+* After any core / module / theme update always run
+  * drush cst
+  * drush updbst
+  * drush cim
+  * druh updb
+ 
+#### Content
+* Use rsync script
+
 ## Drupal Console
 * [Drupal Console Documentation](https://drupalconsole.com/docs/en/getting/composer) 
 * [Learning Drupal 8 using Drupal Console](https://drupalize.me/blog/201507/learning-drupal-8-boilerplate-code)  
