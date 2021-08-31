@@ -691,6 +691,15 @@ drush cim --preview=diff
 * [Drupal 8: Multi-Site Configuration With Configuration Split](https://www.hashbangcode.com/article/drupal-8-multi-site-configuration-configuration-split)
 * [Config Split: A Guide to Conditional Configuration in Drupal 9](https://mikemadison.net/blog/2020/8/5/config-split-a-guide-to-conditional-configuration-in-drupal-9)
 
+# Drupal Remote Dashboard
+* [Drupal Remote Dashboard](https://www.drupal.org/project/drd)
+* [Drupal Remote Dashboard Documentation](https://www.drupal.org/docs/contributed-modules/drupal-remote-dashboard)
+* **NOTE:** Before adding a _core_, a Key an Encryption Method and an Encryption profile must be setup
+* See Instructions in:
+  * [Encrypt](https://www.drupal.org/project/encrypt)
+  * [Key](https://www.drupal.org/project/key)
+  * [Real AES](https://www.drupal.org/project/real_aes)
+* DRD Agent must be installed on all sites to be monitored
 # Drupal Development and Tools
 ## DDEV-Local
 * [DDEV-Local](https://ddev.readthedocs.io/en/latest/)
