@@ -398,9 +398,10 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
   dsm($vars);
 }
 
-
-
 ```
+## Theme Settings
+* [Using custom theme settings in templates in Drupal 8](https://sarahcodes.medium.com/using-custom-theme-settings-in-templates-in-drupal-8-925391b8cff1)
+
 # Theming Views
 * Views will most likely need custom styling
 * Three ways to approach this
