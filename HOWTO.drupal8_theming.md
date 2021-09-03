@@ -362,6 +362,44 @@ function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
     // Modify form
   }
 }
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter
+ */
+function THEME_theme_suggestions_container_alter(&$suggestions, $vars, $hook) {
+  $element = $vars['element'];
+  if (isset($element['#type'])) {
+    if ( $element['#type'] == 'webform_actions' &&  $element['#webform'] == 'newsletter_signup') {
+      // container--webform-actions-newsletter-signup.html.twig
+      $suggestions[] = 'container__' . $element['#type'] . '_' . $element['#webform'];
+    }
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter
+ */
+function THEME_theme_suggestions_input_alter(&$suggestions, $vars, $hook) {
+  $element = $vars['element'];
+  // Newsletter submit button
+  if (isset($element['#attributes']['data-twig-suggestion'])) {
+    // input--submit--webform-newsletter-submit.html.twig
+    $suggestions[] = 'input__' . $element['#type'] . '__' . $element['#attributes']['data-twig-suggestion'];
+  }
+
+  // Search form input field in Header
+  if ($element['#attributes']['name'] == 'search_api_fulltext') {
+    //  input--textfield--search-api-fulltext.html.twig
+    $suggestions[] = 'input__' . $element['#type'] . '__' . $element['#attributes']['name'];
+  }
+}
+
+function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
+  dsm($vars);
+}
+
+
+
 ```
 # Theming Views
 * Views will most likely need custom styling
