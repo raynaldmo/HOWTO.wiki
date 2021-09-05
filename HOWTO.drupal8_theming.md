@@ -1,3 +1,5 @@
+Table of Contents  
+=================  
   
    * [Drupal 8 Theming](#drupal-8-theming)  
       * [Courses](#courses)  
@@ -18,6 +20,16 @@
       * [Regions and Templates](#regions-and-templates)  
       * [TWIG Template Overrides](#twig-template-overrides)  
       * [Preprocess Functions](#preprocess-functions)  
+         * [Example Preprocess Functions](#example-preprocess-functions)  
+      * [Theme Settings](#theme-settings)  
+   * [Theming Views](#theming-views)  
+   * [Page Construction](#page-construction)  
+      * [Home / Front Page](#home--front-page)  
+      * [Content Page](#content-page)  
+      * [View Page](#view-page)  
+      * [Contact Page](#contact-page)  
+      * [Search Page](#search-page)  
+      * [Webform](#webform)  
    * [Theme Development Setup](#theme-development-setup)  
       * [Set up local develop environment](#set-up-local-develop-environment)  
       * [Use Twig dump() to show variables](#use-twig-dump-to-show-variables)  
@@ -27,6 +39,7 @@
       * [Design Mockup Review](#design-mockup-review)  
       * [Starter Theme Implementation](#starter-theme-implementation)  
       * [Sub-Theme Implementation](#sub-theme-implementation)  
+         * [Example Design Mockup Review and Sub-Theme Implementation (<em><strong>eg</strong></em> theme)](#example-design-mockup-review-and-sub-theme-implementation-eg-theme)  
 
 # Drupal 8 Theming
 * [Work with Drupal Themes and Front-End](https://drupalize.me/drupal-themer)  
