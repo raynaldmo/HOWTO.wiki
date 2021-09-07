@@ -328,6 +328,9 @@ custom Twig template
 
 ## Menus
 * [How to add a Login / Logout link in Main navigation menu](https://drupal.stackexchange.com/questions/206601/how-to-add-a-login-logout-link-in-main-navigation-menu)
+  * Login / Logout links are part of the _User Account Menu_ block
+  * Place this block in the desired _Region_
+
 
 ## Forms
 * [How to Create a Contact Form with Webform in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-create-a-contact-form/)
