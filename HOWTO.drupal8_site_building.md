@@ -266,8 +266,6 @@ Table of Contents
 _TBD_
 
 ## Content / Content Types
-* [How to Embed Just About Anything in Drupal 8 WYSIWYG with Entity Embed and URL Embed](https://www.lullabot.com/articles/how-to-embed-just-about-anything-in-drupal-8-entity-embed-url-embed)  
-* [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
 * [How to Install CKEditor Plugins in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-install-ckeditor-plugins-in-drupal-8/)
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
@@ -564,6 +562,7 @@ to contrib modules to handle media assets.
 * [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
 * [Learn Drupal 8 Media Module](https://www.ostraining.com/class/learn-drupal-8-media-module/)
 * [ Managing Media Assets using Core Media in Drupal 8](https://www.webwash.net/managing-media-assets-using-core-media-in-drupal/)
+* [Embedding media with CKEditor](https://www.drupal.org/docs/core-modules-and-themes/core-modules/media-library-module/embedding-media-with-ckeditor)
 * Media Management support is now fully in core !
 * Install Media and Media Library modules - _**both modules are in core**_
   * Media module replaces Media Entity module
