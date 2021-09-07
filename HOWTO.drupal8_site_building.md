@@ -581,6 +581,11 @@ to contrib modules to handle media assets.
 #### Image Styles
 * [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html) 
 * [How To Manage Image Styles for Media in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-media-image-styles/)
+ * Overview
+ * Set up new Image style (ex Event photo (800x600)
+ * Add new Media view mode (Name it the same as the Image style - Event photo
+ * Add new CUSTOM DISPLAY SETTING (Event photo) in Media -> Manage display
+ * In Content set Media dispay to Event photo Image style
 * Image styles allow you to upload a single image but display it in several ways
 * Each display variation, or _Image Style_, is the result of applying one or more effects to the original image
 
