@@ -304,6 +304,14 @@ _TBD_
 ### UI Based Layout Options
 * Using a UI based Layout tool requires no theming expertise but provides less flexibility than using a 
 custom Twig template
+* Use a UI based Layout tool  to control the layout of **any** _Entity_
+  * Content types
+  * Blocks
+  * Paragraphs
+  * Media Entities (Image, Document etc)
+  * Comments
+  * Contact Forms
+  * Users (under People -> Account Settings)
 * [Layout Builder](https://www.drupal.org/docs/8/core/modules/layout-builder)
   * [OSTraining - Drupal 8 Layout Builder](https://www.ostraining.com/class/drupal-8-layout-builder/)
   * [Drupalize.me - Learn Drupal's Layout Builder](https://drupalize.me/series/learn-drupals-layout-builder)
