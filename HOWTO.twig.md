@@ -223,6 +223,7 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 
 ### Filters
 * [Filters - Modifying Variables In Twig Templates](https://www.drupal.org/docs/8/theming/twig/filters-modifying-variables-in-twig-templates)  
+* [Merge Filter](https://twig.symfony.com/doc/2.x/filters/merge.html)
 
 ### Functions
 * [Functions - In Twig Templates](https://www.drupal.org/docs/8/theming/twig/functions-in-twig-templates)  
