@@ -349,6 +349,7 @@ custom Twig template
 * [Custom Sorting in Drupal Tutorial](https://evolvingweb.ca/blog/custom-sorting-drupal-tutorial)
   * Uses [Entityqueue](https://www.drupal.org/project/entityqueue)
 * [Custom Sort Drupal Content with the Draggable Views Module](https://www.metaltoad.com/blog/custom-sort-drupal-content-draggable-views-module)
+* [How to display a custom block in a view](https://drupal.stackexchange.com/questions/258569/how-to-display-a-custom-block-in-a-view/258573)
 * Views is basically a SQL query builder  
 * _View Configuration Overview_
   * Select what data to output using a _View Type_
