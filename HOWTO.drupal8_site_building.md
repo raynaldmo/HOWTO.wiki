@@ -226,6 +226,7 @@ Table of Contents
 
 ## Useful Modules
 * [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
+* [50 Drupal modules every Drupal professional should know about](https://robertroose.com/blog/drupal/50-drupal-modules-every-drupal-professional-should-know-about)
 * [Admin Toolbar](https://www.drupal.org/project/admin_toolbar)
 * [Pathauto](https://www.drupal.org/project/pathauto)
 * [Redirect](https://www.drupal.org/project/redirect)
@@ -336,6 +337,7 @@ custom Twig template
 * [How to add a Login / Logout link in Main navigation menu](https://drupal.stackexchange.com/questions/206601/how-to-add-a-login-logout-link-in-main-navigation-menu)
   * Login / Logout links are part of the _User Account Menu_ block
   * Place this block in the desired _Region_
+* [How to Set Up Dropdown Menus in Drupal 8](https://www.ostraining.com/blog/drupal/dropdown-menus-drupal-8/)
 
 
 ## Forms
