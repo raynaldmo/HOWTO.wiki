@@ -257,12 +257,13 @@ Table of Contents
 * [Configuration Split](https://www.drupal.org/project/config_split)
   * [Set up and Use Configuration Split Module](https://drupalize.me/tutorial/set-and-use-configuration-split-module?p=2458)
 * [Calendar](https://www.drupal.org/project/calendar)
-  *  NOTE: The Drupal 8 / 9 version of this module seems to have a lot of issues - Use [Fullcalendar View](https://www.drupal.org/project/fullcalendar_view) instead
+  *  **NOTE:** The Drupal 8 / 9 version of this module seems to have a lot of issues - Use [Fullcalendar View](https://www.drupal.org/project/fullcalendar_view) instead
   * [How to Create a Calendar in Drupal 8](https://www.ostraining.com/blog/drupal/d8-calendar/)
 * [Fullcalendar View](https://www.drupal.org/project/fullcalendar_view)
   * [How to Use the Fullcalendar View Module in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-integrate-a-calendar-in-drupal-8/)
   * [Tool to Generate Recurring Event Rule](http://jakubroztocil.github.io/rrule/)
   * [Recurring Event Rule Syntax](https://www.kanzaki.com/docs/ical/rrule.html)
+* [Require Login](https://www.drupal.org/project/require_login)
 
 ## Planning
 _TBD_
