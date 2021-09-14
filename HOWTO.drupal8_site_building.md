@@ -612,6 +612,11 @@ to contrib modules to handle media assets.
 * The Responsive Image module (included in Drupal core) provides responsive image styles  
   * Allows you to configure images hat are specifically sized for different screen sizes
   * Useful (for example) to make site load faster on mobile devices because image sizes are optimized for smaller screen
+
+## Image Sliders
+* [Owl Carousel v2](https://owlcarousel2.github.io/OwlCarousel2/index.html)
+* [Owl Carousel v1](https://www.jqueryscript.net/demo/Powerful-Customizable-jQuery-Carousel-Slider-OWL-Carousel/)
+* [Flexslider](https://woocommerce.com/flexslider/)
  
 ## Email Management
 * [Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
