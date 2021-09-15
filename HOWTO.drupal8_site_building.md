@@ -617,7 +617,11 @@ to contrib modules to handle media assets.
 * [Owl Carousel v2](https://owlcarousel2.github.io/OwlCarousel2/index.html)
 * [Owl Carousel v1](https://www.jqueryscript.net/demo/Powerful-Customizable-jQuery-Carousel-Slider-OWL-Carousel/)
 * [Flexslider](https://woocommerce.com/flexslider/)
- 
+
+## Colorbox
+* [Colorbox](https://www.drupal.org/project/colorbox)
+* [Colorbox - a jQuery lightbox](https://www.jacklmoore.com/colorbox/) 
+
 ## Email Management
 * [Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
 
