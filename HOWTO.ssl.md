@@ -34,7 +34,6 @@
     * Public key
     * Digital signature
       * Used to verify/check identity
-
 * Certificates work off a "Trust Model"
 * Certificates are issued by Trusted entities/companies called a Certificate Authority (CA)
   * VeriSign is an example CA
@@ -48,12 +47,10 @@
 * When user/client visits mysite.com
   * Cert is sent to client (browser)
   * Client uses Digital Signature to validate Cert
-
 * Certificate Hierarchy
   * Root CA - issues Certs to 2nd level/3rd level subordinate CAs
   * All Root certificates are self-signed
   * Sub CAs - issue Certs to Users and Computers
-
 * Certificate Types
   * Trusted Certificate - Signed and issued by a CA (VeriSign, Digicert, Comodo, GoDaddy etc.)
   * Self-Signed Certificate 
@@ -62,7 +59,6 @@
 ### SSL Transactions
 1. Clients sends SSL Hello
 * Contains supported encryption types and random number  
-
 2a. Server sends SSL Hello
 * Contains sever supported encryption types and certificate (Cert)
 * Certificate contains
@@ -72,14 +68,12 @@
   * Certificate Issuer (Certificate Authority - CA)
   * Expiration date
   * Serial number
-
 2b. Server encrypts random number with Private key and sends to client  
 3a. Client decodes random number with Public key  
 3b. If numbers match, Server "Challenge" passes  
 3c. Client checks certificate status and signature  
 * Submits OSCP request or checks CRL database  
 * If certificate has been revoked, client returns error  
-
 If valid certificate
 * Unique session key pair is established
 * Encryption tunnel is established with key
