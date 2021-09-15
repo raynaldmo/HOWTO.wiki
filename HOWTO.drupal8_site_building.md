@@ -273,10 +273,9 @@ _TBD_
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 
-### Display Modes
+### Display and View Modes
 * [Display Modes: View Modes and Form Modes](https://www.drupal.org/node/2511722)
-
-### [What are View Modes](https://www.ostraining.com/blog/drupal/what-are-view-modes-in-drupal-8/)
+* [What are View Modes](https://www.ostraining.com/blog/drupal/what-are-view-modes-in-drupal-8/)
 
 ### Content Moderation
 TBD
