@@ -635,7 +635,9 @@ to contrib modules to handle media assets.
 * [How to add Social Media Icons to a Drupal 8 Website](https://opensenselabs.com/blog/tech/add-social-media-icon-drupal-8)
 
 ## People / Users
-_TBD_
+* [Password Eye](https://www.drupal.org/project/password_eye)
+* [Registration Confirm Email Address](https://www.drupal.org/project/reg_confirm_email)
+* [Multiple Registration](https://www.drupal.org/project/multiple_registration)
 
 ## Search
 ## Core Search
