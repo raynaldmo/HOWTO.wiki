@@ -638,6 +638,7 @@ to contrib modules to handle media assets.
 * [Password Eye](https://www.drupal.org/project/password_eye)
 * [Registration Confirm Email Address](https://www.drupal.org/project/reg_confirm_email)
 * [Multiple Registration](https://www.drupal.org/project/multiple_registration)
+* [Rename Admin Paths](https://www.drupal.org/project/rename_admin_paths)
 
 ## Search
 ## Core Search
