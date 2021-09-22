@@ -623,6 +623,9 @@ to contrib modules to handle media assets.
 * [Colorbox - a jQuery lightbox](https://www.jacklmoore.com/colorbox/) 
 
 ## Email Management
+* [Sending email from Drupal more reliably](https://www.drupalaid.com/blog/sending-email-drupal-more-reliably)
+* [SMTP Authentication Support](https://www.drupal.org/project/smtp)
+* [Mail System](https://www.drupal.org/project/mailsystem)
 * [Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
 
 ## Social Media
