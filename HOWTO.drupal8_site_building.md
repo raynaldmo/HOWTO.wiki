@@ -639,6 +639,8 @@ to contrib modules to handle media assets.
 * [Registration Confirm Email Address](https://www.drupal.org/project/reg_confirm_email)
 * [Multiple Registration](https://www.drupal.org/project/multiple_registration)
 * [Rename Admin Paths](https://www.drupal.org/project/rename_admin_paths)
+* [Redirect after login](https://www.drupal.org/project/redirect_after_login)
+* [Mail Login](https://www.drupal.org/project/mail_login)
 
 ## Search
 ## Core Search
