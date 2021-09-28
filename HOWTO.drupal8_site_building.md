@@ -134,11 +134,9 @@ Table of Contents
 * ESLint and coding standards
 
 ## Configuration Management Initiative(CMI)
-* [Configuration Management in Drupal 8: The Key Concepts](https://www.lullabot.com/articles/configuration-management-in-drupal-8-the-key-concepts)  
 * [Manage Your Drupal 8 Site Configurations](https://www.adcisolutions.com/knowledge/manage-your-drupal-8-site-configurations?utm_source=PANTHEON_STRIPPED&utm_medium=PANTHEON_STRIPPED&utm_campaign=PANTHEON_STRIPPED&utm_term=PANTHEON_STRIPPED&utm_content=PANTHEON_STRIPPED)  
 * [Configuration Management Gotcha's](https://www.freelock.com/blog/john-locke/2016-12/drupal-8-configuration-management-real-world-workflow-and-gotchas)  
 * [A Practical Guide to Configuration Management in Drupal 8](https://www.isovera.com/blog/practical-guide-configuration-management-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20170817)  
-* [Configuration Management: Tips, Tricks & Perspective [NEDCamp 2017]](https://www.isovera.com/blog/configuration-management-tips-tricks-perspective-nedcamp-2017)  
 * [MANAGING COMPLEX CONFIGURATION WITH DRUPAL 8](https://chromatichq.com/blog/managing-complex-configuration-drupal-8)  
 * Configuration management allows configuration to be synchronized between environments (_dev, stage, prod_)
 * Use Case:
@@ -254,8 +252,6 @@ Table of Contents
 * [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links)
 * [Single Page Site](https://www.drupal.org/project/single_page_site)
 * [Recreate Block Content](https://www.drupal.org/project/recreate_block_content)
-* [Configuration Split](https://www.drupal.org/project/config_split)
-  * [Set up and Use Configuration Split Module](https://drupalize.me/tutorial/set-and-use-configuration-split-module?p=2458)
 * [Calendar](https://www.drupal.org/project/calendar)
   *  **NOTE:** The Drupal 8 / 9 version of this module seems to have a lot of issues - Use [Fullcalendar View](https://www.drupal.org/project/fullcalendar_view) instead
   * [How to Create a Calendar in Drupal 8](https://www.ostraining.com/blog/drupal/d8-calendar/)
@@ -654,6 +650,11 @@ to contrib modules to handle media assets.
 ## Manage
 
 ### Configuration Management
+* [Configuration Split](https://www.drupal.org/project/config_split)
+  * [Set up and Use Configuration Split Module](https://drupalize.me/tutorial/set-and-use-configuration-split-module?p=2458)
+* [Config Ignore](https://www.drupal.org/project/config_ignore)
+* [Config Ignore Auto](https://www.drupal.org/project/config_ignore_auto)
+* [Config Ignore Auto: How To Change Drupal 8 Configuration (Without Bugging A Developer)](https://brooks.digital/articles/config-ignore-auto-how-to-change-drupal-8-configuration-without-bugging-a-developer/)
 
 ```bash
 # drupal console configuration related commands
