@@ -631,6 +631,7 @@ to contrib modules to handle media assets.
 * [How to add Social Media Icons to a Drupal 8 Website](https://opensenselabs.com/blog/tech/add-social-media-icon-drupal-8)
 
 ## People / Users
+* [User access & authentication modules](https://www.drupal.org/project/project_module?page=1&f%5B0%5D=im_vid_44%3A13028&f%5B1%5D=im_vid_46%3A9988&f%5B2%5D=im_vid_3%3A74&f%5B3%5D=sm_core_compatibility%3A9&f%5B4%5D=sm_field_project_type%3Afull&f%5B5%5D=bs_project_release_has_full%3Atrue&f%5B6%5D=sm_field_security_advisory_cover%3Acovered&text=&solrsort=iss_project_release_usage%20desc&op=Search)
 * [Password Eye](https://www.drupal.org/project/password_eye)
 * [Registration Confirm Email Address](https://www.drupal.org/project/reg_confirm_email)
 * [Multiple Registration](https://www.drupal.org/project/multiple_registration)
