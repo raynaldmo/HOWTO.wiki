@@ -919,7 +919,13 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
   * ```drush cst```
   * ```drush cex```
 * Commit code to git
-
+* Fix for ```Message: Module <module_name> has an entry in the system.schema key/value storage, but 
+is missing from your site. More information about this error```
+* From command line:
+```
+ echo '\Drupal::keyValue("system.schema")->delete("module_name");' | ddev drush php-script -
+```
+* Also see https://www.drupal.org/node/3137656
 #### Content
 * Use rsync script
 
@@ -960,6 +966,7 @@ gunzip -c Development/db/08-27-2021.sql.gz | ddev drush sqlc
 drush ard --destination=Development/backups/08-01-2021-backup.tar --tar-options="--exclude=.git"
 ```
 #### Restore archive
+```
 drush archive-restore Development/backups/08-01-2021-backup.tar --destination="<project_root>" --overwrite --db-url=mysql://<db_user>:<db_passwd>@localhost/<db_name>
 ```
 
