@@ -873,11 +873,12 @@ composer install --no-dev
     ...       
 ```
 ### Regenerate Lock File
+* Validate ```composer.json``` file
 ```
-# Validate ```composer.json``` file
 composer validate
-
-# After updating a module with composer update drupal/modulename --with-dependencies
+```
+* After updating a module with composer update drupal/modulename --with-dependencies
+```
 composer update nothing OR
 composer update --lock
 ```
