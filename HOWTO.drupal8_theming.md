@@ -416,6 +416,7 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
 * [Using custom theme settings in templates in Drupal 8](https://sarahcodes.medium.com/using-custom-theme-settings-in-templates-in-drupal-8-925391b8cff1)
 
 # Theming Views
+* [How to theme Drupal 8 views by overriding default templates](https://redcrackle.com/blog/drupal-8/theme-views-templates)
 * Views will most likely need custom styling
 * Three ways to approach this
   * Use the Drupal Views UI
