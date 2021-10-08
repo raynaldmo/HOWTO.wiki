@@ -622,6 +622,7 @@ to contrib modules to handle media assets.
 * [Sending email from Drupal more reliably](https://www.drupalaid.com/blog/sending-email-drupal-more-reliably)
 * [SMTP Authentication Support](https://www.drupal.org/project/smtp)
 * [Mail System](https://www.drupal.org/project/mailsystem)
+* [Getting Started with Mailchimp in Drupal](https://www.webwash.net/getting-started-with-mailchimp-in-drupal/)
 * [Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
 
 ## Social Media
