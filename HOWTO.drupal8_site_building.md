@@ -260,6 +260,7 @@ Table of Contents
   * [Tool to Generate Recurring Event Rule](http://jakubroztocil.github.io/rrule/)
   * [Recurring Event Rule Syntax](https://www.kanzaki.com/docs/ical/rrule.html)
 * [Require Login](https://www.drupal.org/project/require_login)
+* [Smart Date](https://www.drupal.org/project/smart_date)
 
 ## Planning
 _TBD_
