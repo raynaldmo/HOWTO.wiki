@@ -660,6 +660,7 @@ to contrib modules to handle media assets.
 * [Config Ignore](https://www.drupal.org/project/config_ignore)
 * [Config Ignore Auto](https://www.drupal.org/project/config_ignore_auto)
 * [Config Ignore Auto: How To Change Drupal 8 Configuration (Without Bugging A Developer)](https://brooks.digital/articles/config-ignore-auto-how-to-change-drupal-8-configuration-without-bugging-a-developer/)
+* [Advanced Drupal 8 Configuration Management (CMI) Workflows](https://www.liip.ch/en/blog/advanced-drupal-8-cmi-workflows)
 
 ```bash
 # drupal console configuration related commands
