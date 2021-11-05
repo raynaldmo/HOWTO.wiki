@@ -1052,10 +1052,10 @@ drush cc all
   * Arrays are easier to manipulate than strings (HTML or other strings)
   * Using arrays enables data to be easily rendered into other formats JSON etc.
 * Render Array
-  * A render array is implemented as a hierarchical associative array containing:
-    * Render elements(also called renderable elements)
-      * web page elements to be displayed on web page (links, tables, etc)
-    * Render element properties describing how the data should be rendered
+  * A render array is implemented as a hierarchical associative array Containing:
+    * _**Render elements(also called renderable elements)**_
+      * These are web page elements to be displayed on web page (links, tables, form element, etc.)
+    * _**Render element properties describing how the data should be rendered**_
   * Render array hierarchical structure is similar to HTML DOM structure
   * Module developers use render arrays to represent web page elements/content
   * Theme developers alter render arrays in order to change the resulting HTML output
