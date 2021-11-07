@@ -414,6 +414,8 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
 ```
 ## Theme Settings
 * [Using custom theme settings in templates in Drupal 8](https://sarahcodes.medium.com/using-custom-theme-settings-in-templates-in-drupal-8-925391b8cff1)
+## Color Module 
+* [Integrating The Color Module Into Your Drupal 8 Theme](https://medium.codekoalas.com/integrating-the-color-module-into-your-drupal-8-theme-5e9b32db690d)
 
 # Theming Views
 * [How to theme Drupal 8 views by overriding default templates](https://redcrackle.com/blog/drupal-8/theme-views-templates)
