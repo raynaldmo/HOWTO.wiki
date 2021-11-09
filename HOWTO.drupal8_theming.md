@@ -214,12 +214,10 @@ regions:
 * [Twig Tricks You Need To Know](https://www.unleashed-technologies.com/blog/twig-tricks-you-need-know)
 * [Using Attributes in Templates](https://www.drupal.org/docs/8/theming-drupal-8/using-attributes-in-templates)
 * [How do you add a class to a Twig template in Drupal 8?](https://befused.com/drupal/twig-addclass)
-* [Twig template no file name suggestions](https://www.drupal.org/forum/support/theme-development/2019-06-06/twig-template-no-file-name-suggestions)
-* [How to Craft Custom Theme Hook Suggestions & Templates](https://www.dannyenglander.com/blog/drupal-8-theming-tutorial-how-craft-custom-theme-hook-suggestions-and-templates/)
 * [Change a normal submit 'input' type to 'button' type with button tag](https://drupal.stackexchange.com/questions/226491/change-a-normal-submit-input-type-to-button-type-with-button-tag)
 * [How do I write a template file for a specific input field?](https://drupal.stackexchange.com/questions/237461/how-do-i-write-a-template-file-for-a-specific-input-field)
 * Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
-* _**Twig templates**_ are composed of standard HTML markup and Twig template engine tags and tokens
+* _**Twig templates**_ are composed of standard HTML markup and Twig tags and tokens
 * Tags and tokens work to represent dynamic content (from database or other source) that will be substituted into the HTML markup
 
 ## Regions and Templates
@@ -262,8 +260,7 @@ regions:
 ## Preprocess Functions
 * [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
 * [How to use Hooks for building Drupal 8 themes](https://www.hook42.com/blog/how-use-hooks-building-drupal-8-themes)
-* [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
-  * [function hook_theme_suggestions_HOOK_alter](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!theme.api.php/function/hook_theme_suggestions_HOOK_alter/9.2.x)
+
 * [Adding classes to Drupal Link field ](https://imalabya.co/adding-classes-drupal-link-field)
 * [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 * TWIG template files use variables to output data from the database
@@ -272,6 +269,12 @@ rendered and/or passed to a  TWIG template
 * Preprocess functions are located in ```THEME.theme``` file
 * _**Note:**_ Preprocess functions for several components are located in ```web/core/includes/theme.inc```  
 * You can also search for ```template_preprocess_HOOK_NAME``` (e.g. ```theme_preprocess_node``` etc.)
+
+## Theme Hook Suggestions
+* [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
+  * [function hook_theme_suggestions_HOOK_alter](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!theme.api.php/function/hook_theme_suggestions_HOOK_alter/9.2.x)
+* [How to Craft Custom Theme Hook Suggestions & Templates](https://www.dannyenglander.com/blog/drupal-8-theming-tutorial-how-craft-custom-theme-hook-suggestions-and-templates/)
+* [Twig template no file name suggestions](https://www.drupal.org/forum/support/theme-development/2019-06-06/twig-template-no-file-name-suggestions)
 
 ### Example Preprocess Functions
 ```
