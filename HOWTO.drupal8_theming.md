@@ -388,7 +388,7 @@ function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
 /**
  * Implements hook_theme_suggestions_HOOK_alter
  */
-function THEME_theme_suggestions_container_alter(&$suggestions, $vars, $hook) {
+function THEME_theme_suggestions_container_alter(&$suggestions, $vars) {
   $element = $vars['element'];
   if (isset($element['#type'])) {
     if ( $element['#type'] == 'webform_actions' &&  $element['#webform'] == 'newsletter_signup') {
@@ -401,7 +401,7 @@ function THEME_theme_suggestions_container_alter(&$suggestions, $vars, $hook) {
 /**
  * Implements hook_theme_suggestions_HOOK_alter
  */
-function THEME_theme_suggestions_input_alter(&$suggestions, $vars, $hook) {
+function THEME_theme_suggestions_input_alter(&$suggestions, $vars) {
   $element = $vars['element'];
   // Newsletter submit button
   if (isset($element['#attributes']['data-twig-suggestion'])) {
