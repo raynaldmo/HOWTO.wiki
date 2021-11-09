@@ -258,6 +258,7 @@ regions:
 * Modify template per design requirements
 
 ## Preprocess Functions
+* [What are Hooks ?](https://drupalize.me/tutorial/what-are-hooks?p=2766)
 * [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
 * [How to use Hooks for building Drupal 8 themes](https://www.hook42.com/blog/how-use-hooks-building-drupal-8-themes)
 * [Adding classes to Drupal Link field ](https://imalabya.co/adding-classes-drupal-link-field)
