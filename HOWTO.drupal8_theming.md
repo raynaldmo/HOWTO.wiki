@@ -260,7 +260,6 @@ regions:
 ## Preprocess Functions
 * [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
 * [How to use Hooks for building Drupal 8 themes](https://www.hook42.com/blog/how-use-hooks-building-drupal-8-themes)
-
 * [Adding classes to Drupal Link field ](https://imalabya.co/adding-classes-drupal-link-field)
 * [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 * TWIG template files use variables to output data from the database
