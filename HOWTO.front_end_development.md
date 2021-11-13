@@ -1535,7 +1535,8 @@ rather than a third-party server or CDN
 * [Font Awesome](https://fontawesome.com/) 
 * [Font Awesome Examples](https://fontawesome.com/v4.7.0/examples/)
 * [Font Awesome 4.7.0 Cheatsheet](https://fontawesome.com/v4.7.0/cheatsheet/) 
-* [Fontastic](http://fontastic.me/)  
+* [Fontastic](http://fontastic.me/)
+* [Themify Icons](https://themify.me/themify-icons)  
 
 ### How to use Fontastic
 * Go to https://app.fontastic.me/ and login
