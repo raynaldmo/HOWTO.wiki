@@ -261,6 +261,8 @@ Table of Contents
   * [Recurring Event Rule Syntax](https://www.kanzaki.com/docs/ical/rrule.html)
 * [Require Login](https://www.drupal.org/project/require_login)
 * [Smart Date](https://www.drupal.org/project/smart_date)
+* [Weight](https://www.drupal.org/project/weight)
+  * [ Comparison of Node/Entity Ordering Modules](https://www.drupal.org/node/398508)
 
 ## Planning
 _TBD_
