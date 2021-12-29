@@ -14,7 +14,7 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 ### Twig Delimiters
 * Use ```{# #}``` delimiter for comments
 * Use ```{{ }}``` delimiter for printing variables
-* Use ```{% %}``` delimiter for control (```if, for, do, while```) structures
+* Use ```{% %}``` delimiter for control (```if, for```) structures
 * Put space after opening delimiter and before closing delimiter
   * ```{# comment #}```
   * ```{{ variable }}``` 
