@@ -16,11 +16,9 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 * Use ```{{ }}``` delimiter for printing variables
 * Use ```{% %}``` delimiter for control (```if, for, do, while```) structures
 * Put space after opening delimiter and before closing delimiter
-```
-{# comment #} 
-{{ variable }} 
-{% if (condition) %}
-```
+```{# comment #}```
+```{{ variable }}``` 
+```{% if (condition) %}```
 #### Comments
 * Use ```{# #}``` delimiter
 ```twig
@@ -34,9 +32,8 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 ```
 
 #### Printing Variables
-#### Print variables or results of an expression
 * Use ```{{ }}``` delimiter
-
+#### Print variables or results of an expression
 ```twig
 # Print out variable
 {{ name_of_variable }}
