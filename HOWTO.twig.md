@@ -12,12 +12,14 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 [Drupal Code Standards: Twig](https://drupalize.me/tutorial/drupal-code-standards-twig?p=2902)  
 
 ### Twig Delimiters
-
-```twig
+* Use ```{# #}``` delimiter for comments
+* Use ```{{ }}``` delimiter for printing variables
+* Use ```{% %}``` delimiter for control (```if, for, do, while```) structures
+* 
 # Put space after opening delimiter and before closing delimiter
-{# comment #}
-{{ print variable }} 
-{% do something %}
+```{# comment #} 
+{{ variable }} 
+{% if (condition) %}
 ```
 #### Comments
 * Use ```{# #}``` delimiter
