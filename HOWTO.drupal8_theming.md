@@ -211,6 +211,7 @@ regions:
 * [Twig in Drupal](https://www.drupal.org/docs/theming-drupal/twig-in-drupal)
 * [An Introduction to Twig in Drupal 8 Themes](https://www.ostraining.com/blog/drupal/twig/)
 * [Working with Twig Templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/working-with-twig-templates)
+* [Twig Template naming conventions](https://www.drupal.org/node/2354645)
 * [Twig Tricks You Need To Know](https://www.unleashed-technologies.com/blog/twig-tricks-you-need-know)
 * [Using Attributes in Templates](https://www.drupal.org/docs/8/theming-drupal-8/using-attributes-in-templates)
 * [How do you add a class to a Twig template in Drupal 8?](https://befused.com/drupal/twig-addclass)
