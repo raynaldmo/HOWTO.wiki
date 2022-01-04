@@ -263,6 +263,7 @@ Table of Contents
 * [Smart Date](https://www.drupal.org/project/smart_date)
 * [Weight](https://www.drupal.org/project/weight)
   * [ Comparison of Node/Entity Ordering Modules](https://www.drupal.org/node/398508)
+* [Allowed Formats](https://www.drupal.org/project/allowed_formats)
 
 ## Planning
 _TBD_
