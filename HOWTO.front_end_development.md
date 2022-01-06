@@ -2155,12 +2155,12 @@ spacing between columns
 * Flexbox was designed for one dimensional layouts, either row or column
   * Rows and columns _can_ be created by wrapping flex items or nesting flex containers  
    but this isn't best practice though especially for complex layouts
-  * Flexbox is most useful for space distribution for items on the same row or column
+  * _**Flexbox is most useful for space distribution for items on the same row or column**_
   * A good use-case of Flexbox would be for a horizontal or vertical navbar design
-* CSS Grid is better for working with rows and columns at the same time
+* _**CSS Grid is better for working with rows and columns at the same time**_
   * Grid aligns items in both dimensions - row and column
   * Grid is most useful for layouts that require more row / column control i.e complex layouts
-* Flexbox and Grid can be used simultaneously
+* _**Flexbox and Grid can be used simultaneously**_
 
 ### Grid Container
 * A Grid Layout must have a parent element with  ```display: grid``` or ```display: inline-grid```
