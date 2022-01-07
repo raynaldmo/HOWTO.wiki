@@ -1642,6 +1642,7 @@ img {
 
 ```
 ### Background Images
+* [How to Use Images as Backgrounds with CSS](https://www.ostraining.com/blog/coding/css-background-image/)
 * ```background``` is a shorthand property that sets all background image style properties at once
 * ```color, image, origin, size, repeat method```
 
