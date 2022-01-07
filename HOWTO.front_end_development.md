@@ -2121,7 +2121,8 @@ TBD
     control their size
 
 ### Summary
-* Use flexbox for versatile, easy-to-control layout of page content
+* Use flexbox to control layout of a row or column of content 
+  * _**For overall layout of a complete page use CSS Grid**_
 * Autoprefixer can simplify flexbox support for older browsers
 * Flexbox automatically creates columns of equal height
 * Flex Container:
