@@ -314,6 +314,9 @@ custom Twig template
   * Comments
   * Contact Forms
   * Users (under People -> Account Settings)
+* [Drupal Gutenberg](https://www.drupal.org/project/gutenberg)
+  * [Gutenberg - User friendly authoring](https://drupalgutenberg.org/)
+  * [OSTraining - Learn the Gutenberg Editor in Drupal](https://www.ostraining.com/class/learn-the-gutenberg-editor-in-drupal/)
 * [Layout Builder](https://www.drupal.org/docs/8/core/modules/layout-builder)
   * [OSTraining - Drupal 8 Layout Builder](https://www.ostraining.com/class/drupal-8-layout-builder/)
   * [Drupalize.me - Learn Drupal's Layout Builder](https://drupalize.me/series/learn-drupals-layout-builder)
