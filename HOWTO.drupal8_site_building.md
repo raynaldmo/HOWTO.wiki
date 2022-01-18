@@ -264,6 +264,7 @@ Table of Contents
 * [Weight](https://www.drupal.org/project/weight)
   * [ Comparison of Node/Entity Ordering Modules](https://www.drupal.org/node/398508)
 * [Allowed Formats](https://www.drupal.org/project/allowed_formats)
+* [Media Library Theme Reset](https://www.drupal.org/project/media_library_theme_reset)
 
 ## Planning
 _TBD_
