@@ -318,6 +318,21 @@ custom Twig template
 * [Drupal Gutenberg](https://www.drupal.org/project/gutenberg)
   * [Gutenberg - User friendly authoring](https://drupalgutenberg.org/)
   * [OSTraining - Learn the Gutenberg Editor in Drupal](https://www.ostraining.com/class/learn-the-gutenberg-editor-in-drupal/)
+  * Gutenberg Notes:
+    * Number of available blocks is much less than what Wordpress provides
+    * Wordpress has lots of plugins that provide a lot of useful blocks - like a Container block to handle section widths
+    * All of the available Gutenberg blocks can easily be created using CkEditor (for text, headings, list etc) or Paragraphs and / or  
+      Layout Builder
+    * Lots of Wordpress themes are made for Gutenberg - doesn't appear Drupal has any such themes
+      * This means you'll have to fiddle with CSS to get the blocks to look the way you want
+    * Gutenberg Cloud is pretty useless as it only has a handful of blocks
+    * Layout Builder is in Drupal core which means it will always be supported
+    * Wordpress is commited to Gutenberg - it's now the default editor for Wordpress
+    * Gutenberg is a module - it's long term commitment in Drupal is a question
+    * BOTTOM LINE
+      * Wordpress support for Gutenberg is far superior to that of Drupal
+      * For Drupal, stick with Layout Builder + Paragraphs
+ 
 * [Layout Builder](https://www.drupal.org/docs/8/core/modules/layout-builder)
   * [OSTraining - Drupal 8 Layout Builder](https://www.ostraining.com/class/drupal-8-layout-builder/)
   * [Drupalize.me - Learn Drupal's Layout Builder](https://drupalize.me/series/learn-drupals-layout-builder)
