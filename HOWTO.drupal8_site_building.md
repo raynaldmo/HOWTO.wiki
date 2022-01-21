@@ -322,7 +322,7 @@ custom Twig template
   * [OSTraining - Learn the Gutenberg Editor in Drupal](https://www.ostraining.com/class/learn-the-gutenberg-editor-in-drupal/)
   * Gutenberg Notes:
     * Number of available blocks is much less than what Wordpress provides
-    * Wordpress has lots of plugins that provide a lot of useful blocks - like a Container block to handle section widths
+    * Wordpress has lots of plugins that provide useful blocks - i.e Container block to set section widths.  
     * All of the available Gutenberg blocks can easily be created using CkEditor (for text, headings, list etc) or Paragraphs and / or  
       Layout Builder
     * Lots of Wordpress themes are made for Gutenberg - doesn't appear Drupal has any such themes
