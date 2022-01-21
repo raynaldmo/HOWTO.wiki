@@ -317,6 +317,8 @@ custom Twig template
   * Users (under People -> Account Settings)
 * [Drupal Gutenberg](https://www.drupal.org/project/gutenberg)
   * [Gutenberg - User friendly authoring](https://drupalgutenberg.org/)
+  * [Gutenber Editor FAQs](https://www.drupal.org/docs/contributed-modules/gutenberg/faq)
+  * [How to Use Gutenberg Editor](https://www.drupal.org/docs/8/modules/gutenberg/how-to-use-gutenberg-editor)
   * [OSTraining - Learn the Gutenberg Editor in Drupal](https://www.ostraining.com/class/learn-the-gutenberg-editor-in-drupal/)
   * Gutenberg Notes:
     * Number of available blocks is much less than what Wordpress provides
