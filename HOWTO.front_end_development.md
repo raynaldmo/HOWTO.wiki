@@ -2005,9 +2005,9 @@ TBD
 ### Flexbox Overview
 * Flexbox (Flexible Box Layout) is a layout method for laying out elements in rows or columns 
   * Elements "_flex_" to fill additional space and shrink to fit into smaller spaces
-* Removes the need to use floats for layout purposes
+* _**Removes the need to use floats for layout purposes**_
   * More predictable and offers far more specific control than floats
-* Removes the need to use ```display: inline-block``` for layout purposes
+* _**Removes the need to use**_ ```display: inline-block``` _**for layout purposes**_
 * Supports _vertical centering and equal height columns_
 * _**Supported by all major browsers (partial support in IE10**_)
 
@@ -2081,7 +2081,7 @@ TBD
   * ```flex-wrap - specifies whether the flex items should wrap or not```
   * ```flex-flow - shorthand property for setting both the flex-direction and flex-wrap```
   * ```justify-content - defines flex item position along main axis)```
-  * ```align-items - defines flex item positin along cross axis```
+  * ```align-items - defines flex item position along cross axis```
   * ```align-content - used to align flex items```
 
 ```css
