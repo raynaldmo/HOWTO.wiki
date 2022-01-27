@@ -2080,19 +2080,19 @@ TBD
   * ```flex-direction - defines in which direction (row or column) the container wants to stack the flex items```
   * ```flex-wrap - specifies whether the flex items should wrap or not```
   * ```flex-flow - shorthand property for setting both the flex-direction and flex-wrap```
-  * ```justify-content - used to justify the flex items```
-  * ```align-items - used to align the flex items```
-  * ```align-content - used to align the flex lines```
+  * ```justify-content - defines flex item position along main axis)```
+  * ```align-items - defines flex item positin along cross axis```
+  * ```align-content - used to align flex items```
 
 ```css
 .container {
   display:         /* flex, inline-flex */
-  flex-direction:  /* ```row```, row-reverse, column, column-reverse */
-  flex-wrap:       /* no-wrap, wrap, wrap-reverse */
-  flex-flow:       /* shorthand for <flex-direction> <flex-wrap> */
-  justify-content: /* flex-start, flex-end, center, space-between, space-around */
-  align-items:     /* flex-start, flex-end, center, stretch, baseline */
-  align-content:   /* flex-start, flex-end, center, stretch, space-between, space-around */
+  flex-direction:  /* row (default), row-reverse, column, column-reverse */
+  flex-wrap:       /* no-wrap (default), wrap, wrap-reverse */
+  flex-flow:       /* shorthand for <flex-direction> <flex-wrap>  row nowrap (default) */
+  justify-content: /* flex-start (default), flex-end, center, space-between, space-around */
+  align-items:     /* flex-start, flex-end, center, stretch (default), baseline */
+  align-content:   /* flex-start, flex-end, center, stretch (default), space-between, space-around */
 }
 ```
 * Flex items also have six defined properties
