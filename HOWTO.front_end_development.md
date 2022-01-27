@@ -2087,7 +2087,7 @@ TBD
 ```css
 .container {
   display:         /* flex, inline-flex */
-  flex-direction:  /* row, row-reverse, column, column-reverse */
+  flex-direction:  /* ```row```, row-reverse, column, column-reverse */
   flex-wrap:       /* no-wrap, wrap, wrap-reverse */
   flex-flow:       /* shorthand for <flex-direction> <flex-wrap> */
   justify-content: /* flex-start, flex-end, center, space-between, space-around */
