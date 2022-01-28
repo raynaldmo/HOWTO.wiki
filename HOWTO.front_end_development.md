@@ -2096,21 +2096,22 @@ TBD
 }
 ```
 * Flex items also have six defined properties
-  * ```flex-grow - specifies how much a flex item will grow relative to the rest of the flex items```
-  * ```flex-shrink - specifies how much a flex item will shrink relative to the rest of the flex items```
+  * ```flex-grow - specifies how much a flex item will grow relative to rest of flex items```
+  * ```flex-shrink - specifies how much a flex item will shrink relative to rest of flex items ```
   * ```flex-basis - specifies the initial length (px, auto, %) of a flex item```
   * ```flex - shorthand property for the flex-grow, flex-shrink, and flex-basis properties```
-  * ```align-self - specifies the alignment for the selected item inside the flexible container```
-  * ```order - specifies the order of the flex items```
+  * ```align-self - defines flex item position for specific item along cross axis, can over-ride align-items```
+  * ```order - specifies the order of the flex items, item with smallest order is positioned first```
 
 ```css
 .flex-item {
-  flex-grow:    /* integer */
-  flex-shrink:  /* integer */
-  flex-basis:   /* <length> or <percent> or auto */
-  flex:         /* shorthand for <flex-grow> <flex-shrink> <flex-basis> */
-  align-self:   /* auto, flex-start, flex-end, center, stretch, baseline */
-  order:        /* integer */
+  flex-grow:    /* integer  default 0, use > 1 to allocate unused space (width or height) to item */
+  flex-shrink:  /* integer  default 1, use 0 to prevent item from shrinking below its specified width */
+  flex-basis:   /* <length> or <percent> or auto (default) , length value (px) will override fixed width value (width: xxx px) */
+                /* % value refers to flex container width for row flex-direction or height for column flex-direction */
+  flex:         /* shorthand for <flex-grow> <flex-shrink> <flex-basis>  0 1 auto (default) */
+  align-self:   /* auto (default), flex-start, flex-end, center, stretch, baseline */
+  order:        /* integer  default 0 */
 }
 ```
 
@@ -2118,8 +2119,7 @@ TBD
   * Identify a container and its items 
   * Use ```display: flex;``` on the container
   * Set desired flex property values on the container
-  * Set margins and/or flex values for the flex items where necessary to 
-    control their size
+  * Set width, height, margins and/or flex values for the flex items where necessary to control their size
 
 ### Summary
 * Use flexbox to control layout of a row or column of content 
@@ -2127,8 +2127,8 @@ TBD
 * Autoprefixer can simplify flexbox support for older browsers
 * Flexbox automatically creates columns of equal height
 * Flex Container:
-  * Use ```justify-content``` property to control how the flex-items are distributed along the main axis
-  * Use ```align-items``` property to control how the flex-items are distributed along the cross axis
+  * Use ```justify-content``` property to control how the flex-items are distributed along the _**main axis**_
+  * Use ```align-items``` property to control how the flex-items are distributed along the _**cross axis**_
     * ```align-items``` or ```align-self``` can vertically center a flex item  inside its flex container
 * Flex Items:
   * Use ```flex``` property to specify combination of flex item sizes
