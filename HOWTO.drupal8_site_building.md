@@ -775,10 +775,25 @@ drush cim --preview=diff
   * [Real AES](https://www.drupal.org/project/real_aes)
 * DRD Agent must be installed on all sites to be monitored
 # Drupal Development and Tools
+
 ## DDEV-Local
 * [DDEV-Local](https://ddev.readthedocs.io/en/latest/)
 * [DDEV Drupal Multisite](https://github.com/drud/ddev-contrib/tree/master/recipes/drupal8-multisite)
 * [Sharing your DDEV-Local site via a public URL using "ddev share" and ngrok](https://www.drupaleasy.com/blogs/ultimike/2019/06/sharing-your-ddev-local-site-public-url-using-ddev-share-and-ngrok)
+
+### Installation
+* Homebrew - macOS/Linux
+* For macOS (both amd64 and arm64) and Linux users, we recommend installing and upgrading via Homebrew (macOS)  
+ or Homebrew on Linux (Linux)
+```
+brew install drud/ddev/ddev
+```
+* If you would like more frequent "edge" releases then use brew install drud/ddev-edge/ddev instead.
+* As a one-time initialization, ```run mkcert -install```
+* Later, to upgrade to a newer version of DDEV-Local, run:
+```
+ddev poweroff && brew upgrade drud/ddev/ddev
+```
 
 ## Drupal Composer
 * [Drupal Composer](http://drupal-composer.org/)  
