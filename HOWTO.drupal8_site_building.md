@@ -759,7 +759,7 @@ drush cim --preview=diff
 * To prevent _HTTP Host header spoofing_ see
   * [Trusted Host settings](https://www.drupal.org/node/1992030)
   * [Where Is the base_url Option in Drupal 8?](https://x-team.com/blog/base_url-drupal-8/)
-
+* [Drupal file upload by anonymous or untrusted users into public file systems](https://www.drupal.org/psa-2016-003)
 # Drupal Multisite
 * [Multisite Drupal](https://www.drupal.org/docs/multisite-drupal)
 * [Drupal 8: Multi-Site Configuration With Configuration Split](https://www.hashbangcode.com/article/drupal-8-multi-site-configuration-configuration-split)
