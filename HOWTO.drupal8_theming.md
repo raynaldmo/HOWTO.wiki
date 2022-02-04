@@ -571,6 +571,9 @@ base theme: false
 * Removes need to override any existing markup (TWIG template files) from a base theme
 
 ## Sub-Theme
+* [Creating sub-themes](https://www.drupal.org/docs/theming-drupal/creating-sub-themes)
+* [Sub-Theme inheritance](https://www.drupal.org/docs/theming-drupal/sub-theme-inheritance)
+* [How to Create a Bartik Subtheme in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-create-a-bartik-subtheme-in-drupal-8/)
 * Theme inherits from a base theme (```classy```, ```bootstrap``` etc.)
 * Choose and Install base theme (BASETHEME)
 * In ```SUBTHEME.info.yml``` set base theme to inherit from
