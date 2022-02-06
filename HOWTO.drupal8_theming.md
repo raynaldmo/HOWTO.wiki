@@ -573,6 +573,7 @@ base theme: false
 ## Sub-Theme
 * [Creating sub-themes](https://www.drupal.org/docs/theming-drupal/creating-sub-themes)
 * [Sub-Theme inheritance](https://www.drupal.org/docs/theming-drupal/sub-theme-inheritance)
+* [subtheme.theme file not loading](https://drupal.stackexchange.com/questions/251049/local-dev-subtheme-theme-file-not-loading/294746)
 * [How to create a subtheme in Drupal 8 or 9](https://www.youtube.com/watch?v=hPXUn_D2-lE)
 * [How to Create a Bartik Subtheme in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-create-a-bartik-subtheme-in-drupal-8/)
 * Theme inherits from a base theme (```classy```, ```bootstrap``` etc.)
