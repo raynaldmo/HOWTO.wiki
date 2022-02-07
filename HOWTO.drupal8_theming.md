@@ -431,6 +431,7 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
 
 # Theming Views
 * [How to theme Drupal 8 views by overriding default templates](https://redcrackle.com/blog/drupal-8/theme-views-templates)
+* [Template suggestions for views exposed form](https://drupal.stackexchange.com/questions/290165/more-template-suggestion-for-views-exposed-form)
 * Views will most likely need custom styling
 * Three ways to approach this
   * Use the Drupal Views UI
@@ -438,8 +439,8 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
     * Add your own custom classes
     * Add basic styling to field output
     * Rewrite field output (with custom markup)
-* Modify views template files
-* Create your own template files specific to your view
+  * Modify views template files
+  * Create your own template files specific to your view
 
 # Page Construction
 ## Home / Front Page
