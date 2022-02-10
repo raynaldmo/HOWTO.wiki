@@ -264,7 +264,10 @@ Table of Contents
 * [Weight](https://www.drupal.org/project/weight)
   * [ Comparison of Node/Entity Ordering Modules](https://www.drupal.org/node/398508)
 * [Allowed Formats](https://www.drupal.org/project/allowed_formats)
+* [Field Group](https://www.drupal.org/project/field_group)
+  * [How to Display Your Fields Inside Tabs in Drupal 8](https://www.ostraining.com/blog/drupal/group-entity-fields-in-tabs/)
 * [Media Library Theme Reset](https://www.drupal.org/project/media_library_theme_reset)
+* [Field Permissions](https://www.drupal.org/project/field_permissions)
 
 ## Planning
 _TBD_
