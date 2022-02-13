@@ -779,6 +779,11 @@ drush cim --preview=diff
 * DRD Agent must be installed on all sites to be monitored
 # Drupal Development and Tools
 
+## Docker
+* [Docker Desktop for Mac](https://hub.docker.com/editions/community/docker-ce-desktop-mac)
+* [Restart Docker from command line](https://forums.docker.com/t/restart-docker-from-command-line/9420/6)
+  * ```$ killall Docker && open /Applications/Docker.app```
+
 ## DDEV-Local
 * [DDEV-Local](https://ddev.readthedocs.io/en/latest/)
 * [DDEV Drupal Multisite](https://github.com/drud/ddev-contrib/tree/master/recipes/drupal8-multisite)
