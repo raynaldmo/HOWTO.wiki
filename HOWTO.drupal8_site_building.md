@@ -266,6 +266,7 @@ Table of Contents
 * [Allowed Formats](https://www.drupal.org/project/allowed_formats)
 * [Field Group](https://www.drupal.org/project/field_group)
   * [How to Display Your Fields Inside Tabs in Drupal 8](https://www.ostraining.com/blog/drupal/group-entity-fields-in-tabs/)
+  * [Drupal 8 Field Groups](https://sarahcodes.medium.com/drupal-8-field-groups-45148dc9154e)
 * [Media Library Theme Reset](https://www.drupal.org/project/media_library_theme_reset)
 * [Field Permissions](https://www.drupal.org/project/field_permissions)
 
