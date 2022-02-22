@@ -765,18 +765,18 @@ drush cim --preview=diff
   * [Trusted Host settings](https://www.drupal.org/node/1992030)
   * [Where Is the base_url Option in Drupal 8?](https://x-team.com/blog/base_url-drupal-8/)
 * [Drupal file upload by anonymous or untrusted users into public file systems](https://www.drupal.org/psa-2016-003)
-# Drupal Multisite
-* [Multisite Drupal](https://www.drupal.org/docs/multisite-drupal)
-* [Drupal 8: Multi-Site Configuration With Configuration Split](https://www.hashbangcode.com/article/drupal-8-multi-site-configuration-configuration-split)
-* [Config Split: A Guide to Conditional Configuration in Drupal 9](https://mikemadison.net/blog/2020/8/5/config-split-a-guide-to-conditional-configuration-in-drupal-9)
 
-# Drupal, GDPR & Cookie Banners
+# GDPR & Cookie Banner
 * [GDPR in the US: Requirements for US Companies](https://termly.io/resources/articles/gdpr-in-the-us/)
 * The General Data Protection Regulation (GDPR) is an EU-wide regulation that came into effect in May 2018.
 * GDPR controls how companies and other organizations handle personal data.
 * It is the most significant initiative on data protection in 20 years and has major implications  
 for any organization in the world, serving individuals from the European Union
 
+# Drupal Multisite
+* [Multisite Drupal](https://www.drupal.org/docs/multisite-drupal)
+* [Drupal 8: Multi-Site Configuration With Configuration Split](https://www.hashbangcode.com/article/drupal-8-multi-site-configuration-configuration-split)
+* [Config Split: A Guide to Conditional Configuration in Drupal 9](https://mikemadison.net/blog/2020/8/5/config-split-a-guide-to-conditional-configuration-in-drupal-9)
 
 # Drupal Remote Dashboard
 * [Drupal Remote Dashboard](https://www.drupal.org/project/drd)
