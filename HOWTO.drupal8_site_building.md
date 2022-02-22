@@ -269,6 +269,7 @@ Table of Contents
   * [Drupal 8 Field Groups](https://sarahcodes.medium.com/drupal-8-field-groups-45148dc9154e)
 * [Media Library Theme Reset](https://www.drupal.org/project/media_library_theme_reset)
 * [Field Permissions](https://www.drupal.org/project/field_permissions)
+* [Title Field for Manage Display](https://www.drupal.org/project/title_field_for_manage_display)
 
 ## Planning
 _TBD_
