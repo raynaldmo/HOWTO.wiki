@@ -768,6 +768,7 @@ drush cim --preview=diff
 
 # GDPR & Cookie Banner
 * [GDPR in the US: Requirements for US Companies](https://termly.io/resources/articles/gdpr-in-the-us/)
+* [How to Display a  GDPR Cookie Compliance Banner in a Drupal 8 Site](https://www.ostraining.com/blog/drupal/display-cookie-compliance-banner/)
 * The General Data Protection Regulation (GDPR) is an EU-wide regulation that came into effect in May 2018.
 * GDPR controls how companies and other organizations handle personal data.
 * It is the most significant initiative on data protection in 20 years and has major implications  
