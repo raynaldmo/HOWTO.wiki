@@ -252,6 +252,7 @@ Table of Contents
 * [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links)
 * [Single Page Site](https://www.drupal.org/project/single_page_site)
 * [Recreate Block Content](https://www.drupal.org/project/recreate_block_content)
+  * [Custom Block Deployment Strategies for Drupal 8](https://medium.com/isovera/custom-block-deployment-strategies-for-drupal-8-f8283701b172)
 * [Calendar](https://www.drupal.org/project/calendar)
   *  **NOTE:** The Drupal 8 / 9 version of this module seems to have a lot of issues - Use [Fullcalendar View](https://www.drupal.org/project/fullcalendar_view) instead
   * [How to Create a Calendar in Drupal 8](https://www.ostraining.com/blog/drupal/d8-calendar/)
