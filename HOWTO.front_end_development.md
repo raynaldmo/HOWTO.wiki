@@ -1643,6 +1643,8 @@ img {
 ```
 ### Background Images
 * [How to Use Images as Backgrounds with CSS](https://www.ostraining.com/blog/coding/css-background-image/)
+* [W3Schools Background Image Example](https://www.w3schools.com/cssref/tryit.asp?filename=trycss3_background_hero)
+* [CSS background image to fit width, height should auto-scale in proportion](https://stackoverflow.com/questions/9262861/css-background-image-to-fit-width-height-should-auto-scale-in-proportion)
 * ```background``` is a shorthand property that sets all background image style properties at once
 * ```color, image, origin, size, repeat method```
 
@@ -1679,7 +1681,7 @@ background-attachment   /* Sets the scrolling behavior of the background image *
   * ```contain``` adjusts image size to match the larger dimension among width and height
 * ```background-size: cover``` is like zoom fill
   * ```cover``` adjusts image size to match the smaller dimension among width and height
-* See [CSS background image to fit width, height should auto-scale in proportion](https://stackoverflow.com/questions/9262861/css-background-image-to-fit-width-height-should-auto-scale-in-proportion)
+
 
 ```css
 /* Make image fill container and center image */
