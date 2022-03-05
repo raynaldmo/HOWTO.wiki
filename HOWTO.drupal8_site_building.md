@@ -226,7 +226,7 @@ Table of Contents
 ## Useful Modules
 * [50 Drupal modules every Drupal professional should know about](https://robertroose.com/blog/drupal/50-drupal-modules-every-drupal-professional-should-know-about)
 * [27 more Drupal modules every Drupal professional should know about](https://robertroose.com/blog/drupal/27-more-drupal-modules-every-drupal-professional-should-know-about)
-* * [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
+* [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
 * [Admin Toolbar](https://www.drupal.org/project/admin_toolbar)
 * [Pathauto](https://www.drupal.org/project/pathauto)
 * [Redirect](https://www.drupal.org/project/redirect)
