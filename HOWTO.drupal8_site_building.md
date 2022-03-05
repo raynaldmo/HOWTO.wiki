@@ -224,8 +224,9 @@ Table of Contents
   * Management
 
 ## Useful Modules
-* [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
 * [50 Drupal modules every Drupal professional should know about](https://robertroose.com/blog/drupal/50-drupal-modules-every-drupal-professional-should-know-about)
+* [27 more Drupal modules every Drupal professional should know about](https://robertroose.com/blog/drupal/27-more-drupal-modules-every-drupal-professional-should-know-about)
+* * [Drupal 8 Modules You Can't Live Without](https://evolvingweb.ca/blog/drupal-8-modules-you-cant-live-without) 
 * [Admin Toolbar](https://www.drupal.org/project/admin_toolbar)
 * [Pathauto](https://www.drupal.org/project/pathauto)
 * [Redirect](https://www.drupal.org/project/redirect)
@@ -618,7 +619,10 @@ to contrib modules to handle media assets.
 * [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
 * [Image Cropping in Drupal with the Focal Point Module](https://www.youtube.com/watch?v=VomfkogYOjc)
 * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
-* [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201) 
+* [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201)
+* [Image effects](https://www.drupal.org/project/image_effects)
+* Greatly improves the things you can do to your images within your Drupal image styles
+  * See this [readme](https://git.drupalcode.org/project/image_effects/blob/HEAD/README.md#n6) 
 
 #### Image Styles
 * [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html) 
