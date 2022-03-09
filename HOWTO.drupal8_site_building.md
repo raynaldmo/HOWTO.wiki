@@ -209,6 +209,7 @@ Table of Contents
 * [Drupal E-commerce](https://www.adcisolutions.com/knowledge/how-create-ecommerce-website-drupal?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_478_03_18_2021)
 
 # Drupal 8 Site Building 
+* [Site Building Guide](https://www.drupal.org/documentation/build)
 * [Webwash - Drupal 8 Site Building Master Class](https://www.webwash.net/product/drupal-site-building-masterclass/) 
 * [The Right Tool for the Job: Content Layout in Drupal 8](https://www.youtube.com/watch?v=r7BpRRgdnqo)  
 * [Best Practice Site Architecture in D8](https://pantheon.io/resources/best-practice-drupal-8?utm_medium=Online%20Advertising&utm_source=Weekly%20Drop&utm_content=Drupal%208%20Webinar&utm_ad_group_name=Text&utm_campaign=2018%20Weekly%20Drop)  
@@ -645,6 +646,10 @@ to contrib modules to handle media assets.
 * The Responsive Image module (included in Drupal core) provides responsive image styles  
   * Allows you to configure images hat are specifically sized for different screen sizes
   * Useful (for example) to make site load faster on mobile devices because image sizes are optimized for smaller screen
+
+## Background Images
+* [Background Image Modules](https://www.drupal.org/node/2117599)
+* [Field Group Background](https://www.drupal.org/project/field_group_background_image)
 
 ## Image Sliders
 * [Owl Carousel v2](https://owlcarousel2.github.io/OwlCarousel2/index.html)
