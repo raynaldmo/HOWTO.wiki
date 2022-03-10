@@ -637,6 +637,7 @@ to contrib modules to handle media assets.
   * In Content set Media dispay to Event photo Image style
 
 #### Responsive Image Styles
+* [Responsive Images](https://www.drupal.org/docs/mobile-drupal-sites/responsive-images)
 * [Responsive Images](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.front_end_development#responsive-images)
 * [Responsive Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-responsive.html)
 * [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8)
