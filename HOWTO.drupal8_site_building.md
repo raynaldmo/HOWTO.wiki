@@ -777,6 +777,13 @@ drush cim --preview=diff
   * [Where Is the base_url Option in Drupal 8?](https://x-team.com/blog/base_url-drupal-8/)
 * [Drupal file upload by anonymous or untrusted users into public file systems](https://www.drupal.org/psa-2016-003)
 
+## Private File System
+* Set path in settings.php file
+* Path  must exist outside of your web root directory (```web```) 
+```
+$settings['file_private_path'] = $app_root . '/../private';
+```
+
 # GDPR & Cookie Banner
 * [GDPR in the US: Requirements for US Companies](https://termly.io/resources/articles/gdpr-in-the-us/)
 * [How to Display a  GDPR Cookie Compliance Banner in a Drupal 8 Site](https://www.ostraining.com/blog/drupal/display-cookie-compliance-banner/)
