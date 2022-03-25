@@ -997,12 +997,18 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 * Be careful exporting custom blocks !
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
 * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
-* After any core / module / theme update always run
+* After any core / module / theme update on local site  always run
   * ```drush updbst```
-  * ```druh updb```
+  * ```drush updb```
   * ```drush cst```
   * ```drush cex```
 * Commit code to git
+* On production site
+  * ```git pull```
+  * Go to ```admin/config/development/configuration```
+    * Import configuration
+  * ```drush updbst```
+  * ```drush updb (if required)```
 * Fix for ```Message: Module <module_name> has an entry in the system.schema key/value storage, but 
 is missing from your site. More information about this error```
 * From command line:
