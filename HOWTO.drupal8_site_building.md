@@ -904,8 +904,9 @@ OR
 composer update "drupal/*" --with-dependencies --dry-run
 composer update "drupal/*" --with-dependencies
 ...
-drush updb --entity-updates  # Drupal version < 8.7
-drush updb                   # Drupal version >= 8.7
+drush updbst
+drush updb
+drush cst
 drush cex
 drush cr
 ```
