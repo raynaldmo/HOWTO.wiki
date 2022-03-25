@@ -900,6 +900,9 @@ composer outdated "drupal/*"
 ```
 composer update drupal/<module> --with-dependencies --dry-run
 composer update drupal/<module> --with-dependencies
+OR
+composer update "drupal/*" --with-dependencies --dry-run
+composer update "drupal/*" --with-dependencies
 ...
 drush updb --entity-updates  # Drupal version < 8.7
 drush updb                   # Drupal version >= 8.7
