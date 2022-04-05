@@ -618,6 +618,7 @@ to contrib modules to handle media assets.
 ### Image Management
 * [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
 * [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
+* [7 Ways that You Can Reduce Image Size on a Large-Scale Drupal Site, With a Lot of Images7 Ways that You Can Reduce Image Size on a Large-Scale Drupal Site, With a Lot of Images Drupal Drupal 8 7 Ways that You Can Reduce Image Size](https://www.optasy.com/blog/7-ways-you-can-reduce-image-size-large-scale-drupal-site-lot-images)
 * [Image Cropping in Drupal with the Focal Point Module](https://www.youtube.com/watch?v=VomfkogYOjc)
 * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
 * [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201)
