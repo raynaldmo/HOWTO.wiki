@@ -665,9 +665,8 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
     different screen sizes
   * Responsive image styles can either work with breakpoints defined in your theme or with breakpoints  
     defined in the responsive image style settings
-* [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8)
-* [How to Set Up Responsive Images in Drupal 8](https://www.prometsource.com/blog/how-set-responsive-images-drupal-8)  
 * [Setup Responsive Images in Drupal 8 - A Step-by-Step Guide](https://www.specbee.com/blogs/setup-responsive-images-drupal-8-step-step-guide)
+* [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8) 
 * [Video - Responsive Images in Drupal 8](https://www.youtube.com/watch?v=OnFqYg2D1is)
 * The Responsive Image module (included in Drupal core) provides responsive image styles  
   * Allows you to configure images hat are specifically sized for different screen sizes
