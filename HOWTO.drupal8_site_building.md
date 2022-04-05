@@ -653,7 +653,6 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 #### Responsive Image Styles
 * [Responsive Images (Basic Concepts)](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.front_end_development#responsive-images)
 * [Responsive Images (Basic Concepts - Drupal Documentation)](https://www.drupal.org/docs/mobile-drupal-sites/responsive-images)
-
 * [Responsive Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-responsive.html)
 * [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8)
 * [How to Set Up Responsive Images in Drupal 8](https://www.prometsource.com/blog/how-set-responsive-images-drupal-8)  
