@@ -653,7 +653,18 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 #### Responsive Image Styles
 * [Responsive Images (Basic Concepts)](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.front_end_development#responsive-images)
 * [Responsive Images (Basic Concepts - Drupal Documentation)](https://www.drupal.org/docs/mobile-drupal-sites/responsive-images)
+ * Using responsive images means loading images that have been specifically sized for different screen sizes  
+  based on (media query) breakpoints
+ * This concept is different from _**fluid**_ images when large images are scaled down with CSS
+ * Scaling down an image with CSS just adjusts image dimensions (wxh) based on screen size  
+   It doesn't change the image size
+ * _**Using Responsive Images adjusts image dimensions (wxh) and image size based on screen size**_
 * [Responsive Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-responsive.html)
+  * A responsive image style is a _**mapping**_ between image styles and breakpoints
+  * Breakpoints are the points where a responsive design needs to change in order to respond to  
+    different screen sizes
+  * Responsive image styles can either work with breakpoints defined in your theme or with breakpoints  
+    defined in the responsive image style settings
 * [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8)
 * [How to Set Up Responsive Images in Drupal 8](https://www.prometsource.com/blog/how-set-responsive-images-drupal-8)  
 * [Setup Responsive Images in Drupal 8 - A Step-by-Step Guide](https://www.specbee.com/blogs/setup-responsive-images-drupal-8-step-step-guide)
