@@ -636,6 +636,19 @@ to contrib modules to handle media assets.
   * Add new Media View Mode (Name it the same as the Image style - Gallery (860x500)
   * Add new CUSTOM DISPLAY SETTING (Event photo) in Media -> Manage display
   * In Content set Media display to Gallery (860x500) Image style
+* Using an _Image Style_ with scaled down width and height, will _**significantly reduce the size of a large image**_
+  * Example -
+    * Add original image to Media Library
+      * Original image will be stored in file system - Go to ```admin/content/files```
+    * Image Style: _Featured Image (596x436)_, _Scale and Crop_
+    * Original image: 3648 × 2432 2.4MB -> 596 x 436 58K
+    * Original image: 3781 × 2521 5.5MB -> 596 x 436 61K
+    * Original image: 3648 × 2432 2.4MB -> 596 x 436 52kK
+    * Add image field (Reference Media - Image) to content
+    * In Manage Display, specify View Mode that's mapped to Image style
+    * Image will be rendered per Image Style at reduced dimensions and size
+* When using Image Styles, use Image Toolkit -> JPEG Quality (```admin/config/media/image-toolkit```)  
+to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
 
 #### Responsive Image Styles
 * [Responsive Images](https://www.drupal.org/docs/mobile-drupal-sites/responsive-images)
