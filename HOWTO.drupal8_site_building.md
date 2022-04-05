@@ -632,10 +632,10 @@ to contrib modules to handle media assets.
 * Each display variation, or _Image Style_, is the result of applying one or more effects to the original image
 * [How To Manage Image Styles for Media in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-media-image-styles/)
   * Overview
-  * Set up new Image style (ex Event photo (800x600)
-  * Add new Media view mode (Name it the same as the Image style - Event photo
+  * Set up new Image style (ex Gallery (860x500) )
+  * Add new Media View Mode (Name it the same as the Image style - Gallery (860x500)
   * Add new CUSTOM DISPLAY SETTING (Event photo) in Media -> Manage display
-  * In Content set Media dispay to Event photo Image style
+  * In Content set Media display to Gallery (860x500) Image style
 
 #### Responsive Image Styles
 * [Responsive Images](https://www.drupal.org/docs/mobile-drupal-sites/responsive-images)
