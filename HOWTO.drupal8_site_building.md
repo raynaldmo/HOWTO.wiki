@@ -660,17 +660,20 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
    It doesn't change the image size
   * _**Using Responsive Images adjusts image dimensions (wxh) and image size based on screen size**_
 * [Responsive Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-responsive.html)
+  * The Responsive Image module (included in Drupal core) provides responsive image styles  
+  * Allows you to configure images that are specifically sized for different screen sizes
+  * Useful (for example) to make site load faster on mobile devices because image sizes are optimized for smaller screen
   * A responsive image style is a _**mapping**_ between image styles and breakpoints
   * Breakpoints are the points where a responsive design needs to change in order to respond to  
     different screen sizes
   * Responsive image styles can either work with breakpoints defined in your theme or with breakpoints  
     defined in the responsive image style settings
+* [Video - Responsive Images in Drupal 8](https://www.youtube.com/watch?v=OnFqYg2D1is)
+* [Responsive Images in D8](https://www.mediacurrent.com/blog/responsive-images-d8)
 * [Setup Responsive Images in Drupal 8 - A Step-by-Step Guide](https://www.specbee.com/blogs/setup-responsive-images-drupal-8-step-step-guide)
 * [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8) 
-* [Video - Responsive Images in Drupal 8](https://www.youtube.com/watch?v=OnFqYg2D1is)
-* The Responsive Image module (included in Drupal core) provides responsive image styles  
-  * Allows you to configure images hat are specifically sized for different screen sizes
-  * Useful (for example) to make site load faster on mobile devices because image sizes are optimized for smaller screen
+
+
 
 ## Background Images
 * [Background Image Modules](https://www.drupal.org/node/2117599)
