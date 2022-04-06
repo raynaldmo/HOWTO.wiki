@@ -615,7 +615,7 @@ to contrib modules to handle media assets.
 * Go to  ```/admin/content/media``` to add media (images, videos, PDF files, etc.)
 * Go to  ```/admin/structure/media``` to add new media type
 
-### Image Styles
+## Image Styles
 * [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html) 
 * Image styles allow you to upload a single image but display it in several ways
 * Each display variation, or _Image Style_, is the result of applying one or more effects to the original image
@@ -639,7 +639,7 @@ to contrib modules to handle media assets.
 * When using Image Styles, use Image Toolkit -> JPEG Quality (```admin/config/media/image-toolkit```)  
 to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
 
-#### Responsive Image Styles
+## Responsive Image Styles
 * [Responsive Images (Basic Concepts)](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.front_end_development#responsive-images)
 * [Responsive Images (Basic Concepts - Drupal Documentation)](https://www.drupal.org/docs/mobile-drupal-sites/responsive-images)
   * Using responsive images means loading images that have been specifically sized for different screen sizes  
@@ -662,7 +662,7 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [Setup Responsive Images in Drupal 8 - A Step-by-Step Guide](https://www.specbee.com/blogs/setup-responsive-images-drupal-8-step-step-guide)
 * [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8) 
 
-### Image Management
+## Image Management
 * [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
 * Image Size
   * [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
