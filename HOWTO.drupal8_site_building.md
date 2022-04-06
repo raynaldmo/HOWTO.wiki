@@ -447,13 +447,16 @@ single view with lots of _Displays_.
     * Uses Drupal's built-in rendering of the entity and content/entity _Display Mode_
   * Search 
 
-### Sorting and Filtering
+### Sorting
+* [ Drupal 8 - Views - Sort by taxonomy term name ](https://openwritings.net/pg/drupal/drupal-8-views-sort-taxonomy-term-name)
 * Sorting lets you specify the order you want your results to be displayed
 * Configure via _SORT CRITERIA_ in Views UI
 * Multilevel sort (sort within sorts)
   * For table _Display Format_ use _Grouping_ to group output by a particular sort criteria
 * Exposed sort fields
   * Displays sort criteria in a select list for users
+
+### Filtering
 * Filters are a way of selecting information when Views creates a query
 * Filters map to SQL query 'WHERE' clause
 * Configure via FILTER CRITERIA in Views UI
