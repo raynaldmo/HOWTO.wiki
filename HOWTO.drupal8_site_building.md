@@ -615,19 +615,7 @@ to contrib modules to handle media assets.
 * Go to  ```/admin/content/media``` to add media (images, videos, PDF files, etc.)
 * Go to  ```/admin/structure/media``` to add new media type
 
-### Image Management
-* [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
-* [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
-* [7 Ways that You Can Reduce Image Size on a Drupal Site](https://www.optasy.com/blog/7-ways-you-can-reduce-image-size-large-scale-drupal-site-lot-images)
-* [Drupal 8 Image Widget Crop](https://www.youtube.com/playlist?list=PLI6celP4IrvIxFoSGRlsNizmG7NgS2axJ)
-* [Image Cropping in Drupal with the Focal Point Module](https://www.youtube.com/watch?v=VomfkogYOjc)
-* [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
-* [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201)
-* [Image effects](https://www.drupal.org/project/image_effects)
-* Greatly improves the things you can do to your images within your Drupal image styles
-  * See this [readme](https://git.drupalcode.org/project/image_effects/blob/HEAD/README.md#n6) 
-
-#### Image Styles
+### Image Styles
 * [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html) 
 * Image styles allow you to upload a single image but display it in several ways
 * Each display variation, or _Image Style_, is the result of applying one or more effects to the original image
@@ -674,7 +662,20 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [Setup Responsive Images in Drupal 8 - A Step-by-Step Guide](https://www.specbee.com/blogs/setup-responsive-images-drupal-8-step-step-guide)
 * [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8) 
 
-
+### Image Management
+* [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
+* Image Size
+  * [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
+  * [7 Ways that You Can Reduce Image Size on a Drupal Site](https://www.optasy.com/blog/7-ways-you-can-reduce-image-size-large-scale-drupal-site-lot-images)
+  * [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201)
+* Image Cropping
+  * [Drupal 8 Image Widget Crop](https://www.youtube.com/playlist?list=PLI6celP4IrvIxFoSGRlsNizmG7NgS2axJ)
+  * [Image Cropping in Drupal with the Focal Point Module](https://www.youtube.com/watch?v=VomfkogYOjc)
+  * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
+* Image Effects
+  * [Image effects](https://www.drupal.org/project/image_effects)
+  * Greatly improves the things you can do to your images within your Drupal image styles
+    * See this [readme](https://git.drupalcode.org/project/image_effects/blob/HEAD/README.md#n6) 
 
 ## Background Images
 * [Background Image Modules](https://www.drupal.org/node/2117599)
