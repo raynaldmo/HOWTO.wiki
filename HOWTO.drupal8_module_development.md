@@ -464,7 +464,7 @@ their related keys and indexes
 * [Drupal 8 Configuration Entities](https://www.drupal.org/node/1818734)  
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)  
 * Drupal calls _Content_ and _Configuration_ data _**Entities**_
-* Entities are basically how Drupal handles content and configuration data
+* Entities are basically how Drupal handles website content and configuration
 * The principal way in which data is constructed is through _Fields_
 * Entities are therefore  a collection of different types of fields which hold various types of data
 * There are two types of Entities
@@ -507,9 +507,9 @@ their related keys and indexes
 
 ### Configuration Entities
 * D8 introduced the concept of "Configuration Entities (Configurables)
-  * Configuration Entities are not field-able and represent a configuration within a site.
+  * Configuration Entities are not field-able and represent a configuration within a site
   * No revision support
-  * Leverages the entity system's CRUD and pluggable storage functionality. 
+  * Leverages the entity system's CRUD and pluggable storage functionality
   * Use Configuration system for storage
   * Can fire and respond to hooks
 * Example Configuration Entities
