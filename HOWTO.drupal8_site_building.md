@@ -465,7 +465,9 @@ single view with lots of _Displays_.
 * FILTER GROUPS allow you to use AND/OR logic for filters
   * Go to FILTER CRITERIA -> And/Or Rearrange -> Create new filter group
 * For exposed filters use [Better Exposed Filters](https://www.drupal.org/project/better_exposed_filters) for more flexible UI
-
+  * NOTE: For Drupal 9 jQuery UI Touch Punch libary (jquery.ui.touch-punch.min.js) is required   
+          Download it (https://github.com/furf/jquery-ui-touch-punch) and place it in the libraries folder (```/libraries```) 
+  * [Better Exposed Filters Handbook](https://www.drupal.org/node/766974)
 ### Contextual Filters
 * Filters require the site builder to select the value(s) to filter on and/or expose filter(s) to users  
 * This can lead to single view with many displays - each with different filter criteria  
