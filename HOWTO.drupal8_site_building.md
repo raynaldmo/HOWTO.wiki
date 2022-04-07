@@ -262,6 +262,8 @@ Table of Contents
   * [How to Use the Fullcalendar View Module in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-integrate-a-calendar-in-drupal-8/)
   * [Tool to Generate Recurring Event Rule](http://jakubroztocil.github.io/rrule/)
   * [Recurring Event Rule Syntax](https://www.kanzaki.com/docs/ical/rrule.html)
+* [How to create a Calendar in Drupal With Views only](https://matthieu.hashnode.dev/how-to-display-a-view-as-a-calendar-in-drupal-89?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_530_04_07_2022)
+  * Newer Calendar Module
 * [Require Login](https://www.drupal.org/project/require_login)
 * [Smart Date](https://www.drupal.org/project/smart_date)
 * [Weight](https://www.drupal.org/project/weight)
