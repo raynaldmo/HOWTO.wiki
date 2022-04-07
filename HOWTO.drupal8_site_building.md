@@ -462,7 +462,8 @@ single view with lots of _Displays_.
 * Filters are a way of selecting information when Views creates a query
 * Filters map to SQL query 'WHERE' clause
 * Configure via FILTER CRITERIA in Views UI
-* Compound (AND/OR logic) filters can be configured
+* FILTER GROUPS allow you to use AND/OR logic for filters
+  * Go to FILTER CRITERIA -> And/Or Rearrange -> Create new filter group
 * For exposed filters use [Better Exposed Filters](https://www.drupal.org/project/better_exposed_filters) for more flexible UI
 
 ### Contextual Filters
