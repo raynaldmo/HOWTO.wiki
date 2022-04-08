@@ -382,7 +382,8 @@ custom Twig template
 * [Contact Storage Messages View](https://www.drupal.org/node/2718407)
 
 ## Views
-* [All the Drupal Views Module Classes](https://www.ostraining.com/drupal-7-classes/views/)
+* [OsTraining | All the Drupal Views Module Classes](https://www.ostraining.com/drupal-7-classes/views/)
+* [Drupalize.me | Views Courses](https://drupalize.me/topic/display-content-views)
 * [Custom Sorting in Drupal Tutorial](https://evolvingweb.ca/blog/custom-sorting-drupal-tutorial)
   * Uses [Entityqueue](https://www.drupal.org/project/entityqueue)
 * [Custom Sort Drupal Content with the Draggable Views Module](https://www.metaltoad.com/blog/custom-sort-drupal-content-draggable-views-module)
