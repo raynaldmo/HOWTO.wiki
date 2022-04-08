@@ -1589,12 +1589,16 @@ rather than a third-party server or CDN
 ### Dummy Image Generator
 * [Dynamic Dummy Image Generator](https://dummyimage.com/)
 
+### Image Map Generator
+* [Image Map Generator](https://www.image-map.net/)
+
 ### Working with Stock Images
 * Use [Unsplash](https://unsplash.com/) for free stock images
 * Scale and crop image using [Croppola](https://croppola.com/)
   * Use auto-crop to crop to standard 4:3, 16:9 etc aspect ratios
 * Use MacOS Preview and export image at reduced quality to reduce image size
 * _**In the future use GIMP to accomplish all the above**_
+* ALTERNATIVE: Use [Pixlr]( https://pixlr.com/)
 
 ### ```<img>``` tag vs ```background-image``` property
 * Using ```<img>``` tag for images is better for accessibility but more difficult to style
