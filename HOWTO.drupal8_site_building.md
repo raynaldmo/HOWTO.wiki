@@ -480,8 +480,8 @@ single view with lots of _Displays_.
   * Node/Entity ID if it's a page
   * User ID if it's a logged-in user
   * and more
-  * _**This ability makes contextual filters displaying views in blocks**_
-    * Blocks can appear on any page and aren't tied to a page URL
+  * This ability makes contextual filters very useful for displaying views in blocks
+    * Blocks can appear on any page and thus aren't tied to a page URL
 * Contextual Filter Options
   * What the filter should do if there isn't a value in the URL
   * What the filter should do if value is in URL (includes any default value)
