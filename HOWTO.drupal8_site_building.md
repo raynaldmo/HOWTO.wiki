@@ -489,9 +489,9 @@ single view with lots of _Displays_.
 
 ### Relationships
 * **_Relationships implement SQL JOINs for Views_**
-* Relationships come into play when content has _Entity_ references (user, media, taxonomy term etc.)  
+* Relationships come into play when content has an _Entity_ references (user, media, taxonomy term etc.)  
 * Without a relationship, only the ID of the entity that is referenced can be displayed
-* When a _Relationship_ is added, all fields of the related entity become available in the View for:
+* When a _Relationship_ is added, all fields of the related entity become available in the View for -
   * Displaying as fields
   * Sorting 
   * Filtering
