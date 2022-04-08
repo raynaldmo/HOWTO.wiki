@@ -472,15 +472,15 @@ single view with lots of _Displays_.
 ### Contextual Filters
 * Filters require the site builder to select the value(s) to filter on and/or expose filter(s) to users  
 * This can lead to single view with many displays - each with different filter criteria  
-* Using _Contextual filtering_ is a better way.
-* Contextual filters are like exposed filters but take the filter value from the URL
-* **TIP:** If filter is an entity reference (e.g taxonomy term) then URL value is the entity id 
-* In addition to using a value in URL, contextual filters can create a default value  
-from environment in which view is being displayed in.
+* Using _**Contextual filtering**_ is a better way
+* _**Contextual filters are like exposed filters but take the filter value from the page's URL**_
+  * **TIP:** If filter is an entity reference (e.g taxonomy term) then the URL value is the entity id 
+* In addition to using a value in the URL, contextual filters can create a default value  
+from environment in which view is being displayed in
   * Node/Entity ID if it's a page
   * User ID if it's a logged-in user
   * and more
-  * This ability makes contextual filters very useful for blocks.
+  * This ability makes contextual filters very useful for blocks
 * Contextual Filter Options
   * What the filter should do if there isn't a value in the URL
   * What the filter should do if value is in URL (includes any default value)
