@@ -417,11 +417,8 @@ entities, rather than the View Type that has references to it. This will generat
 * Page
 * Block
 * Attachment
-  * A view display that is attached to another view display
-  * Examples:
-    * d8md8v.dev - Available Property Listing (see Selectable Pages and Attachment _Displays_) 
-    * **TIP:** 
-      * Check that filters on the _Attachment_ display and display(s) it's attached to are the same
+  * A view display that is attached to another view display 
+  * _**TIP:**_ Check that filters on the _Attachment_ display and display(s) it's attached to are the same
 * Embed (new in D8)
   * Used to embed Views output in pages using views_embed_view() function
 * Entity Reference (new in D8)
