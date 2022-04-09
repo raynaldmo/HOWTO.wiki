@@ -242,8 +242,11 @@ Table of Contents
 * [Asset Injector](https://www.drupal.org/project/asset_injector)
 * [Contact Storage](https://www.drupal.org/project/contact_storage)
 * [Webform](https://www.drupal.org/project/webform)
-* [Scheduled Updates](https://www.drupal.org/project/scheduled_updates)  
-* [Simple Google Maps](https://www.drupal.org/project/simple_gmap)
+* [Scheduled Updates](https://www.drupal.org/project/scheduled_updates)
+* Maps  
+  * [Simple Google Maps](https://www.drupal.org/project/simple_gmap)
+  * [Leaflet](https://www.drupal.org/project/leaflet)
+  * [Geolocation Field](https://www.drupal.org/project/geolocation)
 * [Focal Point](https://www.drupal.org/project/focal_point)
 * [Rules](https://www.drupal.org/project/rules)
   * [Introduction to the Rules Module](https://www.drupaleasy.com/introduction-rules-module)
