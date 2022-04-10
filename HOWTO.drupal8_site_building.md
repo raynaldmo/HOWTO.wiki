@@ -247,6 +247,7 @@ Table of Contents
   * [Maps on your website: how they work in Drupal 8 and 9](https://gole.ms/blog/maps-your-website-how-they-work-drupal-8-and-9)
   * [Simple Google Maps](https://www.drupal.org/project/simple_gmap)
   * [Geolocation Field](https://www.drupal.org/project/geolocation)
+    * [Create a Google Map with Location Markers in Drupal 8](https://ostraining.com/blog/drupal/display-map-markers-in-drupal-8-with-geolocation-module/)
   * [Leaflet](https://www.drupal.org/project/leaflet)
 * [Focal Point](https://www.drupal.org/project/focal_point)
 * [Rules](https://www.drupal.org/project/rules)
