@@ -244,9 +244,10 @@ Table of Contents
 * [Webform](https://www.drupal.org/project/webform)
 * [Scheduled Updates](https://www.drupal.org/project/scheduled_updates)
 * Maps  
+  * [Maps on your website: how they work in Drupal 8 and 9](https://gole.ms/blog/maps-your-website-how-they-work-drupal-8-and-9)
   * [Simple Google Maps](https://www.drupal.org/project/simple_gmap)
-  * [Leaflet](https://www.drupal.org/project/leaflet)
   * [Geolocation Field](https://www.drupal.org/project/geolocation)
+  * [Leaflet](https://www.drupal.org/project/leaflet)
 * [Focal Point](https://www.drupal.org/project/focal_point)
 * [Rules](https://www.drupal.org/project/rules)
   * [Introduction to the Rules Module](https://www.drupaleasy.com/introduction-rules-module)
