@@ -545,7 +545,8 @@ single view with lots of _Displays_.
 * [Views Slideshow](https://www.drupal.org/project/views_slideshow)  
 * [Views Infinite Scroll](https://www.drupal.org/project/views_infinite_scroll)  
 * [Views Accordion](https://www.drupal.org/project/views_accordion)  
-* [Views Field View](https://www.drupal.org/project/views_field_view)  
+* [Views Field View](https://www.drupal.org/project/views_field_view) 
+  * Allows you to embed a View as a field in another View 
 * [Simple Timeline](https://www.drupal.org/project/simple_timeline)  
 
 ## Media Management
