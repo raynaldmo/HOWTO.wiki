@@ -249,6 +249,7 @@ Table of Contents
   * [Geolocation Field](https://www.drupal.org/project/geolocation)
     * [Create a Google Map with Location Markers in Drupal 8](https://ostraining.com/blog/drupal/display-map-markers-in-drupal-8-with-geolocation-module/)
   * [Leaflet](https://www.drupal.org/project/leaflet)
+    * [Adding Maps to Your Drupal Site](https://youtu.be/u5xXaeh4ngU)
 * [Focal Point](https://www.drupal.org/project/focal_point)
 * [Rules](https://www.drupal.org/project/rules)
   * [Introduction to the Rules Module](https://www.drupaleasy.com/introduction-rules-module)
