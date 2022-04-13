@@ -430,6 +430,7 @@ entities, rather than the View Type that has references to it. This will generat
 * Embed (new in D8)
   * Used to embed Views output in pages using views_embed_view() function
 * Entity Reference (new in D8)
+  * [How to Improve the Autocomplete Widget in Drupal 9 Using an Entity Reference View](https://www.youtube.com/watch?v=o7pt4YgANnk)
 * Feed
 * RSS Feed
 * REST Export (new in D8)
