@@ -282,6 +282,8 @@ Table of Contents
 * [Field Permissions](https://www.drupal.org/project/field_permissions)
 * [Title Field for Manage Display](https://www.drupal.org/project/title_field_for_manage_display)
 * [Prepopulate](https://www.drupal.org/project/prepopulate)
+* [Linked Field](https://www.drupal.org/project/linked_field)
+  * Allows you to link a content field to any destination - destination is specified using a token
 
 ## Planning
 _TBD_
@@ -504,6 +506,7 @@ single view with lots of _Displays_.
   * Then add/configure contextual filter
 
 ### Field Rewrites
+* [How to Rewrite the Output of Views Fields in Drupal](https://ostraining.com/blog/drupal/how-to-rewrite-the-output-of-views-fields/)
 * In a view, click on a field to bring up modal, open "REWRITE RESULTS" and "REPLACEMENT PATTERNS" drop-downs
 * Options
   * Override the output of this field with custom text
