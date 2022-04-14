@@ -432,17 +432,17 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
 # Theming Views
 * [How to theme Drupal 8 views by overriding default templates](https://redcrackle.com/blog/drupal-8/theme-views-templates)
 * [Template suggestions for views exposed form](https://drupal.stackexchange.com/questions/290165/more-template-suggestion-for-views-exposed-form)
-* View Structure Diagram  
+## View Structure Diagram  
 ![View Structure Diagram](https://static.packt-cdn.com/products/9781785886966/graphics/B05223_10_01.jpg)
 * Views will most likely need custom styling
 * Three ways to approach this
-  * _Use the Drupal Views UI_
+  * _**Use the Drupal Views UI**_
     * Remove default classes
     * Add your own custom classes
     * Add basic styling to field output
     * Rewrite field output (with custom markup)
-  * _Modify views template files_
-  * _Create your own template files specific to your view_
+  * _**Modify existing views template files**_
+  * _**Create your own template files specific to your view**_
 * Use the Drupal Views UI
   * Remove default classes
   * Add your own custom classes
@@ -450,6 +450,31 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
   * Rewrite field output (with custom markup)
 * Modify views template files
 * Create your own template files specific to your view_
+## Views Template Hierarchy (Example for Table Display format)
+```
+html.html.twig
+  page.html.twig
+    block.html.twig
+      views-view.html.twig
+        form.html.twig
+          views-exposed-form.html.twig
+            form-element.html.twig
+              form-element-label.html.twig
+              input.html.twig
+            form-element.html.twig
+              form-element-label.html.twig
+              input.html.twig
+            container.html.twig
+              input.html.twig
+        views-view-table.html.twig
+          views-view-fields.html.twig
+            views-view-field.html.twig
+            views-view-field.html.twig
+            views-view-field.html.twig
+        pager.html.twig
+        container.html.twig
+          views-view.html.twig
+```
 
 # Page Construction
 ## Home / Front Page
