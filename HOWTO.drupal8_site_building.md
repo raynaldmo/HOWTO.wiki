@@ -537,6 +537,7 @@ single view with lots of _Displays_.
     * If enabled, _paging, table sorting, and exposed filters_ will use AJAX for updating instead of full page refresh
     * For AJAX to work wrapper ```<div>``` in ```views-view.html.twig``` theme template must include certain classes
       * See this issue: [Some of views ajax not working on stable theme](https://www.drupal.org/project/drupal/issues/3060192)
+    * [Rendering a View with Ajax in Drupal 8](https://www.thirdandgrove.com/insights/rendering-view-ajax-drupal-8/)
   * Hide attachments in summary
   * Contextual links
   * Use aggregation
