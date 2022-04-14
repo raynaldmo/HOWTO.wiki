@@ -450,7 +450,8 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
   * Rewrite field output (with custom markup)
 * Modify views template files
 * Create your own template files specific to your view_
-## Views Template Hierarchy (Example for Table Display format)
+## Views Template Hierarchy
+* Example for Table Display format
 ```
 html.html.twig
   page.html.twig
@@ -475,6 +476,19 @@ html.html.twig
         container.html.twig
           views-view.html.twig
 ```
+### Template Suggestions (outermost view template)
+* The defautl outermost views template file is ```views-view.html.twig```
+* The following are alternate names
+```
+views-view--machine_name--page.html.twig
+views-view--page.html.twig
+views-view--machine_name.html.twig
+views-view.html.twig
+
+```
+* Use ```hook_theme_suggestions_HOOK``` orh ```hook_theme_suggestions_HOOK_alter``` to customize  
+views template file name
+* Also see [Twig Template naming conventions](https://www.drupal.org/node/2354645)
 
 # Page Construction
 ## Home / Front Page
