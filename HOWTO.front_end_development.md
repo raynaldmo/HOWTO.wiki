@@ -652,7 +652,8 @@ selector::pseudo-element {
 ::before
 ::first-letter
 ::first-line
-::selection	
+::selection
+::placeholder	
 			
 p::first-letter {
   color: red;
