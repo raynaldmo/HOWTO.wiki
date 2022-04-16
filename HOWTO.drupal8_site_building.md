@@ -549,7 +549,7 @@ single view with lots of _Displays_.
   * CSS class
     * Sets CSS class(es) on the outermost div of a View
 
-### Theming Views
+### [Theming Views](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#theming-views)
 
 ### Views Add-on modules
 * [Views Slideshow](https://www.drupal.org/project/views_slideshow)  
