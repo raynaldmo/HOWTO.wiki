@@ -2016,6 +2016,8 @@ TBD
   * More predictable and offers far more specific control than floats
 * _**Removes the need to use**_ ```display: inline-block``` _**for layout purposes**_
 * Supports _vertical centering and equal height columns_
+* Responsive and mobile friendly
+* Can change order of elements w/o editing source HTML
 * _**Supported by all major browsers (partial support in IE10**_)
 
 ### Flexbox Principles
@@ -2024,6 +2026,10 @@ TBD
 
 ![Flexbox model](https://mdn.mozillademos.org/files/3739/flex_terms.png)
 
+
+#### Flex Container
+* A flex container wraps Flex items
+* Any _**direct**_ child within a flex container is a flex item
 * [Flexbox Example](https://codepen.io/raynaldmo/pen/dggRBX)
 
 ```html
@@ -2060,17 +2066,17 @@ TBD
 </head>
 <body>
     <header>Header</header>
-    <section class="row">
-      <div class="child child1">Child1</div>
-       <!-- Grand-child is not a flex-item -->
-        <div class="grand-child">Grand-child</div>
-      <div class="child child2">Child2</div>
-      <div class="child child3">Child3</div>
+    <section class="row">    <====== Flex container
+      <div class="child child1">Child1</div>  <===== Flex item
+        <div class="grand-child">Grand-child</div> <===== Not Flex item
+      <div class="child child2">Child2</div>  <===== Flex item
+      <div class="child child3">Child3</div>  <===== Flex item
     </section>
     <footer>Footer</footer>
 </body>
 </html>
 ```
+
 * Flex containers can be nested
 ```
 <section class="row">  <!-- Flexbox container -->
@@ -2102,6 +2108,7 @@ TBD
   align-content:   /* flex-start, flex-end, center, stretch (default), space-between, space-around */
 }
 ```
+#### Flex Item
 * Flex items also have six defined properties
   * ```flex-grow - specifies how much a flex item will grow relative to rest of flex items```
   * ```flex-shrink - specifies how much a flex item will shrink relative to rest of flex items ```
@@ -2122,27 +2129,26 @@ TBD
 }
 ```
 
+### Summary
+* Use Flexbox to control layout of a row or column of content 
+  * _**For overall layout of a complete page use CSS Grid**_
+* Flexbox automatically creates columns of equal height
 * In general, to implement a _**Flexbox**_
   * Identify a container and its items 
   * Use ```display: flex;``` on the container
+    * Autoprefixer can simplify flexbox support for older browsers
   * Set desired flex property values on the container
-  * Set width, height, margins and/or flex values for the flex items where necessary to control their size
-
-### Summary
-* Use flexbox to control layout of a row or column of content 
-  * _**For overall layout of a complete page use CSS Grid**_
-* Autoprefixer can simplify flexbox support for older browsers
-* Flexbox automatically creates columns of equal height
-* Flex Container:
+  * Fine-tune flex item size by setting width, height, margins and/or flex item property values
+* Flex container:
   * Use ```justify-content``` property to control how the flex-items are distributed along the _**main axis**_
   * Use ```align-items``` property to control how the flex-items are distributed along the _**cross axis**_
     * ```align-items``` or ```align-self``` can vertically center a flex item  inside its flex container
-* Flex Items:
+* Flex items:
   * Use ```flex``` property to specify combination of flex item sizes
   * _**Only direct child elements of flex-container are flex items**_
 * Use nested flexboxes to piece together more complicated layouts
-* When using flexbox media queries will most likely still be necessary to make content look  
-good as viewport width changes
+* _**When using flexbox, media queries will most likely still be necessary to make content look  **_
+_**good as viewport width changes**_
 
 ## CSS Grid
 ***
