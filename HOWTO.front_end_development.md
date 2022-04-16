@@ -2026,7 +2026,6 @@ TBD
 
 ![Flexbox model](https://mdn.mozillademos.org/files/3739/flex_terms.png)
 
-
 #### Flex Container
 * A flex container wraps Flex items
 * Any _**direct**_ child within a flex container is a flex item
@@ -2147,8 +2146,7 @@ TBD
   * Use ```flex``` property to specify combination of flex item sizes
   * _**Only direct child elements of flex-container are flex items**_
 * Use nested flexboxes to piece together more complicated layouts
-* _**When using flexbox, media queries will most likely still be necessary to make content look  **_
-_**good as viewport width changes**_
+* _**When using flexbox, media queries will most likely still be necessary to make content look good as viewport width changes**_
 
 ## CSS Grid
 ***
