@@ -284,6 +284,9 @@ Table of Contents
 * [Prepopulate](https://www.drupal.org/project/prepopulate)
 * [Linked Field](https://www.drupal.org/project/linked_field)
   * Allows you to link a content field to any destination - destination is specified using a token
+* [Formdazzle!](https://www.drupal.org/project/formdazzle)
+  * Creates template file suggestions (much more than that provided by Drupal core) for forms and form elements 
+  * Very useful for theming
 
 ## Planning
 _TBD_
