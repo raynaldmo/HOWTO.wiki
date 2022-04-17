@@ -2154,6 +2154,7 @@ TBD
 * [Basic Concepts of Grid Layout](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout/Basic_Concepts_of_Grid_Layout)
 * [Chrome Dev Tools - Inspect CSS Grid](https://developers.google.com/web/tools/chrome-devtools/css/grid)
 * [How to combine Flexbox and CSS grids for efficient layouts](https://getflywheel.com/layout/combine-flexbox-and-css-grids-for-layouts-how-to/)
+
 ### Grid Basics
 * A _**Grid**_ is basically a pattern, used by graphic and web designers to line up design elements
 to help create a consistent flow and symmetrical layouts
@@ -2178,6 +2179,7 @@ spacing between columns
 ### Grid Container
 * A Grid Layout must have a parent element with  ```display: grid``` or ```display: inline-grid```
 * _Direct child element(s)_ of the _**grid container**_ automatically becomes a _**grid item**_
+* Use _Firefox_ Dev tools -> Layout for visual grid display
 
 ### Grid Container Properties
 ```
@@ -2194,77 +2196,112 @@ align-content
 align-items
 grid-auto-flow
 ```
+### Basic Grid
+* By default all grid items will be in a single column
+```
+<div class="container">
+  <div class="el1">Element 1</div>
+  <div class="el2">Element 2</div>
+  <div class="el3">Element 3</div>
+  <div class="el4">Element 4</div>
+</div>
+
+.container {
+  display: grid;
+  margin: 1.25rem;
+}
+.el1 {
+  background-color: orange;
+}
+
+.el2 {
+  background-color: lightcoral;
+}
+
+.el3 {
+  background-color: lightgreen;
+}
+
+.el4 {
+  background-color: lightsteelblue;
+}
+```
 
 ### Defining Columns and Rows
 * Use  ```grid-template-columns``` property to set the number of columns in grid container
+* Use ```grid-template-rows``` property to explicity define rows and row height
 ```
-// 4 columns evenly spaced
+/* 4 columns evenly spaced, one row */
 .grid-container {
   display: grid;
   grid-template-columns: auto auto auto auto;
 }
 
-// 4 columns with defined widths, 3rd column will auto-fill remaining space in container
+/* 4 columns with defined widths, 2nd and 4th column will fill unused space */
+/* fr is a new unit
+ * It's a unit of measurement based on a fraction of the unused space in the grid container
+*/
 .grid-container {
   display: grid;
-  grid-template-columns: 80px 200px auto 40px;
+  grid-template-columns: 200px 2fr 150px 1fr;
 }
 
-// 4 columns using fractional unit (fr)
-// fr is a new unit
-// It's a unit of measurement based on a fraction of the unused space in the grid container
+```
+* Four column grid , two rows, row 1 is 5rem tall, row 2 is 2.5rem tall
+* Rows may end up being empty if there are not a sufficient number of grid items in the grid container
+```
 .grid-container {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0,1fr);
+  grid-template-columns: 200px 2fr 150px 1fr;
+  grid-template-rows: 5rem 2.5rem;
 }
 ```
-#### 3x3 Grid
-* [3x3 Grid](https://codepen.io/raynaldmo/pen/MWrZgKB)
-```
-/* Nine grid items */
-<div class="grid-container">
-  <div class="grid-item">1</div>
-  <div class="grid-item">2</div>
-  <div class="grid-item">3</div>  
-  <div class="grid-item">4</div>
-  <div class="grid-item">5</div>
-  <div class="grid-item">6</div>  
-  <div class="grid-item">7</div>
-  <div class="grid-item">8</div>
-  <div class="grid-item">9</div>  
-</div>
 
-.grid-container {
-  display: grid;
-  /* three columns - use auto to automatically size grid items to fill container */
-  /* three rows will be created to accomodata the nine grid-items */
-  grid-template-columns: auto auto auto;
-  background-color: #2196F3;
-  padding: 10px;
+### Grid Items
+* A _**Grid Container**_ contains _**Grid Items**_
+* By default, a container has one grid item for each column, in each row
+* You can however style the grid items so that they will span multiple columns and/or rows
+
+### Grid Item Properties
+```
+grid-column
+grid-column-start
+grid-column-end
+grid-row
+grid-row-start
+grid-row-end
+grid-area
+justify-self
+align-self
+```
+### Grid Item Positioning
+* Use ```grid-column``` property to define on which column(s) to place an item
+* Defines where the item will start, and where the item will end
+* ```grid-column``` is shorthand ```grid-column-start``` and ```grid-column-end``` properties
+*  Start Element 3 at column 3 and end at column 5
+```
+.el3 {
+  grid-column: 3 / 5; /* same as  grid-column-start: 3;   grid-column-end: 5; */
+  /* grid-column: 3 / span 2; same as above */
+}
+```
+
+* Use ```grid-row``` property to define on which rows(s) to place an item
+* Defines where the item will start, and where the item will end
+* ```grid-row``` is shorthand ```grid-row-start``` and ```grid-row-end``` properties
+```
+.el3 {
+  grid-row: 1 / 3; /* same as  grid-row-start: 1;   grid-row-end: 3; */
+  /* grid-row: 1 / span 2; same as above */
 }
 
-/* the nine grid items will be arranged in a 3x3 configuration */
-.grid-item {
-  background-color: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(0, 0, 0, 0.8);
-  padding: 20px;
-  font-size: 30px;
-  text-align: center;
-}
 ```
-* Use ```grid-template-rows``` property to explicity define rows and row height
 
-```
-// Three columns, two rows, row 1 is 80px tall, row 2 is 200px tall
-// content can overflow or be cut-off due to fixed row height
-// some rows may end up being empty if there are not a sufficient number of grid items
-// in the grid container
-.grid-container {
-  display: grid;
-  grid-template-columns: auto auto auto; 
-  grid-template-rows: 80px 200px;
-}
-```
+* ```grid-area``` property is a shorthand property for the 
+  * ```grid-row-start```
+  * ```grid-column-start```
+  * ```grid-row-end```
+  * ```grid-column-end``` properties
 
 * Adjust column and/or gap size by using ```grid-column-gap, grid-row-gap  or grid-gap```
 ```
@@ -2294,55 +2331,10 @@ grid-container {
 * Grid item _**total**_ height has to be less than grid container height for
   ```align-content``` to have any effect
 
-### Grid Items
-* A _**Grid Container**_ contains _**Grid Items**_
-* By default, a container has one grid item for each column, in each row
-* You can however style the grid items so that they will span multiple columns and/or rows
-### Grid Item Properties
-```
-grid-column
-grid-column-start
-grid-column-end
-grid-row
-grid-row-start
-grid-row-end
-grid-area
-justify-self
-align-self
-```
-### Grid Item Positioning
-* Use ```grid-column``` property to define on which column(s) to place an item
-  * Defines where the item will start, and where the item will end
-  * ```grid-column``` is shorthand ```grid-column-start``` and ```grid-column-end``` properties
-```
-.item1 {
-  grid-column: 1 / 2;
-}
 
-.item1 {
-  grid-column: 1 / span 2;
-}
-```
-* Use ```grid-row``` property to define on which rows(s) to place an item
- * Defines where the item will start, and where the item will end
-  * ```grid-row``` is shorthand ```grid-row-start``` and ```grid-row-end``` properties
-```
-.item1 {
-  grid-row: 1 / 2;
-}
 
-.item1 {
-  grid-row: 1 / span 2;
-}
-```
-
-* ```grid-area``` property is a shorthand property for the 
-  * ```grid-row-start```
-  * ```grid-column-start```
-  * ```grid-row-end```
-  * ```grid-column-end``` properties
-
-### Grid Rainbow
+### Grid Examples
+* [3x3 Grid](https://codepen.io/raynaldmo/pen/MWrZgKB)
 * [Grid Rainbow](https://codepen.io/raynaldmo/pen/PobQPqQ)
 
 ### 12 Column Grid
