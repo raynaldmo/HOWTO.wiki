@@ -2296,13 +2296,77 @@ align-self
 }
 
 ```
+* Set container height to specific value
+```
+.grid-container {
+  display: grid;
+  grid-template-columns: 200px 2fr 150px 1fr;
+  grid-template-rows: 5rem 2.5rem;
+  height: 500px
+}
+```
+* Use ```repeat()``` and ```minmax()``` CSS functions to size rows and columns
+* Four evenly sized colums
+```
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 25%); /* unit can be %, em, rem, px */
+  grid-template-rows: 5rem 2.5rem;
+  height: 500px
+}
+```
+* Restrict row height to certain values
+```
+.grid-container {
+  display: grid;
+  grid-template-columns: 200px 2fr 150px 1fr;
+  grid-template-rows: 5rem minmax(10px, 200px) 100px;
+  height: 500px
+}
+```
+* Grid items can be made to overlap using ```grid-row``` and ```grid-column``` 
+```
+.el2 {
+  grid-column-start: 1;
+  grid-column-end: -1;
+  grid-row: 2 / span 1;
+}
 
-* ```grid-area``` property is a shorthand property for the 
+.el3 {
+  grid-row: 1 / 3;
+  grid-column: 2 / span 3;
+}
+
+```
+### Named Rows and Columns
+* Use names instead of numbers for rows and columns
+```
+.grid-container {
+  display: grid;
+  grid-template-columns: [col-1] 200px [col-2] fr [col-3] 150px [col-4] 1fr;
+  grid-template-rows: [row-1] 5rem [row-2] minmax(10px, 200px) [row-3] 100px;
+  height: 500px
+}
+
+.el3 {
+  grid-row: row-1 / row-2;
+  grid-column: col-2  / col-3;
+}
+```
+
+### Grid Area
+* Grid item ```grid-area``` property is a shorthand property for the 
   * ```grid-row-start```
   * ```grid-column-start```
   * ```grid-row-end```
   * ```grid-column-end``` properties
+```
+.el3 {
+  grid-area: row-1 / col-2 / row-2 / col-3;
+}
+```
 
+### Grid Gap
 * Adjust column and/or gap size by using ```grid-column-gap, grid-row-gap  or grid-gap```
 ```
 .grid-container {
