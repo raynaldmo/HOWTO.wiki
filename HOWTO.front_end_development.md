@@ -2178,6 +2178,7 @@ spacing between columns
 ### Grid Container
 * A Grid Layout must have a parent element with  ```display: grid``` or ```display: inline-grid```
 * _Direct child element(s)_ of the _**grid container**_ automatically becomes a _**grid item**_
+
 ### Grid Container Properties
 ```
 display: // grid, inline-grid
@@ -2193,7 +2194,7 @@ align-content
 align-items
 grid-auto-flow
 
-```
+### Defining Columns and Rows
 * Use  ```grid-template-columns``` property to set the number of columns in grid container
 ```
 // 4 columns evenly spaced
@@ -2216,7 +2217,7 @@ grid-auto-flow
   grid-template-columns: repeat(4, minmax(0,1fr);
 }
 ```
-### Example 3x3 Grid
+#### 3x3 Grid Example
 ```
 /* Nine grid items */
 <div class="grid-container">
@@ -2234,6 +2235,7 @@ grid-auto-flow
 .grid-container {
   display: grid;
   // three columns - use auto to automatically size grid items to fill container
+  // three rows will be created to accomodata the nine grid-items
   grid-template-columns: auto auto auto;
   background-color: #2196F3;
   padding: 10px;
@@ -2248,6 +2250,20 @@ grid-auto-flow
   text-align: center;
 }
 ```
+* Use ```grid-template-rows``` property to explicity define rows and row height
+
+```
+// Three columns, two rows, row 1 is 80px tall, row 2 is 200px tall
+// content can overflow or be cut-off due to fixed row height
+// some rows may end up being empty if there are not a sufficient number of grid items
+// in the grid container
+.grid-container {
+  display: grid;
+  grid-template-columns: auto auto auto; 
+  grid-template-rows: 80px 200px;
+}
+```
+
 * Adjust column and/or gap size by using ```grid-column-gap, grid-row-gap  or grid-gap```
 ```
 .grid-container {
@@ -2260,18 +2276,8 @@ grid-container {
   grid-gap: 50px 100px; // row gap, column gap
 }
 ```
-* The ```grid-template-rows``` property defines the height of each row
-* Use ```grid-template-rows: auto``` to allow row to automatically adjust to content
-```
-// Three columns, row 1 is 80px tall, row 2 is 200px tall
-// content overflow or be cut-off due to fixed row height
-.grid-container {
-  display: grid;
-  grid-template-columns: auto auto auto;
-  grid-template-rows: 80px 200px;
-  grid-gap: 10px;
-}
-```
+
+### Grid Areas
 * Use ```grid-template-areas``` to define areas of the grid that can be referenced by name
 * Use ```justify-content``` property to align the whole grid inside the container
 * Grid item _**total**_ width has to be less than grid container width for 
@@ -2396,7 +2402,6 @@ footer {
   grid-column: 1 / span 12;
 }
 ```
-
 
 ## CSS Navigation
 ***
