@@ -2219,6 +2219,7 @@ grid-auto-flow
 }
 ```
 #### 3x3 Grid
+* [3x3 Grid](https://codepen.io/raynaldmo/pen/MWrZgKB)
 ```
 /* Nine grid items */
 <div class="grid-container">
@@ -2235,8 +2236,8 @@ grid-auto-flow
 
 .grid-container {
   display: grid;
-  // three columns - use auto to automatically size grid items to fill container
-  // three rows will be created to accomodata the nine grid-items
+  /* three columns - use auto to automatically size grid items to fill container */
+  /* three rows will be created to accomodata the nine grid-items */
   grid-template-columns: auto auto auto;
   background-color: #2196F3;
   padding: 10px;
