@@ -2193,10 +2193,11 @@ justify-items
 align-content
 align-items
 grid-auto-flow
+```
 
 ### Defining Columns and Rows
 * Use  ```grid-template-columns``` property to set the number of columns in grid container
-```
+
 // 4 columns evenly spaced
 .grid-container {
   display: grid;
