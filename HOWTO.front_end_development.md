@@ -2199,14 +2199,14 @@ grid-auto-flow
 ### Basic Grid
 * By default all grid items will be in a single column
 ```
-<div class="container">
+<div class="grid-container">
   <div class="el1">Element 1</div>
   <div class="el2">Element 2</div>
   <div class="el3">Element 3</div>
   <div class="el4">Element 4</div>
 </div>
 
-.container {
+.grid-container {
   display: grid;
   margin: 1.25rem;
 }
@@ -2380,8 +2380,49 @@ grid-container {
 }
 ```
 
-### Grid Areas
+### Grid Template Areas
 * Use ```grid-template-areas``` to define areas of the grid that can be referenced by name
+* Grid with 3 rows and 4 columns
+```
+.container {
+  display: grid;
+  margin: 1.25rem;
+  grid-template-columns: 200px 2fr 150px 1fr;
+  grid-template-rows: [row-1] 5rem [row-2] minmax(10px,200px) [row-3] 100px;
+  height: 500px;
+  column-gap: 20px;
+  grid-row-gap: 20px;
+  grid-template-areas: "header header header header"
+                       "side-1 main main main"
+                       "footer footer footer footer";
+}
+
+/* Place element 1 in row 1, span all four columns */
+.el1 {
+  background-color: orange;
+  grid-area: header;
+}
+
+/* Place element 2 in row 2, span 1 column */
+.el2 {
+  background-color: lightcoral;
+  grid-area: side-1;
+}
+
+/* Place element 3 in row 2, span 3 columns */
+.el3 {
+  background-color: lightgreen;
+  grid-area: main;
+}
+
+/* Place element 4 in row 3, span all four columns */
+.el4 {
+  background-color: lightsteelblue;
+  grid-area: footer;
+}
+
+```
+### Grid Item Alignment
 * Use ```justify-content``` property to align the whole grid inside the container
 * Grid item _**total**_ width has to be less than grid container width for 
 ```justify-content``` to have any effect
@@ -2393,8 +2434,7 @@ grid-container {
 ```
 * Use ```align-content``` property to vertically align grid items inside the container
 * Grid item _**total**_ height has to be less than grid container height for
-  ```align-content``` to have any effect
-
+```align-content``` to have any effect
 
 
 ### Grid Examples
