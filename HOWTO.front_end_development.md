@@ -2197,7 +2197,7 @@ grid-auto-flow
 
 ### Defining Columns and Rows
 * Use  ```grid-template-columns``` property to set the number of columns in grid container
-
+```
 // 4 columns evenly spaced
 .grid-container {
   display: grid;
@@ -2218,7 +2218,7 @@ grid-auto-flow
   grid-template-columns: repeat(4, minmax(0,1fr);
 }
 ```
-#### 3x3 Grid Example
+#### 3x3 Grid
 ```
 /* Nine grid items */
 <div class="grid-container">
