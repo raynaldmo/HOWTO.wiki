@@ -2179,6 +2179,9 @@ spacing between columns
 ### Grid Container
 * A Grid Layout must have a parent element with  ```display: grid``` or ```display: inline-grid```
 * _Direct child element(s)_ of the _**grid container**_ automatically becomes a _**grid item**_
+* **NOTE:** Child elements with ```position``` property other than ```static``` 
+  (```relative```, ```fixed```, ```absolute```, ```sticky```) will not be grid items
+  * Only direct child elements that are in normal document flow are grid items
 * Use _Firefox_ Dev tools -> Layout for visual grid display
 
 ### Grid Container Properties
