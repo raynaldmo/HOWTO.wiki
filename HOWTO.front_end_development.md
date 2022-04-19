@@ -2738,6 +2738,8 @@ and is usable in those devices
 
 ## Responsive Tables
 
+## CSS Transforms - Transforming Elements
+* Rotating, scaling and moving elements
 
 # Modular CSS
 ***
