@@ -2503,6 +2503,20 @@ footer {
   grid-column: 1 / span 12;
 }
 ```
+### Summary
+* Creating a Grid
+  * ```display: grid``` creates a grid where child elements are automatically placed in rows
+  * This default can be overwritten with ```grid-auto-flow```, ```grid-auto-rows``` or ```grid-auto-columns```
+  * Use ```grid-gap``` to add gaps between columns and rows
+* Defining Grid Structure
+  * Define columns and/or rows explicitly via ```grid-template-columns``` and ```grid-template-rows```
+  * Use ```repeat(times, size)``` to easily create columns or rows
+  * Use ```auto-fill``` or ```auto-fit``` to derive the number of columns automatically
+  * Use ```minmax()``` function for dynamic sizing
+* Placing Grid Items / Elements
+  * Position elements in the grid via grid-row,  grid-column or grid-area
+  * Use span x to span a grid item over multiple columns or rows
+  * Use line numbers, line names or named areas (grid-template-areas)
 
 ## CSS Navigation
 ***
