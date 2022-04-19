@@ -1089,7 +1089,7 @@ line-height: 1.7;
 * Padding is space around content
     * Creates space between content and border
 * Defined using _padding_ property
-* _**Use padding to give room for all elements inside a container**_
+* _**Use padding to give room for all elements inside the box **_
 
 ```css
 /* Padding property */
@@ -1114,11 +1114,11 @@ border: 4px dashed orange
 ```
 
 4. Margin 
-* Margin portion of an element exists outside the element
+* Margin is the portion of an element exists outside the element's border
 * _**Use margin to create space between an element and surrounding elements**_ 
 * Most block elements have default margin settings set by the browser.
-  * Think of this margin as being "part" of the element and independent of the element's
-    container
+* Think of this margin as being "part" of the element and independent of the element's
+box
 
 ```css
 /* Margin property */
@@ -1135,7 +1135,7 @@ margin: 20px 10px 10px 30px;
 ### box-sizing property
 * ```box-sizing``` property controls element width and height calculation
 ```css
- * Set to box-sizing property to content-box to not include border and padding in setting
+ * Set ```box-sizing:content-box``` to _**exclude**_ border and padding in setting
  * element width and height
  */
 selector {
@@ -2739,7 +2739,18 @@ and is usable in those devices
 ## Responsive Tables
 
 ## CSS Transforms - Transforming Elements
-* Rotating, scaling and moving elements
+* Use the following CSS properties to rotate, scale, move and perform 3D transformations on elements
+* ```transform()```
+* ```transform-origin```
+* Rotate and move (translate) element
+```
+selector {
+  ...
+  transform: rotateZ(45deg) translateX(3.5rem) translateY(-1rem);
+  transform-origin: center;
+  ...
+}
+```
 
 # Modular CSS
 ***
