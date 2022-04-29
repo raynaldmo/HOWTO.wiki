@@ -286,8 +286,9 @@ Table of Contents
   * Allows you to link a content field to any destination - destination is specified using a token
 * [Formdazzle!](https://www.drupal.org/project/formdazzle)
   * Creates template file suggestions (much more than that provided by Drupal core) for forms and form elements 
-  * Very useful for theming
-
+  * _**Very useful for theming**_
+* [Block field](https://www.drupal.org/project/block_field)
+  * [Display Blocks within Content pages using Block Field](https://www.webwash.net/display-blocks-within-content-pages-using-block-field-in-drupal-8/)
 ## Planning
 _TBD_
 
