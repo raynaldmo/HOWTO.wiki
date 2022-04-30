@@ -83,6 +83,7 @@
 * [WordPress Web Application Development](https://www.packtpub.com/application-development/wordpress-web-application-development-third-edition)
 * [Lynda.com - WordPress Building Themes from Scratch Using Underscores](https://www.lynda.com/WordPress-tutorials/Welcome/491704/582699-4.html)  
 * [JavaScript for WordPress](https://frontendmasters.com/courses/javascript-wordpress/)
+* [WordPress 5 Theme Development](https://subscription.packtpub.com/video/web_development/9781839217203/p1/video1_1/introduction)
 
 # WordPress vs Drupal
 * [Cross-Pollination between Drupal and WordPress](https://www.lullabot.com/articles/cross-pollination-between-drupal-and-wordpress)
