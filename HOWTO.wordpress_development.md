@@ -110,7 +110,7 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [Debugging in WordPress](https://wordpress.org/support/article/debugging-in-wordpress/)
 * [How to Debug with PhpStorm and Local by Flywheel](https://www.hardworkingnerd.com/how-to-debug-with-phpstorm-and-local-by-flywheel/)
 * [WordPress Plugins for Developers](https://themeisle.com/blog/free-wordpress-plugins-for-developers/)
-* [OSTraining - How to Use the Developer Plugin in WordPress](https://www.ostraining.com/class/developer/)
+* [OSTraining - How to Use the Developer Plugin in WordPress](https://ostraining.com/courses/how-to-use-the-developer-plugin-in-wordpress/)
 ## Debugging Plugins
 * [Query Monitor](https://querymonitor.com/)
 * [Developer](https://wordpress.org/plugins/developer/)
