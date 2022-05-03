@@ -168,7 +168,9 @@ get_footer();
   * Attachment ```(Post Type: ‘attachment’)```
   * Revision ```(Post Type: ‘revision’)```
   * Navigation menu ```(Post Type: ‘nav_menu_item’)```
-* Custom Post types can be created using ```register_post_type()```
+* Custom Post types can be created using ```register_post_type()``` or use  
+[Custom Post Type UI](https://wordpress.org/plugins/custom-post-type-ui/)
+
 
 ## WordPress Taxonomies
 * [Taxonomies](https://developer.wordpress.org/plugins/taxonomies/)
