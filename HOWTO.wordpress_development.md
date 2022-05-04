@@ -178,7 +178,7 @@ get_footer();
 
 ## WordPress Metadata, Custom Fields & Meta Boxes
 * [Custom Fields](https://wordpress.org/support/article/custom-fields/)
-* [Metadata](https://developer.wordpress.org/plugins/metadata/)
+* [Plugin Handbook - Metadata](https://developer.wordpress.org/plugins/metadata/)
 * [WordPress Custom Fields 101: Tips, Tricks, and Hacks](https://www.wpbeginner.com/wp-tutorials/wordpress-custom-fields-101-tips-tricks-and-hacks/)
 * WordPress allows you to add custom fields to any post type (content type)
 * These fields are called _**metadata**_
