@@ -161,15 +161,15 @@ get_footer();
 * [Post Types](https://developer.wordpress.org/themes/basics/post-types/)
 * [Custom Post Types](https://developer.wordpress.org/plugins/post-types/)
 * [GenerateWP - Code Generation](https://generatewp.com/)
-* Post types refer to different Content types
+* _**Post types**_ refer to different Content types
 * Out of the box, WordPress supports the following Post types:
   * Post ```(Post Type: ‘post’)```
   * Page ```(Post Type: ‘page’)```
   * Attachment ```(Post Type: ‘attachment’)```
   * Revision ```(Post Type: ‘revision’)```
   * Navigation menu ```(Post Type: ‘nav_menu_item’)```
-* Custom Post types can be created using ```register_post_type()``` or use [Custom Post Type UI](https://wordpress.org/plugins/custom-post-type-ui/)
-
+* Use ```register_post_type()``` to create custom post types
+* Can also use [Custom Post Type UI](https://wordpress.org/plugins/custom-post-type-ui/) plugin to create custom post types
 
 ## WordPress Taxonomies
 * [Taxonomies](https://developer.wordpress.org/plugins/taxonomies/)
@@ -177,13 +177,17 @@ get_footer();
 * Taxonomies can be hierarchical (with parents/children) or flat
 
 ## WordPress Metadata, Custom Fields & Meta Boxes
-* [Metadata and Meta Boxes](https://developer.wordpress.org/plugins/metadata/)
-* [Custom Meta Boxes 2 (CMB2) Developer toolkit for building Meta Boxes, Custom Fields, and Forms](https://cmb2.io/)
-* [CMB2 Plugin](https://wordpress.org/plugins/cmb2/)
-* [CMB2 Basic Usage](https://github.com/CMB2/CMB2/wiki/Basic-Usage)
-* _**Metadata**_ is information associated with posts, users, comments and terms
-* Metadata can be added to Posts, Users, Comments, and Terms
-* _**Custom Fields**_ refers to metadata added to Posts
+* [Custom Fields](https://wordpress.org/support/article/custom-fields/)
+* [Metadata](https://developer.wordpress.org/plugins/metadata/)
+* [WordPress Custom Fields 101: Tips, Tricks, and Hacks](https://www.wpbeginner.com/wp-tutorials/wordpress-custom-fields-101-tips-tricks-and-hacks/)
+* WordPress allows you to add custom fields to any post type (content type)
+* These fields are called _**metadata**_
+* By default the following metadata / fields are added to post types (post, page, custom post type)
+  * Title
+  * Author
+  * Publish date / time
+* Metadata can also be added to users, comments, and terms
+
 ### Adding / Retrieving Metadata
 * Post metadata
   * ```add_post_meta(), get_post_meta()```
@@ -193,6 +197,12 @@ get_footer();
   * ```add_comment_meta(), get_comment_meta()```
 * Term metadata
   * ```add_term_meta(), get_term_meta()```
+
+### Custom Field Plugins
+* [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/)
+* [CMB2 Plugin](https://wordpress.org/plugins/cmb2/)
+  * [CMB2 Basic Usage](https://github.com/CMB2/CMB2/wiki/Basic-Usage)
+  * [Custom Meta Boxes 2 (CMB2) Developer toolkit for building Meta Boxes, Custom Fields, and Forms](https://cmb2.io/)
 
 # WordPress Theme Development
 ## Resources
