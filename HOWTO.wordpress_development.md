@@ -169,7 +169,10 @@ get_footer();
   * Revision ```(Post Type: ‘revision’)```
   * Navigation menu ```(Post Type: ‘nav_menu_item’)```
 * Use ```register_post_type()``` to create custom post types
-* Can also use [Custom Post Type UI](https://wordpress.org/plugins/custom-post-type-ui/) plugin to create custom post types
+
+### Custom Post Type Plugins
+* [Custom Post Type UI](https://wordpress.org/plugins/custom-post-type-ui/)
+* [Toolset](https://toolset.com/)
 
 ## WordPress Taxonomies
 * [Taxonomies](https://developer.wordpress.org/plugins/taxonomies/)
