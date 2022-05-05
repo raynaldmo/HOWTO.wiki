@@ -114,6 +114,7 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [OSTraining - How to Use the Developer Plugin in WordPress](https://ostraining.com/courses/how-to-use-the-developer-plugin-in-wordpress/)
 ## Debugging Plugins
 * [Query Monitor](https://querymonitor.com/)
+* [Query Monitor Documentation](https://querymonitor.com/docs/)
 * [Developer](https://wordpress.org/plugins/developer/)
 
 # WordPress Development
