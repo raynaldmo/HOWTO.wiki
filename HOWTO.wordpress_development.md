@@ -212,6 +212,10 @@ get_footer();
   * [CMB2 Basic Usage](https://github.com/CMB2/CMB2/wiki/Basic-Usage)
   * [Custom Meta Boxes 2 (CMB2) Developer toolkit for building Meta Boxes, Custom Fields, and Forms](https://cmb2.io/)
 
+## Form Handling
+* [Handling Form Submissions in WordPress](https://wpmudev.com/blog/handling-form-submissions/)
+* [WPForms Developer Documentation ](https://wpforms.com/developers)
+
 # WordPress Theme Development
 ## Resources
 * [Theme Handbook](https://developer.wordpress.org/themes/)
