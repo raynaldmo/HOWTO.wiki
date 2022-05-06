@@ -233,8 +233,8 @@ get_footer();
 ## Resources
 * [Lynda.com - WordPress Plugin Development](https://www.lynda.com/WordPress-tutorials/WordPress-Plugin-Development/618731-2.html)
 * [Plugin Handbook](https://developer.wordpress.org/plugins/)
-* [Developer Resources - Code Reference](https://developer.wordpress.org/reference/)
-* [Best Practices](https://developer.wordpress.org/plugins/plugin-basics/best-practices/)
+* [WordPress Core Code Reference](https://developer.wordpress.org/reference/)
+* [Plugin Best Practices](https://developer.wordpress.org/plugins/plugin-basics/best-practices/)
 * [An Introduction to WordPress Plugin Development](https://www.sitepoint.com/an-introduction-to-wordpress-plugin-development/)
 * [Object Orientated Development with WordPress](https://www.sitepoint.com/object-orientated-development-with-wordpress/)
 
@@ -323,6 +323,13 @@ without modifying the core code
   * _**Action Hooks**_ allow you to execute a function (action) at a certain point in the WordPress flow
   * _**Filter Hooks**_ provide a way to modify data during the execution of WordPress Core, plugins, and themes
 * Most WordPress core _Actions_ and _Filters_ can be found in ```wp-includes/default-filters.php```
+
+### Common Action Hooks used by Plugins
+* ```plugins_loaded``` - fired after WordPress had loaded all plugins (only available to Plugins)
+* ```init``` - fired after most of WordPress is setup
+* ```admin_menu``` - fired early in page load process - used to register custom admin pages
+* ```save_post``` - fired after a post is saved - can be used to store meta-data when a post is saved
+* ```wp_head``` - fires when a theme calls ```wp_head()``` - allows a plugin to insert data in page ```<head>```
 
 ## Pluggable Functions
 * [Codex - Pluggable Functions](https://codex.wordpress.org/Pluggable_Functions)
