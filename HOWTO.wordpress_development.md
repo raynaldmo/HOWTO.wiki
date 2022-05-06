@@ -326,10 +326,10 @@ without modifying the core code
 * Most WordPress core _Actions_ and _Filters_ can be found in ```wp-includes/default-filters.php```
 
 ### Action Hook Functions
-* ```do_action()```  - Dispatch an action  (separate parameters)
-* ```do_action_ref_array()``` - Dispatch an action (array parameter)
+* ```do_action()```  - Dispatch actions for given _event_ (separate parameters)
+* ```do_action_ref_array()``` - Dispatch actions for given _event_ (array parameter)
 * ```add_action()``` - Add action handler
-* ```remove_action()``` - Remove and action handler
+* ```remove_action()``` - Remove action handler
 * ```remove_all_actions()``` - Remove all action handlers
 * ```has_action()``` - Check if hook has an action handler
 * ```did_action()``` - Check if an action has been dispatched
@@ -343,15 +343,39 @@ without modifying the core code
 * ```wp_head``` - fires when a theme calls ```wp_head()``` - allows a plugin to insert data in page ```<head>```
 
 ### Filter Hook Functions
-* ```apply_filter()``` - Execute filter callbacks (separate parameters)
-* ```apply_filters_ref_array()``` - Execute filter callbacks (array parameter)
+* ```apply_filter()``` - Dispatch filters (separate parameters)
+* ```apply_filters_ref_array()``` - Dispatch filters (array parameter)
 * ```add_filter()``` - Add filter handler
 * ```remove_filter()``` - Remove filter handler
 * ```remove_all_filters()``` - Remove all filter handlers
 * ```has_filter()```
 * ```current_filter()```
 
+### Common Filter Hooks used by Plugins
+* the_content - filters the output of post content
+* template_include - filters the path of the current template before including it
 
+### Custom Hooks
+* Custom hooks make your plugin more flexible by allowing it to be extended by other plugin  
+and theme developers
+* Plugins can create hooks (similar to WordPress core) by using the following calls
+* ```do_action()```
+* ```do_action_ref_array()```
+* ```apply_filters()```
+* ```apply_filters_ref_array()```
+
+### Variable Hooks
+* Variable hooks are hooks that use PHP variables in their name - the hook's name changes  
+based on the variable's current value
+```
+// Variable hook example
+do_action("save_post_{$post->post_type}", $post-ID, $post, true);
+// Hook name depends on post type and could be:
+save_post_post
+save_post_page
+save_post_movie (for custom movie post type)
+etc.
+```
 
 ## Pluggable Functions
 * [Codex - Pluggable Functions](https://codex.wordpress.org/Pluggable_Functions)
