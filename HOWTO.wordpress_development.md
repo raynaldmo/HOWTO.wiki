@@ -209,9 +209,10 @@ get_footer();
 
 ### Custom Field Plugins
 * [Advanced Custom Fields](https://wordpress.org/plugins/advanced-custom-fields/)
+* [Advanced Custom Fields for WordPress Developers](https://www.advancedcustomfields.com/)
 * [CMB2 Plugin](https://wordpress.org/plugins/cmb2/)
-  * [CMB2 Basic Usage](https://github.com/CMB2/CMB2/wiki/Basic-Usage)
-  * [Custom Meta Boxes 2 (CMB2) Developer toolkit for building Meta Boxes, Custom Fields, and Forms](https://cmb2.io/)
+* [CMB2 Basic Usage](https://github.com/CMB2/CMB2/wiki/Basic-Usage)
+* [Custom Meta Boxes 2 (CMB2) Developer toolkit for building Meta Boxes, Custom Fields, and Forms](https://cmb2.io/)
 
 ## Form Handling
 * [Handling Form Submissions in WordPress](https://wpmudev.com/blog/handling-form-submissions/)
@@ -324,12 +325,33 @@ without modifying the core code
   * _**Filter Hooks**_ provide a way to modify data during the execution of WordPress Core, plugins, and themes
 * Most WordPress core _Actions_ and _Filters_ can be found in ```wp-includes/default-filters.php```
 
+### Action Hook Functions
+* ```do_action()```  - Dispatch an action  (separate parameters)
+* ```do_action_ref_array()``` - Dispatch an action (array parameter)
+* ```add_action()``` - Add action handler
+* ```remove_action()``` - Remove and action handler
+* ```remove_all_actions()``` - Remove all action handlers
+* ```has_action()``` - Check if hook has an action handler
+* ```did_action()``` - Check if an action has been dispatched
+* ```current_action()``` - Determine action that is being dispatched
+
 ### Common Action Hooks used by Plugins
 * ```plugins_loaded``` - fired after WordPress had loaded all plugins (only available to Plugins)
 * ```init``` - fired after most of WordPress is setup
 * ```admin_menu``` - fired early in page load process - used to register custom admin pages
 * ```save_post``` - fired after a post is saved - can be used to store meta-data when a post is saved
 * ```wp_head``` - fires when a theme calls ```wp_head()``` - allows a plugin to insert data in page ```<head>```
+
+### Filter Hook Functions
+* ```apply_filter()``` - Execute filter callbacks (separate parameters)
+* ```apply_filters_ref_array()``` - Execute filter callbacks (array parameter)
+* ```add_filter()``` - Add filter handler
+* ```remove_filter()``` - Remove filter handler
+* ```remove_all_filters()``` - Remove all filter handlers
+* ```has_filter()```
+* ```current_filter()```
+
+
 
 ## Pluggable Functions
 * [Codex - Pluggable Functions](https://codex.wordpress.org/Pluggable_Functions)
