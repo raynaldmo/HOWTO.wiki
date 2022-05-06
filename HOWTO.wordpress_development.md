@@ -322,6 +322,7 @@ without modifying the core code
 * There are two types of types of hooks _**Action Hooks**_ and _**Filter Hooks**_
   * _**Action Hooks**_ allow you to execute a function (action) at a certain point in the WordPress flow
   * _**Filter Hooks**_ provide a way to modify data during the execution of WordPress Core, plugins, and themes
+* Most WordPress core _Actions_ and _Filters_ can be found in ```wp-includes/default-filters.php```
 
 ## Pluggable Functions
 * [Codex - Pluggable Functions](https://codex.wordpress.org/Pluggable_Functions)
