@@ -125,6 +125,42 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [Developer Resources](https://developer.wordpress.org/)
 * [https://wordpress.stackexchange.com/questions/71406/is-there-a-flowchart-for-wordpress-loading-sequence](https://wordpress.stackexchange.com/questions/71406/is-there-a-flowchart-for-wordpress-loading-sequence)
 * [WordPress Internals: Loading Sequence](https://www.mikeinmonospace.com/wordpress-internals-loading-sequence/)
+* [GenerateWP - Code Generation](https://generatewp.com/)
+
+# WordPress Theme Development
+## Resources
+* [Theme Handbook](https://developer.wordpress.org/themes/)
+* [VISUALIZE THE WORDPRESS TEMPLATE HIERARCHY](https://wphierarchy.com/)
+* [underscores - Starter Theme](https://underscores.me/)
+* [What Template Am I Using - Plugin](https://wordpress.org/plugins/what-template-am-i-using/)
+* [Designing Themes for Public Release](https://codex.wordpress.org/Designing_Themes_for_Public_Release)
+
+## Theme Basics
+###  ```functions.php``` 
+* Used to define theme features
+
+### Template files
+* Template files are PHP files that contain a mixture of HTML, _Template tags_, and PHP code
+* Template files determine how a particular piece of content is displayed
+* Examples:  ```index.php, single.php, page.php```
+
+### Template tags
+* _Template tags_ are PHP functions that encapsulate useful functionality
+* Template tags  and are used to
+  * Include template files  
+  * Display information dynamically
+  * Example Template tags: ```get_header(), get_footer(), get_search_form(), the_title(), the_post(), the_content()```
+
+### ```style.css``` 
+* Main stylesheet
+* Contains theme information via header (Theme name, version, author)
+
+### Template Hierarchy
+* [Template Hierarchy](https://developer.wordpress.org/themes/basics/template-hierarchy/)
+* WordPress uses the URL _**query string**_ to decide which template or set of templates should be used to display a page
+
+### Including CSS and JavaScript
+* In ```functions.php``` use ```wp_enqueue_script()``` or ```wp_enqueue_style()```
 
 ## WordPress Loop
 * [WordPress Loop](https://codex.wordpress.org/The_Loop)
@@ -217,18 +253,6 @@ get_footer();
 ## Form Handling
 * [Handling Form Submissions in WordPress](https://wpmudev.com/blog/handling-form-submissions/)
 * [WPForms Developer Documentation ](https://wpforms.com/developers)
-
-# WordPress Theme Development
-## Resources
-* [Theme Handbook](https://developer.wordpress.org/themes/)
-* [Template Tags](https://developer.wordpress.org/themes/references/list-of-template-tags/)
-* [VISUALIZE THE WORDPRESS TEMPLATE HIERARCHY](https://wphierarchy.com/)
-* [underscores - Starter Theme](https://underscores.me/)
-* [What Template Am I Using - Plugin](https://wordpress.org/plugins/what-template-am-i-using/)
-* [Designing Themes for Public Release](https://codex.wordpress.org/Designing_Themes_for_Public_Release)
-
-## Theme Development Outline
-* [GenerateWP - Code Generation](https://generatewp.com/)
 
 # WordPress Plugin Development
 ## Resources
