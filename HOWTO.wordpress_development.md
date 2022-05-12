@@ -145,6 +145,7 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * Examples:  ```index.php, single.php, page.php```
 
 ### Template tags
+* [Template Tags](https://codex.wordpress.org/Template_Tags)
 * _Template tags_ are PHP functions that encapsulate useful functionality
 * Template tags  and are used to
   * Include template files  
