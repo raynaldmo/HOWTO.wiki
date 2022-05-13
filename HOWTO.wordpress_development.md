@@ -136,31 +136,32 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [Designing Themes for Public Release](https://codex.wordpress.org/Designing_Themes_for_Public_Release)
 
 ## Theme Basics
-
 * Experiment with custom theme design using Underscores (underscores.me) Starter Theme
-* Create "Motorcycles" theme using https://underscores.me site
+* Create "Vanilla" theme using https://underscores.me site
   * Fill out theme name etc.
   * Afterwards zip file is created
   * Download the file and install in ```wp-content/themes``` directory
 * **_There are two parts to every theme_**
   * Frontend - HTML, CSS, JavaScript
   * Backend - PHP template files
-* This course focuses on the _**back-end**_ of theme design
-  * PHP template files
+* The following sections focus on the _**back-end**_ of theme design
+  * Template files
   * Template tags (functions)
+  * Theme functions - ```functions.php```
   * Template file directory structure
-  * ```functions.php``` file
-  
-### Overview of the WordPress Theme Files
-* Install Motorcycles theme
-* WordPress themes are made up of **_template files_**
-  * Template files are PHP files that contain a mixture of HTML, Template Tags, and PHP code
-* Theme template files are located at ```wp-content/themes/{theme_name}```
-* ```style.css``` is the main ```css``` file and must always be present
 
-### How to Understand the WordPress Template Hierarchy
-* **Template Hierarchy** is the logic WordPress uses to decide which
-theme template file(s) to use, depending on the content being requested 
+### Template Files
+* WordPress themes are made up of **_template files_** - located at ```wp-content/themes/{theme_name}```
+* Template files are PHP files that contain a mixture of HTML, Template tags, and PHP code
+* These files determine how a particular piece of content is displayed
+* ```style.css``` is the main ```css``` file
+* ```style.css``` also contains (required) theme information in a header (Theme name, version, author)
+* Example Template files: ```index.php, single.php, page.php, seach.php, comments.php, 404.php```
+* ```index.php``` and ```style.css``` must always be present in a theme
+
+### Template Hierarchy
+* **Template Hierarchy** is the logic WordPress uses to decide which theme template file(s) to use  
+depending on the content being requested 
 * It's how WordPress decides which file to use for displaying
   * the front page
   * a single post
@@ -168,26 +169,14 @@ theme template file(s) to use, depending on the content being requested
   * or any other page
 * WordPress **_uses the query string in the page URL_** to decide which template or set of 
 templates should be used to display the page 
-* Use _What Template Am I Using_ Plugin to show what template file is being use
+* Use [What the File](https://wordpress.org/plugins/what-the-file/) Plugin to show what template file is being used
 for a particular page  
 
-## WordPress Theme Functions
-* Every theme comes with a ```functions.php``` file
-* ```functions.php``` is where you add unique features to your theme and basically behaves like
-a Plugin
-* It can be used to hook into the core functions of WordPress to make your theme more 
-modular, extensible, and functional
-* Use ```{theme_name}_widgets_init()``` to add Sidebars for adding widgets
-
-### Including CSS & JavaScript
-* Write function ```{theme_name}_scripts()```
-  * Use ```wp_enqueue_style()``` to add css files to page
-  * Use ```wp_enqueue_scripts()``` to add javascript to page
-  
 ### Template Tags
-* Reference https://developer.wordpress.org/themes/references/list-of-template-tags/
-* _Template tags are PHP functions and used within themes to retrieve content from the site 
-database_
+* [Template Tags](https://developer.wordpress.org/themes/basics/template-tags/)
+* [List of Template Tags](https://developer.wordpress.org/themes/references/list-of-template-tags/)
+* Template tags are PHP functions and used within themes to retrieve content from the site  
+database
 * Template tags files are in the ```wp-includes``` directory and have suffix ```-template.php```
 * Themes can also create an unlimited number of custom template tags/functions
   * e.g see ```wp-content/themes/motorcycles/inc/template-tags.php```
@@ -199,16 +188,16 @@ database_
   * ```get_sidebar()```
   * ```get_footer()```  
   
-## WordPress Theme Templates
-* Look at and discuss ```wp-content/themes/motorcycles/index.php```
-  * Also ```page.php```, ```search.php```, ```404.php```
-  
-### Comments Template  
-* See ```comments.php```
+### Theme Functions
+* Every theme comes with a ```functions.php``` file
+* ```functions.php``` is where you add unique features to your theme - basically behaves like  
+a Plugin
+* It can be used to hook into the core functions of WordPress to make a theme more  
+modular, extensible, and functional
+* Use ```{theme_name}_widgets_init()``` to add Sidebars for adding widgets
 
-### Custom Functionality
-* See  bottom of ```wp-content/themes/motorcycles/functions.php``` and  
-```wp-content/themes/motorcycles/inc/``` directory
+### Including CSS and JavaScript
+* In ```functions.php``` use ```wp_enqueue_script()``` and ```wp_enqueue_style()```
 
 #### Custom Headers
 * Reference https://developer.wordpress.org/themes/functionality/custom-headers/
@@ -228,9 +217,6 @@ their theme and their site
   * Menus, and more
 * Themes and plugins alike can add options to the Customizer
 * See ```wp-content/themes/motorcycles/inc/customizer.php```  
-
-## Theme File Recap
-* Reference https://codex.wordpress.org/Designing_Themes_for_Public_Release
 
 ## WordPress CSS and Menus
 ### How to Add CSS Styles
@@ -285,36 +271,6 @@ their theme and their site
   * ```wp_enqueue_script()``` to load JavaScript files
 * Add PT Sans Google font
   * Add  ```wp_enqueue_style( 'motorcycles-font-pt-sans', '//fonts.googleapis.com/css?family=PT+Sans&display=swap' );```
-
-
-
-
-###  ```functions.php``` 
-* Used to define theme features
-
-### Template files
-* Template files are PHP files that contain a mixture of HTML, _Template tags_, and PHP code
-* Template files determine how a particular piece of content is displayed
-* Examples:  ```index.php, single.php, page.php```
-
-### Template tags
-* [Template Tags](https://codex.wordpress.org/Template_Tags)
-* _Template tags_ are PHP functions that encapsulate useful functionality
-* Template tags  and are used to
-  * Include template files  
-  * Display information dynamically
-  * Example Template tags: ```get_header(), get_footer(), get_search_form(), the_title(), the_post(), the_content()```
-
-### ```style.css``` 
-* Main stylesheet
-* Contains theme information via header (Theme name, version, author)
-
-### Template Hierarchy
-* [Template Hierarchy](https://developer.wordpress.org/themes/basics/template-hierarchy/)
-* WordPress uses the URL _**query string**_ to decide which template or set of templates should be used to display a page
-
-### Including CSS and JavaScript
-* In ```functions.php``` use ```wp_enqueue_script()``` or ```wp_enqueue_style()```
 
 ## WordPress Loop
 * [WordPress Loop](https://codex.wordpress.org/The_Loop)
