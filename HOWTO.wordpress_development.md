@@ -136,6 +136,159 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [Designing Themes for Public Release](https://codex.wordpress.org/Designing_Themes_for_Public_Release)
 
 ## Theme Basics
+
+* Experiment with custom theme design using Underscores (underscores.me) Starter Theme
+* Create "Motorcycles" theme using https://underscores.me site
+  * Fill out theme name etc.
+  * Afterwards zip file is created
+  * Download the file and install in ```wp-content/themes``` directory
+* **_There are two parts to every theme_**
+  * Frontend - HTML, CSS, JavaScript
+  * Backend - PHP template files
+* This course focuses on the _**back-end**_ of theme design
+  * PHP template files
+  * Template tags (functions)
+  * Template file directory structure
+  * ```functions.php``` file
+  
+### Overview of the WordPress Theme Files
+* Install Motorcycles theme
+* WordPress themes are made up of **_template files_**
+  * Template files are PHP files that contain a mixture of HTML, Template Tags, and PHP code
+* Theme template files are located at ```wp-content/themes/{theme_name}```
+* ```style.css``` is the main ```css``` file and must always be present
+
+### How to Understand the WordPress Template Hierarchy
+* **Template Hierarchy** is the logic WordPress uses to decide which
+theme template file(s) to use, depending on the content being requested 
+* It's how WordPress decides which file to use for displaying
+  * the front page
+  * a single post
+  * a taxonomy page
+  * or any other page
+* WordPress **_uses the query string in the page URL_** to decide which template or set of 
+templates should be used to display the page 
+* Use _What Template Am I Using_ Plugin to show what template file is being use
+for a particular page  
+
+## WordPress Theme Functions
+* Every theme comes with a ```functions.php``` file
+* ```functions.php``` is where you add unique features to your theme and basically behaves like
+a Plugin
+* It can be used to hook into the core functions of WordPress to make your theme more 
+modular, extensible, and functional
+* Use ```{theme_name}_widgets_init()``` to add Sidebars for adding widgets
+
+### Including CSS & JavaScript
+* Write function ```{theme_name}_scripts()```
+  * Use ```wp_enqueue_style()``` to add css files to page
+  * Use ```wp_enqueue_scripts()``` to add javascript to page
+  
+### Template Tags
+* Reference https://developer.wordpress.org/themes/references/list-of-template-tags/
+* _Template tags are PHP functions and used within themes to retrieve content from the site 
+database_
+* Template tags files are in the ```wp-includes``` directory and have suffix ```-template.php```
+* Themes can also create an unlimited number of custom template tags/functions
+  * e.g see ```wp-content/themes/motorcycles/inc/template-tags.php```
+* Example Template tags 
+  * ```get_header()```
+  * ```the_content()```
+  * ```the_ID()```
+  * ```the_meta()```
+  * ```get_sidebar()```
+  * ```get_footer()```  
+  
+## WordPress Theme Templates
+* Look at and discuss ```wp-content/themes/motorcycles/index.php```
+  * Also ```page.php```, ```search.php```, ```404.php```
+  
+### Comments Template  
+* See ```comments.php```
+
+### Custom Functionality
+* See  bottom of ```wp-content/themes/motorcycles/functions.php``` and  
+```wp-content/themes/motorcycles/inc/``` directory
+
+#### Custom Headers
+* Reference https://developer.wordpress.org/themes/functionality/custom-headers/
+* Custom headers is an optional feature and allow site owners to upload their own  
+“title” image to their site
+* This image can be placed at the top of certain pages
+* Go to Customizer -> Header Image (or from Dashboard, Appearance -> Header Image)
+  * Note: some themes may not have this option or put this option in another place
+  
+#### Customizer Integration
+* Reference https://developer.wordpress.org/themes/customize-api/
+* The Customizer provides a unified interface for users to customize various aspects of  
+their theme and their site
+  * Colors 
+  * Layouts
+  * Widgets
+  * Menus, and more
+* Themes and plugins alike can add options to the Customizer
+* See ```wp-content/themes/motorcycles/inc/customizer.php```  
+
+## Theme File Recap
+* Reference https://codex.wordpress.org/Designing_Themes_for_Public_Release
+
+## WordPress CSS and Menus
+### How to Add CSS Styles
+* Use Chrome developer tools Sources Tab and add styles to style.css
+
+### How to Create Menu Locations
+* HTML for Primary navigation menu is in ```header.php``` template file
+* Relevant functions
+  * register_nav_menus() - Registers navigation menu locations (e.g. Primary etc.)
+  * wp_nav_menu() - Displays a navigation menu
+* Create menus
+  * Go to Dashboard -> Appearance -> Menus
+  
+### How to Place Menus 
+#### Add navigation menu into footer area
+* Register menu
+  * In ```functions.php:register_nav_menus()``` add ```footer``` entry
+* Create new menu and add menu links
+  * From Dashboard: Appearance -> Menus -> Create new menu (Footer Menu)
+  * Add menu links via Appearance -> Menu UI
+* Add ``` <nav id="footer-navigation" class="footer-navigation">``` to footer.php
+  * Menu is added via ```wp_nav_menu()``` call
+  
+## WordPress Theme Widgets
+### How to Register Widget Areas
+* A Widget is a small block that performs a specific function
+  * Calendar widget
+  * Search form widget
+  * Custom HTML widget
+  * Recent Posts widget
+* Underscores has a single, default **_Sidebar_** for adding widgets
+* **_Sidebar_** is a misnomer - a better name is **_Widget Area_**
+* Widget Areas can be placed anywhere on page - header, footer, embedded in posts etc.
+* In ```functions.php```
+  * Use ```register_sidebar()``` to add Header and Footer Widget Areas
+  
+### How to Render Widget Areas 
+* Use ```get_sidebar()``` function to add widget area
+
+#### Add Widget Area in Header
+* In header.php add  ```<?php get_sidebar('motorcycles-header-widgets'); ?>```
+* Add file ```sidebar-motorcycles-header-widgets```
+
+#### Add Widget Area in Footer
+* In footer.php add  ```<?php get_sidebar('motorcycles-footer-widgets'); ?>```
+* Add file ```sidebar-motorcycles-footer-widgets```
+
+## WordPress Theme Code Standards
+### How to Enqueue Scripts
+* In functions.php:motorcycles_scripts() use
+  * ```wp_enqueue_style()``` to load css files
+  * ```wp_enqueue_script()``` to load JavaScript files
+* Add PT Sans Google font
+  * Add  ```wp_enqueue_style( 'motorcycles-font-pt-sans', '//fonts.googleapis.com/css?family=PT+Sans&display=swap' );```
+
+
+
+
 ###  ```functions.php``` 
 * Used to define theme features
 
