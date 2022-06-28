@@ -137,7 +137,7 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 
 ## Theme Basics
 * Experiment with custom theme design using Underscores (underscores.me) Starter Theme
-* Create "Vanilla" theme using https://underscores.me site
+* Create ```vanilla``` theme using https://underscores.me site
   * Fill out theme name etc.
   * Afterwards zip file is created
   * Download the file and install in ```wp-content/themes``` directory
