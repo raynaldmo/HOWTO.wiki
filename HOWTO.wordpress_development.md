@@ -179,7 +179,7 @@ for a particular page
 database
 * Template tags files are in the ```wp-includes``` directory and have suffix ```-template.php```
 * Themes can also create an unlimited number of custom template tags/functions
-  * e.g see ```wp-content/themes/motorcycles/inc/template-tags.php```
+  * e.g see ```wp-content/themes/vanilla/inc/template-tags.php```
 * Example Template tags 
   * ```get_header()```
   * ```the_content()```
@@ -257,16 +257,16 @@ their theme and their site
 * Use ```get_sidebar()``` function to add widget area
 
 #### Add Widget Area in Header
-* In header.php add  ```<?php get_sidebar('motorcycles-header-widgets'); ?>```
-* Add file ```sidebar-motorcycles-header-widgets```
+* In header.php add  ```<?php get_sidebar('vanilla-header-widgets'); ?>```
+* Add file ```sidebar-vanilla-header-widgets```
 
 #### Add Widget Area in Footer
-* In footer.php add  ```<?php get_sidebar('motorcycles-footer-widgets'); ?>```
-* Add file ```sidebar-motorcycles-footer-widgets```
+* In footer.php add  ```<?php get_sidebar('vanilla-footer-widgets'); ?>```
+* Add file ```sidebar-vanilla-footer-widgets```
 
 ## WordPress Theme Code Standards
 ### How to Enqueue Scripts
-* In functions.php:motorcycles_scripts() use
+* In functions.php:vanilla_scripts() use
   * ```wp_enqueue_style()``` to load css files
   * ```wp_enqueue_script()``` to load JavaScript files
 * Add PT Sans Google font
