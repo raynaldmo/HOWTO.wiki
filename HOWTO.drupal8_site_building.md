@@ -302,7 +302,9 @@ _TBD_
 * [What are View Modes](https://www.ostraining.com/blog/drupal/what-are-view-modes-in-drupal-8/)
 
 ### Content Moderation
-TBD
+* [Easy and Effective Content Moderation](https://www.specbee.com/blogs/content-moderation-drupal-9)
+* Enable the ```Workflows``` and ```Content Moderation``` core modules
+
 
 ## Layout Options
 * [How to Implement Layouts using Bootstrap Layouts in Drupal 8](https://www.webwash.net/implement-bootstrap-layouts-drupal-8/)  
