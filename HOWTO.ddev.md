@@ -67,7 +67,7 @@ The installed coding standards are MySource, PEAR, PSR1, PSR2, PSR12, Squiz, Zen
 * Turn off Xdebug when not debugging
 ```
 <top-level-project-directory>$ ddev xdebug status; ddev xdebug off
-``
+```
 
 * From VSCode Click on the **Run and Debug Icon** (on left panel)
 * Click the **"Listen for XDebug"** dropdown menu and then click on “Add configuration”
