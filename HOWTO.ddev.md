@@ -24,9 +24,14 @@ ddev poweroff && brew upgrade drud/ddev/ddev
 ```
 ## VSCode Setup
 ### Drupal
+* For Overview, see [Configuring Visual Studio Code](https://www.drupal.org/docs/develop/development-tools/configuring-visual-studio-code)
+
+#### Coding Standards
+* [Code Sniffer and Coding Standards](https://www.drupal.org/node/1419980)
 * See [Drupal Coder](https://github.com/drupalprojects/coder)  and
 [Referenced sniff "Slevomat Coding Standard" does not exist](https://gorannikolovski.com/blog/referenced-sniff-slevomat-coding-standard-does-not-exist)
 * Install phpcs extension [phpcs](https://marketplace.visualstudio.com/items?itemName=shevaua.phpcs&ssr=false#review-details)
+  * Follow instructions on configuring the extension
 * Install coder locally into project
 ```
 ddev composer require --dev dealerdirect/phpcodesniffer-composer-installer
@@ -52,6 +57,8 @@ phpcs -p --colors --standard=Drupal,DrupalPractice --extensions=php,module,insta
 phpcbf -p --colors --standard=Drupal,DrupalPractice --extensions=php,module,install web/modules/custom/
 
 ```
+#### Debugging
+
 
 ### WordPress
 
