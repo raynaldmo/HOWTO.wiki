@@ -58,69 +58,41 @@ The installed coding standards are MySource, PEAR, PSR1, PSR2, PSR12, Squiz, Zen
 /var/www/html$ phpcbf -p --colors --standard=Drupal,DrupalPractice --extensions=php,module,install web/modules/custom/
 
 ```
-#### Debugging
-
-
-### WordPress
 
 ### Debugging
-* [PHP Step Debugging](https://ddev.readthedocs.io/en/stable/users/step-debugging/)
-* VSCode launch.json
+* Enable Xdebug for the project
+```
+<top-level-project-directory>$ ddev xdebug on
+```
+* Turn off Xdebug when not debugging
+```
+<top-level-project-directory>$ ddev xdebug status; ddev xdebug off
+``
+
+* From VSCode Click on the **Run and Debug Icon** (on left panel)
+* Click the **"Listen for XDebug"** dropdown menu and then click on “Add configuration”
+* This will open up the ```launch.json``` file which we are going to edit
+* Remove the existing content in the file and paste in the following code.
 ```
 {
-    // Use IntelliSense to learn about possible attributes.
-    // Hover to view descriptions of existing attributes.
-    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "Listen for Xdebug",
-            "type": "php",
-            "request": "launch",
-            "port": 9003,
-            "pathMappings": {
-		"/var/www/html": "${workspaceRoot}"
-	    }
-        },
-        {
-            "name": "Launch currently open script",
-            "type": "php",
-            "request": "launch",
-            "program": "${file}",
-            "cwd": "${fileDirname}",
-            "port": 0,
-            "runtimeArgs": [
-                "-dxdebug.start_with_request=yes"
-            ],
-            "env": {
-                "XDEBUG_MODE": "debug,develop",
-                "XDEBUG_CONFIG": "client_port=${port}"
-            }
-        },
-        {
-            "name": "Launch Built-in web server",
-            "type": "php",
-            "request": "launch",
-            "runtimeArgs": [
-                "-dxdebug.mode=debug",
-                "-dxdebug.start_with_request=yes",
-                "-S",
-                "localhost:0"
-            ],
-            "program": "",
-            "cwd": "${workspaceRoot}",
-            "port": 9003,
-            "serverReadyAction": {
-                "pattern": "Development Server \\(http://localhost:([0-9]+)\\) started",
-                "uriFormat": "http://localhost:%s",
-                "action": "openExternally"
-            }
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Listen for XDebug",
+      "type": "php",
+      "request": "launch",
+      "port": 9003,
+      "pathMappings": {
+        "/var/www/html": "${workspaceRoot}"
+      },
+      "xdebugSettings": {
+        "show_hidden": 1
+      }
+    }
+  ]
 }
 ```
-* ```.ddev/docker-compose.xdebug.yaml```
-* _Not sure if this file is needed_
+* Configure ```.ddev/docker-compose.xdebug.yaml``` as below - _**Not sure this is needed ?**_
 ```
 version: "3.6"
 services:
@@ -128,3 +100,10 @@ services:
         extra_hosts:
             - "host.docker.internal:192.168.65.2"
 ```
+
+* Set breakpoint at codepoint
+* Click **"Listen for XDebug"** green arrow at top VSCode bar - bottom VSCode bar should turn orange
+* Also See [PHP Step Debugging](https://ddev.readthedocs.io/en/stable/users/step-debugging/)
+
+### VSCode WordPress Setup
+_**TBD**_
