@@ -102,7 +102,7 @@ services:
 ```
 
 * Set breakpoint at codepoint
-* Click **"Listen for XDebug"** green arrow at top VSCode bar - bottom VSCode bar should turn orange
+* Click **"Listen for XDebug"** green arrow at top VSCode bar - bottom VSCode bar should turn from blue to orange
 * Also See [PHP Step Debugging](https://ddev.readthedocs.io/en/stable/users/step-debugging/)
 
 ### VSCode WordPress Setup
