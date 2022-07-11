@@ -22,6 +22,38 @@ brew install drud/ddev/ddev
 ```
 ddev poweroff && brew upgrade drud/ddev/ddev
 ```
+## VSCode Setup
+### Drupal
+* See [Drupal Coder](https://github.com/drupalprojects/coder)  and
+[Referenced sniff "Slevomat Coding Standard" does not exist](https://gorannikolovski.com/blog/referenced-sniff-slevomat-coding-standard-does-not-exist)
+* Install phpcs extension [phpcs](https://marketplace.visualstudio.com/items?itemName=shevaua.phpcs&ssr=false#review-details)
+* Install coder locally into project
+```
+ddev composer require --dev dealerdirect/phpcodesniffer-composer-installer
+ddev composer require --dev drupal/coder
+```
+* Install phpcs locally into project
+```
+ddev composer require --dev squizlabs/php_codesniffer
+```
+* Also see [Configure Visual Studio Code for Drupal Development](https://medium.com/@saptashwa04/configure-visual-studio-code-for-drupal-development-8183b5bbe794), but instructions appear to be outdated
+
+* Run phpcs and phpcb from project web container
+```
+ddev ssh
+# Check installed coding standards
+/var/www/html$ phpcs -i
+The installed coding standards are MySource, PEAR, PSR1, PSR2, PSR12, Squiz, Zend, Drupal, DrupalPractice, VariableAnalysis and SlevomatCodingStandard
+
+# Check files in web/modules/custom for Drupal coding standards
+phpcs -p --colors --standard=Drupal,DrupalPractice --extensions=php,module,install web/modules/custom/
+
+# Fix files in web/modules/custom to comply with Drupal coding standards
+phpcbf -p --colors --standard=Drupal,DrupalPractice --extensions=php,module,install web/modules/custom/
+
+```
+
+### WordPress
 
 ### Debugging
 * [PHP Step Debugging](https://ddev.readthedocs.io/en/stable/users/step-debugging/)
