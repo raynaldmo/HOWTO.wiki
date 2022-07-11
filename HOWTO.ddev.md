@@ -22,11 +22,10 @@ brew install drud/ddev/ddev
 ```
 ddev poweroff && brew upgrade drud/ddev/ddev
 ```
-## VSCode Setup
-### Drupal
+## Drupal VSCode Setup
 * For Overview, see [Configuring Visual Studio Code](https://www.drupal.org/docs/develop/development-tools/configuring-visual-studio-code)
 
-#### Coding Standards
+### Coding Standards
 * [Code Sniffer and Coding Standards](https://www.drupal.org/node/1419980)
 * See [Drupal Coder](https://github.com/drupalprojects/coder)  and
 [Referenced sniff "Slevomat Coding Standard" does not exist](https://gorannikolovski.com/blog/referenced-sniff-slevomat-coding-standard-does-not-exist)
@@ -45,16 +44,18 @@ ddev composer require --dev squizlabs/php_codesniffer
 
 * Run phpcs and phpcb from project web container
 ```
-ddev ssh
+# ssh into project web container
+<top-level-project-directory>$ ddev ssh
+
 # Check installed coding standards
 /var/www/html$ phpcs -i
 The installed coding standards are MySource, PEAR, PSR1, PSR2, PSR12, Squiz, Zend, Drupal, DrupalPractice, VariableAnalysis and SlevomatCodingStandard
 
 # Check files in web/modules/custom for Drupal coding standards
-phpcs -p --colors --standard=Drupal,DrupalPractice --extensions=php,module,install web/modules/custom/
+/var/www/html$ phpcs -p --colors --standard=Drupal,DrupalPractice --extensions=php,module,install web/modules/custom/
 
 # Fix files in web/modules/custom to comply with Drupal coding standards
-phpcbf -p --colors --standard=Drupal,DrupalPractice --extensions=php,module,install web/modules/custom/
+/var/www/html$ phpcbf -p --colors --standard=Drupal,DrupalPractice --extensions=php,module,install web/modules/custom/
 
 ```
 #### Debugging
