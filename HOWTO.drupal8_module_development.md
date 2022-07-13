@@ -294,9 +294,9 @@ Available commands for the "generate:plugin" namespace:
 * [Services and dependency injection in Drupal 8+](https://www.drupal.org/docs/drupal-apis/services-and-dependency-injection/services-and-dependency-injection-in-drupal-8)
 * [Service Container](http://symfony.com/doc/current/service_container.html) 
 * [Core Services](https://api.drupal.org/api/drupal/services)       
-* [Drupal 8 Services, Dependency Injection, and decoupling your code](https://github.com/liberatr/nettv)  
 * [Drupal 8 Dependency Injection, Service Container And All That Jazz](https://www.webomelette.com/drupal-8-dependency-injection-service-container-and-all-jazz)  
-* [More Complex Services Using Factories in Drupal 8](https://www.webomelette.com/more-complex-services-using-factories-drupal-8)  
+* [More Complex Services Using Factories in Drupal 8](https://www.webomelette.com/more-complex-services-using-factories-drupal-8)
+* [Drupal 8 Services, Dependency Injection, and decoupling your code](https://github.com/liberatr/nettv)    
 * [How to pass argument in service with dependency injection](https://drupal.stackexchange.com/questions/232641/how-to-pass-argument-in-service-with-dependency-injection)  
 [Symfony: Introduction to Parameters](http://symfony.com/doc/3.2/service_container/parameters.html)  
 * A service is any PHP class/object that performs a global task or action
