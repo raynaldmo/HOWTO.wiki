@@ -1210,7 +1210,6 @@ drush cc all
 ### Cacheability Metadata
 * [DRUPAL 8 DEVELOPMENT: CACHING ON](https://www.dx-experts.nl/blog/2017/drupal-8-development-caching)  
 * [Exploring the Cache API in Drupal 8](https://www.sitepoint.com/exploring-cache-api-drupal-8/)  
-* [Drupal 8 API: cache API](http://www.jpstacey.info/blog/2017-01-23/drupal-8-api-cache-api)  
 * [Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
 * [Drupal 8 Cache API examples cheat sheet](https://www.mikecr.it/ramblings/drupal-8-cache/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180503)
 * Uses ```CacheableDependencyInterface``` or ```RefinableCacheableDependencyInterface``` interface
