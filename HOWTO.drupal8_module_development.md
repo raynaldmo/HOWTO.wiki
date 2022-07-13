@@ -291,11 +291,9 @@ Available commands for the "generate:plugin" namespace:
 ```
 
 ## Services and Dependency Injection
-* [Core Services](https://api.drupal.org/api/drupal/services)  
-* [Structure of a service file](https://www.drupal.org/docs/8/api/services-and-dependency-injection/structure-of-a-service-file)  
-* [Service Container](http://symfony.com/doc/current/service_container.html)  
-* [Services and Dependency Injection Container](https://api.drupal.org/api/drupal/core%21core.api.php/group/container/8.2.x)    
-* [Services and dependency injection in Drupal 8](https://www.drupal.org/node/2133171)  
+* [Services and dependency injection in Drupal 8+](https://www.drupal.org/docs/drupal-apis/services-and-dependency-injection/services-and-dependency-injection-in-drupal-8)
+* [Service Container](http://symfony.com/doc/current/service_container.html) 
+* [Core Services](https://api.drupal.org/api/drupal/services)       
 * [Drupal 8 Services, Dependency Injection, and decoupling your code](https://github.com/liberatr/nettv)  
 * [Drupal 8 Dependency Injection, Service Container And All That Jazz](https://www.webomelette.com/drupal-8-dependency-injection-service-container-and-all-jazz)  
 * [More Complex Services Using Factories in Drupal 8](https://www.webomelette.com/more-complex-services-using-factories-drupal-8)  
