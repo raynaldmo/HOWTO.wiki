@@ -26,6 +26,7 @@ ddev poweroff && brew upgrade drud/ddev/ddev
 * For Overview, see [Configuring Visual Studio Code](https://www.drupal.org/docs/develop/development-tools/configuring-visual-studio-code)
 
 ### Coding Standards
+* [Drupalize.me | Drupal Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)
 * [Code Sniffer and Coding Standards](https://www.drupal.org/node/1419980)
 * See [Drupal Coder](https://github.com/drupalprojects/coder)  and
 [Referenced sniff "Slevomat Coding Standard" does not exist](https://gorannikolovski.com/blog/referenced-sniff-slevomat-coding-standard-does-not-exist)
