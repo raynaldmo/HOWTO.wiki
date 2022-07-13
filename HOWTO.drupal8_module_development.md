@@ -158,7 +158,6 @@ Drupal\system\Entity\Menu
 
 ## Form API
 * [Introduction to Form API](https://www.drupal.org/node/2117411)  
-* [Drupal 8 API:forms](http://www.jpstacey.info/blog/2016-10-03/drupal-8-api-forms)
 * [ConfirmFormBase](https://www.drupal.org/node/1945416)  
 * [Create Confirmation Form](http://www.ryanwright.me/cookbook/drupal8/form/confirmform)  
 
