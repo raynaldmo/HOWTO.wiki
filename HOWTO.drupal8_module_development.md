@@ -157,9 +157,10 @@ Drupal\system\Entity\Menu
   * Can be altered by implementing ```hook_contextual_links_alter()```
 
 ## Form API
-* [Introduction to Form API](https://www.drupal.org/node/2117411)  
-* [ConfirmFormBase](https://www.drupal.org/node/1945416)  
-* [Create Confirmation Form](http://www.ryanwright.me/cookbook/drupal8/form/confirmform)  
+* [Introduction to Form API](https://www.drupal.org/node/2117411)
+* [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/9.1.x)
+* [Form and Render Elements](https://api.drupal.org/api/drupal/elements/9.1.x)  
+* [ConfirmFormBase](https://www.drupal.org/node/1945416)   
 
 ## Hooks, Events and Plugins  
 ### Overview  
