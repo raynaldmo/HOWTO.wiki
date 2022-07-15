@@ -210,10 +210,10 @@ a defined set of parameters, and a defined return value
 
 ```bash
 # display current events
-drupal debug:event
+drush event
 
 # generate an event subscriber
-drupal generate:event:subscriber (ges)
+drush gen event-subscriber
 ```
 ### Plugins
 * [Why Plugins ?](https://www.drupal.org/node/1637614)
