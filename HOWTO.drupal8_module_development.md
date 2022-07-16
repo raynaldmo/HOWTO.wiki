@@ -191,6 +191,10 @@ a defined set of parameters, and a defined return value
 ### Events
 * [What Are Events?](https://drupalize.me/tutorial/what-are-events?p=2766)  
 * [Drupal Event API documentation ](https://api.drupal.org/api/drupal/core%21core.api.php/group/events/8.4.x)
+* [Hook Event Dispatcher](https://www.drupal.org/project/hook_event_dispatcher)
+  * This module dispatches events for several Drupal core and module hooks  
+    This allows you to use the Drupal Event Subscriber system, instead of the outdated hook system,  
+    to react on certain events
 * Events are basically the OO version of hooks
 * Events allow various components to interact and communicate with one another
   * Example: ```hook_init()``` is now ```KernelEvents::REQUEST```
