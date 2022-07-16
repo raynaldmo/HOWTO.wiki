@@ -314,7 +314,7 @@ Available commands for the "generate:plugin" namespace:
 
 ```bash
   # get list of services
-  drupal container:debug
+  drush dcs
 ```
 * _Dependency injection_ means that if a class needs an object or some configuration we pass 
 it into (inject) the class (via constructor) instead of  globally defining the 
