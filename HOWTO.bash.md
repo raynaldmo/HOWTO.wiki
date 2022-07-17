@@ -1,9 +1,10 @@
 ## BASH Cheat Sheet
 
 ### Useful links
-* https://bash.cyberciti.biz/guide/Main_Page
-* https://gist.github.com/LeCoupa/122b12050f5fb267e75f  
-* http://johnstowers.co.nz/pages/bash-cheat-sheet.html  
+* [Shortcuts to move faster in Bash command line](http://teohm.com/blog/shortcuts-to-move-faster-in-bash-command-line/)
+* [Linux Bash Shell Scripting Tutorial](https://bash.cyberciti.biz/guide/Main_Page)
+* [Bash CheatSheet for UNIX Systems ](https://gist.github.com/LeCoupa/122b12050f5fb267e75f)
+* [Another Bash Cheat Sheet](http://johnstowers.co.nz/pages/bash-cheat-sheet.html  )  
 
 ### Shortcuts
 ``` bash
