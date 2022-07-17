@@ -805,12 +805,16 @@ drush cget system.site name
       * Code examples [transcode_profile](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/drupalizeme/transcode_profile/?at=master), [site_announcement](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/d8devcb/site_announcement/?at=master)  
 
 ### Configuration Schema
-  * Configuration schema is used to describe the structure of configuration files
-    * Enables enforcement of type consistency and validation
-    * Provides a standardized way of handling translation of configurations
+* [Configuration schema/metadata](https://www.drupal.org/node/1905070)
+* [Drupal 8 configuration schema cheat sheet ](https://www.drupal.org/files/ConfigSchemaCheatSheet1.5.pdf)
+* In order for various systems to properly interact with the configuration items, configuration schemas have been introduced
+*_** Schemas**_ are a way to define the configuration items and specify what kind of data (string, boolean integer) they store
+* Essentially, configuration schema is used to describe the structure of configuration files
+  * Enables enforcement of type consistency and validation
+  * Required for _Configuration Entities_
+  * Provides a standardized way of handling translation of configurations
     * See  file ```core.data_types.schema.yml``` for schema properties/types/keys
-  * See [Configuration schema/metadata](https://www.drupal.org/node/1905070)  
-  * Also see [Drupal 8 configuration schema cheat sheet ](https://www.drupal.org/files/ConfigSchemaCheatSheet1.5.pdf)  
+* Configuration schema is located in ```<module_dir>/config/schema/<module>.schema.yml```
 
 ### Default Configuration in a Module
 * Default configuration locations
