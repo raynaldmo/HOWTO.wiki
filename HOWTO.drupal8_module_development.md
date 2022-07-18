@@ -806,9 +806,9 @@ drush cget system.site name
 
 ### Configuration Schema
 * [Configuration schema/metadata](https://www.drupal.org/node/1905070)
-* [Drupal 8 configuration schema cheat sheet ](https://www.drupal.org/files/ConfigSchemaCheatSheet1.5.pdf)
+* [Drupal 8 configuration schema cheat sheet ](https://www.drupal.org/files/ConfigSchemaCheatSheet2.0.pdf)
 * In order for various systems to properly interact with the configuration items, configuration schemas have been introduced
-*_** Schemas**_ are a way to define the configuration items and specify what kind of data (string, boolean integer) they store
+* _**Schemas**_ are a way to define the configuration items and specify what kind of data (string, boolean integer) they store
 * Essentially, configuration schema is used to describe the structure of configuration files
   * Enables enforcement of type consistency and validation
   * Required for _Configuration Entities_
