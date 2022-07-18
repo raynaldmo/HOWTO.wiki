@@ -1107,9 +1107,10 @@ drush cc all
   * Element properties are documented in [Form API Reference](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)  
 
 ### Theme Hooks
-* Using hook_theme and render array #theme property  
-  * [Output Content with a Template File](https://drupalize.me/tutorial/output-content-template-file?p=2766)
-  * Reference functions: system_theme(), drupal_common_theme()
+* [Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module)
+* Theme hooks define how a specific piece of data should be rendered
+* Both modules and themes They are registered with the theme system by modules (and themes) using hook_theme(
+* Using ```hook_theme``` and render array #theme property  
 
 #### Common Theme Hooks
   ```php
