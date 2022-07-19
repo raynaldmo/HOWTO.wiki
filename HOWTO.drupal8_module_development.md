@@ -79,14 +79,13 @@ Table of Contents
 
 # Drupal 8 Module Development
 ## Resources
-* [Drupal 8 Documentation](https://www.drupal.org/docs/8)  
-* [Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)  
+* [Drupal.org | Creating custom modules](https://www.drupal.org/docs/8/creating-custom-modules) 
+* [Drupal.org | Basic module building tutorial | Lorem Ipsum Generator](https://www.drupal.org/docs/creating-custom-modules/step-by-step-tutorial/tutorial-introduction)
+* [Drupalize.me | Drupal 8 Module Development Guide](https://drupalize.me/series/module-development-guide)  
+* [Drupal 8 APIs](https://www.drupal.org/docs/8/api) 
+* [Drupal API Reference](https://api.drupal.org/api/drupal)   
+* [Drupalize.me | Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)  
 * [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)  
-* [API Reference](https://api.drupal.org/api/drupal)  
-* [Drupal 8 APIs](https://www.drupal.org/docs/8/api)  
-* [Drupal 8 Module Development Guide](https://drupalize.me/series/module-development-guide)   
-* [A practical guide to building basic Drupal 8 modules](https://www.drupal.org/docs/8/creating-custom-modules/a-practical-guide-to-building-basic-drupal-8-modules)  
-* [Creating custom modules](https://www.drupal.org/docs/8/creating-custom-modules)   
 * [d8 Cards](http://www.tanay.co.in/www.d8cards.com)  
 * [Best practices for handling external libraries in Drupal 8](https://www.drupal.org/node/2605130)  
 * [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/)  
