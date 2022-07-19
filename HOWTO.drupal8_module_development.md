@@ -1043,7 +1043,6 @@ drush cc all
 * [Theme System Overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.4.x)
 ### Theme Hooks
 * [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
-
 * [Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module)
 * Theme hooks define how a specific piece of data should be rendered
 * Modules (and themes) use ```hook_theme()``` to register theme hooks
