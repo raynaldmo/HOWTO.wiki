@@ -1130,7 +1130,26 @@ drush cc all
 
 ![](https://drupalize.me/sites/default/files/tutorials/render-array-diagram.png)
 
-* Render Elements
+### Render Array Properties
+* Properties start with ```#```
+* Two type of properties - value and callable
+* Value properties store strings, integers, boolean values 
+  * e.g. ```#markup, #title, #prefix, #weight```
+* Callable properties store PHP callables (functions) 
+  * e.g. ``#theme, #pre_render, #post_render```
+* Partial list of render array properties / keys
+  * #markup
+  * #title
+  * #theme
+  * #type
+  * #attached
+  * #pre_render / #post_render
+  * #theme_wrappers
+  * #cache
+  * #weight
+  * Element properties are documented in [Form API Reference](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)  
+
+### Render Elements
   * Elements are 'under the hood' pre-packaged render arrays - expanded during rendering process
   * Example elements are links, buttons, fields, images, nodes, blocks, pages, pager, status messages
   * Elements are implemented as Plugins
@@ -1158,19 +1177,9 @@ drush cc all
       * Examples - text fields, password fields, file upload buttons, vertical tabs
   * See [Form and render elements](https://api.drupal.org/api/drupal/elements/8.2.x) for list of elements 
 
-* Render Element Properties
-  * Properties start with #
-  * Two type of properties - Value and Callable
-  * Value properties store strings, integers, boolean values (#markup, #title, #prefix, #weight)
-  * Callable properties store PHP callables (functions) (#pre_render, #post_render)
-* Almost every element will have one of the following properties defined
-  * #markup
-  * #theme
-  * #type
-  * #attached
-  * Element properties are documented in [Form API Reference](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)  
 
-* Form Arrays and Elements
+
+### Form Arrays and Elements
   * Form arrays are a subset of render arrays - representing HTML forms
   * Form elements are a subset of render elements - representing HTML elements for forms. 
    * Example Form render elements are select list, radio button, text, textarea, input etc.
