@@ -1120,9 +1120,9 @@ drush cc all
   * Using arrays enables data to be easily rendered into other formats JSON etc.
 * Render Array
   * A render array is implemented as a hierarchical associative array containing:
-    * HTML markup (using #markup property OR _**Render elements(also called renderable elements)**_ using ```#type``` property
+    * HTML markup (using ```#markup``` property OR _**Render elements(also called renderable elements)**_ using ```#type``` property
     * Render elements are web page elements to be displayed on web page (links, tables, form element, etc.)
-      * _**Render element properties describing how the data should be rendered**_
+    * Render element properties describe how its data should be rendered
   * Render array hierarchical structure is similar to HTML DOM structure
   * Module developers use render arrays to represent web page elements/content
   * Theme developers alter render arrays in order to change the resulting HTML output
@@ -1137,6 +1137,7 @@ drush cc all
   * e.g. ```#markup, #title, #prefix, #weight```
 * Callable properties store PHP callables (functions) 
   * e.g. ``#theme, #pre_render, #post_render```
+* Each render array should have the ```#markup```, ``#type``` or   * ```#type``` property
 * Partial list of render array properties / keys
   * ```#markup```
   * ```#theme```
@@ -1148,6 +1149,8 @@ drush cc all
   * ```#cache```
   * ```#weight```
 * See full list of render array properties are in [Form API Reference](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)  
+
+## Basic Render Array
 
 ### Render Elements
 * Elements are 'under the hood' pre-packaged render arrays - expanded during rendering process
