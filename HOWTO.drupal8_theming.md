@@ -101,10 +101,11 @@ Table of Contents
 * Logo, favicon etc.
 
 # Theme System Overview
-* [Drupal 8 Theming Fundamentals](https://www.lullabot.com/articles/drupal-8-theming-fundamentals-part-1)
+* [Theme System Overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.4.x)
 * [Theming Drupal 8](https://www.drupal.org/docs/8/theming)  
-* [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)  
-* [Theme System APIs](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.0.x)
+* [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)
+* [Lullabot | Drupal 8 Theming Fundamentals](https://www.lullabot.com/articles/drupal-8-theming-fundamentals-part-1)
+
 
 # Theme Components
 * ```THEME.info.yml``` file
