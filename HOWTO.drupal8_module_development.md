@@ -1194,17 +1194,17 @@ $build = [
 * Form arrays are a subset of render arrays - representing HTML forms
 * Form elements are a subset of render elements - representing HTML elements for forms. 
 * Example Form render elements are select list, radio button, text, textarea, input etc.
-   ```php
+   ```
    // Example of form in a render array
    $build = [
      'header' => [
-     '#prefix' => '',
-     '#suffix' => '',
-     '#markup' => t('There is a form below this'),
+       '#prefix' => '',
+       '#suffix' => '',
+       '#markup' => t('There is a form below this'),
      ],
      'form' => \Drupal::formBuilder()->getForm(NAMESPACE\OF\FORM),
      'footer' => [
-     '#markup' => t('This comes after the form'),
+       '#markup' => t('This comes after the form'),
      ],
    ];
    return $build;
