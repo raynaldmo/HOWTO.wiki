@@ -1,6 +1,7 @@
 Table of Contents  
 =================  
   
+   * [Custom Sidebar](#custom-sidebar)  
    * [Table of Contents](#table-of-contents)  
    * [Drupal 8 Module Development](#drupal-8-module-development)  
       * [Resources](#resources)  
@@ -46,10 +47,16 @@ Table of Contents
          * [Features (D8)](#features-d8)  
          * [Features (D8) Summary](#features-d8-summary)  
          * [Features Workflow](#features-workflow)  
-      * [Rendering and Render API](#rendering-and-render-api)  
+      * [Theming](#theming)  
          * [Theme Hooks](#theme-hooks)  
-            * [Common Theme Hooks](#common-theme-hooks)  
-            * [Steps for creating new theme hook and template file](#steps-for-creating-new-theme-hook-and-template-file)  
+         * [Common Theme Hooks](#common-theme-hooks)  
+         * [Steps for creating new theme hook and template file](#steps-for-creating-new-theme-hook-and-template-file)  
+      * [Rendering and Render API](#rendering-and-render-api)  
+         * [Render Array](#render-array)  
+         * [Render Array Properties](#render-array-properties)  
+      * [Basic Render Array](#basic-render-array)  
+         * [Render Elements](#render-elements)  
+            * [Render Element Types](#render-element-types)  
          * [Form Arrays and Elements](#form-arrays-and-elements)  
       * [JavaScript](#javascript)  
       * [Ajax](#ajax)  
@@ -68,7 +75,7 @@ Table of Contents
       * [Headless Drupal](#headless-drupal)  
       * [Migrations, Migrate API and importing data into Drupal](#migrations-migrate-api-and-importing-data-into-drupal)  
       * [Debugging](#debugging)  
-      * [Miscellaneous Resources](#miscellaneous-resources)
+      * [Miscellaneous Resources](#miscellaneous-resources)  
 
 # Drupal 8 Module Development
 ## Resources
