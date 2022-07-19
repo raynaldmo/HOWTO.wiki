@@ -1119,10 +1119,10 @@ drush cc all
   * Arrays are easier to manipulate than strings (HTML or other strings)
   * Using arrays enables data to be easily rendered into other formats JSON etc.
 * Render Array
-  * A render array is implemented as a hierarchical associative array Containing:
-    * _**Render elements(also called renderable elements)**_
-      * These are web page elements to be displayed on web page (links, tables, form element, etc.)
-    * _**Render element properties describing how the data should be rendered**_
+  * A render array is implemented as a hierarchical associative array containing:
+    * HTML markup (using #markup property OR _**Render elements(also called renderable elements)**_ using ```#type``` property
+    * Render elements are web page elements to be displayed on web page (links, tables, form element, etc.)
+      * _**Render element properties describing how the data should be rendered**_
   * Render array hierarchical structure is similar to HTML DOM structure
   * Module developers use render arrays to represent web page elements/content
   * Theme developers alter render arrays in order to change the resulting HTML output
@@ -1138,30 +1138,30 @@ drush cc all
 * Callable properties store PHP callables (functions) 
   * e.g. ``#theme, #pre_render, #post_render```
 * Partial list of render array properties / keys
-  * #markup
-  * #title
-  * #theme
-  * #type
-  * #attached
-  * #pre_render / #post_render
-  * #theme_wrappers
-  * #cache
-  * #weight
-  * Element properties are documented in [Form API Reference](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)  
+  * ```#markup```
+  * ```#theme```
+  * ```#type```
+  * ```#title```
+  * ```#attached```
+  * ```#pre_render / #post_render```
+  * ```#theme_wrappers```
+  * ```#cache```
+  * ```#weight```
+* See full list of render array properties are in [Form API Reference](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)  
 
 ### Render Elements
-  * Elements are 'under the hood' pre-packaged render arrays - expanded during rendering process
-  * Example elements are links, buttons, fields, images, nodes, blocks, pages, pager, status messages
-  * Elements are implemented as Plugins
- 
-  ```php
+* Elements are 'under the hood' pre-packaged render arrays - expanded during rendering process
+* Example elements are links, buttons, fields, images, nodes, blocks, pages, pager, status messages
+* The ```#type``` property identifies the render array as a render element
+* Elements are implemented as _**Plugins**_
+ ```php
   // Example - link render element
   $build['examples_link'] = [
     '#title' => $this->t('Examples'),
     '#type' => 'link',
     '#url' => Url::fromRoute('examples.description')
    ];
-  ```
+```
   * Everything seen on a Drupal generated page is some type of render element 
   * Why render elements ?
     * Render elements allow for encapsulation of complex display logic into re-usable components
