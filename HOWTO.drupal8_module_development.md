@@ -1106,13 +1106,13 @@ drush cc all
   * #attached
   * Element properties are documented in [Form API Reference](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)  
 
-### Theme Hooks
+## Theme Hooks
+* [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
 * [Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module)
 * Theme hooks define how a specific piece of data should be rendered
-* Both modules and themes They are registered with the theme system by modules (and themes) using hook_theme(
-* Using ```hook_theme``` and render array #theme property  
+* Modules (and themes) use ```hook_theme()``` to register theme hooks
 
-#### Common Theme Hooks
+### Common Theme Hooks
   ```php
   // Examples of using #theme property in render array
   // Example 1 - Lists
@@ -1161,7 +1161,7 @@ drush cc all
      '#rows' => $rows,
    ];
   ```
-#### Steps for creating new theme hook and template file
+### Steps for creating new theme hook and template file
   * Implement hook_theme() - declare new theme hook using variables
   * Create a new Twig template file
   * Document variables in template file
@@ -1169,7 +1169,7 @@ drush cc all
   * Use #theme in render array
   * See sample_module_marquee theme hook in [sample_module](https://bitbucket.org/raynaldmo/d8dev/src/5fc3e513e682845ac75645fe2c729d875951457a/modules/custom/d8devcb/sample_module/?at=master)  
 
-### Form Arrays and Elements
+## Form Arrays and Elements
   * Form arrays are a subset of render arrays - representing HTML forms
   * Form elements are a subset of render elements - representing HTML elements for forms. 
    * Example Form render elements are select list, radio button, text, textarea, input etc.
