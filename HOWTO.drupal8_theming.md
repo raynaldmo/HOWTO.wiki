@@ -1,6 +1,8 @@
 Table of Contents  
 =================  
   
+   * [Custom Sidebar](#custom-sidebar)  
+   * [Table of Contents](#table-of-contents)  
    * [Drupal 8 Theming](#drupal-8-theming)  
       * [Courses](#courses)  
       * [What is a Theme ?](#what-is-a-theme-)  
@@ -20,9 +22,14 @@ Table of Contents
       * [Regions and Templates](#regions-and-templates)  
       * [TWIG Template Overrides](#twig-template-overrides)  
       * [Preprocess Functions](#preprocess-functions)  
+      * [Theme Hook Suggestions](#theme-hook-suggestions)  
          * [Example Preprocess Functions](#example-preprocess-functions)  
       * [Theme Settings](#theme-settings)  
+      * [Color Module](#color-module)  
    * [Theming Views](#theming-views)  
+      * [View Structure Diagram](#view-structure-diagram)  
+      * [Views Template Hierarchy](#views-template-hierarchy)  
+         * [Template Suggestions (outermost view template)](#template-suggestions-outermost-view-template)  
    * [Page Construction](#page-construction)  
       * [Home / Front Page](#home--front-page)  
       * [Content Page](#content-page)  
