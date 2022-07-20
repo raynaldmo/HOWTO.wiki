@@ -1046,7 +1046,7 @@ drush cc all
 * Modules (and themes) use ```hook_theme()``` to register theme hooks
 ```
 // Example
-function hook_theme($existing, $type, $theme, $path) {
+function <module_name>_theme($existing, $type, $theme, $path) {
   return [
     'item_list' => array(
       'variables' => array('items' => array(), 'title' => '', 'list_type' => 'ul', 'wrapper_attributes' => array(), 'attributes' => array(), 'empty' => NULL, 'context' => array()),
