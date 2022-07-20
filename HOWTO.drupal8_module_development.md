@@ -1050,54 +1050,63 @@ drush cc all
 * Modules can also use [Theme hook suggestions](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#theme-hook-suggestions)
 
 ### Common Theme Hooks
-  ```php
-  // Examples of using #theme property in render array
-  // Example 1 - Lists
-  // item_list theme hook maps to item-list.html.twig template file
-  $build['list'] = [
-    '#theme' => 'item_list',  // item_list is theme hook name
-    '#title' => $this->t('A list of items'),  // #title is theme hook variable
-    '#items' => [                             // #items is theme hook variable   
-       $this->t('List item #1'),
-       $this->t('List item #2'),
-      ],
-   ];
-    
-   // Example 2 - Lists
-   $items = [ 'item 1', 'item2' ]'
-   return [ '#theme' => 'item_list, '#items' => $items ];    
-
-   // Example 3 - Links
-   $links = [
-      [
-        'title' => 'Link 1',
-        'url' => Url::fromRoute('<front>'),
-      ],
-      [
-        'title' => 'Link 1',
-        'url' => Url::fromRoute('hello_world.hello'),
-      ]
-    ];
-
-    return [
-      '#theme' => 'links',
-      '#links' => $links,
-      '#set_active_class' => true,
-    ];
-
-   // Example 4 - Tables
-   $header = ['Column 1', 'Column 2'];
-   $rows = [
-      ['Row 1, Column 1', 'Row 1, Column 2'],
-      ['Row 2, Column 1', 'Row 2, Column 2']
-   ];
-
-   return [
-     '#theme' => 'table',
-     '#header' => $header,
-     '#rows' => $rows,
-   ];
-  ```
+* These theme hooks are provided by Drupal core code and are defined in ```theme.inc:drupal_common_theme()```
+* Controllers can use these hooks to build content
+* Lists
+  * Template file - ```item-list.html.twig```
+  * Default pre-process function - ```template_preprocess_item_list```
+```
+// Example
+// $build render array
+$build['list'] = [
+  '#theme' => 'item_list',  // item_list is theme hook name
+  '#title' => $this->t('A list of items'),  // #title is theme hook variable
+  '#items' => [                            // #items is theme hook variable   
+    $this->t('List item #1'),
+      $this->t('List item #2'),
+   ],
+];
+....
+// Controller returns
+return $build;  
+```
+* Links
+```
+// Example
+$links = [
+  [
+    'title' => 'Link 1',
+    'url' => Url::fromRoute('<front>'),
+  ],
+  [
+     'title' => 'Link 1',
+     'url' => Url::fromRoute('hello_world.hello'),
+  ]
+];
+...
+// Controller returns
+return [
+  '#theme' => 'links',
+  '#links' => $links,
+  '#set_active_class' => true,
+];
+```
+* Tables
+```
+// Example
+$header = ['Column 1', 'Column 2'];
+$rows = [
+  ['Row 1, Column 1', 'Row 1, Column 2'],
+  ['Row 2, Column 1', 'Row 2, Column 2']
+];
+...
+// Controller returns
+return [
+  '#theme' => 'table',
+  '#header' => $header,
+  '#rows' => $rows,
+];
+```
 ### Steps for creating new theme hook and template file
 * In <module_name>.module file
   * Implement ```hook_theme()``` - declare new theme hook using variables
@@ -1132,14 +1141,13 @@ drush cc all
   * Using arrays enables data to be easily rendered into other formats JSON etc.
 ### Render Array
 * [An Introduction to Drupal's Render Arrays](https://www.rapiddg.com/article/introduction-drupals-render-arrays)
-* A render array is implemented as a hierarchical associative array containing:
-  * HTML markup (using ```#markup``` property) OR 
-  * _**Render elements**_ (using ```#type``` property) OR
+* A render array is implemented as a hierarchical associative array containing - 
+  * HTML markup (using ```#markup``` property)
+  * _**Render elements**_ (using ```#type``` property)
     * Render elements are web page elements to be displayed on web page (links, tables, form element, etc.)
-  * A theme hook (using ```#theme``` property) specifying a template file and variables to render content
-* Render array hierarchical structure is similar to HTML DOM structure
-* Module developers use render arrays to represent web page elements/content
-* Theme developers alter render arrays in order to change the resulting HTML output
+  * A theme hook (using ```#theme``` property) specifying a template file and variables (to render content)
+* Module developers use render arrays to represent web page content
+* Theme developers can alter render arrays in order to change the resulting HTML output
 * Render arrays are rendered by the renderer service (RendererInterface), which traverses the array and recursively renders each level
 
 ![](https://drupalize.me/sites/default/files/tutorials/render-array-diagram.png)
@@ -1151,7 +1159,7 @@ drush cc all
   * e.g. ```#markup, #title, #prefix, #weight```
 * Callable properties store PHP callables (functions) 
   * e.g. ``#theme, #pre_render, #post_render```
-* Each render array should have the ```#markup```, ``#type``` or   * ```#type``` property
+* Each render array should have either the ```#markup```, ``#type``` or  ```#type``` property / key
 * Partial list of render array properties / keys
   * ```#markup```
   * ```#theme```
