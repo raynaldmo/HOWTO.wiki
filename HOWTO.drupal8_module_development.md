@@ -1108,6 +1108,9 @@ drush cc all
 * Use ```#theme``` property / key in render array
 * See sample_module_marquee theme hook in [sample_module](https://bitbucket.org/raynaldmo/d8dev/src/5fc3e513e682845ac75645fe2c729d875951457a/modules/custom/d8devcb/sample_module/?at=master)  
 
+### Assets and Libraries
+* See [Drupal.org | Defining Assets and Libraries](https://www.drupal.org/docs/creating-modules/adding-assets-css-js-to-a-drupal-module-via-librariesyml)
+
 ## Rendering and Render API
 * [Render Array Overview](https://www.drupal.org/docs/7/api/render-arrays/render-arrays-overview)  
 * [Render API Overview](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!theme.api.php/group/theme_render/8.2.x)
