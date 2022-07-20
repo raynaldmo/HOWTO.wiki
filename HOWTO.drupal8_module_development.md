@@ -1042,10 +1042,24 @@ drush cc all
 ## Theming
 * [Theme System Overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.4.x)
 ### Theme Hooks
-* [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
-* [Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module)
 * Theme hooks define how a specific piece of data should be rendered
 * Modules (and themes) use ```hook_theme()``` to register theme hooks
+```
+// Example
+function hook_theme($existing, $type, $theme, $path) {
+  return [
+    'item_list' => array(
+      'variables' => array('items' => array(), 'title' => '', 'list_type' => 'ul', 'wrapper_attributes' => array(), 'attributes' => array(), 'empty' => NULL, 'context' => array()),
+    ),
+    'select' => array(
+      'render element' => 'element',
+    ),
+  ];
+}
+```
+* The above theme hook maps to template files ```item-list.html.twig``` and ```select.html.twig```
+* See [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
+* [Drupal.org | Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module)
 * Use [hook_theme_registry_alter()](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme_registry_alter/8.2.x) in a custom module to overide template file
 * Modules can also use [Theme hook suggestions](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#theme-hook-suggestions)
 
@@ -1063,8 +1077,9 @@ $build['list'] = [
   '#title' => $this->t('A list of items'),  // #title is theme hook variable
   '#items' => [                            // #items is theme hook variable   
     $this->t('List item #1'),
-      $this->t('List item #2'),
+    $this->t('List item #2'),
    ],
+   '#attributes' => [ 'class' => ['my-list-item'] ],
 ];
 ....
 // Controller returns
