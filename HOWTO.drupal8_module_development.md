@@ -1122,6 +1122,12 @@ return [
   '#rows' => $rows,
 ];
 ```
+### Assets and Libraries
+* See [Drupal.org | Defining Assets and Libraries](https://www.drupal.org/docs/creating-modules/adding-assets-css-js-to-a-drupal-module-via-librariesyml)
+
+### Layouts
+* Modules can use the [Layout API](https://www.drupal.org/docs/drupal-apis/layout-api) to define Layouts used by Layout Builder
+
 ### Steps for creating new theme hook and template file
 * In <module_name>.module file
   * Implement ```hook_theme()``` - declare new theme hook using variables
@@ -1131,9 +1137,6 @@ return [
 * Document variables in template file
 * Use ```#theme``` property / key in render array
 * See sample_module_marquee theme hook in [sample_module](https://bitbucket.org/raynaldmo/d8dev/src/5fc3e513e682845ac75645fe2c729d875951457a/modules/custom/d8devcb/sample_module/?at=master)  
-
-### Assets and Libraries
-* See [Drupal.org | Defining Assets and Libraries](https://www.drupal.org/docs/creating-modules/adding-assets-css-js-to-a-drupal-module-via-librariesyml)
 
 ## Rendering and Render API
 * [Render Array Overview](https://www.drupal.org/docs/7/api/render-arrays/render-arrays-overview)  
