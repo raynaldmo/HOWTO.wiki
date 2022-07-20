@@ -293,6 +293,8 @@ Table of Contents
   * _**Very useful for theming**_
 * [Block field](https://www.drupal.org/project/block_field)
   * [Display Blocks within Content pages using Block Field](https://www.webwash.net/display-blocks-within-content-pages-using-block-field-in-drupal-8/)
+* [Configuration Inspector](https://www.drupal.org/project/config_inspector)
+* [Site Settings and Labels](https://www.drupal.org/project/site_settings)
 ## Planning
 _TBD_
 
