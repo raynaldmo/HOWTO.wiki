@@ -167,7 +167,6 @@ Drupal\system\Entity\Menu
 * [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/9.4.x)
 * [Form and Render Elements](https://api.drupal.org/api/drupal/elements/9.4.x)
 * [Render Array Properties](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)   
-* [ConfirmFormBase](https://www.drupal.org/node/1945416)   
 
 ## Hooks, Events and Plugins  
 ### Overview  
