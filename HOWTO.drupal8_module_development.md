@@ -1255,7 +1255,7 @@ $build = [
 * [How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
 
 ## Logging
-* [Logging API](https://www.drupal.org/node/2595985#specific-channel)  
+* [Logging API](https://www.drupal.org/node/2595985)  
 * [Drupalize.me | How to log messages in Drupal 8](https://drupalize.me/blog/201510/how-log-messages-drupal-8)  
 * [Monolog](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-monolog/19/04/2016/10311)  
 
