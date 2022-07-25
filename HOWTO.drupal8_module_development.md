@@ -236,7 +236,8 @@ drush gen event-subscriber
 * Plugins provide new functionality (i.e. add new Image style effect) in an extensible OOP way
   * Plugins replace fD6/D7 info hooks ```hook_info()```
   * Provide a way of implementing interchangeable pieces of functionality
-* If a certain functionality needs to be selected and/or configured by the user, a plugin should be used
+* If a certain functionality needs user configuration, a _**Plugin**_ should be used. otherwise a _**Service**_ may be
+  more appropriate
 * Drupal functionality that use Plugins
   * Blocks
   * Render API elements
@@ -264,7 +265,6 @@ drush gen event-subscriber
   * Menu link: Define a menu link
   * Menu local task: Define a local task. For example, edit tabs on content pages
   * Views field: Add a new field option to Views
-  * Views filter: Add a new filter option to Views
 
 ```bash
 # show Plugin types
