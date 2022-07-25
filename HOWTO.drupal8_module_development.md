@@ -233,11 +233,10 @@ drush gen event-subscriber
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
 * [d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
 * Plugins are one of the main ways a module can add new features
-  * Implementing Plugins is required knowledge for module developers
 * Plugins provide new functionality (i.e. add new Image style effect) in an extensible OOP way
-  * _**Plugins are basically an OOP replacement for D6/D7 info hooks (hook_info)**_
+  * Plugins replace fD6/D7 info hooks ```hook_info()```
   * Provide a way of implementing interchangeable pieces of functionality
-  * Plugin system can be thought of as a _Design Pattern_
+* If a certain functionality needs to be selected and/or configured by the user, a plugin should be used
 * Drupal functionality that use Plugins
   * Blocks
   * Render API elements
