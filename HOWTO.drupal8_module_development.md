@@ -1258,9 +1258,11 @@ $build = [
 * [Drupalize.me | How to log messages in Drupal 8](https://drupalize.me/blog/201510/how-log-messages-drupal-8)  
 * [Monolog](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-monolog/19/04/2016/10311)
 * A Logger is a service that implements the ```Psr\Log\LoggerInterface```
-* ```dblog``` is the core Drupal module that implements a Logger - it logs messages to the site's database  
-  See ```Drupal\dblog\Logger\DbLog``` 
-* Other loggers can be implemented to send logs to email or other destinations
+* Out of the box, Drupal core comes with two modules that implement a logger
+  * ```dblog``` logs messages to the site's database -  see ```Drupal\dblog\Logger\DbLog```
+  * ```syslog``` logs messages to a servers syslog facility -  see ```Drupal\syslog\Logger\SysLog```
+* Other modules can implement a logger to log messages to different destinations (e.g email etc.)
+* Each logged message invokes all loggers.
 
 ## Cache API
 * The Cache system provides the API needed to handle the creation, storage, and invalidation of cached data.
