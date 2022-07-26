@@ -1262,7 +1262,7 @@ $build = [
   * ```dblog``` logs messages to the site's database -  see ```Drupal\dblog\Logger\DbLog```
   * ```syslog``` logs messages to a servers syslog facility -  see ```Drupal\syslog\Logger\SysLog```
 * Other modules can register custom loggers - to log messages to different destinations (e.g email etc.)
-* Each logged message invokes all loggers
+* Messages are logged via ```LoggerChannel log()``` method - this call invokes all registered loggers
 
 ## Cache API
 * The Cache system provides the API needed to handle the creation, storage, and invalidation of cached data.
