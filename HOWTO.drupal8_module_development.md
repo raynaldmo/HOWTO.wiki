@@ -1296,7 +1296,31 @@ $build = [
 
 ## Security
 * [Security in Drupal 8](https://www.drupal.org/docs/8/security)
-_**TBD**_
+
+## Translation API
+* [Translation API](https://www.drupal.org/docs/drupal-apis/translation-api-code-text)
+* [Drupalize.me | Drupal Code Standards: The t() Function](https://drupalize.me/tutorial/drupal-code-standards-t-function?p=2902)  
+* [Drupalize.me | Make Strings Translatable](https://drupalize.me/tutorial/make-strings-translatable?p=2512)  
+* [Dynamic strings with placeholders](https://www.drupal.org/docs/7/api/localization-api/dynamic-strings-with-placeholders)  
+* [ $this->t() versus t()](https://drupal.stackexchange.com/questions/224665/best-practice-this-t-versus-t/224667)  
+* ```t()``` is implemented in trait ```StringTranslationTrait```
+* Use ```t()``` to wrap user facing strings
+* ```t()``` uses ```Drupal\Component\Render\FormattableMarkup::placeholderFormat()``` to process placeholders
+* ```A FormattableMarkup``` object can be used directly if translation isn't needed
+```
+  public function page($name) {
+    $output['translated'] = [
+      '#markup' => $this->t('Sample page with service translated: Hello @name', ['@name' => $name]),
+    ];
+
+    $output['un-translated'] = [
+      '#prefix' => '<p>',
+      '#markup' => new FormattableMarkup('Sample page with service un-translated: Hello @name', ['@name' => $name]),
+      '#suffix' => '</p>',
+    ];
+    return $output;
+
+```
   
 ## Database API
 _**TBD**_
@@ -1314,16 +1338,9 @@ _**TBD**_
 * [Alter an existing view definition](https://drupal.stackexchange.com/questions/214488/alter-an-existing-view-definition)  
 * [Creating a custom Views field in Drupal 8](https://www.webomelette.com/creating-custom-views-field-drupal-8)
 
-## Utility Functions and Classes
-* [Drupal Code Standards: The t() Function](https://drupalize.me/tutorial/drupal-code-standards-t-function?p=2902)  
-* [ Make Strings Translatable](https://drupalize.me/tutorial/make-strings-translatable?p=2512)  
-* [Dynamic strings with placeholders](https://www.drupal.org/docs/7/api/localization-api/dynamic-strings-with-placeholders)  
-* [Translation API](https://www.drupal.org/docs/8/api/translation-api/overview)  
-* [ $this->t() versus t()](https://drupal.stackexchange.com/questions/224665/best-practice-this-t-versus-t/224667)  
-* [UUID API](https://drupal.stackexchange.com/questions/153871/how-can-i-use-the-uuid-api)  
-
 ## UUID
 * [UUID Tutorial](https://www.youtube.com/watch?v=VavxBLYL9oI)
+* [UUID API](https://drupal.stackexchange.com/questions/153871/how-can-i-use-the-uuid-api)  
 
 ## Web Services
 * [Guzzle 6](http://docs.guzzlephp.org/en/latest/overview.html)  
