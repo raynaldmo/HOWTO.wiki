@@ -87,7 +87,9 @@ Table of Contents
 * [Drupalize.me | Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)  
 * [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)  
 * [d8 Cards](http://www.tanay.co.in/www.d8cards.com)  
-* [Best practices for handling external libraries in Drupal 8](https://www.drupal.org/node/2605130)  
+* [Best practices for handling external libraries in Drupal 8](https://www.drupal.org/node/2605130)
+* [Packt | Drupal 9 Module Development](https://subscription.packtpub.com/book/web-development/9781800204621/5/ch05lvl1sec38/summary)  
+* [LeanPub | Learning Drupal 9 as a Framework](https://stefvanlooveren.me/courses/drupal-9-framework)
 * [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/)  
 
 ## Object-Oriented PHP
