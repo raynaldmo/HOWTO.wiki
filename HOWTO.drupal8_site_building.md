@@ -570,6 +570,12 @@ single view with lots of _Displays_.
   * Allows you to embed a View as a field in another View 
 * [Simple Timeline](https://www.drupal.org/project/simple_timeline)  
 
+## Tokens
+* [How to Use Tokens in Drupal Fields](https://ostraining.com/blog/drupal/tokens-in-drupal-fields/)
+* To use _Tokens_ - 
+  * Enable the core Token module
+  * Add and Install [Token Filter](https://www.drupal.org/project/token_filter) contrib module
+
 ## Media Management
 * [Drupal Media Initiative](https://www.drupal.org/about/strategic-initiatives/media) 
 * Traditionally Drupal has been weak when it comes to Media Management and has left it  
