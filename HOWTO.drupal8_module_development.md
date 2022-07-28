@@ -1333,6 +1333,10 @@ _**TBD**_
 * See [hook_mail](https://api.drupal.org/api/drupal/core%21core.api.php/function/hook_mail/10.0.x)
 * See [Examples for Developers](https://www.drupal.org/project/examples) / email_example
 
+## Token API
+* [ Token - Generic placeholder substitution](https://www.drupal.org/documentation/modules/token)
+* Also see [token.api.php](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Utility%21token.api.php/9.4.x)
+
 ## Batches, Queues and Cron
 * [Drupal 8 Queue API – Powerful Manual and Cron Queueing  Related Topics:](https://www.sitepoint.com/drupal-8-queue-api-powerful-manual-and-cron-queueing/)  
 
