@@ -22,7 +22,7 @@ brew install drud/ddev/ddev
 ```
 ddev poweroff && brew upgrade drud/ddev/ddev
 ```
-## Drupal VSCode Setup
+## VSCode Drupal Setup
 * For Overview, see [Configuring Visual Studio Code](https://www.drupal.org/docs/develop/development-tools/configuring-visual-studio-code)
 
 ### Coding Standards
@@ -106,5 +106,5 @@ services:
 * Click **"Listen for XDebug"** green arrow at top VSCode bar - bottom VSCode bar should turn from blue to orange
 * Also See [PHP Step Debugging](https://ddev.readthedocs.io/en/stable/users/step-debugging/)
 
-### VSCode WordPress Setup
+## VSCode WordPress Setup
 _**TBD**_
