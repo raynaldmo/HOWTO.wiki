@@ -184,6 +184,7 @@ parma3=$3
 # Script logic goes here
 ${LS} param1 param2 param3
 ```
+```
 #!/usr/bin/env bash
 # Skeleton script #2
 # ------------------------------------------------------------------
