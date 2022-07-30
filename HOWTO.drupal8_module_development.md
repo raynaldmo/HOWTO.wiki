@@ -1292,6 +1292,11 @@ $build = [
   * Cache max-age
     * For time-sensitive caching, i.e. time dependencies
 
+## Permissions
+* Permissions are defined in a  ```<module-name>.permissions.yml``` YAML file
+* See [PermissionsHandler](https://api.drupal.org/api/drupal/core!modules!user!src!PermissionHandler.php/class/PermissionHandler/) for YAML file syntax
+* Also see [Custom permissions in Drupal 8](https://www.aram.cz/article/custom-permissions-drupal-8)
+
 ## Access Control
 * [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys)  
 * [Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)  
