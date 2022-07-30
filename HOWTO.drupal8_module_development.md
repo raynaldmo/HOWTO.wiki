@@ -110,7 +110,7 @@ Table of Contents
 TBD
 
 ## Routing (and Controllers)
-* [Routing system overview](https://www.drupal.org/node/2122071)  
+* [Routing System](https://www.drupal.org/docs/drupal-apis/routing-system) 
 * [Routing API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Routing%21routing.api.php/group/routing/8.4.x)  
 * ControllerBase class provides useful helper methods
  * keyValue() for key-value storage
