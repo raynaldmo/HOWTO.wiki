@@ -1001,7 +1001,7 @@ composer install --no-dev
                 "#3196635: WebformSubmissionDevelGenerate::validateDrushParams($args) must be compatible with Drupal\\devel_generate  (https://www.drupal.org/project/webform/issues/3196635)":"https://www.drupal.org/files/issues/2021-02-04/3196635-2.patch"
             }
         },
-        "composer-exit-on-patch-failure": true
+        "composer-exit-on-patch-failure": true,
     },
     "require-dev": {
         "drupal/devel": "^4.1"
