@@ -300,6 +300,8 @@ Available commands for the "generate:plugin" namespace:
 ...
 
 ```
+## Middleware API
+* [Middleware API](https://www.drupal.org/docs/8/api/middleware-api/overview)
 
 ## Services and Dependency Injection
 * [Symfony | Service Container](http://symfony.com/doc/current/service_container.html)
