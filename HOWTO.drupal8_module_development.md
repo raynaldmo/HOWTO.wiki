@@ -168,7 +168,8 @@ Drupal\system\Entity\Menu
 * [Introduction to Form API](https://www.drupal.org/node/2117411)
 * [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/9.4.x)
 * [Form and Render Elements](https://api.drupal.org/api/drupal/elements/9.4.x)
-* [Render Array Properties](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)   
+* [Render Array Properties](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)
+* See ```form.api.php``` for form API hooks   
 
 ## Hooks, Events and Plugins  
 ### Overview  
@@ -463,7 +464,40 @@ drupal dpl field.formatter
 their related keys and indexes  
 
 ## Data Modeling and Storage
-* [Storing Data in Drupal 8](https://www.palantir.net/blog/d8ftw-storing-data-drupal-8)  
+* [Storing Data in Drupal 8](https://www.palantir.net/blog/d8ftw-storing-data-drupal-8)
+* Drupal features six data storage types: State, Content, Session, Configuration, Cache
+  * State :   key-value pair for temporary information e.g. last time cron job was run
+  * TempStore: key-value pair for session-like storage - keeps temporary data across multiple requests
+  * Content : Information meant to be displayed on site (articles, blogs, images etc.)
+  * Session : Information about user interaction with site (login status etc.)
+  * Configuration: Information that is not content but is meant to be persistent/permanent
+    * site name, content types, taxonomy terms, views etc
+  * Cache: Site information that is stored elsewhere - exists to speed up data retrieval
+
+### State API
+* [State API](https://www.drupal.org/docs/drupal-apis/state-api)
+* The State API is a key/value database storage and the simplest way to store data
+* The State API defines ```Drupal\Core\State\StateInterface``` and is implemented by the ```state``` service
+  * Use \Drupal::state() or inject the ```state``` service
+
+* Two configuration data storage types
+  * Simple Configuration - only one instance is allowed
+    * Examples: ```core/modules/system/config/install/system.site.yml```
+                ```core/modules/user/config/install/user.mail.yml```
+  * Configuration Entities
+    * Configuration Entities describe a type - more than one configuration entity may be created
+    * Allows you to store multiple sets of configuration (going beyond Simple Configuration)  
+    * Part of Entity API
+      * Define custom CRUD functions
+      * Implemented as plugins: Uses Annotation, extends ConfigEntityBase
+      * Structure is defined YAML files in module config/schema directory
+    * Requires a module to implement (use Configuration API)
+    * Examples of Configuration Entities 
+      * (search for ConfigEntityBase or 'type: config_entity' in schema files)
+      * Content types
+      * Views
+      * Image styles (core/modules/image/config/install/*)  
+      * Code examples [transcode_profile](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/drupalizeme/transcode_profile/?at=master), [site_announcement](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/d8devcb/site_announcement/?at=master)   
 
 ## Entities
 * [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
@@ -786,32 +820,7 @@ drush cget system.site name
 'system.site:name': d8dev.dev
 ```
 
-### Configuration Data Types and Storage
-* Five data storage types in Drupal: Content, Session, State, Configuration, Cache
-  * Content : Information meant to be displayed on site (articles, blogs, images etc.)
-  * Session : Information about user interaction with site (login status etc.)
-  * State :   Temporary information e.g. last time cron job was run
-  * Configuration: Information that is not content but is meant to be persistent/permanent
-    * site name, content types, taxonomy terms, views
-  * Cache: Site information that is stored elsewhere - exists to speed up data retrieval
-* Two configuration data storage types
-  * Simple Configuration - only one instance is allowed
-    * Examples: ```core/modules/system/config/install/system.site.yml```
-                ```core/modules/user/config/install/user.mail.yml```
-  * Configuration Entities
-    * Configuration Entities describe a type - more than one configuration entity may be created
-    * Allows you to store multiple sets of configuration (going beyond Simple Configuration)  
-    * Part of Entity API
-      * Define custom CRUD functions
-      * Implemented as plugins: Uses Annotation, extends ConfigEntityBase
-      * Structure is defined YAML files in module config/schema directory
-    * Requires a module to implement (use Configuration API)
-    * Examples of Configuration Entities 
-      * (search for ConfigEntityBase or 'type: config_entity' in schema files)
-      * Content types
-      * Views
-      * Image styles (core/modules/image/config/install/*)  
-      * Code examples [transcode_profile](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/drupalizeme/transcode_profile/?at=master), [site_announcement](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/d8devcb/site_announcement/?at=master)  
+ 
 
 ### Configuration Schema
 * [Configuration schema/metadata](https://www.drupal.org/node/1905070)
