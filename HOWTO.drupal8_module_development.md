@@ -465,13 +465,15 @@ their related keys and indexes
 
 ## Data Modeling and Storage
 * [Storing Data in Drupal 8](https://www.palantir.net/blog/d8ftw-storing-data-drupal-8)
-* Drupal features six data storage types: State, Content, Session, Configuration, Cache
-  * State :   key-value pair for temporary information e.g. last time cron job was run
-  * TempStore: key-value pair for session-like storage - keeps temporary data across multiple requests
-  * Content : Information meant to be displayed on site (articles, blogs, images etc.)
-  * Session : Information about user interaction with site (login status etc.)
-  * Configuration: Information that is not content but is meant to be persistent/permanent
-    * site name, content types, taxonomy terms, views etc
+* Drupal features several data storage types: State, TempStore, Content, Session, Configuration, Cache
+  * _State_ :   key-value pair for temporary information e.g. last time cron job was run
+  * _TempStore_: key-value pair for session-like storage - keeps temporary data across multiple requests
+  * _UserDate API_: Implemented by user module - stores information related to a particular user
+  * _Configuration_: Information that is not content but is meant to be persistent/permanent
+    * e.g. _site name, content types, taxonomy terms, views_ etc
+  * _Content_: Information meant to be displayed on site (articles, blogs, images etc.)
+  * _Session_: Information about user interaction with site (login status etc.)
+
   * Cache: Site information that is stored elsewhere - exists to speed up data retrieval
 
 ### State API
@@ -480,7 +482,14 @@ their related keys and indexes
 * The State API defines ```Drupal\Core\State\StateInterface``` and is implemented by the ```state``` service
   * Use \Drupal::state() or inject the ```state``` service
 
-* Two configuration data storage types
+### TempStore
+* [Saving temporarily values of a form with Private Tempstore in Drupal 8](http://karimboudjema.com/en/drupal/20190315/saving-temporary-values-form-private-tempstore-drupal-8)
+* Used to store session-like data for a user across multiple requests use ```tempstore.private``` service
+* For data that needs to be used by multiple users use ```tempstore.shared``` service
+
+### Configuration API
+* [Configuration API](https://www.drupal.org/docs/drupal-apis/configuration-api)
+* Drupal has two types of configuration 
   * Simple Configuration - only one instance is allowed
     * Examples: ```core/modules/system/config/install/system.site.yml```
                 ```core/modules/user/config/install/user.mail.yml```
