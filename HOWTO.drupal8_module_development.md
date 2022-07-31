@@ -468,7 +468,7 @@ their related keys and indexes
 * Drupal features several data storage types: State, TempStore, Content, Session, Configuration, Cache
   * _State_ :   key-value pair for temporary information e.g. last time cron job was run
   * _TempStore_: key-value pair for session-like storage - keeps temporary data across multiple requests
-  * _UserDate API_: Implemented by user module - stores information related to a particular user
+  * _UserData API_: Implemented by user module - stores information related to a particular user
   * _Configuration_: Information that is not content but is meant to be persistent/permanent
     * e.g. _site name, content types, taxonomy terms, views_ etc
   * _Content_: Information meant to be displayed on site (articles, blogs, images etc.)
@@ -827,8 +827,6 @@ slogan: ''
 drush cget system.site name
 'system.site:name': d8dev.dev
 ```
-
- 
 
 ### Configuration Schema
 * [Configuration schema/metadata](https://www.drupal.org/node/1905070)
