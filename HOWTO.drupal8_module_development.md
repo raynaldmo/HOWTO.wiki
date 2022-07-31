@@ -473,7 +473,6 @@ their related keys and indexes
     * e.g. _site name, content types, taxonomy terms, views_ etc
   * _Content_: Information meant to be displayed on site (articles, blogs, images etc.)
   * _Session_: Information about user interaction with site (login status etc.)
-
   * Cache: Site information that is stored elsewhere - exists to speed up data retrieval
 
 ### State API
