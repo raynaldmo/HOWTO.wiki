@@ -468,28 +468,47 @@ their related keys and indexes
 * Drupal features several data storage types: State, TempStore, Content, Session, Configuration, Cache
   * _State_ :   key-value pair for temporary information e.g. last time cron job was run
   * _TempStore_: key-value pair for session-like storage - keeps temporary data across multiple requests
-  * _UserData API_: Implemented by user module - stores information related to a particular user
+  * _UserData_: Implemented by user module - stores information related to a particular user
   * _Configuration_: Information that is not content but is meant to be persistent/permanent
     * e.g. _site name, content types, taxonomy terms, views_ etc
   * _Content_: Information meant to be displayed on site (articles, blogs, images etc.)
   * _Session_: Information about user interaction with site (login status etc.)
   * Cache: Site information that is stored elsewhere - exists to speed up data retrieval
 
-### State API
+### State
 * [State API](https://www.drupal.org/docs/drupal-apis/state-api)
 * The State API is a key/value database storage and the simplest way to store data
 * The State API defines ```Drupal\Core\State\StateInterface``` and is implemented by the ```state``` service
-  * Use \Drupal::state() or inject the ```state``` service
+  * Use ```\Drupal::state()``` or inject the ```state``` service
 
 ### TempStore
 * [Saving temporarily values of a form with Private Tempstore in Drupal 8](http://karimboudjema.com/en/drupal/20190315/saving-temporary-values-form-private-tempstore-drupal-8)
 * Used to store session-like data for a user across multiple requests use ```tempstore.private``` service
 * For data that needs to be used by multiple users use ```tempstore.shared``` service
 
-### Configuration API
+### Configuration
 * [Configuration API](https://www.drupal.org/docs/drupal-apis/configuration-api)
+* [Configuration Entities](https://www.drupal.org/node/1818734)
+* [Drupalize.me | Introducing the Configuration System](https://drupalize.me/tutorial/introducing-configuration-system?p=2458) 
+* Drupal's configuration System is designed to move configuration between instances of the _**same**_ site
+  * e.g. Development site -> Production site
+* Provides a unified way to store configuration
+* Provides a process by which configuration can be imported/exported between instances of the _**same**_ site
+* Each site has a _UUID_ - Universally Unique Identifier
+* When importing configuration, site UUID must match
+  * New instances of a site must be created as a clone
+* Configuration system doesn't replace Features module
+  * Use Features module for packaging configuration into re-usable "features" modules
+  * Features leverages the configuration system
+  * Don't use Features module to deploy configuration for entire site
+* Sites, not modules, own configuration
+  * Once default configuration is imported, the site owns the configuration
+  * Modules should use ```hook_update()``` to introduce change
+* Configuration Storage
+  * Configuration is staged in YAML files but is stored (by default) in database
+  * Storage is configurable - can be file based, can use Redis, MongoDB etc.
 * Drupal has two types of configuration 
-  * Simple Configuration - only one instance is allowed
+  * Simple configuration - only one instance is allowed
     * Examples: ```core/modules/system/config/install/system.site.yml```
                 ```core/modules/user/config/install/user.mail.yml```
   * Configuration Entities
@@ -506,6 +525,69 @@ their related keys and indexes
       * Views
       * Image styles (core/modules/image/config/install/*)  
       * Code examples [transcode_profile](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/drupalizeme/transcode_profile/?at=master), [site_announcement](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/d8devcb/site_announcement/?at=master)   
+* Overriding Configuration
+  * Use ```$config``` variable in ```settings.php``` file - this data not stored in DB
+
+#### Default Module Configuration
+* Default configuration locations
+  * ```docroot/modules/my_module/config/install```
+    * Only read once at module install time
+  * ```docroot/modules/my_module/config/optional```
+    * Use for configuration with dependencies
+    * Scanned every time modules are installed
+    * Configuration will be applied/installed when dependencies are met
+      * Example: Only when Views module is installed will Node module config/optional views configuration be installed
+* Updating module default configuration
+  * Update files in config/install and config/optional (handles new site install)
+  * Implement hook_update (handles updating existing sites)
+    * See [Updating Configuration in Drupal 8](https://www.drupal.org/node/2535454)  
+
+### Configuration Schema
+* [Configuration schema/metadata](https://www.drupal.org/node/1905070)
+* [Drupal 8 configuration schema cheat sheet ](https://www.drupal.org/files/ConfigSchemaCheatSheet2.0.pdf)
+* In order for various systems to properly interact with the configuration items, configuration schemas have been introduced
+* _**Schemas**_ are a way to define the configuration items and specify what kind of data (string, boolean integer) they store
+* Essentially, configuration schema is used to describe the structure of configuration files
+  * Enables enforcement of type consistency and validation
+  * Required for _Configuration Entities_
+  * Provides a standardized way of handling translation of configurations
+    * See  file ```core.data_types.schema.yml``` for schema properties/types/keys
+* Configuration schema is located in ```<module_dir>/config/schema/<module>.schema.yml```
+
+#### Configuration Commands
+```bash
+# get all configuration with <prefix>
+# most of this configuration will be defined in config/install/*.yml files
+
+# get all configuration with "system" prefix
+drush cli system
+...
+system.authorize
+system.cron
+system.date
+system.diff
+system.file
+system.image
+system.image.gd
+system.logging
+...
+system.site  <==== key values defined in system.site.yml
+system.theme
+system.theme.global
+...
+
+# get all system.site values
+drush cget system.site
+uuid: 32c3e6d8-10b0-49ea-977f-544eabe6cbd7
+name: d8dev.dev
+mail: webmaster@aegir.dev
+slogan: ''
+...
+
+# get specific value from system.site configuration
+drush cget system.site name
+'system.site:name': d8dev.dev
+```
 
 ## Entities
 * [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
@@ -770,89 +852,7 @@ drush entity-updates
 
 ```
 
-## Configuration Management for Developers
-* [Introducing the Configuration System](https://drupalize.me/tutorial/introducing-configuration-system?p=2458)  
-* [Configuration API](https://www.drupal.org/docs/8/api/configuration-api)  
-* [Configuration Entities](https://www.drupal.org/node/1818734)
-* Configuration System is designed to move configuration between instances of the **same** site
-  * Ex: Development site -> Production site
-* Provides a unified way to store configuration
-* Provides a process by which configuration can be imported/exported between instances of the **same** site
-* Each site has a UUID - Universally Unique Identifier
-* When importing configuration, site UUID must match
-  * New instances of a site must be created as a clone
-* **_Configuration system doesn't replace Features module_**
-  * Use Features module for packaging configuration into re-usable "features" modules
-  * Features leverages the configuration system
-  * Don't use Features module to deploy configuration for entire site
-* Sites, not modules, own configuration
-  * Once default configuration is imported, the site owns the configuration
-  * _**Modules should use hook_update to introduce changes**_
-* Configuration Storage
-  * Configuration is staged in files but is stored (by default) in database
-  * Storage is configurable - can be file based, can use Redis, MongoDB etc.
-* Overriding Configuration
-  * Use $config variable in *.settings.php file - this data not stored in DB
 
-```bash
-# get all configuration with <prefix>
-# most of this configuration will be defined in config/install/*.yml files
-
-# get all configuration with "system" prefix
-drush cli system
-...
-system.authorize
-system.cron
-system.date
-system.diff
-system.file
-system.image
-system.image.gd
-system.logging
-...
-system.site  <==== key values defined in system.site.yml
-system.theme
-system.theme.global
-...
-
-# get all system.site values
-drush cget system.site
-uuid: 32c3e6d8-10b0-49ea-977f-544eabe6cbd7
-name: d8dev.dev
-mail: webmaster@aegir.dev
-slogan: ''
-...
-
-# get specific value from system.site configuration
-drush cget system.site name
-'system.site:name': d8dev.dev
-```
-
-### Configuration Schema
-* [Configuration schema/metadata](https://www.drupal.org/node/1905070)
-* [Drupal 8 configuration schema cheat sheet ](https://www.drupal.org/files/ConfigSchemaCheatSheet2.0.pdf)
-* In order for various systems to properly interact with the configuration items, configuration schemas have been introduced
-* _**Schemas**_ are a way to define the configuration items and specify what kind of data (string, boolean integer) they store
-* Essentially, configuration schema is used to describe the structure of configuration files
-  * Enables enforcement of type consistency and validation
-  * Required for _Configuration Entities_
-  * Provides a standardized way of handling translation of configurations
-    * See  file ```core.data_types.schema.yml``` for schema properties/types/keys
-* Configuration schema is located in ```<module_dir>/config/schema/<module>.schema.yml```
-
-### Default Configuration in a Module
-* Default configuration locations
-  * ```docroot/modules/my_module/config/install```
-    * Only read once at module install time
-  * ```docroot/modules/my_module/config/optional```
-    * Use for configuration with dependencies
-    * Scanned every time modules are installed
-    * Configuration will be applied/installed when dependencies are met
-      * Example: Only when Views module is installed will Node module config/optional views configuration be installed
-* Updating module default configuration
-  * Update files in config/install and config/optional (handles new site install)
-  * Implement hook_update (handles updating existing sites)
-    * See [Updating Configuration in Drupal 8](https://www.drupal.org/node/2535454)  
 
 ## Update API
 * [Update API](https://www.drupal.org/docs/8/api/update-api)  
