@@ -405,13 +405,15 @@ Drupal\system\Entity\Menu
 ## Configuration API
 * [Configuration API](https://www.drupal.org/docs/drupal-apis/configuration-api)
 * [Drupalize.me | Introducing the Configuration System](https://drupalize.me/tutorial/introducing-configuration-system?p=2458) 
-* Drupal's configuration System is designed to move configuration between instances of the _**same**_ site
+* Drupal's configuration system is designed to move configuration between instances of the _**same**_ site
   * e.g. Development site -> Production site
 * Provides a unified way to store configuration
 * Provides a process by which configuration can be imported/exported between instances of the _**same**_ site
 * Each site has a _UUID_ - Universally Unique Identifier
 * When importing configuration, site UUID must match
-  * New instances of a site must be created as a clone
+  * New instances of a site must be created as a _clone_
+    * Create dev site (files and database)
+    * Copy dev site files to prod site and import dev site database
 * Configuration system doesn't replace Features module
   * Use Features module for packaging configuration into re-usable "features" modules
   * Features leverages the configuration system
@@ -422,7 +424,7 @@ Drupal\system\Entity\Menu
 * Configuration Storage
   * Configuration is staged in YAML files but is stored (by default) in database
   * Storage is configurable - can be file based, can use Redis, MongoDB etc.
-* Drupal has two types of configuration 
+* There are two types of configuration data -
   * Simple configuration - only one instance is allowed
     * Examples: ```core/modules/system/config/install/system.site.yml```
                 ```core/modules/user/config/install/user.mail.yml```
