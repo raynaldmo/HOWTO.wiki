@@ -22,12 +22,12 @@ Table of Contents
          * [Field CRUD](#field-crud)  
       * [Schema API](#schema-api)  
       * [Data Modeling and Storage](#data-modeling-and-storage)  
-         * [State](#state)  
-         * [TempStore](#tempstore)  
-         * [Configuration](#configuration)  
-            * [Default Module Configuration](#default-module-configuration)  
+      * [State API](#state-api)  
+      * [TempStore API](#tempstore-api)  
+      * [Configuration API](#configuration-api)  
+         * [Module Default Configuration](#module-default-configuration)  
          * [Configuration Schema](#configuration-schema)  
-            * [Configuration Commands](#configuration-commands)  
+         * [Configuration Commands](#configuration-commands)  
       * [Entities](#entities)  
          * [Content Entities](#content-entities)  
          * [Configuration Entities](#configuration-entities)  
@@ -80,7 +80,7 @@ Table of Contents
       * [Headless Drupal](#headless-drupal)  
       * [Migrations, Migrate API and importing data into Drupal](#migrations-migrate-api-and-importing-data-into-drupal)  
       * [Debugging](#debugging)  
-      * [Miscellaneous Resources](#miscellaneous-resources) 
+      * [Miscellaneous Resources](#miscellaneous-resources)  
 
 
 # Drupal 8 Module Development
