@@ -404,7 +404,6 @@ Drupal\system\Entity\Menu
 
 ## Configuration API
 * [Configuration API](https://www.drupal.org/docs/drupal-apis/configuration-api)
-* [Configuration Entities](https://www.drupal.org/node/1818734)
 * [Drupalize.me | Introducing the Configuration System](https://drupalize.me/tutorial/introducing-configuration-system?p=2458) 
 * Drupal's configuration System is designed to move configuration between instances of the _**same**_ site
   * e.g. Development site -> Production site
