@@ -481,18 +481,18 @@ their related keys and indexes
   * _Session_: Information about user interaction with site (login status etc.)
   * Cache: Site information that is stored elsewhere - exists to speed up data retrieval
 
-### State
+## State API
 * [State API](https://www.drupal.org/docs/drupal-apis/state-api)
 * The State API is a key/value database storage and the simplest way to store data
 * The State API defines ```Drupal\Core\State\StateInterface``` and is implemented by the ```state``` service
   * Use ```\Drupal::state()``` or inject the ```state``` service
 
-### TempStore
+## TempStore API
 * [Saving temporarily values of a form with Private Tempstore in Drupal 8](http://karimboudjema.com/en/drupal/20190315/saving-temporary-values-form-private-tempstore-drupal-8)
 * Used to store session-like data for a user across multiple requests use ```tempstore.private``` service
 * For data that needs to be used by multiple users use ```tempstore.shared``` service
 
-### Configuration
+## Configuration API
 * [Configuration API](https://www.drupal.org/docs/drupal-apis/configuration-api)
 * [Configuration Entities](https://www.drupal.org/node/1818734)
 * [Drupalize.me | Introducing the Configuration System](https://drupalize.me/tutorial/introducing-configuration-system?p=2458) 
@@ -534,7 +534,7 @@ their related keys and indexes
 * Overriding Configuration
   * Use ```$config``` variable in ```settings.php``` file - this data not stored in DB
 
-#### Default Module Configuration
+### Module Default Configuration
 * Default configuration locations
   * ```docroot/modules/my_module/config/install```
     * Only read once at module install time
@@ -560,7 +560,7 @@ their related keys and indexes
     * See  file ```core.data_types.schema.yml``` for schema properties/types/keys
 * Configuration schema is located in ```<module_dir>/config/schema/<module>.schema.yml```
 
-#### Configuration Commands
+### Configuration Commands
 ```bash
 # get all configuration with <prefix>
 # most of this configuration will be defined in config/install/*.yml files
