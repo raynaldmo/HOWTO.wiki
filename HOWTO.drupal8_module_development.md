@@ -135,48 +135,6 @@ TBD
   * Plugins
   * Custom Content and Configuration Entities
 
-## Menus
-* [Menu system overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Menu%21menu.api.php/group/menu/8.4.x)  
-* [Menu API](https://www.drupal.org/docs/8/api/menu-api)  
-* [Links: An Overview for Developers](https://drupalize.me/tutorial/links-overview-developers?p=2766)  
-* [Export D8 menu configuration](https://drupal.stackexchange.com/questions/196456/export-d8-menu-configuration)  
-* [Menu Import and Export](https://www.drupal.org/project/menu_export)  
-* Menus are _Configuration Entities_ represented by
-```php
-Drupal\system\Entity\Menu
-```
-* Menus can be created through the UI and are an _exportable_ configuration
-* Menu Links are modeled as content entities and use the _Plugin_ system
-  * Discoverable via YAML discovery (instead of Annotations)
-  * Defined in  ```module_name.links.menu.yml``` file
-  * Can be altered using ```hook_menu_links_discovered_alter()```
-
-### Menu Link Types 
-* Local tasks (also known as _Tabs_)
-  * Used to group together related links on a page 
-    * Example: _Content, Files, Media_ tabs on /admin/content
-  * Defined in ```module_name.links.task.yml``` file
-  * Can be altered using ```hook_menu_local_tasks_alter()```
-* Local actions
-  * Local actions are links that relate to a given route 
-  * Used for operations
-    * Example: _+Add content button_ on /admin/content is an 'Action' link.
-  * Defined in ```module_name.links.action.yml``` file
-  * Can be altered using ```hook_menu_local_actions_alter()```
-* Contextual links 
-  * Used by the _Contextual module_ to provide  links next to a given component (a render array).
-  * Example: Icon with a dropdown that has the Configure block link for blocks
-  * Contextual links are tied to _**Render Arrays**_
-  * Defined in ```module_name.links.contextual.yml``` file
-  * Can be altered by implementing ```hook_contextual_links_alter()```
-
-## Form API
-* [Introduction to Form API](https://www.drupal.org/node/2117411)
-* [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/9.4.x)
-* [Form and Render Elements](https://api.drupal.org/api/drupal/elements/9.4.x)
-* [Render Array Properties](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)
-* See ```form.api.php``` for form API hooks   
-
 ## Hooks, Events and Plugins  
 ### Overview  
 * Hooks, Events, Plugins (as well as Services) are all ways to extend Drupal functionality
@@ -307,8 +265,6 @@ Available commands for the "generate:plugin" namespace:
 ...
 
 ```
-## Middleware API
-* [Middleware API](https://www.drupal.org/docs/8/api/middleware-api/overview)
 
 ## Services and Dependency Injection
 * [Symfony | Service Container](http://symfony.com/doc/current/service_container.html)
@@ -356,118 +312,72 @@ object or configuration
 legacy and/or procedural code that can't use constructor injection or setter method injection
   * Example: ```\Drupal::logger('module_name')->notice('Message using from global logger')```
 
-## Field Types API
-* [Field (Types) API Overview (drupalize.me)](https://drupalize.me/tutorial/field-api-overview?p=2766)  
-* [Field Types API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
-* [FieldTypes, FieldWidgets and FieldFormatters](https://www.drupal.org/docs/8/api/entity-api/fieldtypes-fieldwidgets-and-fieldformatters)  
-* Field Types API is used to **define** _Entity_ fields
-  * Out of the box Drupal core provides the following fields (field types)
-  * Boolean
-  * Date (datetime)
-  * Email
-  * Link
-  * Number (integer, float, decimal)
-  * File
-  * Image
-  * Text (plain, formatted, long with summary)
-  * [ lots more.... ]
-* Field types are defined using the _Plugin System_
-* Each field type has its own class
-  * This class provides schema and property information
-* Fields have three main components
-  * Field Type
-    * Defined by _FieldType Annotation_
-    * Enables storage of different types of data (boolean, integer etc.)
-    * Fields are added/deleted/configured via _Manage fields_
-  * Field Widget
-    * Defined by _FieldWidget Annotation_
-    * Determines how the field is displayed on _Edit_ forms 
-      * Example: boolean field type is rendered as a checkbox
-    * Field widgets are configured via _Manage form display_
-  * Field Formatter
-    * Defined by _FieldFormatter Annotation_
-    * Determines how field is displayed to user (on content page, block etc.)
-    * Return a render array (subsequently processed by the theming layer)
-    * Field formatters are configured via _Manage display_
+## Middleware API
+* [Middleware API](https://www.drupal.org/docs/8/api/middleware-api/overview)
 
-```bash
-# View information about fields
-# drupal field:info
-drupal fii
-
-# Display a list of all plugins
-# drupal debug:plugin
-drupal dpl
-...
-Plugin type                           Plugin manager class
-field.field_type                      Drupal\Core\Field\FieldTypePluginManager
-field.formatter                       Drupal\Core\Field\FormatterPluginManager
-field.widget                          Drupal\Core\Field\WidgetPluginManager
-...
-
-# Display info about field.field_type plugin
-drupal dpl field.field_type
- ------------------- -----------------------------------------------------------------
-  Plugin ID           Plugin class
- ------------------- -----------------------------------------------------------------
-  boolean             Drupal\Core\Field\Plugin\Field\FieldType\BooleanItem
-  changed             Drupal\Core\Field\Plugin\Field\FieldType\ChangedItem
-  comment             Drupal\comment\Plugin\Field\FieldType\CommentItem
-  created             Drupal\Core\Field\Plugin\Field\FieldType\CreatedItem
-  datetime            Drupal\datetime\Plugin\Field\FieldType\DateTimeItem
-....
-
-# Display info about field.widget plugin
-drupal dpl field.widget
-
- ------------------------------------ ----------------------------------------------------------------------------------
-  Plugin ID                            Plugin class
- ------------------------------------ ----------------------------------------------------------------------------------
-  boolean_checkbox                     Drupal\Core\Field\Plugin\Field\FieldWidget\BooleanCheckboxWidget
-  comment_default                      Drupal\comment\Plugin\Field\FieldWidget\CommentWidget
-  datetime_datelist                    Drupal\datetime\Plugin\Field\FieldWidget\DateTimeDatelistWidget
-  datetime_default                     Drupal\datetime\Plugin\Field\FieldWidget\DateTimeDefaultWidget
-  datetime_timestamp                   Drupal\Core\Datetime\Plugin\Field\FieldWidget\TimestampDatetimeWidget
-  email_default                        Drupal\Core\Field\Plugin\Field\FieldWidget\EmailDefaultWidget
-...
-
-# Display info about field.formatter plugin
-drupal dpl field.formatter
-
- -------------------------------- -------------------------------------------------------------------------------------
-  Plugin ID                        Plugin class
- -------------------------------- -------------------------------------------------------------------------------------
-  author                           Drupal\user\Plugin\Field\FieldFormatter\AuthorFormatter
-  basic_string                     Drupal\Core\Field\Plugin\Field\FieldFormatter\BasicStringFormatter
-  boolean                          Drupal\Core\Field\Plugin\Field\FieldFormatter\BooleanFormatter
-...
-
-  datetime_custom                  Drupal\datetime\Plugin\Field\FieldFormatter\DateTimeCustomFormatter
-  datetime_default                 Drupal\datetime\Plugin\Field\FieldFormatter\DateTimeDefaultFormatter
-  datetime_plain                   Drupal\datetime\Plugin\Field\FieldFormatter\DateTimePlainFormatter
-  datetime_time_ago                Drupal\datetime\Plugin\Field\FieldFormatter\DateTimeTimeAgoFormatter
-...
-
+## Menus
+* [Menu system overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Menu%21menu.api.php/group/menu/8.4.x)  
+* [Menu API](https://www.drupal.org/docs/8/api/menu-api)  
+* [Links: An Overview for Developers](https://drupalize.me/tutorial/links-overview-developers?p=2766)  
+* [Export D8 menu configuration](https://drupal.stackexchange.com/questions/196456/export-d8-menu-configuration)  
+* [Menu Import and Export](https://www.drupal.org/project/menu_export)  
+* Menus are _Configuration Entities_ represented by
+```php
+Drupal\system\Entity\Menu
 ```
+* Menus can be created through the UI and are an _exportable_ configuration
+* Menu Links are modeled as content entities and use the _Plugin_ system
+  * Discoverable via YAML discovery (instead of Annotations)
+  * Defined in  ```module_name.links.menu.yml``` file
+  * Can be altered using ```hook_menu_links_discovered_alter()```
 
-### Field CRUD
-* [Typed Data API](https://www.drupal.org/docs/8/api/typed-data-api)  
-* [Field API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.module/group/field/8.5.x)  
-* [Create a field in a node entity programmatically on Drupal 8](https://www.drupal8.ovh/en/tutoriels/283/create-a-field-a-node-entity-programmatically-on-drupal-8)  
-* [Field API bulk data deletion](https://api.drupal.org/api/drupal/core%21modules%21field%21field.purge.inc/group/field_purge/8.5.x)  
-* [How load only some node fields?](https://drupal.stackexchange.com/questions/199268/how-load-only-some-node-fields)  
-* [How to properly delete fields, programmatically?](https://drupal.stackexchange.com/questions/177156/how-to-properly-delete-fields-programmatically)  
-* [How do you programmatically delete a field?](https://drupal.stackexchange.com/questions/253710/how-do-you-programmatically-delete-a-field?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa) 
-* [sample_field custom module](https://bitbucket.org/raynaldmo/d8md8v/src/0b752c291a60abd2b4354eda2e8462a05269ccc9/modules/custom/d8devcb/sample_field/?at=master)  
-* Attaches custom data fields to Drupal entities  
-* Allows custom data fields to be attached to Drupal entities  
-* Takes care of storing, loading, editing, and rendering field data  
+### Menu Link Types 
+* Local tasks (also known as _Tabs_)
+  * Used to group together related links on a page 
+    * Example: _Content, Files, Media_ tabs on /admin/content
+  * Defined in ```module_name.links.task.yml``` file
+  * Can be altered using ```hook_menu_local_tasks_alter()```
+* Local actions
+  * Local actions are links that relate to a given route 
+  * Used for operations
+    * Example: _+Add content button_ on /admin/content is an 'Action' link.
+  * Defined in ```module_name.links.action.yml``` file
+  * Can be altered using ```hook_menu_local_actions_alter()```
+* Contextual links 
+  * Used by the _Contextual module_ to provide  links next to a given component (a render array).
+  * Example: Icon with a dropdown that has the Configure block link for blocks
+  * Contextual links are tied to _**Render Arrays**_
+  * Defined in ```module_name.links.contextual.yml``` file
+  * Can be altered by implementing ```hook_contextual_links_alter()```
 
-## Schema API
-* [Schema API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/schemaapi/8.4.x)  
-* API to handle database schemas
-* Drupal schema definition is an array structure representing one or more tables and 
-their related keys and indexes  
+## Form API
+* [Introduction to Form API](https://www.drupal.org/node/2117411)
+* [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/9.4.x)
+* [Form and Render Elements](https://api.drupal.org/api/drupal/elements/9.4.x)
+* [Render Array Properties](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)
+* See ```form.api.php``` for form API hooks
+
+## Permissions
+* Permissions are defined in a  ```<module-name>.permissions.yml``` YAML file
+* See [PermissionsHandler](https://api.drupal.org/api/drupal/core!modules!user!src!PermissionHandler.php/class/PermissionHandler/) for YAML file syntax
+* Also see [Custom permissions in Drupal 8](https://www.aram.cz/article/custom-permissions-drupal-8)
+
+## Access Control
+* [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys)  
+* [Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)  
+* [Restricting Access to Content in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-restricting-content/)  
+
+## Logging API
+* [Logging API](https://www.drupal.org/node/2595985)  
+* [Drupalize.me | How to log messages in Drupal 8](https://drupalize.me/blog/201510/how-log-messages-drupal-8)  
+* [Monolog](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-monolog/19/04/2016/10311)
+* A Logger is a service that implements the ```Psr\Log\LoggerInterface```
+  * Loggers typically use ```trait RfcLoggerTrait``` for helper methods
+* Out of the box, Drupal core comes with two modules that register and implement a logger
+  * ```dblog``` logs messages to the site's database -  see ```Drupal\dblog\Logger\DbLog```
+  * ```syslog``` logs messages to a servers syslog facility -  see ```Drupal\syslog\Logger\SysLog```
+* Other modules can register custom loggers - to log messages to different destinations (e.g email etc.)
+* Messages are logged via ```LoggerChannel log()``` method - this call invokes all registered loggers   
 
 ## Data Modeling and Storage
 * [Storing Data in Drupal 8](https://www.palantir.net/blog/d8ftw-storing-data-drupal-8)
@@ -857,7 +767,112 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 drush entity-updates
 
 ```
+## Field Types API
+* [Field (Types) API Overview (drupalize.me)](https://drupalize.me/tutorial/field-api-overview?p=2766)  
+* [Field Types API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
+* [FieldTypes, FieldWidgets and FieldFormatters](https://www.drupal.org/docs/8/api/entity-api/fieldtypes-fieldwidgets-and-fieldformatters)  
+* Field Types API is used to **define** _Entity_ fields
+  * Out of the box Drupal core provides the following fields (field types)
+  * Boolean
+  * Date (datetime)
+  * Email
+  * Link
+  * Number (integer, float, decimal)
+  * File
+  * Image
+  * Text (plain, formatted, long with summary)
+  * [ lots more.... ]
+* Field types are defined using the _Plugin System_
+* Each field type has its own class
+  * This class provides schema and property information
+* Fields have three main components
+  * Field Type
+    * Defined by _FieldType Annotation_
+    * Enables storage of different types of data (boolean, integer etc.)
+    * Fields are added/deleted/configured via _Manage fields_
+  * Field Widget
+    * Defined by _FieldWidget Annotation_
+    * Determines how the field is displayed on _Edit_ forms 
+      * Example: boolean field type is rendered as a checkbox
+    * Field widgets are configured via _Manage form display_
+  * Field Formatter
+    * Defined by _FieldFormatter Annotation_
+    * Determines how field is displayed to user (on content page, block etc.)
+    * Return a render array (subsequently processed by the theming layer)
+    * Field formatters are configured via _Manage display_
 
+```bash
+# View information about fields
+# drupal field:info
+drupal fii
+
+# Display a list of all plugins
+# drupal debug:plugin
+drupal dpl
+...
+Plugin type                           Plugin manager class
+field.field_type                      Drupal\Core\Field\FieldTypePluginManager
+field.formatter                       Drupal\Core\Field\FormatterPluginManager
+field.widget                          Drupal\Core\Field\WidgetPluginManager
+...
+
+# Display info about field.field_type plugin
+drupal dpl field.field_type
+ ------------------- -----------------------------------------------------------------
+  Plugin ID           Plugin class
+ ------------------- -----------------------------------------------------------------
+  boolean             Drupal\Core\Field\Plugin\Field\FieldType\BooleanItem
+  changed             Drupal\Core\Field\Plugin\Field\FieldType\ChangedItem
+  comment             Drupal\comment\Plugin\Field\FieldType\CommentItem
+  created             Drupal\Core\Field\Plugin\Field\FieldType\CreatedItem
+  datetime            Drupal\datetime\Plugin\Field\FieldType\DateTimeItem
+....
+
+# Display info about field.widget plugin
+drupal dpl field.widget
+
+ ------------------------------------ ----------------------------------------------------------------------------------
+  Plugin ID                            Plugin class
+ ------------------------------------ ----------------------------------------------------------------------------------
+  boolean_checkbox                     Drupal\Core\Field\Plugin\Field\FieldWidget\BooleanCheckboxWidget
+  comment_default                      Drupal\comment\Plugin\Field\FieldWidget\CommentWidget
+  datetime_datelist                    Drupal\datetime\Plugin\Field\FieldWidget\DateTimeDatelistWidget
+  datetime_default                     Drupal\datetime\Plugin\Field\FieldWidget\DateTimeDefaultWidget
+  datetime_timestamp                   Drupal\Core\Datetime\Plugin\Field\FieldWidget\TimestampDatetimeWidget
+  email_default                        Drupal\Core\Field\Plugin\Field\FieldWidget\EmailDefaultWidget
+...
+
+# Display info about field.formatter plugin
+drupal dpl field.formatter
+
+ -------------------------------- -------------------------------------------------------------------------------------
+  Plugin ID                        Plugin class
+ -------------------------------- -------------------------------------------------------------------------------------
+  author                           Drupal\user\Plugin\Field\FieldFormatter\AuthorFormatter
+  basic_string                     Drupal\Core\Field\Plugin\Field\FieldFormatter\BasicStringFormatter
+  boolean                          Drupal\Core\Field\Plugin\Field\FieldFormatter\BooleanFormatter
+...
+
+  datetime_custom                  Drupal\datetime\Plugin\Field\FieldFormatter\DateTimeCustomFormatter
+  datetime_default                 Drupal\datetime\Plugin\Field\FieldFormatter\DateTimeDefaultFormatter
+  datetime_plain                   Drupal\datetime\Plugin\Field\FieldFormatter\DateTimePlainFormatter
+  datetime_time_ago                Drupal\datetime\Plugin\Field\FieldFormatter\DateTimeTimeAgoFormatter
+...
+
+```
+
+### Field CRUD
+* [Typed Data API](https://www.drupal.org/docs/8/api/typed-data-api)  
+* [Field API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.module/group/field/8.5.x)  
+* [Create a field in a node entity programmatically on Drupal 8](https://www.drupal8.ovh/en/tutoriels/283/create-a-field-a-node-entity-programmatically-on-drupal-8)  
+* [Field API bulk data deletion](https://api.drupal.org/api/drupal/core%21modules%21field%21field.purge.inc/group/field_purge/8.5.x)  
+* [How load only some node fields?](https://drupal.stackexchange.com/questions/199268/how-load-only-some-node-fields)  
+* [How to properly delete fields, programmatically?](https://drupal.stackexchange.com/questions/177156/how-to-properly-delete-fields-programmatically)  
+* [How do you programmatically delete a field?](https://drupal.stackexchange.com/questions/253710/how-do-you-programmatically-delete-a-field?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa) 
+* [sample_field custom module](https://bitbucket.org/raynaldmo/d8md8v/src/0b752c291a60abd2b4354eda2e8462a05269ccc9/modules/custom/d8devcb/sample_field/?at=master)  
+* Attaches custom data fields to Drupal entities  
+* Allows custom data fields to be attached to Drupal entities  
+* Takes care of storing, loading, editing, and rendering field data  
 
 
 ## Update API
@@ -1063,6 +1078,7 @@ drush features-revert-all        # all features
 # clear cache
 drush cc all
 ```
+
 ## Theming
 * [Theme System Overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.4.x)
 ### Theme Hooks
@@ -1278,18 +1294,6 @@ $build = [
 * [Ajax API](https://api.drupal.org/api/drupal/core%21core.api.php/group/ajax/8.5.x)  
 * [How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
 
-## Logging
-* [Logging API](https://www.drupal.org/node/2595985)  
-* [Drupalize.me | How to log messages in Drupal 8](https://drupalize.me/blog/201510/how-log-messages-drupal-8)  
-* [Monolog](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-monolog/19/04/2016/10311)
-* A Logger is a service that implements the ```Psr\Log\LoggerInterface```
-  * Loggers typically use ```trait RfcLoggerTrait``` for helper methods
-* Out of the box, Drupal core comes with two modules that register and implement a logger
-  * ```dblog``` logs messages to the site's database -  see ```Drupal\dblog\Logger\DbLog```
-  * ```syslog``` logs messages to a servers syslog facility -  see ```Drupal\syslog\Logger\SysLog```
-* Other modules can register custom loggers - to log messages to different destinations (e.g email etc.)
-* Messages are logged via ```LoggerChannel log()``` method - this call invokes all registered loggers
-
 ## Cache API
 * The Cache system provides the API needed to handle the creation, storage, and invalidation of cached data.
 * It's extensible, allowing us to write our own custom cache back-ends (```CacheBackendInterface```)
@@ -1315,15 +1319,6 @@ $build = [
   * Cache max-age
     * For time-sensitive caching, i.e. time dependencies
 
-## Permissions
-* Permissions are defined in a  ```<module-name>.permissions.yml``` YAML file
-* See [PermissionsHandler](https://api.drupal.org/api/drupal/core!modules!user!src!PermissionHandler.php/class/PermissionHandler/) for YAML file syntax
-* Also see [Custom permissions in Drupal 8](https://www.aram.cz/article/custom-permissions-drupal-8)
-
-## Access Control
-* [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys)  
-* [Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)  
-* [Restricting Access to Content in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-restricting-content/)  
 
 ## Security
 * [Security in Drupal 8](https://www.drupal.org/docs/8/security)
@@ -1356,6 +1351,12 @@ $build = [
 ## Database API
 _**TBD**_
 * [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
+
+## Schema API
+* [Schema API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/schemaapi/8.4.x)  
+* API to handle database schemas
+* Drupal schema definition is an array structure representing one or more tables and 
+their related keys and indexes  
 
 ## Mail API
 * See [hook_mail](https://api.drupal.org/api/drupal/core%21core.api.php/function/hook_mail/10.0.x)
