@@ -513,14 +513,11 @@ drush cget system.site name
 ```
 
 ## Entities
+* [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api)
 * [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
-* [An Introduction to Entities](https://www.drupal.org/node/1261744)  
-* [Drupal 8 Configuration Entities](https://www.drupal.org/node/1818734)  
-* [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)  
-* Drupal calls _Content_ and _Configuration_ data _**Entities**_
-* Entities are basically how Drupal handles website content and configuration
-* The principal way in which data is constructed is through _Fields_
-* Entities are therefore  a collection of different types of fields which hold various types of data
+* [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)
+* The Entity API provides a programming interface for website content and configuration
+* Entities are a _data abstraction_ and is how Drupal _models_ website content and configuration  
 * There are two types of Entities
   * Content 
   * Configuration
@@ -528,10 +525,10 @@ drush cget system.site name
 ### Content Entities
 * Content Entities are field-able and support _Bundles_
 * A _Bundle_ is the name given to an Entity with fields
-* The ability of adding fields to objects other than _Nodes_ has proven to be useful 
+* The ability of adding fields to objects other than Node (a.k.a Content) has proven to be useful 
   * Several D6/D7 modules (Content Profile, Node Comments, Taxonomy Node) were written to treat objects as nodes
-    * Follows Drupal-ism "Everything is a Node meme"  
-    * "Everything is a node" meme became "Everything is an Entity" meme
+  * Follows Drupal-ism "Everything is a Node meme"  
+  * "Everything is a node" meme became "Everything is an Entity" meme
 * Content entities have two types of fields
   * Base Fields 
     * Defined by ```Drupal\Core\Field\BaseFieldDefinition```
