@@ -442,8 +442,15 @@ Drupal\system\Entity\Menu
       * Image styles (core/modules/image/config/install/*)  
       * Code examples [transcode_profile](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/drupalizeme/transcode_profile/?at=master), [site_announcement](https://bitbucket.org/raynaldmo/d8dev/src/a2569d76f04dad8f24334d186e2c00ef1655b5dd/modules/custom/d8devcb/site_announcement/?at=master)   
 * Overriding Configuration
-  * Use ```$config``` variable in ```settings.php``` file - this data not stored in DB
-
+  * Global Overrides (_highest priority_)
+    * Use ```$config``` variable in ```settings.php``` file - this data not stored in DB
+    * Useful for storing sensitive data - API keys etc.
+    * Cannot define a priority - last module to override wins
+  * Module Overrides
+    * Define a class the implements ```ConfigFactoryOverrideInterface```
+    * Can define a priority
+  * Language Overrides (_lowest priority_)
+    * Use ```language_manager``` service 
 ### Module Default Configuration
 * Default configuration locations
   * ```docroot/modules/my_module/config/install```
@@ -461,13 +468,12 @@ Drupal\system\Entity\Menu
 ### Configuration Schema
 * [Configuration schema/metadata](https://www.drupal.org/node/1905070)
 * [Drupal 8 configuration schema cheat sheet ](https://www.drupal.org/files/ConfigSchemaCheatSheet2.0.pdf)
-* In order for various systems to properly interact with the configuration items, configuration schemas have been introduced
-* _**Schemas**_ are a way to define the configuration items and specify what kind of data (string, boolean integer) they store
-* Essentially, configuration schema is used to describe the structure of configuration files
-  * Enables enforcement of type consistency and validation
-  * Required for _Configuration Entities_
-  * Provides a standardized way of handling translation of configurations
-    * See  file ```core.data_types.schema.yml``` for schema properties/types/keys
+* _**Schemas**_ are a way to define configuration items and specify what kind of data (string, boolean integer) they store
+* There are three main reasons why configuration needs a schema definition
+  * Multilingual support - Provides a standardized way of handling translation of configurations
+  * Type enforcement - Enables enforcement of type consistency and validation
+  * Configuration entity validation 
+* See ```core.data_types.schema.yml``` for schema properties/types/keys
 * Configuration schema is located in ```<module_dir>/config/schema/<module>.schema.yml```
 
 ### Configuration Commands
