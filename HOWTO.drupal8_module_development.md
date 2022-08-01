@@ -128,12 +128,12 @@ TBD
 * Annotations are specially-formatted PHP docblock comments used for _**class discovery and metadata description**_
   * Parsed to retrieve metadata and/or provide configuration for PHP classes 
   * Basically is a key-value data structure with nesting support
-* Annotations syntax comes from the Doctrine project
-* _**Annotations are read by Doctrine annotation parser and turned into a PHP object**_  
+* Annotations syntax comes from the _**Doctrine**_ project
+* Annotations are read by Doctrine annotation parser and _turned into a PHP object_  
 * Mechanism for "Lazy" loading classes and efficient way to collect class metadata
-* D8 uses Annotations for:
+* D8 uses Annotations for -
   * Plugins
-  * Custom Content and Configuration Entities
+  * Content and Configuration Entities
 
 ## Hooks, Events and Plugins  
 ### Overview  
@@ -557,14 +557,13 @@ drush cget system.site name
   * Use _Migration_ to transport content from/to different sites/environments
 
 #### Terminology
-* Entity Type
-  * Grouping of like entities
-    * Node (Content) entity type
-    * User entity type
-    * File entity type
-    * Taxonomy term entity type
-    * Image entity type
-    * Custom entity type
+* Entity Type - Grouping of like entities
+  * Node (Content) entity type - ```NodeType```
+  * User entity type
+  * File entity type
+  * Taxonomy term entity type
+  * Image entity type
+  * Custom entity type
   * Each entity type has an ID, but differ in their fields
 * Bundle
   * Implementation of an entity type to which fields can be attached
@@ -652,8 +651,8 @@ hook_entity_info()
 * [Entity routing via YAML or via a routing provider is ambiguous in docs](https://www.drupal.org/node/2801409)  
 * [Creating a Custom Content Entity](https://www.carnaghan.com/2016/08/creating-custom-content-entity-type/)   
 * _Entities use the Plugin system_
-  * Plugin manager is EntityTypeManager (service) and provides discovery and handling of entities
-  * ConfigEntityStorage class interacts with the Configuration management system to load/save/delete config entities
+  * ```EntityTypeManager``` service is the Plugin manager and provides discovery and handling of entities
+  * ```ConfigEntityStorage``` class interacts with the Configuration management system to load/save/delete config entities
 * Entity API integrates seamlessly with the multilingual system to bring fully translatable content and configuration entities
 * D8 entity API has become much more robust than in D7 and offers a layer that reduces the need to query the database directly
 
