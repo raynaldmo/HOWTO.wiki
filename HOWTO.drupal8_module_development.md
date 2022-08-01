@@ -539,12 +539,16 @@ this is a very useful feature for customizing website content
     * Configurable fields are typically created through the UI
       * Attached to an entity type bundle, and exported to code  
 * Both Base fields and Configurable fields are built on the [Typed Data API](https://www.drupal.org/docs/8/api/typed-data-api)  
-* Typed Data API
-  * Used to model Content Entity field data
+* Typed Data API - See [Typed Data API](https://www.morpht.com/blog/drupal-8-architectural-paradigms-typed-data-api) for a tutorial
+  * PHP is a loosely typed language - this can lead to inconsistencies (e.g. adding an integer to a string etc.)
+  * The Typed Data API 
+    * Wraps PHP data types - this enforces trict typing, adds data validation and useful metadata
+    * Enable creation of compound data types
+    * All Entity fields / data use Typed Data
   * There are two parts of the Typed Data API
-    * DataType Plugins
+    * ```DataType``` objects (Plugins)
       * Defines available data types (StringData, IntegerData, TimeStamp etc.)
-    * Data Definitions
+    * ```DataDefinition``` objects
       * Data definitions are the objects used to store all that meaning about the underlying data
 * Content Entities support revisions and translations
 * Example Content Entities
