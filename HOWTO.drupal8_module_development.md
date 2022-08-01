@@ -517,9 +517,9 @@ drush cget system.site name
 * [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)
 * The Entity API provides a programming interface for website content and configuration
-* Entities are a _data abstraction_ and is how Drupal _models_ website content and configuration 
-* From a more practical standpoint, entities can be summed up as just a collection of different types  
-of fields that hold various types of data 
+* Entities are a _data abstraction_ - it's how Drupal _models_ website content and configuration 
+* From a more practical viewpoint, entities can be summed up as website content or configuration  
+with different types of fields that hold various types of data 
 * There are two types of Entities
   * Content 
   * Configuration
