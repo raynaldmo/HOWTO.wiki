@@ -1452,14 +1452,12 @@ but a different type is given, PHP does automatic type conversion
 * Allowed operand types are ```integer```, ```float```, ```string```, ```boolean``` , ```null```
 * For other types, ```array```, ```object``` etc., result is undefined and will most 
 likely throw an exception
-
 * In general operands are, if necessary, converted to either an integer
 or a float and the result is an integer or a float
   * boolean true gets converted to 1 or 1.0
   * boolean false gets converted to 0 or 0.0
   * string gets parsed to integer or float or 0 if not parsable
   * null gets converted to 0 or 0.0
-
 * If both operands are integers, no conversion is necessary and result
 is an integer
 * If both operands are floats, no conversion is necessary and result
@@ -1512,7 +1510,6 @@ $s2 = '100';
 var_dump($s1 + $s2);
 int(1300)
 ```
-
 * If one operand is string and other is integer, string is converted to 
 integer and result is integer. String will be converted to 0 if it can't 
 be parsed as a number
