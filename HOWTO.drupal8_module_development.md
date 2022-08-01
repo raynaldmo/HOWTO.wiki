@@ -592,7 +592,6 @@ drush cget system.site name
   * A _Bundle_ is an extended class
   * A _Field_ is a class member
   * An _Entity_ is an object or instance of a base or extended class
-
 * When and why to define/use a new Entity Type
   * If faced with having to put information into a custom table consider defining an new _Entity Type_ 
   * New fields can easily be added
