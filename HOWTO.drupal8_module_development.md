@@ -556,29 +556,7 @@ drush cget system.site name
 * Content Entities are not exportable.
   * Use _Migration_ to transport content from/to different sites/environments
 
-### Configuration Entities
-* D8 introduced the concept of "Configuration Entities (Configurables)
-  * Configuration Entities are not field-able and represent a configuration within a site
-  * No revision support
-  * Leverages the entity system's CRUD and pluggable storage functionality
-  * Use Configuration system for storage
-  * Can fire and respond to hooks
-* Example Configuration Entities
-  * Content types
-  * Views
-  * Menus
-  * Taxonomy vocabularies
-  * Contact forms
-  * Image styles
-* Essentially then _Configuration Entities_ are exportable sets of configuration values
-
-## Entity API (D7)
-* [How to use EntityFieldQuery for Drupal 7](https://www.drupal.org/docs/7/creating-custom-modules/howtos/how-to-use-entityfieldquery-for-drupal-7) 
-* Entity API allows 
-  * Definition of  new entity types
-  * Augmenting existing entity types
-
-### Terminology
+#### Terminology
 * Entity Type
   * Grouping of like entities
     * Node (Content) entity type
@@ -596,8 +574,7 @@ drush cget system.site name
     * Article
     * Blog post
     * Custom content
-
-### Example
+* Node Bundle (example)
 * Node  <------ Entity type
   * Page (Id, Vid, status, Title, Author, Body) <------ Bundle 
   * Article (Id, Vid, status, Title, Author, Body, Image, Tags  <------ Bundle
@@ -620,15 +597,35 @@ drush cget system.site name
   * If faced with having to put information into a custom table consider defining an new _Entity Type_ 
   * New fields can easily be added
 
-### Example Modules
-* D7 Bean Module
-  * Allows creation of blocks using Entity system
-  * Block type is a Bundle of the "Bean" (Block) Entity type
-* Other (D7) modules that use Entity System
-  * Drupal Commerce
-  * File entity
-  * Recurly
+### Configuration Entities
+* D8 introduced the concept of "Configuration Entities (Configurables)
+  * Configuration Entities are not field-able and represent a configuration within a site
+  * No revision support
+  * Leverages the entity system's CRUD and pluggable storage functionality
+  * Use Configuration system for storage
+  * Can fire and respond to hooks
+* Example Configuration Entities
+  * Content types
+  * Views
+  * Menus
+  * Taxonomy vocabularies
+  * Contact forms
+  * Image styles
+* Essentially then _Configuration Entities_ are exportable sets of configuration values
 
+## Entity API (D7)
+* [How to use EntityFieldQuery for Drupal 7](https://www.drupal.org/docs/7/creating-custom-modules/howtos/how-to-use-entityfieldquery-for-drupal-7) 
+* Entity API allows 
+  * Definition of  new entity types
+  * Augmenting existing entity types
+* Example Modules
+  * D7 Bean Module
+    * Allows creation of blocks using Entity system
+    * Block type is a Bundle of the "Bean" (Block) Entity type
+  * Other (D7) modules that use Entity System
+    * Drupal Commerce
+    * File entity
+    * Recurly
 * Use EntityFieldQuery API to retrieve entity info without writing SQL db query
 * Example use case
   * Video Entity ([videoentity](https://bitbucket.org/raynaldmo/d7dev/src/dd64f599b19093c078cd4a9a10cfff93cc9e0775/sites/all/modules/custom/drupalizeme/videoentity/?at=master))  - Displays YouTube video
@@ -638,16 +635,15 @@ drush cget system.site name
     * With custom entity we have more control when saving and rendering the content
   * UI is similar to that for adding/deleting/editing/viewing content (article, page, blog etc.)
 
-```php
+```
 // API functions
 entity_load()
 entity_extract_ids() 
 hook_entity_info()
 
 // Classes
-
 ```
-## Entity API (D8)
+## Entity API (D8+)
 * [Entity API](https://www.drupal.org/docs/8/api/entity-api)  
 * [Entity API (api.drupal.org)](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_api/8.4.x)  
 * [Entity API cheat sheet](https://www.metaltoad.com/blog/drupal-8-entity-api-cheat-sheet)  
