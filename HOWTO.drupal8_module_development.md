@@ -658,8 +658,7 @@ hook_entity_info()
 
 ### Content Entities CRUD
 * [EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)  
-
-### entity_type.manager service (EntityTypeManager)
+* Use ```entity_type.manager``` service for CRUD operations
 * Querying Entities
 ```php
 $query = \Drupal::entityTypeManager()->getStorage('node')->getQuery();
@@ -749,6 +748,9 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 }
 
 ```
+### Entity Type Hooks
+* See ```entity.api.php```
+
 ### Content Entity Validation
 * [Symfony Validation](https://symfony.com/doc/3.4/validation.html)  
 * [Drupal 8 Entity Validation and Typed Data Explained](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-explained/)  
