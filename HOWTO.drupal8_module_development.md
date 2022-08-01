@@ -517,13 +517,15 @@ drush cget system.site name
 * [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)
 * The Entity API provides a programming interface for website content and configuration
-* Entities are a _data abstraction_ and is how Drupal _models_ website content and configuration  
+* Entities are a _data abstraction_ and is how Drupal _models_ website content and configuration 
+* From a more practical standpoint, entities can be summed up as just a collection of different types  
+of fields that hold various types of data 
 * There are two types of Entities
   * Content 
   * Configuration
 
 ### Content Entities
-* Content Entities are field-able and support _Bundles_
+* Content entities are field-able and support _Bundles_
 * A _Bundle_ is the name given to an Entity with fields
 * The ability of adding fields to objects other than Node (a.k.a Content) has proven to be useful 
   * Several D6/D7 modules (Content Profile, Node Comments, Taxonomy Node) were written to treat objects as nodes
