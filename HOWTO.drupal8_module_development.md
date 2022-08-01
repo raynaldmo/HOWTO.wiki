@@ -558,8 +558,8 @@ drush cget system.site name
 
 #### Terminology
 * Entity Type - Grouping of like entities
-  * Node (Content) entity type - ```NodeType```
-  * User entity type
+  * Node (Content) entity type - ```Drupal\node\Entity\Node```
+  * User entity type - ```Drupal\user\Entity\User```
   * File entity type
   * Taxonomy term entity type
   * Image entity type
