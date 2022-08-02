@@ -99,8 +99,9 @@ Table of Contents
 * [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/)  
 
 ## Object-Oriented PHP
-[Learn OOP](http://knpuniversity.com/tracks/oo)  
-[The essentials of Object Oriented PHP](https://leanpub.com/the-essentials-of-object-oriented-php)
+* [Learn OOP](http://knpuniversity.com/tracks/oo)  
+* [The essentials of Object Oriented PHP](https://leanpub.com/the-essentials-of-object-oriented-php)
+* [Using @var tag](https://www.drupal.org/project/drupal/issues/2305593)
 
 ## Installing Drupal
 * [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)  
@@ -659,17 +660,17 @@ hook_entity_info()
   * ```EntityTypeManager``` service is the Plugin manager and provides discovery and handling of entities
   * ```ConfigEntityStorage``` class interacts with the Configuration management system to load/save/delete config entities
 * Entity API integrates seamlessly with the multilingual system to bring fully translatable content and configuration entities
-* D8 entity API has become much more robust than in D7 and offers a layer that reduces the need to query the database directly
+* D8+ entity API is more robust than D7 - offers a layer that reduces the need to query the database directly
 
 ### Content Entities CRUD
 * [EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)  
-* Use ```entity_type.manager``` service for CRUD operations
+* Use ```entity_type.manager``` service  (```Drupal\Core\Entity\EntityTypeManager```) for CRUD operations
 * Querying Entities
 ```php
+/** @var \Drupal\Core\Entity\Query\QueryInterface $query */
 $query = \Drupal::entityTypeManager()->getStorage('node')->getQuery();
 
 // Get the last 10 articles
-// See QueryInterface for info on query methods
 $query
       ->condition('type', 'article')
       ->condition('status', TRUE)
