@@ -654,8 +654,7 @@ hook_entity_info()
 * [Entity API cheat sheet](https://www.metaltoad.com/blog/drupal-8-entity-api-cheat-sheet)   
 * [Entity CRUD, editing, and view hooks](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_crud/8.4.x)    
 * [Drupal 8 Entity API (drupalize.me)](https://drupalize.me/tutorial/entity-api-overview?p=2792)  
-* [Entity routing via YAML or via a routing provider is ambiguous in docs](https://www.drupal.org/node/2801409)  
-* [Creating a Custom Content Entity](https://www.carnaghan.com/2016/08/creating-custom-content-entity-type/)   
+* [Entity routing via YAML or via a routing provider is ambiguous in docs](https://www.drupal.org/node/2801409)   
 * _Entities use the Plugin system_
   * ```EntityTypeManager``` service is the Plugin manager and provides discovery and handling of entities
   * ```ConfigEntityStorage``` class interacts with the Configuration management system to load/save/delete config entities
