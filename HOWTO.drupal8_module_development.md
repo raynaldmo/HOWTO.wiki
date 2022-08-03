@@ -520,7 +520,7 @@ drush cget system.site name
 * Entities are how Drupal _represents_ website content and configuration
 * The Entity API is the programming interface to entities
 * Fields (text field, date field, email field, numbers, lists etc.) can be added to Entities -  
-this is a very useful feature for customizing website content
+this is a very powerful feature as it allows almost limitless customization of website content
 * There are two types of Entities
   * Content       - _supports adding fields (field-able)_
   * Configuration - _not field-able_
@@ -763,7 +763,7 @@ $build = $builder->view($node);
 
 ```
 ```
-// ex 7- hook_entity_view()
+// ex 7 - hook_entity_view()
 function module_name_entity_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode) {
   if ($entity->getEntityTypeId() == 'node' && $view_mode == 'full') {
     $build['disclaimer'] = [
