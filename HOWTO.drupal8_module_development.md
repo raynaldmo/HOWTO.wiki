@@ -667,6 +667,7 @@ hook_entity_info()
 * See ```entity.api.php``` for entity related hooks
 * Use [Entity API cheat sheet](https://www.metaltoad.com/blog/drupal-8-entity-api-cheat-sheet) for example CRUD operations
 * [EntityQuery Examples](https://www.drupaleasy.com/blogs/ultimike/2020/07/entityquery-examples-everybody)
+* [More EntityQuery Examples](https://drupalsun.com/zhilevan/2017/01/14/query-drupal-8-entityquery#)
 * [Drupal 8: convert node id from string to integer](https://stackoverflow.com/questions/64139601/drupal-8-convert-node-id-from-string-to-integer)
 * When needed to - 
   * display a list of nodes, 
