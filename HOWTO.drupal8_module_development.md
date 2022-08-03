@@ -651,7 +651,7 @@ hook_entity_info()
 ## Entity API (D8+)
 * [Entity API](https://www.drupal.org/docs/8/api/entity-api)  
 * [Entity API (api.drupal.org)](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_api/8.4.x)  
-* [Entity API cheat sheet](https://www.metaltoad.com/blog/drupal-8-entity-api-cheat-sheet)   
+ 
 * [Entity CRUD, editing, and view hooks](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_crud/8.4.x)    
 * [Drupal 8 Entity API (drupalize.me)](https://drupalize.me/tutorial/entity-api-overview?p=2792)  
 * [Entity routing via YAML or via a routing provider is ambiguous in docs](https://www.drupal.org/node/2801409)   
@@ -661,78 +661,85 @@ hook_entity_info()
 * Entity API integrates seamlessly with the multilingual system to bring fully translatable content and configuration entities
 * D8+ entity API is more robust than D7 - offers a layer that reduces the need to query the database directly
 
-### Content Entities CRUD
+### Entity CRUD
 * [EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)  
 * Use ```entity_type.manager``` service  (```Drupal\Core\Entity\EntityTypeManager```) for CRUD operations
-* Querying Entities
-```php
-/** @var \Drupal\Core\Entity\Query\QueryInterface $query */
-$query = \Drupal::entityTypeManager()->getStorage('node')->getQuery();
+* Use [Entity API cheat sheet](https://www.metaltoad.com/blog/drupal-8-entity-api-cheat-sheet) for example CRUD operations
+* See ```entity.api.php``` for entity related hooks
 
-// Get the last 10 articles
-$query
-      ->condition('type', 'article')
-      ->condition('status', TRUE)
-      ->range(0, 10)
-      ->sort('created', 'DESC');
-$ids = $query->execute();
 ```
-* Loading Entities
-```php
+    // ex 1 - Get content nodes from a query
+    /** @var \Drupal\Core\Entity\Query\QueryInterface $query */
+    $query = \Drupal::entityQuery('node')
+      ->condition('type', 'article');
+    $ids = $query->execute();
+
+    /** @var \Drupal\Core\Entity\EntityStorageInterface $node_storage */
+    $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+
+    // Returns array of EntityInterface objects (in this case NodeInterface)
+    /** @var \Drupal\node\NoteInterface $nodes */
+    $nodes = $node_storage->loadMultiple($ids);
+
+    dsm($nodes);
+
+    foreach ($nodes as $n) {
+      dsm($n->title->value, 'Title');
+
+      // perform operation on node object (set fields, save, etc.)
+      $n->set('title', "Article {$n->nid->value}");
+      dsm($n->title->value, 'Title');
+
+      $n->save();
+    }
+
+```
+```
+// ex 2 -  Loading content entities
 // Returns array of EntityInterface objects (in this case NodeInterface)
+/** @var \Drupal\node\NoteInterface $nodes */
 $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($ids);
 
-// Returns NodeInterface object
-$nodes = \Drupal::entityTypeManager()->getStorage('node')->load($id);
+// Returns a single NodeInterface object
+/** @var \Drupal\node\NoteInterface $node */
+$node = \Drupal::entityTypeManager()->getStorage('node')->load($id);
 
-// Returns array of NodeInterface objects
+// loadByProperties() shorcut method - load all article nodes
+/** @var \Drupal\node\NoteInterface $nodes */
 $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'article']);
+```
+```
+// ex 3 - Reading content entities
+//  Get node with id 3 - Use a _query_ to get the $id of the node you're interested in
+/** @var \Drupal\node\Entity\Node $node */
+$node = Node::load(3); // $id = 3
+
+/** @var \Drupal\Core\Field\FieldItemListInterface $title */
+$title = $node->get('title');
+// This get the node title field
+$value = $title->value;
+
+/** @var \Drupal\Core\Field\FieldItemListInterface $body */
+$body = $node->get('body');
+// This gets the node body field
+$value = $body->value;
+```
 
 ```
-* Reading entities
-```php
-/** @var NodeType $type */
-$type = \Drupal::entityTypeManager()->getStorage('node_type')->load('article');
-
-// Get keys/fields
-$id = $type->id();
-$label = $type->label();
-$uuid = $type->uuid();
-$bundle = $type->bundle();
-$language = $type->language();
-
-```
-* Manipulating entities (update/save)
-```php
-// Get NodeInterface object $node
-...
-
-// Example of adding value
-$values = $node->get('field_multiple')->getValue();
-$values[] = ['value' => 'extra value'];
-$node->set('field_multiple', $values);
-$node->save()
-
-// Configuration entity example
-/** @var NodeType $type */
-$type = \Drupal::entityTypeManager()->getStorage('node_type')->load('article');
-$type->set('name', 'News');
-$type->save();
-```
-* Creating Entities
-```php
+// ex 4 -  Creating entities
 $values = [
   'type' => 'article',
   'title' => 'My title'
 ];
+
 /** @var NodeInterface $node */
 $node = \Drupal::entityTypeManager()->getStorage('node')->create($values);
 $node->set('field_custom', 'some text');
 $node->save();
 
 ```
-* Rendering Entities
-```php
+```
+// ex 5 -  Rendering entities
 // Get NodeInterface object $node
 ...
 /** @var NodeViewBuilder $builder */
@@ -753,8 +760,6 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 }
 
 ```
-### Entity Type Hooks
-* See ```entity.api.php```
 
 ### Content Entity Validation
 * [Symfony Validation](https://symfony.com/doc/3.4/validation.html)  
@@ -765,13 +770,28 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 ### Configuration Entities CRUD
 * Examples
   * Configuration Entity type:  [transcode_profile](https://bitbucket.org/raynaldmo/d8dev/src/c8f8540842263b207f5a3dcee189fe3cb789c1d6/modules/custom/drupalizeme/transcode_profile/?at=master), [site_announcement](https://bitbucket.org/raynaldmo/d8dev/src/c8f8540842263b207f5a3dcee189fe3cb789c1d6/modules/custom/d8devcb/site_announcement/?at=master)  
-  * Content Entity type:  [message](https://bitbucket.org/raynaldmo/d8dev/src/c8f8540842263b207f5a3dcee189fe3cb789c1d6/modules/custom/d8devcb/message/?at=master)  
+  * Content Entity type:  [message](https://bitbucket.org/raynaldmo/d8dev/src/c8f8540842263b207f5a3dcee189fe3cb789c1d6/modules/custom/d8devcb/message/?at=master)
+```
+// ex 1 
+/** @var NodeType $type */
+$type = \Drupal::entityTypeManager()->getStorage('node_type')->load('article');
+$type->set('name', 'News');
+$type->save();
 
-#### Update Entity DB tables
-```bash
-drush entity-updates
+// Get keys/fields
+$id = $type->id();
+$label = $type->label();
+$uuid = $type->uuid();
+$bundle = $type->bundle();
+$language = $type->language();
 
 ```
+
+### Update Entity Database tables
+```bash
+drush entity-updates
+```
+
 ## Field Types API
 * [Field (Types) API Overview (drupalize.me)](https://drupalize.me/tutorial/field-api-overview?p=2766)  
 * [Field Types API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
