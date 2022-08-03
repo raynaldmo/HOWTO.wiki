@@ -661,11 +661,19 @@ hook_entity_info()
 * D8+ entity API is more robust than D7 - offers a layer that reduces the need to query the database directly
 
 ### Entity CRUD
-* [EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)  
+* [EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)
+* [QueryInterface API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21Query%21QueryInterface.php/interface/QueryInterface/9.0.x)
 * Use ```entity_type.manager``` service  (```Drupal\Core\Entity\EntityTypeManager```) for CRUD operations
-* Use [Entity API cheat sheet](https://www.metaltoad.com/blog/drupal-8-entity-api-cheat-sheet) for example CRUD operations
 * See ```entity.api.php``` for entity related hooks
-
+* Use [Entity API cheat sheet](https://www.metaltoad.com/blog/drupal-8-entity-api-cheat-sheet) for example CRUD operations
+* [EntityQuery Examples](https://www.drupaleasy.com/blogs/ultimike/2020/07/entityquery-examples-everybody)
+* [Drupal 8: convert node id from string to integer](https://stackoverflow.com/questions/64139601/drupal-8-convert-node-id-from-string-to-integer)
+* When needed to - 
+  * display a list of nodes, 
+  * or find entities created by a particular author, 
+  * or locate some content based on a particular set of criteria
+  * etc.
+Rather than querying the database directly, use EntityQuery to make things a bit easier
 ```
 // ex 1 - Get content nodes from a query
 /** @var \Drupal\Core\Entity\Query\QueryInterface $query */
@@ -697,7 +705,7 @@ $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($ids);
 
 // Returns a single NodeInterface object
 /** @var \Drupal\node\NoteInterface $node */
-$node = \Drupal::entityTypeManager()->getStorage('node')->load($id);
+$node = \Drupal::entityTypeManager()->getStorage('node')->load(array_shift($id));
 
 // loadByProperties() shorcut method - load all article nodes
 /** @var \Drupal\node\NoteInterface $nodes */
@@ -743,17 +751,6 @@ $builder = \Drupal::entityTypeManager()->getViewBuilder('node');
 
 // Covert to render array
 $build = $builder->view($node);
-
-// Example of using hook_entity_view()
-function module_name_entity_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode) {
-  if ($entity->getEntityTypeId() == 'node' && $view_mode == 'full') {
-    $build['disclaimer'] = [
-      '#markup' => t('The content provided is for general information purposes only.'),
-      '#weight' => 100
-    ];
-  }
-}
-
 ```
 ```
 // ex 6 - Rendering content entities using theme hook
@@ -762,6 +759,18 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 * Query and load entities
 * Reading the values of an entity
 * Create a render array that uses the theme hook
+
+```
+```
+// ex 7- hook_entity_view()
+function module_name_entity_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode) {
+  if ($entity->getEntityTypeId() == 'node' && $view_mode == 'full') {
+    $build['disclaimer'] = [
+      '#markup' => t('The content provided is for general information purposes only.'),
+      '#weight' => 100
+    ];
+  }
+}
 
 ```
 
