@@ -721,7 +721,7 @@ $value = $body->value;
 ```
 
 ```
-// ex 4 -  Creating entities
+// ex 4 -  Creating content entities
 $values = [
   'type' => 'article',
   'title' => 'My title'
@@ -734,7 +734,7 @@ $node->save();
 
 ```
 ```
-// ex 5 -  Rendering entities
+// ex 5 -  Rendering content entities
 // Get NodeInterface object $node
 ...
 /** @var NodeViewBuilder $builder */
@@ -753,6 +753,15 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
     ];
   }
 }
+
+```
+```
+// ex 6 - Rendering content entities using theme hook
+// The steps are:
+* Define a theme hook with variables
+* Query and load entities
+* Reading the values of an entity
+* Create a render array that uses the theme hook
 
 ```
 
