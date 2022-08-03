@@ -667,30 +667,26 @@ hook_entity_info()
 * See ```entity.api.php``` for entity related hooks
 
 ```
-    // ex 1 - Get content nodes from a query
-    /** @var \Drupal\Core\Entity\Query\QueryInterface $query */
-    $query = \Drupal::entityQuery('node')
-      ->condition('type', 'article');
-    $ids = $query->execute();
+// ex 1 - Get content nodes from a query
+/** @var \Drupal\Core\Entity\Query\QueryInterface $query */
+$query = \Drupal::entityQuery('node')->condition('type', 'article');
+$ids = $query->execute();
 
-    /** @var \Drupal\Core\Entity\EntityStorageInterface $node_storage */
-    $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+/** @var \Drupal\Core\Entity\EntityStorageInterface $node_storage */
+$node_storage = \Drupal::entityTypeManager()->getStorage('node');
 
-    // Returns array of EntityInterface objects (in this case NodeInterface)
-    /** @var \Drupal\node\NoteInterface $nodes */
-    $nodes = $node_storage->loadMultiple($ids);
+// Returns array of EntityInterface objects (in this case NodeInterface)
+/** @var \Drupal\node\NoteInterface $nodes */
+$nodes = $node_storage->loadMultiple($ids);
+dsm($nodes);
 
-    dsm($nodes);
-
-    foreach ($nodes as $n) {
-      dsm($n->title->value, 'Title');
-
-      // perform operation on node object (set fields, save, etc.)
-      $n->set('title', "Article {$n->nid->value}");
-      dsm($n->title->value, 'Title');
-
-      $n->save();
-    }
+foreach ($nodes as $n) {
+  dsm($n->title->value, 'Title');
+  // perform operation on node object (set fields, save, etc.)
+  $n->set('title', "Article {$n->nid->value}");
+  dsm($n->title->value, 'Title');
+  $n->save();
+}
 
 ```
 ```
