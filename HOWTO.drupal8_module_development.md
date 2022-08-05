@@ -211,6 +211,7 @@ drush gen event-subscriber
 * If a certain functionality needs user configuration, a _**Plugin**_ should be used. otherwise a _**Service**_ may be
   more appropriate
 * Drupal functionality that use Plugins
+  * Entity types
   * Blocks
   * Render API elements
   * Actions which can be triggered on configurable events
