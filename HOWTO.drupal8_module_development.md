@@ -778,13 +778,15 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 ### Content Entity Validation
 * [Symfony Validation](https://symfony.com/doc/3.4/validation.html)  
 * [Drupal 8 Entity Validation and Typed Data Explained](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-explained/)  
-* [Drupal 8 Entity Validation and Typed Data Demonstration](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-demonstration/)  
-* Main idea is to add constraints on Content entity field and data and validate them before storage
+* [Drupal 8 Entity Validation and Typed Data Demonstration](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-demonstration/)
+* [Drupal Entity Validation API](https://jigarius.com/blog/drupal-entity-validation-api)
+* See [Node Title Validation](https://www.drupal.org/project/node_title_validation) contrib module for example implementation  
+* Main idea is to add constraints on content entity fields and validate them before storage
 * These constraints (implemented by _Plugins_) can be application specific or built into core
 * Examples
   * A node (Page, Article etc.) title has a built in constraint that it can't be empty
   * An application may want to specify a minimum length for a node title
-* Entiy data is validated by various Validators (also _Plugins_)
+* Entity data is validated by various Validators (also _Plugins_) - validator runs when attempting to store data
 
 ### Configuration Entities CRUD
 * Examples
