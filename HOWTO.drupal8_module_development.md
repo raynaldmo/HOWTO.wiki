@@ -1,7 +1,12 @@
 Table of Contents  
-=================    
+=================  
+  
+   * [Custom Sidebar](#custom-sidebar)  
+   * [Table of Contents](#table-of-contents)  
    * [Drupal 8 Module Development](#drupal-8-module-development)  
-      * [Resources](#resources)  
+      * [Creating Modules](#creating-modules)  
+      * [Drupal APIs](#drupal-apis)  
+      * [Books and other resources](#books-and-other-resources)  
       * [Object-Oriented PHP](#object-oriented-php)  
       * [Installing Drupal](#installing-drupal)  
          * [Configuring local site for Development](#configuring-local-site-for-development)  
@@ -30,17 +35,14 @@ Table of Contents
          * [Configuration Commands](#configuration-commands)  
       * [Entities](#entities)  
          * [Content Entities](#content-entities)  
+            * [Terminology](#terminology)  
          * [Configuration Entities](#configuration-entities)  
       * [Entity API (D7)](#entity-api-d7)  
-         * [Terminology](#terminology)  
-         * [Example](#example)  
-         * [Example Modules](#example-modules)  
-      * [Entity API (D8)](#entity-api-d8)  
-         * [Content Entities CRUD](#content-entities-crud)  
-         * [entity_type.manager service (EntityTypeManager)](#entity_typemanager-service-entitytypemanager)  
+      * [Entity API (D8 )](#entity-api-d8)  
+         * [Entity CRUD](#entity-crud)  
          * [Content Entity Validation](#content-entity-validation)  
          * [Configuration Entities CRUD](#configuration-entities-crud)  
-            * [Update Entity DB tables](#update-entity-db-tables)  
+         * [Update Entity Database tables](#update-entity-database-tables)  
       * [Field Types API](#field-types-api)  
          * [Field CRUD](#field-crud)  
       * [Update API](#update-api)  
@@ -81,7 +83,6 @@ Table of Contents
       * [Migrations, Migrate API and importing data into Drupal](#migrations-migrate-api-and-importing-data-into-drupal)  
       * [Debugging](#debugging)  
       * [Miscellaneous Resources](#miscellaneous-resources)  
-
 
 # Drupal 8 Module Development
 ## Creating Modules
