@@ -84,19 +84,25 @@ Table of Contents
 
 
 # Drupal 8 Module Development
-## Resources
+## Creating Modules
 * [Drupal.org | Creating custom modules](https://www.drupal.org/docs/8/creating-custom-modules) 
 * [Drupal.org | Basic module building tutorial | Lorem Ipsum Generator](https://www.drupal.org/docs/creating-custom-modules/step-by-step-tutorial/tutorial-introduction)
-* [Drupalize.me | Drupal 8 Module Development Guide](https://drupalize.me/series/module-development-guide)  
+* [Drupalize.me | Drupal 8 Module Development Guide](https://drupalize.me/series/module-development-guide)
+* [Drupalize.me | Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)
+* [Core version requirements](https://www.drupal.org/node/3070687)
+* [Best practices for handling external libraries in Drupal 8](https://www.drupal.org/node/2605130)
+* [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)
+
+## Drupal APIs    
 * [Drupal 8 APIs](https://www.drupal.org/docs/8/api) 
 * [Drupal API Reference](https://api.drupal.org/api/drupal)   
-* [Drupalize.me | Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)  
-* [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)  
-* [d8 Cards](http://www.tanay.co.in/www.d8cards.com)  
-* [Best practices for handling external libraries in Drupal 8](https://www.drupal.org/node/2605130)
+  
+## Books and other resources
 * [Packt | Drupal 9 Module Development](https://subscription.packtpub.com/book/web-development/9781800204621/5/ch05lvl1sec38/summary)  
+* [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/) 
 * [LeanPub | Learning Drupal 9 as a Framework](https://stefvanlooveren.me/courses/drupal-9-framework)
-* [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/)  
+* [Symfony 5 Deep Dive](https://symfonycasts.com/screencast/deep-dive)
+* [d8 Cards](http://www.tanay.co.in/www.d8cards.com)   
 
 ## Object-Oriented PHP
 * [Learn OOP](http://knpuniversity.com/tracks/oo)  
