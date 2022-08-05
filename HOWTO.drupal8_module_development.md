@@ -1,8 +1,5 @@
 Table of Contents  
-=================  
-  
-   * [Custom Sidebar](#custom-sidebar)  
-   * [Table of Contents](#table-of-contents)  
+=================   
    * [Drupal 8 Module Development](#drupal-8-module-development)  
       * [Creating Modules](#creating-modules)  
       * [Drupal APIs](#drupal-apis)  
