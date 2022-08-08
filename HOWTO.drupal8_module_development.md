@@ -819,6 +819,9 @@ drush entity-updates
 ```
 ## Creating a Custom Content Entity
 * [Creating a content entity type in Drupal 8](https://www.drupal.org/docs/drupal-apis/entity-api/creating-a-content-entity-type-in-drupal-8)
+* While developing a new content entiy use [Devel Entity Updates](https://www.drupal.org/project/devel_entity_updates) module  
+to sync entity definitions with the database - DO NOT use this module in production
+  * In productuon, implement code in ```hook_update()``` to perform updates - and run ```drush updb```
 
 ## Field Types API
 * [Field (Types) API Overview (drupalize.me)](https://drupalize.me/tutorial/field-api-overview?p=2766)  
