@@ -198,24 +198,23 @@ drush event
 drush gen event-subscriber
 ```
 ### Plugins
-* [Why Plugins ?](https://www.drupal.org/node/1637614)
 * [Plugin API](https://www.drupal.org/docs/8/api/plugin-api)  
 * [Hooks, Plugins and Events (drupalize.me)](https://drupalize.me/tutorial/what-are-hooks)  
 * [Drupal 8: Hooks, Events, and Event Subscribers](https://www.daggerhart.com/drupal-8-hooks-events-event-subscribers/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_329_03_08_2018)  
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
 * [d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
 * Plugins are one of the main ways a module can add new features
-* Plugins provide new functionality (i.e. add new Image style effect) in an extensible OOP way
+* Plugins provide new functionality (i.e. add new Image style effect) in an extensible way
   * Plugins replace fD6/D7 info hooks ```hook_info()```
   * Provide a way of implementing interchangeable pieces of functionality
 * If a certain functionality needs user configuration, a _**Plugin**_ should be used. otherwise a _**Service**_ may be
   more appropriate
 * Drupal functionality that use Plugins
-  * Entity types
   * Blocks
   * Render API elements
   * Actions which can be triggered on configurable events
   * Image manipulation effects
+  * Entity types
   * Field types, field widgets, and field formatters
   * Navigation menu items
   * Text filters
