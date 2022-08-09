@@ -220,13 +220,12 @@ drush gen event-subscriber
   * Text filters
   * Views filters, sorting
 * Pieces of the Plugin System
-  * Plugin: An individual unit of functionality (One Block, One Field Formatter, One Image effect)
-  * Plugin types: Definition of what functionality is provided (Block is a Plugin type, Image Effect is a Plugin type)
   * Plugin manager: Central controlling class (Defines Plugin type, how Plugin type is discovered, how instantiated)
-    * Discovery and discovery decorators
-    * Factories for instantiation
-    * Derivatives
-    * Plugin consumer: Custom code that leverages the functionality provided by plugins
+    * ```class <plugin_name>PluginManager extends DefaultPluginManager```
+  * Plugin manager service
+  * Plugin type: Definition of what functionality is provided (Block is a Plugin type, Image Effect is a Plugin type)  
+  * Plugin: An individual unit of functionality (One Block, One Field Formatter, One Image effect)
+  * Plugin consumer: Custom code that leverages the functionality provided by plugins
 * Example use case: Image Styles
   * Plugin type -> Image Effect
   * Plugin Instance -> Effect, Plugin manager -> Selection  a new effect, Consumer -> Actual Image style)
