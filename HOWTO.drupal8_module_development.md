@@ -222,7 +222,7 @@ drush gen event-subscriber
 * Pieces of the Plugin System
   * Plugin manager: Central controlling class (Defines Plugin type, how Plugin type is discovered, how instantiated)
     * ```class <plugin_name>PluginManager extends DefaultPluginManager```
-  * Plugin manager service
+    * Plugin manager is a service i.e requires ```<module_name>.services.yml``` file
   * Plugin type: Definition of what functionality is provided (Block is a Plugin type, Image Effect is a Plugin type)  
   * Plugin: An individual unit of functionality (One Block, One Field Formatter, One Image effect)
   * Plugin consumer: Custom code that leverages the functionality provided by plugins
