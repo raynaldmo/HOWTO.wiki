@@ -296,6 +296,10 @@ Table of Contents
 * [Configuration Inspector](https://www.drupal.org/project/config_inspector)
 * [Site Settings and Labels](https://www.drupal.org/project/site_settings)
 * [Logging and alerts](https://www.drupal.org/project/logging_alerts)
+* [Feeds](https://www.drupal.org/project/feeds)
+  * [Feeds Documentation](https://www.drupal.org/docs/contributed-modules/feeds)
+* [Feeds extensible parsers](https://www.drupal.org/project/feeds_ex)
+  * [Drupal 8 Feeds Import with External JSON API](https://www.mediacurrent.com/blog/drupal-8-feeds-import-external-json-api)
 
 ## Planning
 _TBD_
