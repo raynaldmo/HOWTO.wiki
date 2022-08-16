@@ -1049,17 +1049,27 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies
 ```
 
-### Site Updates
-#### Core, Themes and Modules
-* Be careful exporting custom blocks !
-  * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
-* Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
-* After any core / module / theme update on local site  always run
+### Site Update Workflow
+* Run ```composer outdated "drupal/*"``` - should show outdated Drupal core and modules
+* Go to [Drupal core releases](https://www.drupal.org/project/drupal/releases/)
+  * Click on link of desired core release
+  * Follow _Install_ directions for updating Drupal core - add ```--dry-run``` at end of composer command
+* Run ```composer outdated "drupal/*"``` - only outdated modules should show up
+* Update outdated modules
+```
+composer update "drupal/*" --with-dependencies --dry-run
+composer update "drupal/*" --with-dependencies 
+```
+* Run
   * ```drush updbst```
   * ```drush updb```
   * ```drush cst```
   * ```drush cex```
 * Commit code to git
+* Be careful exporting custom blocks !
+  * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
+* Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
+
 * On production site
   * ```git pull```
   * Go to ```admin/config/development/configuration```
@@ -1073,6 +1083,7 @@ is missing from your site. More information about this error```
  echo '\Drupal::keyValue("system.schema")->delete("module_name");' | ddev drush php-script -
 ```
 * Also see https://www.drupal.org/node/3137656
+
 #### Content
 * Use rsync script
 
