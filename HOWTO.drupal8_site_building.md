@@ -1049,6 +1049,7 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 ```
 
 ### Site Update Workflow
+#### On Local Site
 * Run ```composer outdated "drupal/*"``` - should show outdated Drupal core and modules
 * Go to [Drupal core releases](https://www.drupal.org/project/drupal/releases/)
   * Click on link of desired core release
@@ -1070,12 +1071,13 @@ composer update "drupal/*" --with-dependencies
 * Be careful exporting custom blocks !
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
 * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
-* On production site
-  * ```git pull```
-  * ```drush updbst```
-  * ```drush updb (if required)```
-  * Go to ```admin/config/development/configuration```
-    * Import configuration
+#### On Production (or Staging) Site
+1. ```git pull```
+2. ```drush updbst```
+3. ```drush updb (if required)```
+4. Go to ```admin/config/development/configuration``` -  Import configuration
+* OR instead of Steps 1 -4,  Run ```drush deploy```
+  * See [Drush deploy command](https://www.drush.org/latest/deploycommand/)
 * Fix for ```Message: Module <module_name> has an entry in the system.schema key/value storage, but 
 is missing from your site. More information about this error```
 * From command line:
