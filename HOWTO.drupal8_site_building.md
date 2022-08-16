@@ -1053,7 +1053,9 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 * Run ```composer outdated "drupal/*"``` - should show outdated Drupal core and modules
 * Go to [Drupal core releases](https://www.drupal.org/project/drupal/releases/)
   * Click on link of desired core release
-  * Follow _Install_ directions for updating Drupal core - add ```--dry-run``` at end of composer command
+  * Follow _Install_ directions for updating Drupal core
+    * e.g ```composer require drupal/core-recommended:9.4.5 drupal/core-composer-scaffold:9.4.5 drupal/core-project-message:9.4.5 --update-with-all-dependencies --dry-run```  
+    ```composer require drupal/core-recommended:9.4.5 drupal/core-composer-scaffold:9.4.5 drupal/core-project-message:9.4.5 --update-with-all-dependencies```
 * Run ```composer outdated "drupal/*"``` - only outdated modules should show up
 * Update outdated modules
 ```
