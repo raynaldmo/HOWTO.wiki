@@ -1054,7 +1054,7 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 * Go to [Drupal core releases](https://www.drupal.org/project/drupal/releases/)
   * Click on link of desired core release
   * Follow _Install_ directions for updating Drupal core
-    * e.g ```composer require drupal/core-recommended:9.4.5 drupal/core-composer-scaffold:9.4.5 drupal/core-project-message:9.4.5 --update-with-all-dependencies --dry-run```  
+  * e.g ```composer require drupal/core-recommended:9.4.5 drupal/core-composer-scaffold:9.4.5 drupal/core-project-message:9.4.5 --update-with-all-dependencies --dry-run```  
     ```composer require drupal/core-recommended:9.4.5 drupal/core-composer-scaffold:9.4.5 drupal/core-project-message:9.4.5 --update-with-all-dependencies```
 * Run ```composer outdated "drupal/*"``` - only outdated modules should show up
 * Update outdated modules
@@ -1071,7 +1071,6 @@ composer update "drupal/*" --with-dependencies
 * Be careful exporting custom blocks !
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
 * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
-
 * On production site
   * ```git pull```
   * Go to ```admin/config/development/configuration```
