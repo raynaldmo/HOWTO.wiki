@@ -1034,7 +1034,6 @@ composer update --lock
 ```
 composer update drupal/core "drupal/core-*" --with-all-dependencies --dry-run
 composer update drupal/core "drupal/core-*" --with-all-dependencies
-drush updb --entity-updates
 drush cex
 drush cr
 ```
