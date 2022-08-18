@@ -300,6 +300,8 @@ Table of Contents
   * [Feeds Documentation](https://www.drupal.org/docs/contributed-modules/feeds)
 * [Feeds extensible parsers](https://www.drupal.org/project/feeds_ex)
   * [Drupal 8 Feeds Import with External JSON API](https://www.mediacurrent.com/blog/drupal-8-feeds-import-external-json-api)
+* [Contact Emails](https://www.drupal.org/project/contact_emails)
+* [Symfony Mailer](https://www.drupal.org/project/symfony_mailer)
 
 ## Planning
 _TBD_
