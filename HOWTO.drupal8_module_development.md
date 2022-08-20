@@ -354,6 +354,9 @@ Drupal\system\Entity\Menu
   * Defined in ```module_name.links.contextual.yml``` file
   * Can be altered by implementing ```hook_contextual_links_alter()```
 
+## Links
+* [Creating Links in Code for Drupal 8](https://agaric.coop/blog/creating-links-code-drupal-8)
+
 ## Form API
 * [Introduction to Form API](https://www.drupal.org/node/2117411)
 * [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/9.4.x)
