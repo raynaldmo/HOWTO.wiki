@@ -386,6 +386,9 @@ Drupal\system\Entity\Menu
 * Other modules can register custom loggers - to log messages to different destinations (e.g email etc.)
 * Messages are logged via ```LoggerChannel log()``` method - this call invokes all registered loggers   
 
+## Messenger Service
+* Displays messages in site _Status messages_ block
+* [drupal_set_message() and drupal_get_messages() replaced by Messenger service](https://www.drupal.org/node/2774931)
 ## Data Modeling and Storage
 * [Storing Data in Drupal 8](https://www.palantir.net/blog/d8ftw-storing-data-drupal-8)
 * Drupal features several data storage types: State, TempStore, Content, Session, Configuration, Cache
