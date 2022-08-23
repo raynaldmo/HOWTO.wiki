@@ -1412,6 +1412,9 @@ $build = [
 _**TBD**_
 * [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 
+## File API
+* [file_save_data, file_copy and file_move are deprecated and replaced with a service](https://www.drupal.org/node/3223520)
+
 ## Schema API
 * [Schema API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/schemaapi/8.4.x)  
 * API to handle database schemas
