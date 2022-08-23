@@ -1421,9 +1421,15 @@ _**TBD**_
 
 ## Schema API
 * [Schema API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/schemaapi/8.4.x)  
-* API to handle database schemas
-* Drupal schema definition is an array structure representing one or more tables and 
-their related keys and indexes  
+* The purpose of the Schema API is to allow the defining of database table structures in PHP
+* In doing so, Drupal is providing an abstraction layer over various database  
+  implementations (MySQL, MariaDB, PostgreSQL etc.)
+* A schema definition is an array structure representing one or more tables and 
+their related keys and indexes
+* Schema definitions are in implememted by ```hook_schema()``` in ```<module-name>.install``` file 
+* _**NOTE:**_ In most applications, using a _Content Entity_ and _Entity CRUD_ operations is sufficient for data
+  needs. In cases where it's not (rare) use the Schema API to manually define database tables and use
+  the corresponding CRUD API
 
 ## Mail API
 * See [hook_mail](https://api.drupal.org/api/drupal/core%21core.api.php/function/hook_mail/10.0.x)
