@@ -1106,14 +1106,14 @@ is missing from your site. More information about this error```
 * [Debugging Drush commands with Xdebug and PHPStorm](https://www.lullabot.com/articles/debugging-drush-commands-with-xdebug-and-phpstorm)  
 
 ### Drush Scripts
-* Use drush php-script command (alias drush scr
+* Use drush php-script command (alias drush scr)
 ```
 # cat error.php
 #!/usr/bin/env drush
 <?php
 \Drupal::logger('system')->error('Test error message')
 
-# Execute command
+# Execute script
 drush scr error --script-path=/var/www/html/drush-scripts
 ```
 ### Export Site Database
