@@ -1431,7 +1431,8 @@ _**TBD**_
   * ```Drupal\Core\File\FileSystem``` ```file_system``` service
 
 ## Schema API
-* [Schema API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/schemaapi/8.4.x)  
+* [Schema API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/schemaapi/8.4.x)
+* [Schema API - D7 (Mostly applies to D8+ also)](https://www.drupal.org/docs/7/api/schema-api)  
 * The purpose of the Schema API is to allow the defining of database table structures in PHP
 * In doing so, Drupal is providing an abstraction layer over various database  
   implementations (MySQL, MariaDB, PostgreSQL etc.)
