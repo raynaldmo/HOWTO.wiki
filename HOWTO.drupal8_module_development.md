@@ -82,31 +82,6 @@ Table of Contents
       * [Miscellaneous Resources](#miscellaneous-resources)  
 
 # Drupal 8 Module Development
-## Creating Modules
-* [Drupal.org | Creating custom modules](https://www.drupal.org/docs/8/creating-custom-modules) 
-* [Drupal.org | Basic module building tutorial | Lorem Ipsum Generator](https://www.drupal.org/docs/creating-custom-modules/step-by-step-tutorial/tutorial-introduction)
-* [Drupalize.me | Drupal 8 Module Development Guide](https://drupalize.me/series/module-development-guide)
-* [Drupalize.me | Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)
-* [Core version requirements](https://www.drupal.org/node/3070687)
-* [Best practices for handling external libraries in Drupal 8](https://www.drupal.org/node/2605130)
-* [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)
-
-## Drupal APIs    
-* [Drupal 8 APIs](https://www.drupal.org/docs/8/api) 
-* [Drupal API Reference](https://api.drupal.org/api/drupal)   
-  
-## Books and other resources
-* [Packt | Drupal 9 Module Development](https://subscription.packtpub.com/book/web-development/9781800204621/5/ch05lvl1sec38/summary)  
-* [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/) 
-* [LeanPub | Learning Drupal 9 as a Framework](https://stefvanlooveren.me/courses/drupal-9-framework)
-* [Symfony 5 Deep Dive](https://symfonycasts.com/screencast/deep-dive)
-* [d8 Cards](http://www.tanay.co.in/www.d8cards.com)   
-
-## Object-Oriented PHP
-* [Learn OOP](http://knpuniversity.com/tracks/oo)  
-* [The essentials of Object Oriented PHP](https://leanpub.com/the-essentials-of-object-oriented-php)
-* [Using @var tag](https://www.drupal.org/project/drupal/issues/2305593)
-
 ## Installing Drupal
 * [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)  
 
@@ -117,11 +92,28 @@ Table of Contents
 * Disabling Twig Cache
 * rebuild.php
 
+## Object-Oriented PHP
+* [Learn OOP](http://knpuniversity.com/tracks/oo)  
+* [The essentials of Object Oriented PHP](https://leanpub.com/the-essentials-of-object-oriented-php)
+* [Using @var tag](https://www.drupal.org/project/drupal/issues/2305593)
+
 ## Symfony Components
 TBD
 
-## Module Code Generation
-* Use drush code generations commands
+## Drupal APIs    
+* [Drupal 8 APIs](https://www.drupal.org/docs/8/api) 
+* [Drupal API Reference](https://api.drupal.org/api/drupal)   
+  
+## Creating Modules
+* [Drupal.org | Creating custom modules](https://www.drupal.org/docs/8/creating-custom-modules) 
+* [Drupal.org | Basic module building tutorial | Lorem Ipsum Generator](https://www.drupal.org/docs/creating-custom-modules/step-by-step-tutorial/tutorial-introduction)
+* [Drupalize.me | Drupal 8 Module Development Guide](https://drupalize.me/series/module-development-guide)
+* [Drupalize.me | Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)
+* [Core version requirements](https://www.drupal.org/node/3070687)
+* [Best practices for handling external libraries in Drupal 8](https://www.drupal.org/node/2605130)
+* [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)
+* Module Code Generation
+  * Use drush code generations commands
 ```
 drush --help gen
 drush gen
@@ -130,6 +122,12 @@ drush gen
 # Run from <docroot>, one level up from web/ (<web-root>)
 drush gen module --directory=modules/custom/<optional_subdir_under_custom>
 ```
+## Books and other resources
+* [Packt | Drupal 9 Module Development](https://subscription.packtpub.com/book/web-development/9781800204621/5/ch05lvl1sec38/summary)  
+* [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/) 
+* [LeanPub | Learning Drupal 9 as a Framework](https://stefvanlooveren.me/courses/drupal-9-framework)
+* [Symfony 5 Deep Dive](https://symfonycasts.com/screencast/deep-dive)
+* [d8 Cards](http://www.tanay.co.in/www.d8cards.com)   
 
 ## Routing (and Controllers)
 * [Routing System](https://www.drupal.org/docs/drupal-apis/routing-system) 
