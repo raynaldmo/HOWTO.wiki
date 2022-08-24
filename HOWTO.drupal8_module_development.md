@@ -1390,7 +1390,6 @@ $build = [
   * Cache max-age
     * For time-sensitive caching, i.e. time dependencies
 
-
 ## Security
 * [Security in Drupal 8](https://www.drupal.org/docs/8/security)
 
@@ -1418,10 +1417,6 @@ $build = [
     return $output;
  }
 ```
-  
-## Database API
-_**TBD**_
-* [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 
 ## File API
 * [file_save_data, file_copy and file_move are deprecated and replaced with a service](https://www.drupal.org/node/3223520)
@@ -1429,7 +1424,7 @@ _**TBD**_
   * ```Drupal\Core\File\FileSystemInterface```
   * ```Drupal\file\FileRepositoryInterface```  ```file.repository``` service
   * ```Drupal\Core\File\FileSystem``` ```file_system``` service
-
+  
 ## Schema API
 * [Schema API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/schemaapi/8.4.x)
 * [Schema API - D7 (Mostly applies to D8+ also)](https://www.drupal.org/docs/7/api/schema-api)  
@@ -1442,6 +1437,11 @@ their related keys and indexes
 * _**NOTE:**_ In most applications, using a _Content Entity_ and _Entity CRUD_ operations is sufficient for data
   needs. In cases where it's not (rare) use the Schema API to manually define database tables and use
   the corresponding CRUD API
+
+## Database API
+_**TBD**_
+* [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
+
 
 ## Mail API
 * See [hook_mail](https://api.drupal.org/api/drupal/core%21core.api.php/function/hook_mail/10.0.x)
