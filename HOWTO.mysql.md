@@ -582,7 +582,6 @@ INTERVAL
 database
 * Data integrity is handled in a relational database through the concept of  
 _**referential integrity**_
-
 * Many types of integrity constraints play a role in referential integrity (RI)
   * **Primary Key**
     * Primary Key is a column or set of columns whose value(s) uniquely identify  
@@ -661,7 +660,6 @@ matching par_id value automatically.
 * ON UPDATE CASCADE indicates that if a parent row par_id value is changed,  
 MySQL also should change any matching par_id values in the child table to the  
 new value
-
 * **NOT NULL Constraint**
 * This constraint disallows a NULL value in a column
   * NULL is generally the default for a column - this allows a NULL  
@@ -712,7 +710,6 @@ VALUES (1011, 'Alaina', 'Hallmark', 'Route 2, Box 203B',
   (1012, 'Liz', 'Keyser', '13920 S.E. 40th Street',
    'Bellevue', 'WA', '98006', 425, '555-2556');
 ```
-
 * Use ```SELECT``` clause to insert data
 ```
 INSERT INTO table (column, ...) SELECT clause
@@ -734,7 +731,6 @@ INSERT INTO Employees
    WHERE (c.CustFirstName = 'David')
    AND (c.CustLastName = 'Smith');
 ```
-
 * Add new product 'Hot Dog Spinner', retail price = $895, category 'Bike'
 ```
 INSERT INTO Products
@@ -771,7 +767,6 @@ and in one or more rows
 * You can put only the target table after the ```UPDATE``` keyword, so if other  
 tables are needed subquery must be used that returns the columns
 needed to link back to the target table
-
 * Syntax
 ```
 UPDATE table            # only target table is allowed (no JOINs)
@@ -779,14 +774,12 @@ SET column=value, ...
 [WHERE clause]
 [LIMIT n]
 ```
-
 * Increase retail price by 4 percent for clothing products (category 3)
 ```
 UPDATE Products
 SET RetailPrice = RetailPrice * 1.04
 WHERE CategoryID = 3;
 ```
-
 * Same as above but more meaningful filter using subquery
 ```
 UPDATE Products
@@ -796,7 +789,6 @@ WHERE CategoryID =
     from Categories
     where CategoryDescription like 'Cloth%');
 ```
-
 * Update OrderTotals column to Orders table
 ```
 UPDATE Orders
@@ -806,10 +798,8 @@ SET OrderTotal =
    WHERE Order_Details.OrderNumber =
    Orders.OrderNumber);
 ```
-
 * Reduce the quoted price by 2 percent for orders shipped more than  
 30 days after the order date
-
 * Step 1 - Find all orders shipped more than 30 days after order date
 ```
 select o.OrderNumber,ProductNumber,QuotedPrice,(QuotedPrice * 0.98) as DiscountPrice,
@@ -831,7 +821,6 @@ where datediff(ShipDate ,OrderDate) > 30;
 +-------------+---------------+-------------+---------------+------------+------------+
 29 rows in set (0.00 sec)
 ```
-
 * Step 2 - Check list of order numbers
 ```
 select OrderNumber from Orders
@@ -849,7 +838,6 @@ where datediff(ShipDate,OrderDate) > 30;
 +-------------+
 7 rows in set (0.00 sec)
 ```
-
 * Step 3 - Perform UPDATE
 ```
 update Order_Details
@@ -861,7 +849,6 @@ where OrderNumber in
 Query OK, 29 rows affected, 6 warnings (0.04 sec)
 Rows matched: 29  Changed: 29  Warnings: 6
 ```
-
 * Step 4 - Check results
 ```
 select o.OrderNumber,ProductNumber,QuotedPrice,OrderDate,ShipDate
@@ -889,7 +876,6 @@ where datediff(ShipDate ,OrderDate) > 30;
 ```
 DELETE FROM table [WHERE clause]
 ```
-
 * Delete orders that have a zero order total
 * Step 1 - List orders that meet criteria
 ```
@@ -908,19 +894,16 @@ SELECT * FROM orders WHERE OrderTotal = 0;
 +-------------+------------+------------+------------+------------+------------+
 11 rows in set (0.00 sec)
 ```
-
 * Step 2 - Perform delete
 ```
 DELETE FROM orders WHERE OrderTotal = 0
 Query OK, 11 rows affected (0.02 sec)
 ```
-
 * Step 3 - Verify
 ```
 SELECT * FROM Orders WHERE OrderTotal = 0;
 Empty set (0.00 sec)
 ```
-
 * Delete all orders that have no items ordered
 ```
 DELETE FROM Orders
@@ -928,7 +911,6 @@ WHERE OrderNumber NOT IN
   (SELECT OrderNumber
     FROM Order_Details);
 ```
-
 * Delete customers who haven’t placed an order
 ```
 DELETE FROM Customers
@@ -936,7 +918,6 @@ WHERE CustomerID NOT IN
   (SELECT CustomerID
     FROM Orders);
 ```
-
 * Delete vendors who do not provide any products
 ```
 DELETE FROM Vendors
