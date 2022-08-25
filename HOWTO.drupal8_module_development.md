@@ -1446,6 +1446,14 @@ their related keys and indexes
 ## Database API
 * [Database API](https://www.drupal.org/docs/drupal-apis/database-api)
 * [Database Abstraction Layer](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/database/9.3.x)
+* Use ```database``` service for database operations 
+```
+database:
+  class: Drupal\Core\Database\Connection
+  factory: Drupal\Core\Database\Database::getConnection
+  arguments: [default]
+```
+* Can also use ```$database = \Drupal::database();``` 
 
 ## Mail API
 * See [hook_mail](https://api.drupal.org/api/drupal/core%21core.api.php/function/hook_mail/10.0.x)
