@@ -131,7 +131,9 @@ drush gen module --directory=modules/custom/<optional_subdir_under_custom>
 * [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/) 
 * [LeanPub | Learning Drupal 9 as a Framework](https://stefvanlooveren.me/courses/drupal-9-framework)
 * [Symfony 5 Deep Dive](https://symfonycasts.com/screencast/deep-dive)
-* [d8 Cards](http://www.tanay.co.in/www.d8cards.com)   
+* [d8 Cards](http://www.tanay.co.in/www.d8cards.com)
+* [Articles, reviews and snippets about Drupal 8+](https://www.hashbangcode.com/category/drupal-8)
+* [Drupal Answers](https://drupal.stackexchange.com/)   
 
 ## Routing (and Controllers)
 * [Routing System](https://www.drupal.org/docs/drupal-apis/routing-system) 
@@ -844,7 +846,7 @@ to sync entity definitions with the database - DO NOT use this module in product
 * [Field (Types) API Overview (drupalize.me)](https://drupalize.me/tutorial/field-api-overview?p=2766)  
 * [Field Types API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
 * [FieldTypes, FieldWidgets and FieldFormatters](https://www.drupal.org/docs/8/api/entity-api/fieldtypes-fieldwidgets-and-fieldformatters)  
-* Finding All FieldWidget Types](https://www.hashbangcode.com/article/drupal8-finding-all-fieldwidget-types)
+* [Finding All FieldWidget Types](https://www.hashbangcode.com/article/drupal8-finding-all-fieldwidget-types)
 * Field Types API is used to **define** _Entity_ fields
   * Out of the box Drupal core provides the following fields (field types)
   * Boolean
