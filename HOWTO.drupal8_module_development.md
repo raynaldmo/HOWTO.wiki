@@ -845,6 +845,7 @@ to sync entity definitions with the database - DO NOT use this module in product
 * [Field Types API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
 * [FieldTypes, FieldWidgets and FieldFormatters](https://www.drupal.org/docs/8/api/entity-api/fieldtypes-fieldwidgets-and-fieldformatters)  
 * Field Types API is used to **define** _Entity_ fields
+* [Drupal8: Finding All FieldWidget Types](https://www.hashbangcode.com/article/drupal8-finding-all-fieldwidget-types)
   * Out of the box Drupal core provides the following fields (field types)
   * Boolean
   * Date (datetime)
