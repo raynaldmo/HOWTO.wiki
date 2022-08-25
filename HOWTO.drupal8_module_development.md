@@ -839,8 +839,15 @@ to sync entity definitions with the database - _**DO NOT**_ use this module in p
 // Update entity db tables - only use in development
 drush entup
 ```
-* In production, implement code in ```hook_update()``` to perform updates - and run ```drush updb```
-
+* In production, use ```hook_update_N()``` to implement an update
+```
+// Update entity db tables - use in production
+function <module_name>_update_9000(&$sandbox) {
+  \Drupal::entityTypeManager()->clearCachedDefinitions();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('<entity_id>');
+  \Drupal::entityDefinitionUpdateManager()->installEntityType($entity_type);
+}
+```
 ## Field Types API
 * [Field (Types) API Overview (drupalize.me)](https://drupalize.me/tutorial/field-api-overview?p=2766)  
 * [Field Types API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
