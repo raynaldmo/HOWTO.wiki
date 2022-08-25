@@ -82,6 +82,10 @@ Table of Contents
       * [Miscellaneous Resources](#miscellaneous-resources)  
 
 # Drupal 8 Module Development
+## Development Environment
+* Use ddev
+* _**More to come**_
+
 ## Installing Drupal
 * [Using Composer to Install Drupal and Manage Dependencies](https://www.drupal.org/docs/develop/using-composer/using-composer-to-install-drupal-and-manage-dependencies)  
 
@@ -1491,6 +1495,18 @@ TBD
 * [WebWash: Drupal 8 Debugging Techniques](https://www.webwash.net/drupal-8-debugging-techniques/)  
 * [ WebWash: Debug Site Performance Using Web Profiler in Drupal 8](https://www.webwash.net/debug-site-performance-using-web-profiler-in-drupal-8/)
 * [How to fix "The following module is missing from the file system..." warning messages](https://www.drupal.org/node/2487215)  
+
+## Contributing to Drupal
+* [Drupal.org - Getting Involved Guide](https://www.drupal.org/getting-involved-guide)
+* [The Ultimate Guide to Jumpstart your Drupal Contribution Journey](https://www.specbee.com/blogs/guide-to-start-your-drupal-contribution?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_550_08_25_2022)  
+* [Getting started with Git on Drupal.org](https://www.drupal.org/node/1013552)  
+* [Patches](https://www.drupal.org/patch)  
+* [Making a Drupal patch with Git](https://www.drupal.org/node/707484)  
+* [Git Best Practices: Upgrading the Patch Process](https://www.lullabot.com/articles/git-best-practices-upgrading-the-patch-process)  
+* [Advanced patch contributor guide](https://www.drupal.org/node/1054616)  
+* [Applying and Creating Patches with Git](https://drupalize.me/videos/applying-and-creating-patches-git?p=1173)  
+* [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
+* [Maintaining contrib modules using drush qnd and PHPStorm](https://www.achieveinternet.com/enterprise-drupal-blogs/maintaining-contrib-modules-using-drush-qd-and-phpstorm)
 
 ## Miscellaneous Resources
 https://packagist.drupal-composer.org  
