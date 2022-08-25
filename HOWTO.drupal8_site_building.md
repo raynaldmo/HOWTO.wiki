@@ -1078,7 +1078,7 @@ composer update "drupal/*" --with-dependencies
 2. ```drush updbst```
 3. ```drush updb (if required)```
 4. Go to ```admin/config/development/configuration``` ->  _Import configuration_
-5. ```drush cr``` _**OR**_ go to admin/config/development/performance -> Clear all caches
+5. ```drush cr``` _**OR**_ go to ```admin/config/development/performance``` -> _Clear all caches_
 * _**OR**_ instead of Steps 1 -4,  Run ```drush deploy```
   * See [Drush deploy command](https://www.drush.org/latest/deploycommand/)
 * Fix for ```Message: Module <module_name> has an entry in the system.schema key/value storage, but 
