@@ -831,15 +831,14 @@ $bundle = $type->bundle();
 $language = $type->language();
 
 ```
-
-### Update Entity Database tables
-```bash
-drush entity-updates
-```
 ## Creating a Custom Content Entity
 * [Creating a content entity type in Drupal 8](https://www.drupal.org/docs/drupal-apis/entity-api/creating-a-content-entity-type-in-drupal-8)
-* While developing a new content entiy use [Devel Entity Updates](https://www.drupal.org/project/devel_entity_updates) module  
-to sync entity definitions with the database - DO NOT use this module in production
+* While developing a new content entity use [Devel Entity Updates](https://www.drupal.org/project/devel_entity_updates) module  
+to sync entity definitions with the database - _**DO NOT**_ use this module in production
+```
+// Update entity db tables - only use in development
+drush entup
+```
 * In production, implement code in ```hook_update()``` to perform updates - and run ```drush updb```
 
 ## Field Types API
@@ -973,19 +972,11 @@ drupal dpl field.formatter
     site incompatible with that site's updated codebase
   * In Drupal 8, there are several ways your data model can change, 
     described in the following sections
+* Every Drupal 8+ production deployment must run through the following command chain without errors
+```
+drush updatedb -y; drush config-import -y; drush cache-rebuild
+```
 
-* Every Drupal 8 deployment must run through the following command chain without errors
-```
-drush updatedb -y; drush config-import -y; drush entity-updates -y; drush cache-rebuild
-```
-
-```
-# apply database updates (same as running update.php)
-drush updb
-
-# same as above but do enity schema updates
-# drush updb --entity-updates
-```
 ## Features
 * Features is a module that provides a UI and API for taking different site building components/configuration (content types, views, image styles, taxonomy, roles, permissions, custom modules etc.) and bundles them together into a single custom "features" module. 
   * In essence Features takes a 'package' of site configuration and writes it into code
