@@ -1437,9 +1437,8 @@ their related keys and indexes
   the corresponding CRUD API
 
 ## Database API
-_**TBD**_
-* [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
-
+* [Database API](https://www.drupal.org/docs/drupal-apis/database-api)
+* [Database Abstraction Layer](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/database/9.3.x)
 
 ## Mail API
 * See [hook_mail](https://api.drupal.org/api/drupal/core%21core.api.php/function/hook_mail/10.0.x)
