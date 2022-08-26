@@ -379,15 +379,12 @@ Drupal\system\Entity\Menu
 * [Render Array Properties](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)
 * See ```form.api.php``` for form API hooks
 
-## Permissions
+## Access Control & Permissions
 * Permissions are defined in a  ```<module-name>.permissions.yml``` YAML file
-* See [PermissionsHandler](https://api.drupal.org/api/drupal/core!modules!user!src!PermissionHandler.php/class/PermissionHandler/) for YAML file syntax
+* See [PermissionHandler](https://api.drupal.org/api/drupal/core!modules!user!src!PermissionHandler.php/class/PermissionHandler/) for YAML file syntax
 * Also see [Custom permissions in Drupal 8](https://www.aram.cz/article/custom-permissions-drupal-8)
-
-## Access Control
-* [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys)  
-* [Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)  
-* [Restricting Access to Content in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-restricting-content/)  
+* [Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)   
+* [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys) 
 
 ## Logging API
 * [Logging API](https://www.drupal.org/node/2595985)  
