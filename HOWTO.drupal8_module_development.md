@@ -1437,9 +1437,9 @@ $build = [
 * A schema definition is an array structure representing one or more tables and 
 their related keys and indexes
 * Schema definitions are in implememted by ```hook_schema()``` in ```<module-name>.install``` file 
-* _**NOTE:**_ In most applications, using a _Content Entity_ and _Entity CRUD_ operations is sufficient for data
-  needs. In cases where it's not (rare) use the Schema API to manually define database tables and use
-  the corresponding CRUD API
+* _**NOTE:**_ In most applications, using a _Content Entity_ and _Entity CRUD_ operations is sufficient for data needs
+  In cases where it's not (rare) use the Schema API to manually define database tables and use
+  the Database API
 
 ## Database API
 * [Database API](https://www.drupal.org/docs/drupal-apis/database-api)
