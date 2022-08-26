@@ -968,8 +968,8 @@ drupal dpl field.formatter
 * [Extending Drupal 8 Fields That Contain Data](https://www.metaltoad.com/blog/extending-drupal-8-fields-contain-data)  
 * [How do I change a field type?](https://drupal.stackexchange.com/questions/208946/how-do-i-change-a-field-type/232663#232663)  
 * [Altering the length of a Drupal 8 text field that contains data](http://www.jpstacey.info/blog/2017-07-21/altering-length-drupal-8-text-field-contains-data)  
-* [hook_update_N](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_update_N/8.5.x)  
-[hook_post_update_NAME](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_post_update_NAME/8.5.x)  
+* [hook_update_N](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_update_N/9.0.x)  
+[hook_post_update_NAME](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_post_update_NAME/9.0.x)  
 * [How to rerun hook_post_update_NAME()](https://drupal.stackexchange.com/questions/238682/how-to-rerun-hook-post-update-name)  
 * Update API is used by modules to provide code that will update their "data models"
 * Data Model - 
