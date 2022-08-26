@@ -381,6 +381,24 @@ Drupal\system\Entity\Menu
 
 ## Access Control & Permissions
 * Permissions are defined in a  ```<module-name>.permissions.yml``` YAML file
+* Example permissions for _custom content entity_ ```product.permissions.yml```
+```
+administer product:
+  title: 'Administer product settings'
+  restrict access: true
+access product overview:
+  title: 'Access product overview page'
+delete product:
+  title: Delete product
+create product:
+  title: Create product
+view product:
+  title: View product
+edit product:
+  title: Edit product
+administer product_type:
+  title: 'Administer product type'
+```
 * See [PermissionHandler](https://api.drupal.org/api/drupal/core!modules!user!src!PermissionHandler.php/class/PermissionHandler/) for YAML file syntax
 * Also see [Custom permissions in Drupal 8](https://www.aram.cz/article/custom-permissions-drupal-8)
 * [Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)   
