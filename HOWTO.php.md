@@ -2500,7 +2500,7 @@ $mgr->adjustWage();     // error
 ```
 
 #### ```protected``` scope
-* Method can only be called within originating class and child classes
+* Method can only be called _**within**_ originating class and child classes
 ```
 class Employee {
   protected $ein;
@@ -2521,7 +2521,13 @@ class Manager extends Employee {
      return verifyEIN($ein)
 }
 
+$emp = new Employee(123);
+$emp->verifyEIN(123);  // Fatal error: Cannot access protected function
+
+$mgr = new Manager(123);
+$mgr->verifyEIN(123);  // Fatal error: Cannot access protected function
 ```
+
 #### ```static``` scope
 * Method is shared by all class instances
 * _Inside of class, static properties and methods are referred to using ```self``` keyword_
