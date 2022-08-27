@@ -2708,36 +2708,51 @@ Utils::redirect('http://www.phpenthusiast.com');
 ```
 ### Class Property and Method Scope Summary
 ```
-// declare (strict_types = 1);
-
-error_reporting( E_ALL );
-ini_set( 'display_errors', 1 );
-
-// Define class to experiment with
 class Employee {
+	public $class = __CLASS__;
 	private $name;
-    private $ein;
+	private $ein;
+	protected $salary;
+	protected $position;
 
-	function __construct( string $name, int $ein ) {
-		echo 'In ' . get_class() . ' >> constructor.' . PHP_EOL;
-		$this->name = $name;
-		$this->ein  = $ein;
+	public function __construct($name, $ein, $salary, $position ) {
+	    echo get_class() . ' >> constructor' . PHP_EOL;
+	    $this->name = $name;
+	    $this->ein  = $ein;
+	    $this->salary = $salary;
+	    $this->position = $position;
+	}
+
+	public function getName() {
+		return $this->name;
+	}
+
+	public function getEin() {
+		return $this->ein;
+	}
+
+	public function getSalary() {
+		return $this->salary;
+	}
+
+	public function getPosition() {
+		return $this->position;
 	}
 
 	private function privateMethod() {
 		echo get_class() . ' >> private method' . PHP_EOL;
 	}
 
-	public function getName(): string {
-		return $this->name;
-	}
-
-	public function getEin(): int {
-		return $this->ein;
+	public function testPrivateMethod() {
+		$this->privateMethod();
 	}
 
 	protected function protectedMethod() {
 		echo get_class() . ' >> protected method' . PHP_EOL;
+	}
+
+	public function testProtectedMethod() {
+		$this->protectedMethod();
 	}
 
 	final function finalMethod() {
@@ -2747,9 +2762,9 @@ class Employee {
 }
 
 class Manager extends Employee {
-	public function __construct( string $name, int $ein ) {
-		parent::__construct( $name, $ein );
-		echo 'In ' . get_class() . ' >> constructor.' . PHP_EOL;
+	public function __construct($name, $ein, $salary, $position) {
+		parent::__construct($name, $ein, $salary, $position);
+		echo get_class() . ' >> constructor' . PHP_EOL;
 	}
 
 	protected function protectedMethod() {
@@ -2766,33 +2781,72 @@ class Manager extends Employee {
 	}
 
 	public function testPrivateMethod() {
-		// $this->privateMethod();
+		$this->privateMethod();
 	}
+
+    // Fatal error: Cannot override final method Employee::finalMethod()
+	// final function finalMethod() {
+	// 	echo get_class() . ' >> final method' . PHP_EOL;
+	// }
 
 	public function testFinalMethod() {
 		// $this->finalMethod();
 	}
 }
 
-// Exercise class methods
-$emp = new Employee( 'Simon', 1234 );
-echo $emp->getName() . PHP_EOL;
-echo $emp->getEin() . PHP_EOL;
+// Exercise Employee class methods
+$emp = new Employee( 'Simon', 1234, 25000, 'Accountant' );  // Employee >> constructor
+echo $emp->getName() . PHP_EOL; // Simon
+echo $emp->getEin() . PHP_EOL;  // 1
+echo $emp->getSalary() . PHP_EOL;  // 25000
+echo $emp->getPosition() . PHP_EOL;  // Accountant
 
-$mgr = new Manager( 'Ray', 1 );
-echo $mgr->getName() . PHP_EOL;
-echo $mgr->getEin() . PHP_EOL;
+echo $emp->class; // Employee
 
-// Check method visibility
-$mgr->testProtectedMethod();
+// Fatal error: Uncaught Error: Cannot access private property Employee::$name
+// echo $emp->name;
 
-// This will cause 'Fatal error: Uncaught Error: Call to private method Employee::privateMethod()'
-// $mgr->testPrivateMethod();
+// Fatal error: Uncaught Error: Cannot access protected property Employee::$salary
+// echo $emp->salary;
 
-// This will cause 'Fatal error: Cannot override final method Employee::finalMethod()'
-// $mgr->testFinalMethod();
+// Fatal error: Uncaught Error: Call to protected method Employee::protectedMethod()
+// $emp->protectedMethod();
 
-// Check static methods
+$emp->testProtectedMethod(); // Employee >> protected method
+
+// Fatal error: Uncaught Error: Call to private method Employee::privateMethod()
+// $emp->privateMethod();
+$emp->testPrivateMethod(); // Employee >> private method
+
+$emp->finalMethod();       // Employee >> final method
+
+
+// Exercise Manager  class methods
+$mgr = new Manager( 'Ray', 1, 1000000, 'CEO' ); // Employee >> constructor Manager  >> constructor
+echo $mgr->getName() . PHP_EOL;   // Ray
+echo $mgr->getEin() . PHP_EOL;    // 1
+echo $mgr->getSalary() . PHP_EOL;  // 1000000
+echo $mgr->getPosition() . PHP_EOL;  // CEO
+
+echo $mgr->class; // Employee - Note it's not Manager !
+
+// Notice: Undefined property: Manager::$name
+// echo $mgr->name;
+
+// Fatal error: Uncaught Error: Cannot access protected property Manager::$salary
+// echo $mgr->salary;
+
+// Fatal error: Uncaught Error: Call to protected method Manager::protectedMethod()
+// $mgr->protectedMethod();
+
+$emp->testProtectedMethod(); // Employee >> protected method
+
+// Fatal error: Uncaught Error: Call to private method Employee::privateMethod()
+// $mgr->privateMethod();
+// $mgr->testPrivateMethod(); // Employee >> private method
+
+$mgr->finalMethod();       // Employee >> final method
+
 
 ```
 ### Type Hinting
