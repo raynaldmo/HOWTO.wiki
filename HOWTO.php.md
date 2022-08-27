@@ -2851,10 +2851,9 @@ $mgr->testProtectedMethod(); // Manager >> protected method
 // $mgr->privateMethod();
 
 // Fatal error: Uncaught Error: Call to private method Employee::privateMethod() from context 'Manager'
-// $mgr->testPrivateMethod(); // Employee >> private method
+// $mgr->testPrivateMethod();
 
 $mgr->finalMethod();       // Employee >> final method
-
 
 ```
 ### Type Hinting
