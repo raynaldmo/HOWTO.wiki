@@ -1461,7 +1461,7 @@ their related keys and indexes
 ## Database API
 * [Database API](https://www.drupal.org/docs/drupal-apis/database-api)
 * [Database Abstraction Layer](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Database%21database.api.php/group/database/9.3.x)
-* Use ```database``` service for database operations 
+* Use ```database``` service for database CRUD operations
 ```
 database:
   class: Drupal\Core\Database\Connection
