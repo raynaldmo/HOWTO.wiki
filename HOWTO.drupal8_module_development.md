@@ -380,6 +380,8 @@ Drupal\system\Entity\Menu
 * See ```form.api.php``` for form API hooks
 
 ## Access Control & Permissions
+* [Packt | Drupal 9 Module Development - Access Control](https://subscription.packtpub.com/book/web-development/9781800204621/10)
+* [User Access Modules for Drupal 8+](https://opensenselabs.com/blog/articles/top10-user-access-modules-drupal8)
 * Permissions are defined in a  ```<module-name>.permissions.yml``` YAML file
 * Example permissions for _custom content entity_ ```product.permissions.yml```
 ```
