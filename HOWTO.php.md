@@ -2790,7 +2790,7 @@ class Manager extends Employee {
 		$this->privateMethod();
 	}
 
-    // Fatal error: Cannot override final method Employee::finalMethod()
+        // Fatal error: Cannot override final method Employee::finalMethod()
 	// final function finalMethod() {
 	// 	echo get_class() . ' >> final method' . PHP_EOL;
 	// }
@@ -2847,8 +2847,10 @@ echo $mgr->class; // Employee - Note it's not Manager !
 
 $mgr->testProtectedMethod(); // Manager >> protected method
 
-// Fatal error: Uncaught Error: Call to private method Employee::privateMethod()
+// Fatal error: Uncaught Error: Call to private method
 // $mgr->privateMethod();
+
+// Fatal error: Uncaught Error: Call to private method Employee::privateMethod() from context 'Manager'
 // $mgr->testPrivateMethod(); // Employee >> private method
 
 $mgr->finalMethod();       // Employee >> final method
