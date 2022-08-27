@@ -2801,7 +2801,7 @@ echo $emp->getEin() . PHP_EOL;  // 1
 echo $emp->getSalary() . PHP_EOL;  // 25000
 echo $emp->getPosition() . PHP_EOL;  // Accountant
 
-echo $emp->class; // Employee
+echo "$emp->class\n"; // Employee
 
 // Fatal error: Uncaught Error: Cannot access private property Employee::$name
 // echo $emp->name;
@@ -2816,10 +2816,10 @@ $emp->testProtectedMethod(); // Employee >> protected method
 
 // Fatal error: Uncaught Error: Call to private method Employee::privateMethod()
 // $emp->privateMethod();
+
 $emp->testPrivateMethod(); // Employee >> private method
 
 $emp->finalMethod();       // Employee >> final method
-
 
 // Exercise Manager  class methods
 $mgr = new Manager( 'Ray', 1, 1000000, 'CEO' ); // Employee >> constructor Manager  >> constructor
@@ -2839,7 +2839,7 @@ echo $mgr->class; // Employee - Note it's not Manager !
 // Fatal error: Uncaught Error: Call to protected method Manager::protectedMethod()
 // $mgr->protectedMethod();
 
-$emp->testProtectedMethod(); // Employee >> protected method
+$mgr->testProtectedMethod(); // Manager >> protected method
 
 // Fatal error: Uncaught Error: Call to private method Employee::privateMethod()
 // $mgr->privateMethod();
