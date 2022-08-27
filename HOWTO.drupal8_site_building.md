@@ -275,6 +275,8 @@ Table of Contents
 * [How to create a Calendar in Drupal With Views only](https://matthieu.hashnode.dev/how-to-display-a-view-as-a-calendar-in-drupal-89?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_530_04_07_2022)
   * Newer Calendar Module
 * [Require Login](https://www.drupal.org/project/require_login)
+  * Also check out [User Access Modules for Drupal 8+](https://opensenselabs.com/blog/articles/top10-user-access-modules-drupal8)  
+    for other access control modules like [Protected Pages](https://www.drupal.org/project/protected_pages)
 * [Smart Date](https://www.drupal.org/project/smart_date)
 * [Weight](https://www.drupal.org/project/weight)
   * [ Comparison of Node/Entity Ordering Modules](https://www.drupal.org/node/398508)
