@@ -466,7 +466,7 @@ administer product_type:
   * Don't use Features module to deploy configuration for entire site
 * Sites, not modules, own configuration
   * Once default configuration is imported, the site owns the configuration
-  * Modules should use ```hook_update()``` to introduce change
+  * Modules should use ```hook_update_N()``` to introduce change
 * Configuration Storage
   * Configuration is staged in YAML files but is stored (by default) in database
   * Storage is configurable - can be file based, can use Redis, MongoDB etc.
@@ -509,7 +509,7 @@ administer product_type:
       * Example: Only when Views module is installed will Node module config/optional views configuration be installed
 * Updating module default configuration
   * Update files in config/install and config/optional (handles new site install)
-  * Implement hook_update (handles updating existing sites)
+  * Implement ```hook_update_N()``` (handles updating existing sites)
     * See [Updating Configuration in Drupal 8](https://www.drupal.org/node/2535454)  
 
 ### Configuration Schema
@@ -989,8 +989,10 @@ drupal dpl field.formatter
 * [Extending Drupal 8 Fields That Contain Data](https://www.metaltoad.com/blog/extending-drupal-8-fields-contain-data)  
 * [How do I change a field type?](https://drupal.stackexchange.com/questions/208946/how-do-i-change-a-field-type/232663#232663)  
 * [Altering the length of a Drupal 8 text field that contains data](http://www.jpstacey.info/blog/2017-07-21/altering-length-drupal-8-text-field-contains-data)  
-* [hook_update_N](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_update_N/9.0.x)  
-[hook_post_update_NAME](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_post_update_NAME/9.0.x)  
+* [hook_update_N()](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_update_N/9.0.x) 
+  * Use to update database tables (for content types and custom content / config entities)
+* [hook_post_update_NAME()](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_post_update_NAME/9.0.x)
+  * Use to update content or configuration values
 * [How to rerun hook_post_update_NAME()](https://drupal.stackexchange.com/questions/238682/how-to-rerun-hook-post-update-name)  
 * Update API is used by modules to provide code that will update their "data models"
 * Data Model - 
