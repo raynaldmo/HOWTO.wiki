@@ -994,8 +994,8 @@ drupal dpl field.formatter
 * [hook_post_update_NAME()](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_post_update_NAME/9.0.x)
   * Use to update content or configuration values
 * [How to rerun hook_post_update_NAME()](https://drupal.stackexchange.com/questions/238682/how-to-rerun-hook-post-update-name)  
-  * Use [reset_hook_post_update.php ](https://gist.github.com/wayne-weibel/01e7f00b32dbcb96eb2785817693483f) script to reset a hook_post_update_NAME()
-  * ```drush scr reset_post_hook_update --script-path=/var/www/html/drush-scripts```
+  * Use [reset_hook_post_update.php ](https://gist.github.com/wayne-weibel/01e7f00b32dbcb96eb2785817693483f) script to reset a ```hook_post_update_NAME()```
+  * ```drush scr reset_post_hook_update --script-path=/var/www/html/drush-scripts; drush updbst; drush updb```
 * Update API is used by modules to provide code that will update their "data models"
 * Data Model - 
   * Modules should provide code that updates stored data whenever there's a change 
