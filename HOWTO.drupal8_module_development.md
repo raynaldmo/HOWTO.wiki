@@ -991,6 +991,9 @@ drupal dpl field.formatter
 * [Altering the length of a Drupal 8 text field that contains data](http://www.jpstacey.info/blog/2017-07-21/altering-length-drupal-8-text-field-contains-data)  
 * [hook_update_N()](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_update_N/9.0.x) 
   * Use to update database tables (for content types and custom content / config entities)
+  * To reset a hook_update run ```update key_value set value = 'i:9001;' where collection='system.schema' and name='<module_name>';```
+    * Set value to one less than the ```hook_update_N()``` number you want to re-run  
+      In the above example ```hook_update_9002()``` will be re-run
 * [hook_post_update_NAME()](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Extension%21module.api.php/function/hook_post_update_NAME/9.0.x)
   * Use to update content or configuration values
 * [How to rerun hook_post_update_NAME()](https://drupal.stackexchange.com/questions/238682/how-to-rerun-hook-post-update-name)  
