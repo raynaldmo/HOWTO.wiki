@@ -342,34 +342,31 @@ legacy and/or procedural code that can't use constructor injection or setter met
 * [Menu API](https://www.drupal.org/docs/8/api/menu-api)  
 * [Links: An Overview for Developers](https://drupalize.me/tutorial/links-overview-developers?p=2766)  
 * [Export D8 menu configuration](https://drupal.stackexchange.com/questions/196456/export-d8-menu-configuration)  
-* [Menu Import and Export](https://www.drupal.org/project/menu_export)  
-* Menus are _Configuration Entities_ represented by
-```php
-Drupal\system\Entity\Menu
-```
+* **Menus** are _Configuration Entities_ represented by ```Drupal\system\Entity\Menu```
 * Menus can be created through the UI and are an _exportable_ configuration
-* Menu Links are modeled as content entities and use the _Plugin_ system
+* **Menu Links** however are _Content Entities_ and use the _Plugin_ system
   * Discoverable via YAML discovery (instead of Annotations)
-  * Defined in  ```module_name.links.menu.yml``` file
+  * Defined in  ```<module_name>.links.menu.yml``` file
   * Can be altered using ```hook_menu_links_discovered_alter()```
+  * Use [Menu Import and Export](https://www.drupal.org/project/menu_export) module to import / export menu links
 
 ### Menu Link Types 
 * Local tasks (also known as _Tabs_)
   * Used to group together related links on a page 
     * Example: _Content, Files, Media_ tabs on /admin/content
-  * Defined in ```module_name.links.task.yml``` file
+  * Defined in ```<module_name>.links.task.yml``` file
   * Can be altered using ```hook_menu_local_tasks_alter()```
 * Local actions
   * Local actions are links that relate to a given route 
   * Used for operations
     * Example: _+Add content button_ on /admin/content is an 'Action' link.
-  * Defined in ```module_name.links.action.yml``` file
+  * Defined in ```<module_name>.links.action.yml``` file
   * Can be altered using ```hook_menu_local_actions_alter()```
 * Contextual links 
   * Used by the _Contextual module_ to provide  links next to a given component (a render array).
   * Example: Icon with a dropdown that has the Configure block link for blocks
-  * Contextual links are tied to _**Render Arrays**_
-  * Defined in ```module_name.links.contextual.yml``` file
+  * Contextual links are tied to _Render Arrays_
+  * Defined in ```<module_name>.links.contextual.yml``` file
   * Can be altered by implementing ```hook_contextual_links_alter()```
 
 ## Links
