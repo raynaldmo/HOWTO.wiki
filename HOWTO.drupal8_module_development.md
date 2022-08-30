@@ -130,7 +130,8 @@ drush gen
 drush gen module --directory=modules/custom/<optional_subdir_under_custom>
 ```
 ## Books and other resources
-* [Packt | Drupal 9 Module Development](https://subscription.packtpub.com/book/web-development/9781800204621/5/ch05lvl1sec38/summary)  
+* [Packt | Drupal 9 Module Development](https://subscription.packtpub.com/book/web-development/9781800204621/5/ch05lvl1sec38/summary)
+* [Examples for Developers](https://www.drupal.org/project/examples)  
 * [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/) 
 * [LeanPub | Learning Drupal 9 as a Framework](https://stefvanlooveren.me/courses/drupal-9-framework)
 * [Symfony 5 Deep Dive](https://symfonycasts.com/screencast/deep-dive)
@@ -1188,10 +1189,32 @@ drush cc all
 ## Theming
 * [Theme System Overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.4.x)
 ### Theme Hooks
+* [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
 * Theme hooks define how a specific piece of data should be rendered
 * Modules (and themes) use ```hook_theme()``` to register theme hooks
 ```
-// Example
+// Example hook_theme()
+/**
+ * Implements hook_theme
+ */
+function <module_name>_theme($existing, $type, $theme, $path) {
+  return [
+    'salutation-message' => [
+      'variables' => [
+        'message' => '', 'attributes' => []
+      ],
+    ]
+  ];
+}
+```
+
+* Also see [Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module) for another basic example
+
+
+
+
+
+// Example hook_theme()
 function <module_name>_theme($existing, $type, $theme, $path) {
   return [
     'item_list' => array(
@@ -1204,8 +1227,11 @@ function <module_name>_theme($existing, $type, $theme, $path) {
 }
 ```
 * The above theme hook maps to template files ```item-list.html.twig``` and ```select.html.twig```
-* See [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
-* [Drupal.org | Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module)
+* Modules and themes that implement hook_theme can optionally also implement ```template_preprocess_<module_name>(&$variables)```  
+  This latter function allows data to be pre-processed before sending to the TWIG template file
+* 
+
+
 * Use [hook_theme_registry_alter()](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme_registry_alter/8.2.x) in a custom module to overide template file
 * Modules can also use [Theme hook suggestions](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#theme-hook-suggestions)
 
