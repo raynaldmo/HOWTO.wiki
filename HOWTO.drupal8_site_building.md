@@ -304,6 +304,10 @@ Table of Contents
   * [Drupal 8 Feeds Import with External JSON API](https://www.mediacurrent.com/blog/drupal-8-feeds-import-external-json-api)
 * [Contact Emails](https://www.drupal.org/project/contact_emails)
 * [Symfony Mailer](https://www.drupal.org/project/symfony_mailer)
+* [Structure Sync](https://www.drupal.org/project/structure_sync)
+  * [How to Export/Import Menus, Custom Blocks & Taxonomies with the Structure Sync Module](https://www.specbee.com/blogs/export-import-menus-customblocks-taxonomies-drupal9-8-structure-sync-module)
+* [Menu Import and Export](https://www.drupal.org/project/menu_export)
+
 
 ## Planning
 _TBD_
