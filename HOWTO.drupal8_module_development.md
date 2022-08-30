@@ -409,6 +409,8 @@ administer product_type:
 * Also see [Custom permissions in Drupal 8](https://www.aram.cz/article/custom-permissions-drupal-8)
 * [Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)   
 * [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys) 
+* Custom access control beyond what's available on the standard permissions page UI (```admin/people/permissions```)  
+  can be implemented
 
 ## Logging API
 * [Logging API](https://www.drupal.org/node/2595985)  
@@ -1493,8 +1495,23 @@ database:
 * [ Token - Generic placeholder substitution](https://www.drupal.org/documentation/modules/token)
 * Also see [token.api.php](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Utility%21token.api.php/9.4.x)
 
-## Batches, Queues and Cron
-* [Drupal 8 Queue API – Powerful Manual and Cron Queueing  Related Topics:](https://www.sitepoint.com/drupal-8-queue-api-powerful-manual-and-cron-queueing/)  
+## Batch API
+* Batch processing / Batch API allows processing of large amounts of data while avoiding PHP request timeouts
+
+### Batch-powered Update Hooks
+* ```hook_update_N(&$sandbox)``` and ```hook_post_update_NAME(&$sandbox)``` support batch processing  
+via the ```$sandbox``` parameter
+
+### Batch Operations in Forms, Plugins and Services
+* See [Batch Operations](https://api.drupal.org/api/drupal/core%21includes%21form.inc/group/batch/9.4.x) and  
+```Drupal\Core\Batch\BatchBuilder```
+* Also see [Simple example using Batch API to delete Article nodes](https://openwritings.net/pg/drupal/drupal-8-simple-example-using-batch-api-delete-article-nodes)
+
+## Queue API and Cron
+* [Drupal 8 Queue API – Powerful Manual and Cron Queueing  Related Topics:](https://www.sitepoint.com/drupal-8-queue-api-powerful-manual-and-cron-queueing/)
+* The Queue API provides a way to add items to a queue for processing at a later time
+* _Queue Worker Plugins_ process these items - these workers can be triggered automatically by cron  
+   manually (programmatically), or by Drush  
 
 ## Installation Profiles
 * [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
