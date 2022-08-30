@@ -137,6 +137,7 @@ drush gen module --directory=modules/custom/<optional_subdir_under_custom>
 * [d8 Cards](http://www.tanay.co.in/www.d8cards.com)
 * [Articles, reviews and snippets about Drupal 8+](https://www.hashbangcode.com/category/drupal-8)
 * [Drupal Answers](https://drupal.stackexchange.com/)   
+* [The Ultimate Guide to Jumpstart your Drupal Contribution Journey](https://www.specbee.com/blogs/guide-to-start-your-drupal-contribution)
 
 ## Routing (and Controllers)
 * [Routing System](https://www.drupal.org/docs/drupal-apis/routing-system) 
@@ -348,7 +349,7 @@ legacy and/or procedural code that can't use constructor injection or setter met
   * Discoverable via YAML discovery (instead of Annotations)
   * Defined in  ```<module_name>.links.menu.yml``` file
   * Can be altered using ```hook_menu_links_discovered_alter()```
-  * Use [Menu Import and Export](https://www.drupal.org/project/menu_export) module to import / export menu links
+  * Use [Structure Sync](https://www.drupal.org/project/structure_sync) or [Menu Import and Export](https://www.drupal.org/project/menu_export) module to import / export menu links
 
 ### Menu Link Types 
 * Local tasks (also known as _Tabs_)
