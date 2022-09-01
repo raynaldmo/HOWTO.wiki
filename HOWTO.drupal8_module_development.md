@@ -1192,20 +1192,44 @@ drush cc all
 * [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
 * Theme hooks define how a specific piece of data should be rendered
 * Modules (and themes) use ```hook_theme()``` to register theme hooks
+* ```<module_name>_theme()``` - place in <module_name>.module file
 ```
-// Example hook_theme()
 /**
  * Implements hook_theme
  */
 function <module_name>_theme($existing, $type, $theme, $path) {
   return [
-    'salutation-message' => [
+    'salutation_message' => [ // HOOK_name
       'variables' => [
-        'message' => '', 'attributes' => []
+        'message' => '', 
       ],
-    ]
+      'template' => 'salutation-message', // maps to salutation-message.html.twig TWIG template
+    ],
   ];
 }
+```
+* ```salutation-message.html.twig```
+```
+<div {{ attributes }}>
+  {{ message }}
+</div>
+
+```
+* Can optionally also implement ```template_preprocess_HOOK_name()```  
+* This function allows data to be pre-processed before sending to the TWIG template file
+* ```template_preprocess_salutation_message()```
+```
+/**
+ * Template preprocess function for salutation_message hook
+ *
+ * @param array $variables
+ *   An associative array containing:
+ *   - message
+ */
+function template_preprocess_salutation_message(&$variables) {
+  $variables['message'] = strtoupper($variables['message']);
+}
+
 ```
 
 * Also see [Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module) for another basic example
@@ -1227,8 +1251,7 @@ function <module_name>_theme($existing, $type, $theme, $path) {
 }
 ```
 * The above theme hook maps to template files ```item-list.html.twig``` and ```select.html.twig```
-* Modules and themes that implement hook_theme can optionally also implement ```template_preprocess_<module_name>(&$variables)```  
-  This latter function allows data to be pre-processed before sending to the TWIG template file
+
 * 
 
 
