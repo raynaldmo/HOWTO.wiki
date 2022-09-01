@@ -276,21 +276,7 @@ regions:
 rendered and/or passed to a  TWIG template
 * Preprocess functions are located in ```THEME.theme``` file
 * _**Note:**_ Preprocess functions for several components are located in ```web/core/includes/theme.inc```  
-* You can also search for ```template_preprocess_HOOK_NAME``` (e.g. ```theme_preprocess_node``` etc.)
-
-## Theme Hook Suggestions
-* [How to Craft Custom Theme Hook Suggestions & Templates](https://www.dannyenglander.com/blog/drupal-8-theming-tutorial-how-craft-custom-theme-hook-suggestions-and-templates/)
-* [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
-  * [function hook_theme_suggestions_HOOK_alter](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!theme.api.php/function/hook_theme_suggestions_HOOK_alter/9.2.x)
-* [Twig template no file name suggestions](https://www.drupal.org/forum/support/theme-development/2019-06-06/twig-template-no-file-name-suggestions)
-* [Template suggestions for views exposed form](https://drupal.stackexchange.com/questions/290165/more-template-suggestion-for-views-exposed-form)
-* When determining which template file to use to theme an element, Drupal uses a list of theme hook suggestions
-* Theme hook preprocess functions are used to specify the template file to be used for a component (region, container, block etc.) or  
-element (node, field, image, link form etc.)
-* Use one of the following preprocess functions to specify the template file
-  * ```hook_theme_suggestions_HOOK_alter(array &$suggestions, array $variables)```
-  * ```hook_theme_suggestions_HOOK(array $variables)```
-  * ```hook_theme_suggestions_alter(array &$suggestions, array $variables, $hook)```
+* Many modules implement ```template_preprocess_HOOK_NAME``` (e.g. ```template_preprocess_node``` etc.)
 
 ### Example Preprocess Functions
 ```
@@ -394,7 +380,24 @@ function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
     // Modify form
   }
 }
+```
 
+## Theme Hook Suggestions
+* [How to Craft Custom Theme Hook Suggestions & Templates](https://www.dannyenglander.com/blog/drupal-8-theming-tutorial-how-craft-custom-theme-hook-suggestions-and-templates/)
+* [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
+  * [function hook_theme_suggestions_HOOK_alter](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!theme.api.php/function/hook_theme_suggestions_HOOK_alter/9.2.x)
+* [Twig template no file name suggestions](https://www.drupal.org/forum/support/theme-development/2019-06-06/twig-template-no-file-name-suggestions)
+* [Template suggestions for views exposed form](https://drupal.stackexchange.com/questions/290165/more-template-suggestion-for-views-exposed-form)
+* When determining which template file to use to theme an element, Drupal uses a list of theme hook suggestions
+* Theme hook preprocess functions are used to specify the template file to be used for a component (region, container, block etc.) or  
+element (node, field, image, link form etc.)
+* Use one of the following preprocess functions to specify the template file
+  * ```hook_theme_suggestions_HOOK_alter(array &$suggestions, array $variables)```
+  * ```hook_theme_suggestions_HOOK(array $variables)```
+  * ```hook_theme_suggestions_alter(array &$suggestions, array $variables, $hook)```
+
+### Example Theme Hook Suggestions
+```
 /**
  * Implements hook_theme_suggestions_HOOK_alter
  */
