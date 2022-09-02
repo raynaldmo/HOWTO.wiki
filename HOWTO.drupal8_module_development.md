@@ -1192,7 +1192,7 @@ drush cc all
 * [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
 * Theme hooks define how a specific piece of data should be rendered
 * Modules (and themes) use ```hook_theme()``` to register theme hooks
-* ```<module_name>_theme()``` - place in <module_name>.module file
+* ```<module_name>_theme()``` - place in ```<module_name>.module``` file
 ```
 /**
  * Implements hook_theme
@@ -1229,16 +1229,9 @@ function <module_name>_theme($existing, $type, $theme, $path) {
 function template_preprocess_salutation_message(&$variables) {
   $variables['message'] = strtoupper($variables['message']);
 }
-
 ```
-
-* Also see [Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module) for another basic example
-
-
-
-
-
-// Example hook_theme()
+* Another ```hook_theme()``` example
+```
 function <module_name>_theme($existing, $type, $theme, $path) {
   return [
     'item_list' => array(
@@ -1251,17 +1244,14 @@ function <module_name>_theme($existing, $type, $theme, $path) {
 }
 ```
 * The above theme hook maps to template files ```item-list.html.twig``` and ```select.html.twig```
-
-* 
-
-
+* Also see [Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module) for another basic example
 * Use [hook_theme_registry_alter()](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme_registry_alter/8.2.x) in a custom module to overide template file
 * Modules can also use [Theme hook suggestions](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#theme-hook-suggestions)
 
 ### Common Theme Hooks
 * These theme hooks are provided by Drupal core code and are defined in ```theme.inc:drupal_common_theme()```
 * Controllers can use these hooks to build content
-* Lists
+* Lists - ```item_list```
   * Template file - ```item-list.html.twig```
   * Default pre-process function - ```template_preprocess_item_list```
 ```
@@ -1280,7 +1270,7 @@ $build['list'] = [
 // Controller returns
 return $build;  
 ```
-* Links
+* Links - ```links```
 ```
 // Example
 $links = [
@@ -1301,7 +1291,7 @@ return [
   '#set_active_class' => true,
 ];
 ```
-* Tables
+* Tables - ```table```
 ```
 // Example
 $header = ['Column 1', 'Column 2'];
@@ -1372,7 +1362,7 @@ return [
   * e.g. ```#markup, #title, #prefix, #weight```
 * Callable properties store PHP callables (functions) 
   * e.g. ``#theme, #pre_render, #post_render```
-* Each render array should have either the ```#markup```, ``#type``` or  ```#type``` property / key
+* Each render array should have either the ```#markup```, ``#type``` or  ```#theme``` property / key
 * Partial list of render array properties / keys
   * ```#markup```
   * ```#theme```
