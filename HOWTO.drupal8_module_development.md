@@ -1361,8 +1361,8 @@ return [
 * Value properties store strings, integers, boolean values 
   * e.g. ```#markup, #title, #prefix, #weight```
 * Callable properties store PHP callables (functions) 
-  * e.g. ``#theme, #pre_render, #post_render```
-* Each render array should have either the ```#markup```, ``#type``` or  ```#theme``` property / key
+  * e.g. ```#theme, #pre_render, #post_render```
+* Each render array should have either the ```#markup```, ```#type``` or  ```#theme``` property / key
 * Partial list of render array properties / keys
   * ```#markup```
   * ```#theme```
