@@ -1192,12 +1192,12 @@ drush cc all
 * [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
 * Theme hooks define how a specific piece of data should be rendered
 * Modules (and themes) use ```hook_theme()``` to register theme hooks
-* ```<module_name>_theme()``` - place in ```<module_name>.module``` file
+* ```MODULE_theme()``` - place in ```MODULE.module``` file
 ```
 /**
  * Implements hook_theme
  */
-function <module_name>_theme($existing, $type, $theme, $path) {
+function MODULE_theme($existing, $type, $theme, $path) {
   return [
     'salutation_message' => [ // HOOK_name
       'variables' => [
@@ -1232,7 +1232,7 @@ function template_preprocess_salutation_message(&$variables) {
 ```
 * Another ```hook_theme()``` example
 ```
-function <module_name>_theme($existing, $type, $theme, $path) {
+function MODULE_theme($existing, $type, $theme, $path) {
   return [
     'item_list' => array(
       'variables' => array('items' => array(), 'title' => '', 'list_type' => 'ul', 'wrapper_attributes' => array(), 'attributes' => array(), 'empty' => NULL, 'context' => array()),
@@ -1246,7 +1246,44 @@ function <module_name>_theme($existing, $type, $theme, $path) {
 * The above theme hook maps to template files ```item-list.html.twig``` and ```select.html.twig```
 * Also see [Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module) for another basic example
 * Use [hook_theme_registry_alter()](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme_registry_alter/8.2.x) in a custom module to overide template file
-* Modules can also use [Theme hook suggestions](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#theme-hook-suggestions)
+
+### Theme Hook Suggestions
+* [Theme hook suggestions](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#theme-hook-suggestions)
+* Modules can override a template file using ```base hook``` key and ```hook_theme_suggestions_HOOK_alter```
+* Also see [Drupal 8 - Override template with module](https://www.drupal.org/forum/support/module-development-and-code-questions/2015-06-03/drupal-8-override-template-with)
+```
+/**
+ * Implements hook_theme().
+ */
+function MODULE_theme($existing, $type, $theme, $path) {
+  return [
+    'salutation_message' => [
+      'variables' => [
+        'message' => NULL, 'target' => NULL,
+        'overridden' => FALSE,
+        'attributes' => [],
+      ],
+    ],
+    'salutation_message__overridden' => [
+      'template' => 'salutation-message--overridden',
+      'base hook' => 'salutation_message',   // <==== base hook key
+    ],
+  ];
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function MODULE_theme_suggestions_salutation_message_alter(&$suggestions, $variables) {
+  if (isset($variables['overridden'])) {
+    if ($variables['overridden'] === TRUE) {
+      $suggestions[] = 'salutation_message__overridden';
+    }
+  }
+}
+
+```
+* Create template file ```MODULE/template/salutation-message--overridden.html.twig```
 
 ### Common Theme Hooks
 * These theme hooks are provided by Drupal core code and are defined in ```theme.inc:drupal_common_theme()```
@@ -1317,7 +1354,7 @@ return [
 * In <module_name>.module file
   * Implement ```hook_theme()``` - declare new theme hook using variables
   * Implement optional preprocess function
-    * ```function template_preprocess_<theme_hook_name>(&$variables) { ... }```
+  * ```function template_preprocess_<theme_hook_name>(&$variables) { ... }```
 * Create a new Twig template file
 * Document variables in template file
 * Use ```#theme``` property / key in render array
