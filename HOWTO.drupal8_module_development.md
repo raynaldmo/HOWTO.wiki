@@ -1351,7 +1351,7 @@ return [
 * Modules can use the [Layout API](https://www.drupal.org/docs/drupal-apis/layout-api) to define Layouts used by Layout Builder
 
 ### Steps for creating new theme hook and template file
-* In <module_name>.module file
+* In MODULE.module file
   * Implement ```hook_theme()``` - declare new theme hook using variables
   * Implement optional preprocess function
   * ```function template_preprocess_<theme_hook_name>(&$variables) { ... }```
