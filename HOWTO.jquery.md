@@ -1,5 +1,5 @@
-# JQuery
-# jQuery Object
+#@ JQuery
+## jQuery Object
 * Select _**all**_ ```<h1>``` elements
 ```
 let $h1 = $('h1');          // $h1 is a jQuery object
@@ -16,8 +16,8 @@ $logo1 === $logo2;                 // false
 $logo1.get(0) === $logo2.get(0);   // true, same DOM element
 ```
 
-# jQuery Operations
-## Attribute Manipulation
+## jQuery Operations
+### Attribute Manipulation
 * use attr method of jQuery object
 - Syntax : $('selector').attr('attribute', 'string')
 
