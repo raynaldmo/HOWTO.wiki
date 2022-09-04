@@ -1,20 +1,24 @@
-jQuery Object
-- Select *all* <h1> elements
-var $h1 = $('h1');          // $h1 is a jQuery object
+# JQuery
+# jQuery Object
+* Select _**all**_ ```<h1>``` elements
+```
+let $h1 = $('h1');          // $h1 is a jQuery object
 
-var $first_h1 = $h1.eq(0)    // select first <h1> (as jQuery object)
-var first_h1 = $h1.get(0);   // Select first <h1> DOM element
-var first_h1 = $h1[0];       // Select first <h1> DOM element
-
-- Equality of jQuery objects
-
+let $first_h1 = $h1.eq(0)    // select first <h1> (as jQuery object)
+let first_h1 = $h1.get(0);   // Select first <h1> DOM element
+let first_h1 = $h1[0];       // Select first <h1> DOM element
+```
+* Equality of jQuery objects
+```
 var $logo1 = $('#logo');
 var $logo2 = $('#logo');
 $logo1 === $logo2;                 // false
 $logo1.get(0) === $logo2.get(0);   // true, same DOM element
-jQuery Operations
-Attribute Manipulation
-- use attr method of jQuery object
+```
+
+# jQuery Operations
+## Attribute Manipulation
+* use attr method of jQuery object
 - Syntax : $('selector').attr('attribute', 'string')
 
 // Example 1 - set attribute
@@ -22,7 +26,8 @@ $('a.main').attr('href','http://example.com');
 
 // Example 2 - get attribute
 var href = $('a').attr('href');  // return href attribute of first <a>
-Selecting Elements
+
+# Selecting Elements
 - The most basic use of jQuery is to select element(s) and do something (manipulate)
 them
 
