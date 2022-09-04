@@ -1,4 +1,4 @@
-#@ JQuery
+## JQuery
 ## jQuery Object
 * Select _**all**_ ```<h1>``` elements
 ```
