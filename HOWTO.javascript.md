@@ -291,8 +291,8 @@ typeof [ 1, 'two', { o: 'object' } ] ; // 'object'
 * Variables are used to store values and must be declared before they can be used
 * Variables are declared with ```let```  (or older ```var```) or ```const``` keyword
 * Variables may contain two different types of data
-  * Primitive value (Number, String, Boolean, Symbol, Undefined, Null)
-  * Reference value (Object)
+  * Primitive value ```(number, string, boolean, symbol, undefined, null)```
+  * Reference value ```(object)```
 * Primitive values are simple atomic pieces of data, while reference values are
 objects that may be made up of multiple values
 
