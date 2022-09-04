@@ -1468,8 +1468,8 @@ $build = [
 * See also [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/8.4.x) for forms, form processing, and form arrays.  
 
 ## JavaScript
-* [Understanding JavaScript behaviors in Drupal](https://www.lullabot.com/articles/understanding-javascript-behaviors-in-drupal)  
 * [JavaScript API](https://www.drupal.org/docs/8/api/javascript-api)  
+* [Understanding JavaScript behaviors in Drupal](https://www.lullabot.com/articles/understanding-javascript-behaviors-in-drupal) 
 * [JavaScript coding standards](https://www.drupal.org/node/172169)  
 
 ## Ajax
