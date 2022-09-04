@@ -293,7 +293,6 @@ typeof [ 1, 'two', { o: 'object' } ] ; // 'object'
 * Variables may contain two different types of data
   * Primitive value (Number, String, Boolean, Symbol, Undefined, Null)
   * Reference value (Object)
-
 * Primitive values are simple atomic pieces of data, while reference values are
 objects that may be made up of multiple values
 
