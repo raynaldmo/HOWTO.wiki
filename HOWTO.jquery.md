@@ -1,5 +1,5 @@
-## JQuery
-## jQuery Object
+# JQuery
+# jQuery Object
 * Select _**all**_ ```<h1>``` elements
 ```
 let $h1 = $('h1');          // $h1 is a jQuery object
@@ -17,25 +17,24 @@ $logo1.get(0) === $logo2.get(0);   // true, same DOM element
 ```
 
 ## jQuery Operations
-### Attribute Manipulation
-* use attr method of jQuery object
-- Syntax : $('selector').attr('attribute', 'string')
-
+## Attribute Manipulation
+* Use ```attr`` method of jQuery object
+`` $('selector').attr('attribute', 'string')``
+```
 // Example 1 - set attribute
 $('a.main').attr('href','http://example.com');
 
 // Example 2 - get attribute
 var href = $('a').attr('href');  // return href attribute of first <a>
+```
 
-# Selecting Elements
-- The most basic use of jQuery is to select element(s) and do something (manipulate)
-them
-
-a) Select by ID
-
-var $myId = $('#myId');
-
-b) Select by Tag
+## Selecting Elements
+* The most basic use of jQuery is to select element(s) and do something (manipulate) them
+* Select by ID
+```
+let $myId = $('#myId');
+```
+* Select by Tag
 
 var $div = $('div');
 
@@ -120,7 +119,7 @@ o) Select using other filters
 
 // Examples
 TBD
-Choosing Selectors
+## Choosing Selectors
 - When using selectors, to boost their performances keep in mind the
 following points:
 
