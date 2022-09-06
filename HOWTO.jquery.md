@@ -18,8 +18,8 @@ $logo1.get(0) === $logo2.get(0);   // true, same DOM element
 
 ## jQuery Operations
 ## Attribute Manipulation
-* Use ```attr`` method of jQuery object
-`` $('selector').attr('attribute', 'string')``
+* Use ```attr``` method of jQuery object
+``` $('selector').attr('attribute', 'string')```
 ```
 // Example 1 - set attribute
 $('a.main').attr('href','http://example.com');
