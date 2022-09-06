@@ -62,6 +62,7 @@ $(window).load(function() {
 window.onload = function() {
   // Code runs when entire page is loaded;
 };
+```
 
 # jQuery Object
 * Select _**all**_ ```<h1>``` elements
