@@ -32,25 +32,26 @@ var href = $('a').attr('href');  // return href attribute of first <a>
 * The most basic use of jQuery is to select element(s) and do something (manipulate) them
 * Select by ID
 ```
-let $myId = $('#myId');
+let myId = $('#myId');
 ```
 * Select by Tag
-
-var $div = $('div');
-
-c) Select by class name
-
-var $myClass = $('.myClass');
-var $myClass = $('.myClass.myClass1'); // <div class='myClass myClass1'></div>
-
-d) Select by attribute
-
-var $input = $('input[name="first_name"]');
-
-e) Select by descendant CSS selector (use space between selectors)
-
-var $li = $('#contents ul.people li')
-
+```
+let div = $('div');
+```
+* Select by class name
+```
+let myClass = $('.myClass');
+let myClass = $('.myClass.myClass1'); // <div class='myClass myClass1'></div>
+```
+* Select by attribute
+```
+let input = $('input[name="first_name"]');
+let input1 = $('input[type="email"][placeholder]'); // has placeholder attribute
+```
+* Select by descendant CSS selector (use space between selectors)
+```
+let li = $('#contents ul.people li')
+...
 <div id="contents">
   <ul class="people>
     <li>...</li>  // above selects all li elements
@@ -58,67 +59,59 @@ var $li = $('#contents ul.people li')
     <li>...</li>
   </ul>
 </div>
-
-f) Select by pseudo-selector
-
-var $a = $('a.external:first');
-var $input = $('#myForm:input');
-var $div = $('div:gt(2)');
-
-g) Select all elements
-
+```
+* Select by pseudo-selector
+```
+let a = $('a.external:first');
+let input = $('#myForm:input');
+let div = $('div:gt(2)');
+```
+* Select all elements
+```
 $('*').css('border', '2px solid #000')
-
-h) Select by multiple selectors - logical OR (use comma between selectors)
-
+```
+* Select by multiple selectors - logical OR (use comma between selectors)
+```
 $('#container, #note').css('color', 'orangered');
 $('p, hi.red, #title').css({color : '#777'});
-
-i) Select by hierarchy
-
+```
+* Select by hierarchy
+```
 1. Child                  >         $('#title > .red')
 2. Descendant             'space'   $(.wrapper .red')
 3. General sibling        +         $('h1 + p')    // immediate sibling only
 4. Adjacent sibling       ~         $('.bold ~ p') // all siblings
-
-j) Select by attribute
-Operation	Syntax	Example
-Contains	[attribute*="value"]	input[name*="cod"]
-- Rest of table TBD
-k) Select by multiple attributes
-
-var $input = $('input[type="email"][placeholder]'); // has placeholder attribute
-
-l) Select by position (using filters)
+```
+* Select by position (using filters)
 TBD
-
-m) Select form elements using filters
-
+* Select form elements using filters
+```
 :button, :checkbox, :checked, :disabled, :enabled, :radio
 :input, :password, :reset, :file, :selected, :submit, :image
 
 // Examples
-var $button = $('input:button');
-var $input = $(':input');
-var $radio = $('input:radio');
-var $checked = $('input:checked');
-
-n) Select using child filters
-(Similar to CSS pseudo-class selectors)
-
+let button = $('input:button');
+let input = $(':input');
+let radio = $('input:radio');
+let checked = $('input:checked');
+```
+* Select using child filters (Similar to CSS pseudo-class selectors)
+```
 :first-child, :last-child, :nth-child(), :nth-last-child(), :only-child
 :first-of-type, :last-of-type, :nth-last-of-type(), :nth-of-type(), :only-of-type
 
 // Examples
 var $h2 = $('div > h2:first-of-type');
 var $li = $('li:nth-child(3n+1)');
-
-o) Select using other filters
-
+```
+* Select using other filters
+```
 :contains, :empty, :focus, :has(), :not(), :parent, :visible, :hidden
 
 // Examples
 TBD
+```
+
 ## Choosing Selectors
 - When using selectors, to boost their performances keep in mind the
 following points:
