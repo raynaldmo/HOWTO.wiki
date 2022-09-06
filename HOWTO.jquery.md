@@ -1,5 +1,5 @@
 # JQuery
-* jQuery is a JavaScript based DOM manipulation library
+* jQuery is a JavaScript based _DOM manipulation library_
 * To collect a group of DOM elements, pass a selector to the ```jQuery()``` function
 * ```jQuery()``` function returns a jQuery object (that's array like)
 ```
