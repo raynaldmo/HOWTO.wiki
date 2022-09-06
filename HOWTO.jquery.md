@@ -1,4 +1,68 @@
 # JQuery
+* jQuery is a JavaScript based DOM manipulation library
+* To collect a group of DOM elements, pass a selector to the ```jQuery()``` function
+* ```jQuery()``` function returns a jQuery object (that's array like)
+```
+let obj = jQuery('selector');  // obj is a jQuery object
+let obj = $('selector');       // $ is an alias for jQuery
+```
+# jQuery Features
+*  Access elements in a document
+```
+let p = $('div.content').find('p');
+```
+* Modify appearance of web page
+```
+$('ul > li:first').addClass('active');
+```
+* Alter contents of a web page
+```
+$('#container').append('<a href="more.html">More</a>');
+```
+* Respond to user input
+```
+$('button.show-details').click(function() {
+  $('div.details').show();
+});
+```
+* Animate changes
+```
+$('div.details').slideDown();
+```
+* AJAX support
+```
+$('div.details').load('more.html');
+```
+* Utility functions
+```
+let total = 0;
+$.each(obj, function(key, value) {
+  total += value;
+});
+```
+* DOM ready
+```
+$(document).ready(function() {
+  // Code runs when DOM is ready
+   ...
+});
+
+OR
+$(function() {
+  // ..
+});
+
+$(window).load(function() {
+  // Code runs when entire page (images etc.) is loaded and not
+  // just when DOM is ready
+        ...
+});
+
+// Pure JavaScript version
+window.onload = function() {
+  // Code runs when entire page is loaded;
+};
+
 # jQuery Object
 * Select _**all**_ ```<h1>``` elements
 ```
