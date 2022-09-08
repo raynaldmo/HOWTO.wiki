@@ -1473,7 +1473,9 @@ $build = [
 * [JavaScript coding standards](https://www.drupal.org/node/172169)  
 
 ## Ajax
-* [Ajax API](https://api.drupal.org/api/drupal/core%21core.api.php/group/ajax/8.5.x)  
+* [Drupal APIs | Ajax API](https://www.drupal.org/docs/drupal-apis/ajax-api)
+* [Ajax API](https://api.drupal.org/api/drupal/core%21core.api.php/group/ajax/9.0.x)  
+* [Ajax Forms](https://www.drupal.org/docs/drupal-apis/javascript-api/ajax-forms)
 * [How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
 
 ## Cache API
