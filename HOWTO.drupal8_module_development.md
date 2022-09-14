@@ -1532,6 +1532,11 @@ $build = [
 ```
 
 ## File API
+* Drupal defines four main types of file storage (filesystems)
+* Public ```public://```
+* Private ```private://```
+* Temporary ```temporary://```
+* Translation ```translations://```
 * [file_save_data, file_copy and file_move are deprecated and replaced with a service](https://www.drupal.org/node/3223520)
 * Interfaces & Services
   * ```Drupal\Core\File\FileSystemInterface```
