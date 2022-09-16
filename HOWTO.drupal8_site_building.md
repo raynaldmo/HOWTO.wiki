@@ -1074,12 +1074,15 @@ composer update "drupal/*" --with-dependencies
 * Run
   * ```drush updbst```
   * ```drush updb```
+* Test that site works ok
+* Run 
   * ```drush cst```
   * ```drush cex```
 * Commit code to git
 * Be careful exporting custom blocks !
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
 * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
+
 #### On Production (or Staging) Site
 1. ```git pull```
 2. ```drush updbst```
