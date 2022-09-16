@@ -1125,7 +1125,7 @@ is missing from your site. More information about this error```
 \Drupal::logger('system')->error('Test error message')
 
 # Execute script
-drush scr error --script-path=/var/www/html/drush-scripts
+drush <optional-site-alias> scr error --script-path=/var/www/html/drush-scripts
 ```
 ### Export Site Database
 ```
