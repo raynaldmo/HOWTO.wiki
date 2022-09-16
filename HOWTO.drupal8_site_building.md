@@ -1058,6 +1058,7 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 
 ### Site Update Workflow
 #### On Local Site
+* _**Perform site backup**_
 * Run ```composer outdated "drupal/*"``` - should show outdated Drupal core and modules
 * Go to [Drupal core releases](https://www.drupal.org/project/drupal/releases/)
   * Click on link of desired core release
