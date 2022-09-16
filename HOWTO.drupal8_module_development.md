@@ -1549,6 +1549,7 @@ memory issues when processing large amounts of data
   * ```Drupal\Core\File\FileSystemInterface```
   * ```Drupal\file\FileRepositoryInterface```  ```file.repository``` service
   * ```Drupal\Core\File\FileSystem``` ```file_system``` service
+  * ```Drupal\file\FileUsage\DatabaseFileUsageBackend``` ```file.usage``` service
   
 
 ## Schema API
