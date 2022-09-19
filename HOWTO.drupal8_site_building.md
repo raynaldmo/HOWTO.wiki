@@ -601,6 +601,7 @@ single view with lots of _Displays_.
 * [How to Replace Files in Drupal - WebWash](https://www.webwash.net/how-to-replace-files-in-drupal/)
 * [File (Field) Paths | Drupal.org](https://www.drupal.org/project/filefield_paths)
 * [Better File Management for Drupal 8 and Drupal 9 – Part 1](https://www.fourkitchens.com/blog/development/better-file-management-drupal-8-drupal-9-part-1/)
+* [Audit Files](https://www.drupal.org/project/auditfiles)
 
 ## Media Management
 * [Drupal Media Initiative](https://www.drupal.org/about/strategic-initiatives/media) 
