@@ -590,6 +590,15 @@ single view with lots of _Displays_.
   * Enable the core Token module
   * Add and Install [Token Filter](https://www.drupal.org/project/token_filter) contrib module
 
+## File Management
+* [Preventing Drupal Headaches! The file field](https://www.acquia.com/blog/preventing-drupal-headaches-file-field)
+* [File Upload Secure Validator | Drupal.org](https://www.drupal.org/project/file_upload_secure_validator)
+* [File Delete (D8/D9) | Drupal.org](https://www.drupal.org/project/file_delete)
+* [How to Replace Files in Drupal - WebWash](https://www.webwash.net/how-to-replace-files-in-drupal/)
+* [Delete Files in Drupal using the File Delete Module - WebWash](https://www.webwash.net/delete-files-drupal-using-file-delete-module/)
+* [File (Field) Paths | Drupal.org](https://www.drupal.org/project/filefield_paths)
+* [Better File Management for Drupal 8 and Drupal 9 – Part 1](https://www.fourkitchens.com/blog/development/better-file-management-drupal-8-drupal-9-part-1/)
+
 ## Media Management
 * [Drupal Media Initiative](https://www.drupal.org/about/strategic-initiatives/media) 
 * Traditionally Drupal has been weak when it comes to Media Management and has left it  
