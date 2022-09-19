@@ -597,6 +597,7 @@ single view with lots of _Displays_.
 * [Delete Files in Drupal using the File Delete Module - WebWash](https://www.webwash.net/delete-files-drupal-using-file-delete-module/)
   * Using File Delete will only change a file's status to "Temporary" - A subsequent cron run will then actually delete the file
   * To delete a file right away use ```drush entity:delete file <fid>```
+  * Also see [Files that have no remaining usages are no longer deleted by default](https://www.drupal.org/node/2891902)
 * [How to Replace Files in Drupal - WebWash](https://www.webwash.net/how-to-replace-files-in-drupal/)
 * [File (Field) Paths | Drupal.org](https://www.drupal.org/project/filefield_paths)
 * [Better File Management for Drupal 8 and Drupal 9 – Part 1](https://www.fourkitchens.com/blog/development/better-file-management-drupal-8-drupal-9-part-1/)
