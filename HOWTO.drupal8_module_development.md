@@ -1539,8 +1539,8 @@ $build = [
   * Private -  uses ```private://``` stream wrapper
   * Temporary - uses  ```temporary://``` stream wrapper
   * Translation - uses ```translations://``` stream wrapper
-* _Streams_ allow file or remote data to be processed in "chunks" - this alleviates  
-memory issues when processing large amounts of data
+* _Streams_ allow file or remote data to be processed in "chunks" - this can alleviate memory issues when  
+processing large amounts of data
 * _Stream wrappers_ are an abstraction layer on top streams - they tell PHP how to handle specific types of data
 
 ### File API
