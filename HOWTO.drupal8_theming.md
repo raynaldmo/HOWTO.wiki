@@ -51,17 +51,17 @@ Table of Contents
 * [Styling the WYSIWYG Editor in Drupal 8](https://www.lullabot.com/articles/styling-the-wysiwyg-editor-in-drupal-8?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171116)  
 * [How to Use Google Webfonts in Your Drupal 8 Site](https://www.ostraining.com/blog/drupal/google-webfonts/)
 
-## Courses
+# Courses
 * [OSTraining - How to Design Drupal 8  Themes](https://www.ostraining.com/class/d8-themes/)
 * [Practical Drupal Theming](https://drupalizeme.thinkific.com/courses/practical-drupal-theming?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_477_03_11_2021)
 * [Drupal 8 Theming - YouTube Videos](https://www.youtube.com/watch?v=XOV8VNTAvek)
 
-## What is a Theme ?
+# What is a Theme ?
 * Presentational layer to content
 * Consists of HTML markup, CSS JavaScript and assets (images, video, audio)
 
-## Theme Types
-### Core Themes
+# Theme Types
+## Core Themes
 * Drupal core comes with a few themes. These are suitable for very basic sites
 * Bartik
   * Integrates with color module to provide COLOR SCHEME page/selection
@@ -71,12 +71,12 @@ Table of Contents
   * _TBD_
 * Stark
 
-### Contributed Standard Themes
+## Contributed Standard Themes
 * [Top 10 Free Drupal Themes](https://www.vardot.com/blog/top-10-free-drupal-themes)  
 * [HTML5 UP - HTML5 site templates](https://html5up.net/)
 * These are free themes that have been contributed by the Drupal community
 
-### Contributed Starter and Base Themes
+## Contributed Starter and Base Themes
 * [Bootstrap 3](https://www.drupal.org/project/bootstrap)
   * Requires these downloads also
     * [bootstrap-sass](https://github.com/twbs/bootstrap-sass)
@@ -87,15 +87,15 @@ Table of Contents
 * [LightShip - A Smaller-stack Drupal 8 Starter Theme](https://devcollaborative.com/blog/lightship-smaller-stack-drupal-8-starter-theme)
 * These are contributed themes designed to be used as a starting point for a custom subtheme
 
-### Custom Themes
+## Custom Themes
 * Custom themes are created as a subtheme of a _Starter_ or _Base_ theme
 * Most sites use a custom theme to create a custom look and feel
 
-### Contributed Administration Themes
+## Contributed Administration Themes
 * [Adminimal - Responsive Administration Theme](https://www.drupal.org/project/adminimal_theme)
 * Themes that are displayed only in administration sections of a site
 
-### Premium Themes
+## Premium Themes
 * Pre-made themes available for purchase
 
 # Theme Administration
