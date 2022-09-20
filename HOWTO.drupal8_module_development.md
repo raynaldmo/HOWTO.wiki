@@ -308,7 +308,7 @@ Available commands for the "generate:plugin" namespace:
   * Contains references to all available services
   * Services are defined in ```CoreServiceProvider.php``` and ```core.services.yml``` files  
 * [Service Tags](https://api.drupal.org/api/drupal/core!core.api.php/group/service_tag/9.0.x) - Some services have _tags_ which are defined in the service definition  
-Tags are used to define a group of related services, or to specify some aspect of how the service behaves
+  * Tags are used to define a group of related services, or to specify some aspect of how the service behaves
 * Example core services (Drupal has over 400 core services !)
   * Routing execution
   * Cache handling
