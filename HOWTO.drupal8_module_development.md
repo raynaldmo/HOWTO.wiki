@@ -1544,7 +1544,7 @@ $build = [
 * _Streams_ allow file or remote data to be processed in "chunks" - this can alleviate memory issues when  
 processing large amounts of data
 * _Stream wrappers_ are an abstraction layer on top streams - they tell PHP how to handle specific types of data
-* See [PHP Streams](https://www.php.net/manual/en/intro.stream.php) for a fuller explanation of _Streams_ and S_tream Wrappers_
+* See [PHP Streams](https://www.php.net/manual/en/intro.stream.php) for a fuller explanation of _Streams_ and _Stream Wrappers_
 
 ### File API
 * [file_save_data, file_copy and file_move are deprecated and replaced with a service](https://www.drupal.org/node/3223520)
