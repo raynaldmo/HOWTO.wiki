@@ -1,8 +1,5 @@
 Table of Contents  
 =================  
-  
-   * [Custom Sidebar](#custom-sidebar)  
-   * [Table of Contents](#table-of-contents)  
    * [Drupal 8 Theming](#drupal-8-theming)  
       * [Courses](#courses)  
       * [What is a Theme ?](#what-is-a-theme-)  
