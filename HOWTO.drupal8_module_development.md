@@ -562,13 +562,12 @@ drush cget system.site name
 ```
 
 ## Entities
-* [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api)
 * [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)
-* Entities are how Drupal _represents_ website content and configuration
-* The Entity API is the programming interface to entities
-* Fields (text field, date field, email field, numbers, lists etc.) can be added to Entities -  
-this is a very powerful feature as it allows almost limitless customization of website content
+* Entities are Drupal defined _objects_. Drupal uses these objects to represents website content and configuration
+* The [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api) is the programming interface to entities
+* Fields (text field, date field, email field, numbers, lists etc.) can be added to entities -  this feature allows  
+almost limitless customization of website content
 * There are two types of Entities
   * Content       - _supports adding fields (field-able)_
   * Configuration - _not field-able_
@@ -586,12 +585,12 @@ this is a very powerful feature as it allows almost limitless customization of w
     * Base fields exist on all bundles of a given _Entity Type_
   * Configurable Fields
     * Configurable fields are typically created through the UI
-      * Attached to an entity type bundle, and exported to code  
+    * Attached to an entity type bundle, and exported to code  
 * Both Base fields and Configurable fields are built on the [Typed Data API](https://www.drupal.org/docs/8/api/typed-data-api)  
 * Typed Data API - See [Typed Data API](https://www.morpht.com/blog/drupal-8-architectural-paradigms-typed-data-api) for a tutorial
   * PHP is a loosely typed language - this can lead to inconsistencies (e.g. adding an integer to a string etc.)
   * The Typed Data API 
-    * Wraps PHP data types - this enforces trict typing, adds data validation and useful metadata
+    * Wraps PHP data types - this enforces strict typing, adds data validation and useful metadata
     * Enable creation of compound data types
     * All Entity fields / data use Typed Data
   * There are two parts of the Typed Data API
