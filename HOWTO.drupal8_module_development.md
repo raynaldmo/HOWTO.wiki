@@ -824,6 +824,7 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 
 ### Content Entity Validation
 * [Symfony Validation](https://symfony.com/doc/3.4/validation.html)  
+* [Entity Validation API](https://www.drupal.org/node/2015613)
 * [Drupal 8 Entity Validation and Typed Data Explained](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-explained/)  
 * [Drupal 8 Entity Validation and Typed Data Demonstration](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-demonstration/)
 * [Drupal Entity Validation API](https://jigarius.com/blog/drupal-entity-validation-api)
