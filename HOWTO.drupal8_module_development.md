@@ -221,6 +221,8 @@ drush gen event-subscriber
 * [Plugin API](https://www.drupal.org/docs/8/api/plugin-api)  
 * [Hooks, Plugins and Events (drupalize.me)](https://drupalize.me/tutorial/what-are-hooks)  
 * [Drupal 8: Hooks, Events, and Event Subscribers](https://www.daggerhart.com/drupal-8-hooks-events-event-subscribers/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_329_03_08_2018)  
+* [ Unraveling the Drupal 8 Plugin System](https://drupalize.me/blog/201409/unravelling-drupal-8-plugin-system)
+* [Custom Plugin Types](https://www.sitepoint.com/drupal-8-custom-plugin-types/)
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
 * [d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
 * Plugins are one of the main ways a module can add new features
