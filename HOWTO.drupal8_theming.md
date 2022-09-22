@@ -271,10 +271,12 @@ regions:
 * [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 * TWIG template files use variables to output data from the database
 * A preprocess function can be used to create or modify variables and render arrays before they’re 
-rendered and/or passed to a  TWIG template
-* Preprocess functions are located in ```THEME.theme``` file
-* _**Note:**_ Preprocess functions for several components are located in ```web/core/includes/theme.inc```  
+rendered and/or passed to a TWIG template
+* Add preprocess functions to your ```THEME.theme``` file - where ```THEME``` is your theme name
+* See ```theme.api.php``` for hooks and documentation related to the theme and render system
 * Many modules implement ```template_preprocess_HOOK_NAME``` (e.g. ```template_preprocess_node``` etc.)
+  * These hooks fire before ```hook_preprocess_HOOK``` hooks
+* Also see preprocess functions in ```web/core/includes/theme.inc```  
 
 ### Example Preprocess Functions
 ```
