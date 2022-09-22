@@ -1560,8 +1560,12 @@ processing large amounts of data
 
 ### File API
 * [file_save_data, file_copy and file_move are deprecated and replaced with a service](https://www.drupal.org/node/3223520)
-* Interfaces & Services
-  * ```Drupal\Core\File\FileSystemInterface```
+* File Entity
+* ```Drupal\file\Entity\File```
+* Interfaces
+  * ```Drupal\file\FileInterface``` - ```File Entity``` interface
+  * ```Drupal\Core\File\FileSystemInterface``` - Interface for helpers that operate on files and stream wrappers
+* Services
   * ```Drupal\file\FileRepositoryInterface```  ```file.repository``` service
   * ```Drupal\Core\File\FileSystem``` ```file_system``` service
   * ```Drupal\file\FileUsage\DatabaseFileUsageBackend``` ```file.usage``` service
