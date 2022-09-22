@@ -829,6 +829,10 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 * [Drupal 8 Entity Validation and Typed Data Demonstration](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-demonstration/)
 * [Drupal Entity Validation API](https://jigarius.com/blog/drupal-entity-validation-api)
 * See [Node Title Validation](https://www.drupal.org/project/node_title_validation) contrib module for example implementation  
+* The Entity Validation API builds upon _Symfony Validation_ and was created to decouple entity  
+validation from _Form validation_
+* This decoupling from forms allows validating entities to be independent of form submissions - such as when entities
+are manipulate via a REST web service
 * Main idea is to add constraints on content entity fields and validate them before storage
 * These constraints (implemented by _Plugins_) can be application specific or built into core
 * Examples
