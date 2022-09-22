@@ -383,6 +383,10 @@ legacy and/or procedural code that can't use constructor injection or setter met
 * [Render Array Properties](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)
 * See ```form.api.php``` for form API hooks
 
+## Third Party Settings API
+* [ThirdPartySettingsInterface](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Config%21Entity%21ThirdPartySettingsInterface.php/interface/ThirdPartySettingsInterface/9.4.x)
+* [Custom data on configuration entities using the ThirdPartySettingsInterface](https://www.webomelette.com/drupal-8-custom-data-configuration-entities-using-thirdpartysettingsinterface)
+
 ## Access Control & Permissions
 * [Access Checking on Routes](https://www.drupal.org/docs/8/api/routing-system/access-checking-on-routes)
 * [Packt | Drupal 9 Module Development - Access Control](https://subscription.packtpub.com/book/web-development/9781800204621/10)
@@ -828,7 +832,9 @@ function module_name_entity_view(array &$build, EntityInterface $entity, EntityV
 * [Drupal 8 Entity Validation and Typed Data Explained](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-explained/)  
 * [Drupal 8 Entity Validation and Typed Data Demonstration](https://www.sitepoint.com/drupal-8-entity-validation-and-typed-data-demonstration/)
 * [Drupal Entity Validation API](https://jigarius.com/blog/drupal-entity-validation-api)
-* See [Node Title Validation](https://www.drupal.org/project/node_title_validation) contrib module for example implementation  
+* See [Node Title Validation](https://www.drupal.org/project/node_title_validation) contrib module for example implementation 
+* [hook_node_validate() and hook_node_submit() have been removed](https://www.drupal.org/node/2420295) 
+  * Also has information on ```$form['#entity_builders']``` callback
 * The Entity Validation API builds upon _Symfony Validation_ and was created to decouple entity  
 validation from _Form validation_
 * This decoupling from forms allows validating entities to be independent of form submissions - such as when entities
