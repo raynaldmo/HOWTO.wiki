@@ -44,14 +44,15 @@ Table of Contents
       * [Drupal Git](#drupal-git)  
 
 # Resources
-[GitHub Git repo](https://github.com/git/git)  
-[Git Extras](https://github.com/tj/git-extras)  
-[giteveryday Manual Page](https://www.kernel.org/pub/software/scm/git/docs/giteveryday.html#PARTICIPANT)  
-[How to Write a Git Commit Message](https://chris.beams.io/posts/git-commit/)  
-[Add git branch name to bash prompt](https://coderwall.com/p/fasnya/add-git-branch-name-to-bash-prompt)  
-[Autocomplete Git Commands](http://code-worrier.com/blog/autocomplete-git/)  
-[GitHub training utils](https://github.com/github/training-utils)  
-[Learn Git](https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud)  
+* [GitHub Git repo](https://github.com/git/git)  
+* [Git Extras](https://github.com/tj/git-extras)  
+* [giteveryday Manual Page](https://www.kernel.org/pub/software/scm/git/docs/giteveryday.html#PARTICIPANT)  
+* [How to Write a Git Commit Message](https://chris.beams.io/posts/git-commit/)  
+* [Add git branch name to bash prompt](https://coderwall.com/p/fasnya/add-git-branch-name-to-bash-prompt)  
+* [Autocomplete Git Commands](http://code-worrier.com/blog/autocomplete-git/)  
+* [GitHub training utils](https://github.com/github/training-utils)  
+* [Learn Git](https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud) 
+* [Learn Git-Grep to Boost Your Command Line Search!](https://irian.to/blogs/learn-git-grep-to-boost-your-command-line-search/) 
 ***
 
 ## Tips
