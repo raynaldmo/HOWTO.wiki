@@ -22,6 +22,10 @@ brew install drud/ddev/ddev
 ```
 ddev poweroff && brew upgrade drud/ddev/ddev
 ```
+## Tips
+### Update / Change database
+ddev debug migrate-database mariadb:10.4
+
 ## VSCode Drupal Setup
 * For Overview, see [Configuring Visual Studio Code](https://www.drupal.org/docs/develop/development-tools/configuring-visual-studio-code)
 
