@@ -1,7 +1,6 @@
 Table of Contents  
 =================  
-  
-   * [Table of Contents](#table-of-contents)  
+ 
    * [Resources](#resources)  
       * [Tips](#tips)  
       * [Git Concepts](#git-concepts)  
@@ -1143,7 +1142,7 @@ git fsck
                     from the log case in that changes introduced by name1 are not shown.
 
 ```
-## Resources for using Git on Drupal.org
+## Drupal Git
 * [Drupal.org - Getting Involved Guide](https://www.drupal.org/getting-involved-guide)  
 * [Getting started with Git on Drupal.ort](https://www.drupal.org/node/1013552)  
 * [Patches](https://www.drupal.org/patch)  
