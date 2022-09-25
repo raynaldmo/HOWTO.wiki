@@ -131,15 +131,15 @@ _Diagram of Object Store Objects_
 #### Basic Configuration
 ```bash
 # use --global flag for it apply to all repositories
-git config --global user.name "Raynald Mompoint"
-git config --global user.email raynaldmo@gmail.com
+git config --global user.name "Test Tester"
+git config --global user.email test@example.com
 git config --global core.editor vim
 git config --global color.ui auto
 
 # omit --global flag for it to apply to specific repo
 # cd repo-path
-git config user.name raynaldmo
-git config user.email raynaldmo@github.com
+git config user.name test
+git config user.email test@example.com
 
 # check configuration settings
 git config --list
@@ -183,8 +183,8 @@ git config --get-regexp alias
         clean = git-media-clean %f
         smudge = git-media-smudge %f
 [user]
-        name = raynaldmo
-        email = raynaldmo@gmail.com
+        name = test
+        email = test@example.com
 [core]
         editor = vim
 [alias]
@@ -428,8 +428,8 @@ git log --oneline develop..master --stat
 
 # show commits by author
 # string in quote marks is treated as a regexp
-git log --author="raynald"
-git log --author="mompoint"
+git log --author="test"
+git log --author="tester"
 git author 'ray'
 
 # show commits by message
@@ -784,7 +784,7 @@ git remote show origin
 # adding a remote
 git remote add <remote-alias> <url>
 git remote add origin https://example-repo.com
-git remote add d8-devel https://github.com/raynaldmo/d8-devel.com 
+git remote add d8-devel https://github.com/test/d8-devel.com 
 
 # setup remote tracking branches
 git remote update
@@ -1051,7 +1051,7 @@ git cat-file -p v1.0
 object 8e7a27939bf96054b85b28f809912be07269d69e
 type commit
 tag 1.0
-tagger raynaldmo <raynaldmo@gmail.com> 1492989098 -0700
+tagger test <test@example.com> 1492989098 -0700
 
 # push tag to remote
 git push origin v1.0
