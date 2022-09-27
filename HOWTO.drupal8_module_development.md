@@ -1674,6 +1674,9 @@ TBD
 * [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
 [Maintaining contrib modules using drush qd and PHPStorm](https://www.achieveinternet.com/enterprise-drupal-blogs/maintaining-contrib-modules-using-drush-qd-and-phpstorm)
 
+# Automated Testing
+[Drupalize.me | Automated Testing in Drupal](https://drupalize.me/series/automated-testing-drupal)
+
 # Miscellaneous Resources
 https://packagist.drupal-composer.org  
 https://github.com/drupal-composer/drupal-project  
