@@ -1120,7 +1120,8 @@ is missing from your site. More information about this error```
 ## Drupal Console
 * [Drupal Console Documentation](https://drupalconsole.com/docs/en/getting/composer) 
 * [Learning Drupal 8 using Drupal Console](https://drupalize.me/blog/201507/learning-drupal-8-boilerplate-code)  
-* [Introduction to Drush and Drupal Console](https://pantheon.io/introduction-drush-and-drupal-console)  
+* [Introduction to Drush and Drupal Console](https://pantheon.io/introduction-drush-and-drupal-console)
+* Latest fixes: https://github.com/hechoendrupal/drupal-console/releases/tag/1.9.9  
 
 ## Drush
 * [Drush.org](https://www.drush.org/latest/)
