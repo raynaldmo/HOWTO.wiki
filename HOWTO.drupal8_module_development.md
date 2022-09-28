@@ -434,6 +434,7 @@ administer product_type:
 ## Messenger Service
 * Displays messages in site _Status messages_ block
 * [drupal_set_message() and drupal_get_messages() replaced by Messenger service](https://www.drupal.org/node/2774931)
+
 ## Data Modeling and Storage
 * [Storing Data in Drupal 8](https://www.palantir.net/blog/d8ftw-storing-data-drupal-8)
 * Drupal features several data storage types: State, TempStore, Content, Session, Configuration, Cache
@@ -456,6 +457,23 @@ administer product_type:
 * [Saving temporarily values of a form with Private Tempstore in Drupal 8](http://karimboudjema.com/en/drupal/20190315/saving-temporary-values-form-private-tempstore-drupal-8)
 * Used to store session-like data for a user across multiple requests use ```tempstore.private``` service
 * For data that needs to be used by multiple users use ```tempstore.shared``` service
+
+## Settings API
+* Use ```settings``` service  (defined in ```core.services.yaml```) to access variables defined in site ```settings.php```
+* Example use in a class constructor
+```
+  /**
+   * @var \Drupal\Core\Site\Settings
+   */
+  protected $settings;
+...
+  public function __construct() {
+    $this->settings = \Drupal::service('settings');
+  }
+...
+
+$private_file_path = $this->settings->get('file_private_path');
+```
 
 ## Configuration API
 * [Configuration API](https://www.drupal.org/docs/drupal-apis/configuration-api)
