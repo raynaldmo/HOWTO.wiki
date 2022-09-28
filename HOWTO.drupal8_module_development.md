@@ -1507,6 +1507,7 @@ $build = [
 * [Exploring the Cache API in Drupal 8](https://www.sitepoint.com/exploring-cache-api-drupal-8/)  
 * [Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
 * [Drupal 8 Cache API examples cheat sheet](https://www.mikecr.it/ramblings/drupal-8-cache/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180503)
+* [Drupal 9: Debugging Cache Problems With The Cache Review Module](https://www.hashbangcode.com/article/drupal-9-debugging-cache-problems-cache-review-module?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_554_09_22_2022)
 * Uses ```CacheableDependencyInterface``` or ```RefinableCacheableDependencyInterface``` interface
 * Cacheability metadata is used to describe the _thing_ which is rendered with respect to its dynamism.
 * Cacheability metadata consists of 3 properties:
