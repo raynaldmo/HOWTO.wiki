@@ -1690,26 +1690,27 @@ TBD
   * Create a new clean Drupal installation
   * _TBD: Install code sniffer tools_
   * Go to contrib module project page
-* On the right sidebar, under "Development", click on "Source code"
-  * This will take you to the project GitLab git
-* Click on "Clone" button (on upper right), under "Clone with SSH", click "Copy URL" paste icon.
-* Go to <your_drupal_installation_directory>/web/modules/contrib directory
-* In your ```<your_drupal_installation_directory>/web/modules/contrib``` directory, run ```git clone```
-  * ```git clone git@git.drupal.org:project/block_background_style.git```
-* Enable the module, reproduce the issue
-* Change to contrib module directory
-  * ```git status``` should indicate what branch you're on and say "nothing to commit, working tree clean"
-  * _TBD - execute git config commands git config user.name, user.email etc. See [Configuring Git for Drupal](https://www.drupal.org/docs/develop/git/setting-up-git-for-drupal/configuring-git-for-drupal)
-* Step 3 - Create Issue Fork
-* Go to project issue page - Click "Create issue fork"
-  * This will create (**_"fork"_**) a new project repository (repo) in GitLab based on the current project repo
-* Click on "Show commands"
+    * On the right sidebar, under "Development", click on "Source code"
+      * This will take you to the project GitLab git
+    * Click on "Clone" button (on upper right), under "Clone with SSH", click "Copy URL" paste icon.
+  * Go to <your_drupal_installation_directory>/web/modules/contrib directory
+  * In your ```<your_drupal_installation_directory>/web/modules/contrib``` directory, run ```git clone```
+    * ```git clone git@git.drupal.org:project/block_background_style.git```
+  * Go to contrib module directory
+    * ```git status``` should indicate what branch you're on and say "nothing to commit, working tree clean"
+    * _TBD - execute git config commands git config user.name, user.email etc. See [Configuring Git for Drupal](https://www.drupal.org/docs/develop/git/setting-up-git-for-drupal/configuring-git-for-drupal)
+* Step 3 - Enable the module, reproduce the issue
+* Step 4 - Create Issue Fork
+  * Go to project issue page - Click "Create issue fork"
+    * This will create (**_"fork"_**) a new project repository (repo) in GitLab based on the current project repo
+  * Click on "Show commands"
   * Run commands in contrib module dir
-  * use git remote -v to verify
-* Clink on "Issue fork" link  - this will take you the GitLab page showing the fork repo
-* _TBD - show image of what repo should look like_
-* Step 4 - Write and commit code to fix issue
-* Step 5 - Submit Merge Request
+    * use git remote -v to verify
+  * Clink on "Issue fork" link  - this will take you the GitLab page showing the fork repo
+  * _TBD - show image of what repo should look like_
+* Step 5 - Write and commit code to fix issue
+  * Run code sniffer
+* Step 6 - Submit Merge Request
 
 
 # Automated Testing
