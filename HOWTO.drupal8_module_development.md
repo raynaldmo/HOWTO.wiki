@@ -1569,7 +1569,7 @@ processing large amounts of data
   * ```Drupal\file\FileRepositoryInterface```  ```file.repository``` service
   * ```Drupal\Core\File\FileSystem``` ```file_system``` service
   * ```Drupal\file\FileUsage\DatabaseFileUsageBackend``` ```file.usage``` service
-* For _Managed files_, use ```file.repository``` and ``file.usage```services
+* For _Managed files_, use ```file.repository``` and ```file.usage```services
 * For  _Un-managed_ files, use ```file_system``` service  
 
 ## Schema API
