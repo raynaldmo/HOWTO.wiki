@@ -413,6 +413,8 @@ administer product_type:
   title: 'Administer product type'
 ```
 * See [PermissionHandler](https://api.drupal.org/api/drupal/core!modules!user!src!PermissionHandler.php/class/PermissionHandler/) for YAML file syntax
+* Note:  ```restrict access``` - when set to true a warning about site security will be displayed on the Permissions page  
+Defaults to false
 * Also see [Custom permissions in Drupal 8](https://www.aram.cz/article/custom-permissions-drupal-8)
 * [Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)   
 * [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys) 
