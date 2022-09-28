@@ -1672,7 +1672,45 @@ TBD
 * [Advanced patch contributor guide](https://www.drupal.org/node/1054616)  
 * [Applying and Creating Patches with Git](https://drupalize.me/videos/applying-and-creating-patches-git?p=1173)  
 * [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
-[Maintaining contrib modules using drush qd and PHPStorm](https://www.achieveinternet.com/enterprise-drupal-blogs/maintaining-contrib-modules-using-drush-qd-and-phpstorm)
+* [Maintaining contrib modules using drush qd and PHPStorm](https://www.achieveinternet.com/enterprise-drupal-blogs/maintaining-contrib-modules-using-drush-qd-and-phpstorm)
+
+## Steps to Fixing a Drupal contributed module issue
+* Prerequistes
+* GitLab tutorial
+* Why Drupal decided to use Gitlab
+* Use [Git version control system (for Drupal)](https://www.drupal.org/docs/develop/git) as a guide
+* Follow the instructions in [Introduction to Drupal Git](https://www.drupal.org/docs/develop/git/introduction-to-drupal-git) and [Setting up Git for Drupal](https://www.drupal.org/docs/develop/git/setting-up-git-for-drupal) to setup / enable Git access for your Drupal.org account
+* [Using Git to Contribute to Drupal](https://www.drupal.org/docs/develop/git/using-git-to-contribute-to-drupal) can be just skimmed at first
+  * Some of the sections aren't very clear and in my opinion lack sufficient detail
+  * After reading the below steps re-read Using Git to Contribute to Drupal](https://www.drupal.org/docs/develop/git/using-git-to-contribute-to-drupal) and use it as a reference
+* Step 1 - Select a project and project issue to work on
+  * For this example we'll use the [Block Background Style](https://www.drupal.org/project/block_background_style) contrib module
+  * The issue we'll work is [Lost background images](https://www.drupal.org/project/block_background_style/issues/3157239)
+* Step 2 - Create new  (clean) Drupal installation and clone project git repo
+  * Create a new clean Drupal installation
+  * _TBD: Install code sniffer tools_
+  * Go to contrib module project page
+* On the right sidebar, under "Development", click on "Source code"
+  * This will take you to the project GitLab git
+* Click on "Clone" button (on upper right), under "Clone with SSH", click "Copy URL" paste icon.
+* Go to <your_drupal_installation_directory>/web/modules/contrib directory
+* In your ```<your_drupal_installation_directory>/web/modules/contrib``` directory, run ```git clone```
+  * ```git clone git@git.drupal.org:project/block_background_style.git```
+* Enable the module, reproduce the issue
+* Change to contrib module directory
+  * ```git status``` should indicate what branch you're on and say "nothing to commit, working tree clean"
+  * _TBD - execute git config commands git config user.name, user.email etc. See [Configuring Git for Drupal](https://www.drupal.org/docs/develop/git/setting-up-git-for-drupal/configuring-git-for-drupal)
+* Step 3 - Create Issue Fork
+* Go to project issue page - Click "Create issue fork"
+  * This will create (**_"fork"_**) a new project repository (repo) in GitLab based on the current project repo
+* Click on "Show commands"
+  * Run commands in contrib module dir
+  * use git remote -v to verify
+* Clink on "Issue fork" link  - this will take you the GitLab page showing the fork repo
+* _TBD - show image of what repo should look like_
+* Step 4 - Write and commit code to fix issue
+* Step 5 - Submit Merge Request
+
 
 # Automated Testing
 [Drupalize.me | Automated Testing in Drupal](https://drupalize.me/series/automated-testing-drupal)
