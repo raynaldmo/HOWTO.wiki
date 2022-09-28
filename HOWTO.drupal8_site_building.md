@@ -973,11 +973,11 @@ composer outdated "drupal/*"
 ```
 * Update those specific modules
 ```
-composer update drupal/<module> --with-dependencies --dry-run
-composer update drupal/<module> --with-dependencies
+composer update drupal/<module> --with-all-dependencies --dry-run
+composer update drupal/<module> --with-all-dependencies
 OR
-composer update "drupal/*" --with-dependencies --dry-run
-composer update "drupal/*" --with-dependencies
+composer update "drupal/*" --with-all-dependencies --dry-run
+composer update "drupal/*" --with-all-dependencies
 ...
 drush updbst
 drush updb
@@ -1083,8 +1083,8 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 * Run ```composer outdated "drupal/*"``` - only outdated modules should show up
 * Update outdated modules
 ```
-composer update "drupal/*" --with-dependencies --dry-run
-composer update "drupal/*" --with-dependencies 
+composer update "drupal/*" --with-all-dependencies --dry-run
+composer update "drupal/*" --with-all-dependencies 
 ```
 * Run
   * ```drush updbst```
