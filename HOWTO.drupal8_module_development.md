@@ -1674,7 +1674,7 @@ TBD
 * [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
 * [Maintaining contrib modules using drush qd and PHPStorm](https://www.achieveinternet.com/enterprise-drupal-blogs/maintaining-contrib-modules-using-drush-qd-and-phpstorm)
 
-## Steps to Fixing a Drupal contributed module issue
+## Steps to Fixing a Drupal Contributed Module Issue / Bug
 * Prerequistes
 * GitLab tutorial
 * Why Drupal decided to use Gitlab
