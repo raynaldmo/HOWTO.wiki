@@ -874,10 +874,10 @@ drush cim --preview=diff
 * To prevent _HTTP Host header spoofing_ see
   * [Trusted Host settings](https://www.drupal.org/node/1992030)
   * [Where Is the base_url Option in Drupal 8?](https://x-team.com/blog/base_url-drupal-8/)
-* [Drupal file upload by anonymous or untrusted users into public file systems](https://www.drupal.org/psa-2016-003)
 
 ## Private File System
-* Set path in settings.php file
+* See [Drupal file upload by anonymous or untrusted users into public file systems](https://www.drupal.org/psa-2016-003) Private File System use case
+* Set private file system path in site ```settings.php``` file
 * Path  must exist outside of your web root directory (```web```) 
 ```
 $settings['file_private_path'] = $app_root . '/../private';
