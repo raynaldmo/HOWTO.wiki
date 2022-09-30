@@ -114,24 +114,24 @@ Table of Contents
 * Fast by default
   * JavaScript and CSS aggregation is turned on by default   
 
-### HTML5
+## HTML5
 * Markup in D8 core is all HTML5
   * HTML5 tags are used: header, nav, article etc.
   * HTML5 input types are used: phone, date, email etc.
 
-### CSS Architecture
+## CSS Architecture
 * Based on [SMACSS](https://smacss.com/) (Scalable and Modular Architecture for CSS) and [BEM](http://getbem.com/)  
 * Theme development options (sub-theme or not)
   * Core -> Classy -> Bartik
   * Core -> Classy -> Your-custom-theme
   * Core -> Your-custom-theme
 
-### Twig
+## Twig
 * Basically a way to output variables inside HTML
 * Replaces ```phptemplate```
 * By default sanitizes all dynamic content
 
-### Modern best practices for CSS & JS
+## Modern best practices for CSS & JS
 * JavaScript defined and included as libraries
   * Defined in ```system.libraries.yml``` file
 * Inclusion of 3rd party libraries: ```Modernizer```, ```underscore.js```, ```backbone.js```
@@ -204,7 +204,6 @@ Table of Contents
 
 ## Multilingual Support
 * [Drupal 8 Multilingual APIs](https://lingotek.com/ebook-drupal-8-multilingual-apis) 
-
 
 # Drupal 8 E-commerce
 * [Ecwid Review: Ecommerce For Any Website](https://www.websitetooltester.com/en/reviews/ecwid-review/)
