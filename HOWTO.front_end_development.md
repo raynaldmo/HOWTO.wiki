@@ -1606,6 +1606,7 @@ rather than a third-party server or CDN
 * Using ```background-image``` property for an image makes image easier to position and size
 
 ### Image Styling
+* [How to center image horizontally within a div element](https://stackoverflow.com/questions/10989238/how-to-center-image-horizontally-within-a-div-element)
 * Image with ```<img>``` tag
 * Best practice is to always use container (```<div>``` or other element) to wrap image
 * Image container must be block or inline-block element (for image to honor width or height setting)
@@ -1756,7 +1757,7 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 
 ## Scalable Vector Graphics (SVG)
 * SVG is basically an image format
-* SVG is different then bitmap image formats like JPEG and GI
+* SVG is different then bitmap image formats like JPEG, PNG or GIF
   * SVG images can be created and edited with any text editor
   * SVG images can be searched, indexed, scripted, and compressed
   * SVG images are scalable
