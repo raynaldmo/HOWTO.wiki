@@ -1,4 +1,3 @@
-   * [Table of Contents](#table-of-contents)  
    * [Drupal 8 Resources](#drupal-8-resources)  
    * [Drupal Migration](#drupal-migration)  
    * [Drupal 8 Improvements](#drupal-8-improvements)  
