@@ -1685,6 +1685,7 @@ TBD
 * [How to fix "The following module is missing from the file system..." warning messages](https://www.drupal.org/node/2487215)  
 
 # Developing for Drupal
+* NOTE: The following links are being reviewed
 * [Developing for Drupal](https://www.drupal.org/docs/develop)
 * [Drupal.org - Getting Involved Guide](https://www.drupal.org/getting-involved-guide)  
 * [Getting started with Git on Drupal.org](https://www.drupal.org/node/1013552)  
@@ -1695,6 +1696,14 @@ TBD
 * [Applying and Creating Patches with Git](https://drupalize.me/videos/applying-and-creating-patches-git?p=1173)  
 * [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
 * [Maintaining contrib modules using drush qd and PHPStorm](https://www.achieveinternet.com/enterprise-drupal-blogs/maintaining-contrib-modules-using-drush-qd-and-phpstorm)
+## GitLab Links
+* _TBD_
+ 
+## GitHub Links (for comparison to GitLab)
+* [GitHub | Pull Requests](https://docs.github.com/en/pull-requests)
+
+## Other Links
+* [Greg Boggs / Drupal Merge Requests](https://www.gregboggs.com/drupal-merge-requests/)
 
 ## Steps to Fixing a Drupal Contributed Module Issue / Bug
 * Prerequistes
@@ -1733,7 +1742,8 @@ TBD
 * Step 5 - Write and commit code to fix issue
   * Run code sniffer
 * Step 6 - Submit Merge Request
-
+* Step 7 - Create a patch from Merge Request
+  *
 
 # Automated Testing
 [Drupalize.me | Automated Testing in Drupal](https://drupalize.me/series/automated-testing-drupal)
