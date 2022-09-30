@@ -308,25 +308,23 @@ Table of Contents
   * [How to Export/Import Menus, Custom Blocks & Taxonomies with the Structure Sync Module](https://www.specbee.com/blogs/export-import-menus-customblocks-taxonomies-drupal9-8-structure-sync-module)
 * [Menu Import and Export](https://www.drupal.org/project/menu_export)
 
-
 ## Planning
 _TBD_
 
-## Content / Content Types
+# Content / Content Types
 * [How to Install CKEditor Plugins in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-install-ckeditor-plugins-in-drupal-8/)
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 
-### Display and View Modes
+## Display and View Modes
 * [Display Modes: View Modes and Form Modes](https://www.drupal.org/node/2511722)
 * [What are View Modes](https://www.ostraining.com/blog/drupal/what-are-view-modes-in-drupal-8/)
 
-### Content Moderation
+## Content Moderation
 * [Easy and Effective Content Moderation](https://www.specbee.com/blogs/content-moderation-drupal-9)
 * Enable the ```Workflows``` and ```Content Moderation``` core modules
 
-
-## Layout Options
+# Layout Options
 * [How to Implement Layouts using Bootstrap Layouts in Drupal 8](https://www.webwash.net/implement-bootstrap-layouts-drupal-8/)  
 * [New in core: a layout builder for Drupal 8.5.0](https://www.previousnext.com.au/blog/new-core-layout-builder-drupal-850)  
 * Drupal Layout System Fundamentals
@@ -341,15 +339,15 @@ _TBD_
   * [Flexible Page Layouts and Elements with Paragraphs](https://www.youtube.com/watch?v=7R4Hsf19wCU)  
   * [Paragraphs in Drupal 8](https://www.youtube.com/watch?v=ZkK_w4C2nU4)
 
-### Twig Templates  
+## Twig Templates  
 * [Twig Templates](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#twig-templates)
 * Using a custom Twig template for layout gives complete control of the layout - but requires  
 theming expertise
 
-### WYSIWYG / CKEditor Templates
+## WYSIWYG / CKEditor Templates
 _TBD_
 
-### UI Based Layout Options
+## UI Based Layout Options
 * Using a UI based Layout tool requires no theming expertise but provides less flexibility than using a 
 custom Twig template
 * Use a UI based Layout tool  to control the layout of **any** _Entity_
@@ -401,14 +399,13 @@ custom Twig template
 * [Buttons not appearing for CKEditor](https://www.drupal.org/project/drupal/issues/2649546)
   * See explanation #4
 
-## Menus
+# Menus
 * [How to add a Login / Logout link in Main navigation menu](https://drupal.stackexchange.com/questions/206601/how-to-add-a-login-logout-link-in-main-navigation-menu)
   * Login / Logout links are part of the _User Account Menu_ block
   * Place this block in the desired _Region_
 * [How to Set Up Dropdown Menus in Drupal 8](https://www.ostraining.com/blog/drupal/dropdown-menus-drupal-8/)
 
-
-## Forms
+# Forms
 * [Custom Contact Forms](https://www.webwash.net/build-a-blog-in-drupal-8-custom-contact-forms/)
 * [How to Create a Contact Form with Webform in Drupal 8](https://www.ostraining.com/blog/drupal/how-to-create-a-contact-form/)
 * [Getting Started with Webform in Drupal 8](https://www.webwash.net/getting-started-webform-drupal-8/)
@@ -416,7 +413,7 @@ custom Twig template
 * [Placing the Contact form in a block in Drupal 8](https://www.peacog.com/drupal-blog/placing-contact-form-block-drupal-8)
 * [Contact Storage Messages View](https://www.drupal.org/node/2718407)
 
-## Views
+# Views
 * [OsTraining | All the Drupal Views Module Classes](https://www.ostraining.com/drupal-7-classes/views/)
 * [Drupalize.me | Views Courses](https://drupalize.me/topic/display-content-views)
 * [Custom Sorting in Drupal Tutorial](https://evolvingweb.ca/blog/custom-sorting-drupal-tutorial)
@@ -429,7 +426,7 @@ custom Twig template
   * Configure how you will output the data using a _Display_
   * Tell Views how to format the data using a _Display Format_
 
-### View Type   
+## View Type   
 * View Type selects what Views is building a list of
   * Content (most views display content)
   * Content Revisions
@@ -444,7 +441,7 @@ custom Twig template
 * **TIP:** If your view will use _Relationships_, use _View Type_ that has references to other 
 entities, rather than the View Type that has references to it. This will generate more efficient SQL queries.
 
-### Displays
+## Displays
 * Displays is how _**Views**_ presents or "packages" your data  
 * Master
   * Useful when you have two or more displays and want to make a change to all of them.
@@ -464,7 +461,7 @@ entities, rather than the View Type that has references to it. This will generat
 * **TIP:** It's better to have separate views with one or two _Displays_ than have a 
 single view with lots of _Displays_.
 
-### Display Formats
+## Display Formats
 * Tell Views how to _format_ data
 * D8 has four built-in Display Formats - modules can add more
 * Unformatted List
@@ -483,7 +480,7 @@ single view with lots of _Displays_.
     * Uses Drupal's built-in rendering of the entity and content/entity _Display Mode_
   * Search 
 
-### Sorting
+## Sorting
 * [ Drupal 8 - Views - Sort by taxonomy term name ](https://openwritings.net/pg/drupal/drupal-8-views-sort-taxonomy-term-name)
 * Sorting lets you specify the order you want your results to be displayed
 * Configure via _SORT CRITERIA_ in Views UI
@@ -492,7 +489,7 @@ single view with lots of _Displays_.
 * Exposed sort fields
   * Displays sort criteria in a select list for users
 
-### Filtering
+## Filtering
 * Filters are a way of selecting information when Views creates a query
 * Filters map to SQL query 'WHERE' clause
 * Configure via FILTER CRITERIA in Views UI
@@ -502,7 +499,8 @@ single view with lots of _Displays_.
   * NOTE: For Drupal 9 jQuery UI Touch Punch libary (jquery.ui.touch-punch.min.js) is required   
           Download it (https://github.com/furf/jquery-ui-touch-punch) and place it in the libraries folder (```/libraries```) 
   * [Better Exposed Filters Handbook](https://www.drupal.org/node/766974)
-### Contextual Filters
+
+## Contextual Filters
 * Filters require the site builder to select the value(s) to filter on and/or expose filter(s) to users  
 * This can lead to single view with many displays - each with different filter criteria  
 * Using _**Contextual filtering**_ is a better way
@@ -520,7 +518,7 @@ single view with lots of _Displays_.
   * What the filter should do if value is in URL (includes any default value)
   * Other options that are independent of how the value gets set
 
-### Relationships
+## Relationships
 * **_Relationships implement SQL JOINs for Views_**
 * Relationships come into play when content has an _Entity_ references (user, media, taxonomy term etc.)  
 * Without a relationship, only the ID of the entity that is referenced can be displayed
@@ -533,7 +531,7 @@ single view with lots of _Displays_.
     contextual filter
   * Then add/configure contextual filter
 
-### Field Rewrites
+## Field Rewrites
 * [How to Rewrite the Output of Views Fields in Drupal](https://ostraining.com/blog/drupal/how-to-rewrite-the-output-of-views-fields/)
 * In a view, click on a field to bring up modal, open "REWRITE RESULTS" and "REPLACEMENT PATTERNS" drop-downs
 * Options
@@ -543,7 +541,7 @@ single view with lots of _Displays_.
 * If-then-else conditional rewrites
   * Use when you'd like to display one of two different fields depending on some condition
 
-### Customizing Views
+## Customizing Views
 * These settings are in the middle column settings in _Views_
   * Display(Page, Block, Attachment, Embed) settings
   * Header
@@ -551,7 +549,7 @@ single view with lots of _Displays_.
   * No Results Behavior
   * Pager
 
-### Advanced View Settings
+## Advanced View Settings
 * Exposed Form
   * Exposed form in block - puts exposed filters in a block instead of being part of the view
     * **TIP:** If enabled, may need to enable "Use AJAX" 
@@ -573,10 +571,10 @@ single view with lots of _Displays_.
   * CSS class
     * Sets CSS class(es) on the outermost div of a View
 
-### Theming Views
+## Theming Views
 * [Theming Views](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#theming-views)
 
-### Views Add-on modules
+## Views Add-on modules
 * [Views Slideshow](https://www.drupal.org/project/views_slideshow)  
 * [Views Infinite Scroll](https://www.drupal.org/project/views_infinite_scroll)  
 * [Views Accordion](https://www.drupal.org/project/views_accordion)  
@@ -584,13 +582,13 @@ single view with lots of _Displays_.
   * Allows you to embed a View as a field in another View 
 * [Simple Timeline](https://www.drupal.org/project/simple_timeline)  
 
-## Tokens
+# Tokens
 * [How to Use Tokens in Drupal Fields](https://ostraining.com/blog/drupal/tokens-in-drupal-fields/)
 * To use _Tokens_ - 
   * Enable the core Token module
   * Add and Install [Token Filter](https://www.drupal.org/project/token_filter) contrib module
 
-## File Management
+# File Management
 * [Preventing Drupal Headaches! The file field](https://www.acquia.com/blog/preventing-drupal-headaches-file-field)
 * [File Upload Secure Validator | Drupal.org](https://www.drupal.org/project/file_upload_secure_validator)
 * [File Delete (D8/D9) | Drupal.org](https://www.drupal.org/project/file_delete)
@@ -604,7 +602,7 @@ single view with lots of _Displays_.
 * [Audit Files](https://www.drupal.org/project/auditfiles)
 * [Fancy File Delete](https://www.drupal.org/project/fancy_file_delete)
 
-## Media Management
+# Media Management
 * [Drupal Media Initiative](https://www.drupal.org/about/strategic-initiatives/media) 
 * Traditionally Drupal has been weak when it comes to Media Management and has left it  
 to contrib modules to handle media assets. 
@@ -619,7 +617,7 @@ to contrib modules to handle media assets.
   * Allow users to easily browse stored media
   * Allow users to easily embed media into any content
 
-### Before Drupal 8.8
+## Before Drupal 8.8
 * [How to Use the New Media Features in Drupal 8.4](https://www.ostraining.com/blog/drupal/media-drupal-8/)  
 * [Reusable Images and Files with Media Bundles in Drupal 8](https://www.ostraining.com/blog/drupal/media-bundles/)   
 * [How to Manage Media Assets in Drupal 8](https://www.webwash.net/manage-media-assets-drupal-8/)  
@@ -657,7 +655,7 @@ to contrib modules to handle media assets.
     * Entity Embed + URL Embed provide a standardized solution for embedding any entity or remote URL content
     * Creates Embed button in WYSIWYG editor toolbar
  
-#### Manage Images and Videos
+### Manage Images and Videos
 * Download and enable the following contrib modules
 * Media Entity
   * Creates Media bundles page (/admin/structure/media)  
@@ -671,7 +669,7 @@ to contrib modules to handle media assets.
 * [Inline Entity Form](https://www.drupal.org/project/inline_entity_form)
 * [Ctools](https://www.drupal.org/project/ctools)  
 
-### After Drupal 8.8
+## After Drupal 8.8
 * [D8 Media Core module](https://www.drupal.org/docs/8/core/modules/media)  
 * [Learn Drupal 8 Media Module](https://www.ostraining.com/class/learn-drupal-8-media-module/)
 * [ Managing Media Assets using Core Media in Drupal 8](https://www.webwash.net/managing-media-assets-using-core-media-in-drupal/)
@@ -683,6 +681,25 @@ to contrib modules to handle media assets.
   * Media and Media Library modules together replace the Entity Embed module
 * Go to  ```/admin/content/media``` to add media (images, videos, PDF files, etc.)
 * Go to  ```/admin/structure/media``` to add new media type
+
+# Image Management
+* [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
+* Image Size
+  * [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
+  * [7 Ways that You Can Reduce Image Size on a Drupal Site](https://www.optasy.com/blog/7-ways-you-can-reduce-image-size-large-scale-drupal-site-lot-images)
+  * [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201)
+* Image Cropping
+  * [Drupal 8 Image Widget Crop](https://www.youtube.com/playlist?list=PLI6celP4IrvIxFoSGRlsNizmG7NgS2axJ)
+  * [Image Cropping in Drupal with the Focal Point Module](https://www.youtube.com/watch?v=VomfkogYOjc)
+  * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
+* Image Effects
+  * [Image effects](https://www.drupal.org/project/image_effects)
+  * Greatly improves the things you can do to your images within your Drupal image styles
+    * See this [readme](https://git.drupalcode.org/project/image_effects/blob/HEAD/README.md#n6) 
+
+## Background Images
+* [Background Image Modules](https://www.drupal.org/node/2117599)
+* [Field Group Background](https://www.drupal.org/project/field_group_background_image)
 
 ## Image Styles
 * [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html) 
@@ -731,25 +748,6 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [Setup Responsive Images in Drupal 8 - A Step-by-Step Guide](https://www.specbee.com/blogs/setup-responsive-images-drupal-8-step-step-guide)
 * [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8) 
 
-## Image Management
-* [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
-* Image Size
-  * [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
-  * [7 Ways that You Can Reduce Image Size on a Drupal Site](https://www.optasy.com/blog/7-ways-you-can-reduce-image-size-large-scale-drupal-site-lot-images)
-  * [Better image optimization in Drupal](https://www.previousnext.com.au/blog/better-image-optimisation-drupal?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180201)
-* Image Cropping
-  * [Drupal 8 Image Widget Crop](https://www.youtube.com/playlist?list=PLI6celP4IrvIxFoSGRlsNizmG7NgS2axJ)
-  * [Image Cropping in Drupal with the Focal Point Module](https://www.youtube.com/watch?v=VomfkogYOjc)
-  * [Using the Focal Point Module for Images in Drupal 8](https://www.ostraining.com/blog/drupal/focal-point/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171109)  
-* Image Effects
-  * [Image effects](https://www.drupal.org/project/image_effects)
-  * Greatly improves the things you can do to your images within your Drupal image styles
-    * See this [readme](https://git.drupalcode.org/project/image_effects/blob/HEAD/README.md#n6) 
-
-## Background Images
-* [Background Image Modules](https://www.drupal.org/node/2117599)
-* [Field Group Background](https://www.drupal.org/project/field_group_background_image)
-
 ## Image Sliders
 * [Owl Carousel v2](https://owlcarousel2.github.io/OwlCarousel2/index.html)
 * [Owl Carousel v1](https://www.jqueryscript.net/demo/Powerful-Customizable-jQuery-Carousel-Slider-OWL-Carousel/)
@@ -759,20 +757,20 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [Colorbox](https://www.drupal.org/project/colorbox)
 * [Colorbox - a jQuery lightbox](https://www.jacklmoore.com/colorbox/) 
 
-## Email Management
+# Email Management
 * [Sending email from Drupal more reliably](https://www.drupalaid.com/blog/sending-email-drupal-more-reliably)
 * [SMTP Authentication Support](https://www.drupal.org/project/smtp)
 * [Mail System](https://www.drupal.org/project/mailsystem)
 * [Getting Started with Mailchimp in Drupal](https://www.webwash.net/getting-started-with-mailchimp-in-drupal/)
 * [Adding a MailChimp Newsletter to Your Drupal Site](https://www.ostraining.com/blog/drupal/adding-mailchimp-newsletter/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20171104)  
 
-## Social Media
+# Social Media
 * [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links)
   * [Social Media Links Field: views plugin missing](https://www.drupal.org/project/social_media_links/issues/2975770#comment-12652102)
 * [AddToAny Share Buttons](https://www.drupal.org/project/addtoany)
 * [How to add Social Media Icons to a Drupal 8 Website](https://opensenselabs.com/blog/tech/add-social-media-icon-drupal-8)
 
-## People / Users
+# People / Users
 * [How to Build User Profiles With Fields in Drupal 8](https://www.ostraining.com/blog/drupal/user-profiles-drupal-8/)
 * [User access & authentication modules](https://www.drupal.org/project/project_module?page=1&f%5B0%5D=im_vid_44%3A13028&f%5B1%5D=im_vid_46%3A9988&f%5B2%5D=im_vid_3%3A74&f%5B3%5D=sm_core_compatibility%3A9&f%5B4%5D=sm_field_project_type%3Afull&f%5B5%5D=bs_project_release_has_full%3Atrue&f%5B6%5D=sm_field_security_advisory_cover%3Acovered&text=&solrsort=iss_project_release_usage%20desc&op=Search)
 * [Password Eye](https://www.drupal.org/project/password_eye)
@@ -783,18 +781,23 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [Redirect after login](https://www.drupal.org/project/redirect_after_login)
 * [Mail Login](https://www.drupal.org/project/mail_login)
 
-## Search
+# Search
+* [Building amazing searches with Search API](https://youtu.be/ZVuR9QTBAGY)  
+* [Drupal 8 Module of the Week: Search API](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-search-api/29/03/2016/10201)  
+* [How to Implement Faceted search with Solr in Drupal 8](http://valuebound.com/resources/blog/how-to-implement-faceted-search-solr-drupal-8?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
+* [Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)  
+*[Search (drupalize.me)](https://drupalize.me/topic/search)  
+
 ## Core Search
 * [ Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)
 * [How to Create a Search Page in Drupal 8](https://www.webwash.net/how-to-create-a-search-page-in-drupal-8/)
 * Search page configuration is located at ```admin/config/search/pages```
 * Drupal creates two search pages by default ```search/node``` and ```search/user```
+
 ## Search API
 * [Search, Search API and Theming Search Results](https://subscription.packtpub.com/book/web_development/9781782168737/11)
 
-## Manage
-
-### Configuration Management
+# Configuration Management
 * [Configuration Split](https://www.drupal.org/project/config_split)
   * [Set up and Use Configuration Split Module](https://drupalize.me/tutorial/set-and-use-configuration-split-module?p=2458)
 * [Config Ignore](https://www.drupal.org/project/config_ignore)
@@ -846,7 +849,7 @@ git pull
 # preview and apply changes
 drush cim --preview=diff
 ```
-## Cron
+# Cron
 * [Setting up cron (D7)](https://www.drupal.org/docs/7/setting-up-cron)  
 * [Cron automated tasks](https://www.drupal.org/docs/8/cron-automated-tasks)
 * Cron is a daemon that executes commands at specified intervals. These commands are called "cron jobs"
@@ -854,14 +857,7 @@ drush cim --preview=diff
   * Usually it's better to run the cron daemon on web server
 * Out of the box Drupal Cron doesn't support running individual cron jobs use [Ultimate Cron](https://www.drupal.org/project/ultimate_cron) for this functionality
 
-## Search
-[Building amazing searches with Search API](https://youtu.be/ZVuR9QTBAGY)  
-[Drupal 8 Module of the Week: Search API](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-search-api/29/03/2016/10201)  
-[How to Implement Faceted search with Solr in Drupal 8](http://valuebound.com/resources/blog/how-to-implement-faceted-search-solr-drupal-8?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
-[Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)  
-[Search (drupalize.me)](https://drupalize.me/topic/search)  
-
-# Drupal Security
+# Security
 * [Useful Tips for Securing your Drupal Site](https://www.ostraining.com/blog/drupal/useful-tips-for-securing-your-drupal-site/)
 * [How to Keep Drupal 8 Sites Safe](https://www.ostraining.com/class/drupal-8-security/)
 * [15 Drupal Security Best Practices – Step-By-Step Guide 2021](https://www.getastra.com/blog/drupal-security/drupal-security-guide/)
@@ -908,7 +904,7 @@ for any organization in the world, serving individuals from the European Union
 
 # Drupal Development and Tools
 
-## Drupal Composer
+# Drupal Composer
 * [Drupal Composer](http://drupal-composer.org/)  
 * [Using Composer](https://www.drupal.org/docs/develop/using-composer)  
 * [Tips for Managing Drupal 8 projects with Composer](https://www.jeffgeerling.com/blog/2017/tips-managing-drupal-8-projects-composer)  
@@ -922,7 +918,7 @@ for any organization in the world, serving individuals from the European Union
 * [Updating drupal/core with Composer - but Drupal core doesn't update](https://www.jeffgeerling.com/blog/2018/updating-drupalcore-composer-drupal-core-doesnt-update?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_332_03_29_2018)  
 * [USING `COMPOSER OUTDATED` TO MANAGE DRUPAL DEPENDENCIES](https://chromatichq.com/blog/using-composer-outdated-manage-drupal-dependencies?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_332_03_29_2018)  
 
-### Version patterns
+## Version patterns
 * Latest stable version that is greater than or equal to 1.0
   * Use ^1.0
 * Always dev version (ignore stable versions)
@@ -930,7 +926,7 @@ for any organization in the world, serving individuals from the European Union
 * Exact version
   * Use 1.14 etc.
 
-### Caret (^) vs Tilde (~)
+## Caret (^) vs Tilde (~)
 * Tilde only allows the last specified number to change
 * Caret follows semantic versioning, so everything after the
 "major" version number can change
@@ -946,7 +942,7 @@ for any organization in the world, serving individuals from the European Union
 * Both operators tell Composer 'use at least this version or higher', but the ~ says "stay within the same minor release (8.3.x)", while the ^ says "stay within the same major release (all releases up to, but not including, 9.0.0)".
 * _**For Drupal modules use Caret when specifying versions**_
 
-### Adding a New Module
+## Adding a New Module
 ```bash 
 # Download and add version 1.0 or whatever is the latest release in 
 # the 8.x-1.x release series 
@@ -966,7 +962,7 @@ composer require "drupal/modulename:1.x-dev"
 # version 1.17
 composer require "drupal/modulename:^1.0 != 1.17"
 ```
-### Updating Modules
+## Updating Modules
 * See what modules need updating
 ```
 composer outdated "drupal/*"
@@ -985,7 +981,7 @@ drush cst
 drush cex
 drush cr
 ```
-### Removing Modules
+## Removing Modules
 ```
 # Un-install module first
 drush pmu -y modulename
@@ -994,7 +990,7 @@ drush pmu -y modulename
 composer remove drupal/modulename
 ```
 
-### Development Dependencies
+## Development Dependencies
 ```bash
 # Use --dev flag. Module will be put in require-dev section
 composer require --dev drupal/modulename
@@ -1003,7 +999,7 @@ composer require --dev drupal/modulename
 composer install --no-dev
 ```
 
-### Patching Modules
+## Patching Modules
 * [ cweagans / composer-patches ](https://github.com/cweagans/composer-patches)
 * [Composer-Patches: The Dependency You Never Knew You Needed ](https://www.mediacurrent.com/blog/composer-patches-dependency-your-project-needs/)
 * Steps
@@ -1034,7 +1030,7 @@ composer install --no-dev
     }
     ...       
 ```
-### Regenerate Lock File
+## Regenerate Lock File
 * Validate ```composer.json``` file
 ```
 composer validate
@@ -1044,7 +1040,7 @@ composer validate
 composer update nothing OR
 composer update --lock
 ```
-### Updating Drupal Core
+## Updating Drupal Core
 * [Drupal Core Release Schedule](https://www.drupal.org/about/core/policies/core-release-cycles/schedule)
 * [Releases for Drupal Core](https://www.drupal.org/project/drupal/releases)
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
@@ -1070,9 +1066,10 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencies
 ```
 
-### Site Update Workflow
+# Site Update Workflow
 * Check [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)
-#### On Local Site
+
+## On Local Site
 * _**Perform site backup**_
 * Run ```composer outdated "drupal/*"``` - should show outdated Drupal core and modules
 * Go to [Drupal core releases](https://www.drupal.org/project/drupal/releases/)
@@ -1098,7 +1095,7 @@ composer update "drupal/*" --with-all-dependencies
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
 * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
 
-#### On Production (or Staging) Site
+## On Production (or Staging) Site
 1. ```git pull```
 2. ```drush updbst```
 3. ```drush updb (if required)```
@@ -1114,16 +1111,16 @@ is missing from your site. More information about this error```
 ```
 * Also see https://www.drupal.org/node/3137656
 
-#### Content
+## Content
 * Use rsync script
 
-## Drupal Console
+# Drupal Console
 * [Drupal Console Documentation](https://drupalconsole.com/docs/en/getting/composer) 
 * [Learning Drupal 8 using Drupal Console](https://drupalize.me/blog/201507/learning-drupal-8-boilerplate-code)  
 * [Introduction to Drush and Drupal Console](https://pantheon.io/introduction-drush-and-drupal-console)
 * Latest fixes: https://github.com/hechoendrupal/drupal-console/releases/tag/1.9.9  
 
-## Drush
+# Drush
 * [Drush.org](https://www.drush.org/latest/)
 * [Drush - GitHub](https://github.com/drush-ops/drush)  
 * [Drush  - GitHub/releases](https://github.com/drush-ops/drush/releases)  
@@ -1132,7 +1129,7 @@ is missing from your site. More information about this error```
 * [Switching Drush Versions](https://www.lullabot.com/articles/switching-drush-versions)
 * [Debugging Drush commands with Xdebug and PHPStorm](https://www.lullabot.com/articles/debugging-drush-commands-with-xdebug-and-phpstorm)  
 
-### Drush Scripts
+## Drush Scripts
 * Use drush php-script command (alias drush scr)
 ```
 # cat error.php
@@ -1143,12 +1140,12 @@ is missing from your site. More information about this error```
 # Execute script
 drush <optional-site-alias> scr error --script-path=/var/www/html/drush-scripts
 ```
-### Export Site Database
+## Export Site Database
 ```
 # run from site <project_root> e.g public_html/
 drush sql:dump --gzip --result-file=../Development/db/08-01-2021.sql
 ```
-### Import Site Database
+## Import Site Database
 ``` bash
 # run from site <project_root> e.g public_html/
 # drop existing database
@@ -1161,11 +1158,11 @@ drush sql-create
 gunzip -c Development/db/08-27-2021.sql.gz | ddev drush sqlc
 
 ```
-###  Export / Import Archive
+##  Export / Import Archive
 ``` bash
 drush ard --destination=Development/backups/08-01-2021-backup.tar --tar-options="--exclude=.git"
 ```
-#### Restore archive
+## Restore archive
 ```
 drush archive-restore Development/backups/08-01-2021-backup.tar --destination="<project_root>" --overwrite --db-url=mysql://<db_user>:<db_passwd>@localhost/<db_name>
 ```
