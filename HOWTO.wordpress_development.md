@@ -74,6 +74,7 @@
 * [WordPress Stack Exchange](https://wordpress.stackexchange.com/)
 * [WordPress Codex](https://codex.wordpress.org/)
 * [WordPress Local Development Without the Uploads Directory](https://markjaquith.com/2020/05/wordpress-local-dev-without-uploads/)
+* [The Ultimate Guide to Migrating from Drupal to WordPress](https://toolset.com/documentation/programmer-reference/guide-drupal-developers-switching-wordpress/#chapter-12-costs-of-using-drupal-vs-wordpress)
 
 # WordPress Development Course List
 * [OSTraining WordPress Theme Courses](https://www.ostraining.com/wordpress-classes/themes/)
