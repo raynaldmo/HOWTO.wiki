@@ -1756,6 +1756,8 @@ the ```linear-gradient()``` or ```radial-gradient()``` function
 ```
 
 ## Scalable Vector Graphics (SVG)
+* [How to Use SVG Images in CSS and HTML – A Tutorial for Beginners](https://www.freecodecamp.org/news/use-svg-images-in-css-html/amp/)
+* [Adding SVG to your pages](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Adding_vector_graphics_to_the_Web#adding_svg_to_your_pages)
 * SVG is basically an image format
 * SVG is different then bitmap image formats like JPEG, PNG or GIF
   * SVG images can be created and edited with any text editor
