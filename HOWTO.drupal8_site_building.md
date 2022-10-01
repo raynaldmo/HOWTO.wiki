@@ -316,6 +316,7 @@
 * [Structure Sync](https://www.drupal.org/project/structure_sync)
   * [How to Export/Import Menus, Custom Blocks & Taxonomies with the Structure Sync Module](https://www.specbee.com/blogs/export-import-menus-customblocks-taxonomies-drupal9-8-structure-sync-module)
 * [Menu Import and Export](https://www.drupal.org/project/menu_export)
+* [SVG Image Field](https://www.drupal.org/project/svg_image_field)
 
 ## Planning
 _TBD_
