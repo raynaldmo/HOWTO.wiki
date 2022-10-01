@@ -1651,6 +1651,12 @@ via the ```$sandbox``` parameter
 * [How to create views programmatically in Drupal 8](http://subhojit777.in/create-views-programatically-drupal8/)  
 * [Alter an existing view definition](https://drupal.stackexchange.com/questions/214488/alter-an-existing-view-definition)  
 * [Creating a custom Views field in Drupal 8](https://www.webomelette.com/creating-custom-views-field-drupal-8)
+* Views is a tool for creating and displaying lists of data
+* This data can be almost anything, but the majority of the time entities are used
+*  ```Drupal\views\EntityViewsData:getViewsData()``` is the base handler Content Entities use to expose their data to views
+* Contents entities can provide their own views handler -  
+for example Node Entity (```Node.php```) uses ```Drupal\node\NodeViewsData:getViewsData```
+
 
 ## UUID
 * [UUID Tutorial](https://www.youtube.com/watch?v=VavxBLYL9oI)
