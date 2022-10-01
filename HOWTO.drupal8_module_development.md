@@ -226,9 +226,8 @@ drush gen event-subscriber
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
 * [d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
 * Plugins are one of the main ways a module can add new features
-* Plugins provide new functionality (i.e. add new Image style effect) in an extensible way
-  * Plugins replace fD6/D7 info hooks ```hook_info()```
-  * Provide a way of implementing interchangeable pieces of functionality
+* Plugins are a standardized way to provide new functionality (i.e. add new Image style effect)
+* Before Plugins (in D6/D7) ```hook_info()``` was used - this was a messy solution
 * If a certain functionality needs user configuration, a _**Plugin**_ should be used. otherwise a _**Service**_ may be
   more appropriate
 * Drupal functionality that use Plugins
@@ -1651,11 +1650,12 @@ via the ```$sandbox``` parameter
 * [How to create views programmatically in Drupal 8](http://subhojit777.in/create-views-programatically-drupal8/)  
 * [Alter an existing view definition](https://drupal.stackexchange.com/questions/214488/alter-an-existing-view-definition)  
 * [Creating a custom Views field in Drupal 8](https://www.webomelette.com/creating-custom-views-field-drupal-8)
+* [Drupalize.me | Views for Developers](https://drupalize.me/series/views-developers)
 * Views is a tool for creating and displaying lists of data
 * This data can be almost anything, but the majority of the time entities are used
-*  ```Drupal\views\EntityViewsData:getViewsData()``` is the base handler Content Entities use to expose their data to views
+*  ```Drupal\views\EntityViewsData:getViewsData()``` is the base handler _Content entities_ use to expose their data to views
 * Contents entities can provide their own views handler -  
-for example Node Entity (```Node.php```) uses ```Drupal\node\NodeViewsData:getViewsData```
+for example Node Entity (```Node.php```) uses ```Drupal\node\NodeViewsData:getViewsData()```
 
 
 ## UUID
