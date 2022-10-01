@@ -1300,7 +1300,7 @@ function MODULE_theme($existing, $type, $theme, $path) {
     ],
     'salutation_message__overridden' => [
       'template' => 'salutation-message--overridden',
-      'base hook' => 'salutation_message',   // <==== base hook key
+      'base hook' => 'salutation_message',   // <==== base hook key needed for hook_theme_suggestions_HOOK_alter() to work
     ],
   ];
 }
