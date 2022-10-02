@@ -167,38 +167,35 @@ Table of Contents
       * [Forms](#forms)  
       * [Packagist and Composer](#packagist-and-composer)  
       * [Autoloading](#autoloading)  
-# PHP
 * PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open  
 source general-purpose scripting language that is especially suited for web  
 development and can be embedded into HTML
 
-#### Links
+# Links
 * [PHP The Right Way](http://www.phptherightway.com/)  
 * [DesignPatternsPHP](http://designpatternsphp.readthedocs.io/en/latest/README.html) 
 
-## Command Line Usage
+# Command Line Usage
 * [Using PHP from the command line](https://www.php.net/manual/en/features.commandline.php)
 
-## PHP Tags
+# PHP Tags
 * When PHP parses a file, it looks for opening and closing tags, which are :  
 ```<?php and ?>```  
 
 * These tags tell PHP to start and stop interpreting the code between them.
 
-### Short tags
+## Short tags
 ```<? echo 'this code is within short tags'; ?>```
 * Code within these tags ```<?= 'some text' ?>``` is a shortcut for this code:  
 ```<? echo 'some text' ?>```
 
-## Variable, Class and Function Names
+# Variable, Class and Function Names
 * In PHP function, keywords and class names are _**case insensitive**_
 * Variable names are _**case sensitive**_ and
   * must start with ```$``` sign
   * can only contain letters, numbers and underscore
 
-
-
-## Data Types
+# Data Types
 * PHP implements 8 data types
 * Four scalar types
 ```
@@ -237,12 +234,12 @@ $newvar = (string)$var;   // cast to string but $var type remains unaffected
 * For _**security (when processing user input for example),**_ use explicit casting  
 or ```settype()``` when data of a certain type is required
 
-### Boolean Type
+## Boolean Type
 * Use constants ```true or false``` (case insensitive)
 ```
 $status = true;
 ```
-#### Converting to boolean
+## Converting to boolean
 * Using cast
 ```
 $x = 100;
@@ -270,7 +267,7 @@ object with zero members
 ```
 * All other values are considered TRUE, including any resource value
 
-### Integer Type
+## Integer Type
 * PHP doesn't support ```unsigned integer```
 * Integer is a number in set  ```{..., -2, -1, 0, 1, 2,... }```
 * Number can be specified in decimal, hex, octal or binary  
@@ -284,7 +281,7 @@ object with zero members
 ```
 var_dump(25/7); // float(3.57142)
 ```
-#### Converting to integer
+## Converting to integer
 * Implicitly convert using cast - similar to ```Number()``` in JavaScript
 ```
 $x = (integer)1.0;  // (int)1.0 also works
@@ -300,21 +297,21 @@ intval ('banana');       // 0
 (int)'10 banana';        // 10
 (int)'banana 10';        // 0
 ```
-#### Convert boolean to integer
+## Convert boolean to integer
 ```
 // TRUE becomes 1, FALSE becomes 0
 $status = true;
 echo intval($status); // 1
 ```
 
-#### Convert float to integer
+## Convert float to integer
 ```
 // floating point number is rounded down
 $f = 3.14;
 echo (int)$f; // 3
 ```
 
-#### Convert string to integer 
+## Convert string to integer 
 * similar to C ```strtod()``` function
 
 * If string contain characters '.', 'e', or 'E' and numeric value fits into integer 
@@ -325,10 +322,10 @@ $x = 1 + 'robin10';      // integer (1)
 $x = 1 + '10robin';      // integer (11)
 $x = 1.0 + "100 apples"; // float(101.0)
 ```
-#### Convert other types (array, object, resource) to integer
+## Convert other types (array, object, resource) to integer
 * Converting from these types to integer is undefined (or may evaluate to 0 or 1)
 
-### Float/Double Type
+## Float/Double Type
 ```
 $f = 1.234;
 $f = 1.2e3;
@@ -340,7 +337,7 @@ $f = 7E-10;
   * Use BC math functions ```bccomp(), bcadd() etc.``` to compare and perform operations  
     on float values
 
-#### Converting to float
+## Converting to float
 * Implicitly convert using cast
 ```
 $f = (float)100;
@@ -354,7 +351,7 @@ echo $f;          // 3.14
 echo gettype($f); // double
 ```
 
-#### Convert boolean to float
+## Convert boolean to float
 ```
 // TRUE becomes 1, FALSE becomes 0
 $status = true;
@@ -365,16 +362,16 @@ $status = false;
 $f = (float)$status;
 echo $f;             // 0 
 ```
-#### Convert integer to float
+## Convert integer to float
 * Use cast or ```floatval()```
 
-#### Convert string to float
+## Convert string to float
 * Use same rule for converting string to integer
 
-#### Convert other types (array, object, resource) to float
+## Convert other types (array, object, resource) to float
 * Converting from these types to float is undefined (or may evaluate to 0 or 1)
 
-### String Type
+## String Type
 * A string is a series of characters, where a character is the same as a byte
 * This means PHP only supports a 256 byte character set and hence does not 
   offer _**native**_ Unicode support
@@ -386,7 +383,7 @@ echo $f;             // 0
   * Heredoc syntax
   * Nowdoc syntax
 
-#### Single quoted string 
+## Single quoted string 
 ```
 echo 'This is a simple string';
 echo 'You can also have embedded newlines  
@@ -411,7 +408,7 @@ echo 'I have $x {$fruit}s';  // I have $x {$fruit}s
 echo "I have $x ${fruit}s";  // I have 100 apples
 ```
 
-#### Double quoted string
+## Double quoted string
 * If a string is double quoted, the following escape character sequences are recognized:
 ```
 \n, \r, \t, \r, \f
@@ -444,7 +441,7 @@ echo "This square is {$square->width}00 centimeters wide"
 echo "Hello $person->name";
 ```
 
-#### Heredoc
+## Heredoc
 * Use for long strings with multiple single or double quotes and/or lots of  
 variables. Quotes don't have to be escaped.
 * Variable parsing/interpolation is done inside a Heredoc
@@ -458,7 +455,7 @@ EOD;
 $echo $str; // Example of "string" spanning 2 lines using heredoc syntax
 ```
 
-#### Nowdoc
+## Nowdoc
 * Nowdocs are to single-quoted strings what Heredocs are to double-quoted  
 strings. 
 * No variable parsing/interpolation is done inside Nowdoc
@@ -469,7 +466,7 @@ Example string of two lines - line 1
 line 2
 EOD;
 ```
-#### Variable parsing
+## Variable parsing
 * Variables in double quoted strings and Heredocs are evaluated/parsed
 ```
 // Ex1 - simple variables
@@ -500,7 +497,7 @@ echo "Hello person->name";  // Hello Raynald
 
 ```
 
-#### Accessing characters in strings
+## Accessing characters in strings
 ```
 $str = 'This is a string';
 echo $str[0]       // T
@@ -533,7 +530,7 @@ echo ord($str[1])  // 98
 echo gettype($str[1])  // string
 ```
 
-#### Converting to string
+## Converting to string
 * Implicitly convert using cast
 ```
 $val = 100;
@@ -555,7 +552,7 @@ $x = 100;
 echo 'This is ' . $x; // This is 100
 ```
 
-#### Convert boolean to string
+## Convert boolean to string
 ```
 // TRUE becomes '1', FALSE becomes "" (empty string)
 ```
@@ -565,7 +562,7 @@ echo 'This is ' . $x; // This is 100
 $x = 100;
 $str = (string)$x; // '100'
 ```
-#### Convert array to string
+## Convert array to string
 ```
 // Array gets converted to string 'Array' and generates
 // PHP Notice
@@ -575,8 +572,7 @@ $x = 100;
 echo "$arr $s $x";  // Array This is a string 100
 PHP Notice:  Array to string conversion 
 ```
-
-#### Convert object to string
+## Convert object to string
 ```
 // Generates fatal error
 // Ex1
@@ -596,33 +592,30 @@ stdClass Object
 echo (string)$obj1;
 PHP Catchable fatal error:  Object of class stdClass could not be converted to string
 ```
-#### Convert null to string
+## Convert null to string
 ```
 // Null gets converted to empty string ""
 ```
 
-#### Comparing Strings
+## Comparing Strings
 * ```==``` converts operands to numbers
 ```
 echo (3 == '3' ? 'yes' : 'no');  // yes
 ```
-
 * ```===``` does not convert operands and is strict comparison
 ```
 echo (3 === '3' ? 'yes' : 'no');  // no
 ```
-
 * ```>, <, >=, <=``` when used in comparison when one operand is a number,
 other operand is converted to number
 ```
 echo (3 < '4' ? 'yes' : 'no');   // yes
 echo (3 > '4' ? 'yes' : 'no');   // no
 ```
-
 * Use ```strcmp()``` and ```strcasecmp()``` to explicitly compare two 
 strings as strings
 
-#### String Functions
+## String Functions
 * Commonly used string functions
 ```
 // convert string to array
@@ -671,7 +664,6 @@ $username = substr($_GET['username'],0,8);
 
 // compare two strings
 strcmp() 
-
 ```
 * String search functions
 ```
@@ -696,7 +688,6 @@ str_replace()     // replace search string with replacement string
 substr_replace()  // replace specified portion of target string
 strtr()           // replace certain characters in target string w/ other chars
 ```
-
 * Formatting strings
 ```
 printf()        // output a formatted string
@@ -710,14 +701,14 @@ number_format() // Format a number with grouped thousands
 nl2br()         // Inserts HTML line breaks before all newlines in a string
 ```
 
-### Array Type
+## Array Type
 * Two types of arrays
   * Indexed  
     * Elements are referenced by ```numeric index```
   * Associative 
     * Elements are referenced by strings - ```$key - $value pair```
 
-#### Indexed array
+## Indexed array
 ```
 // Ex1
 $states = array('Alabama', 'Alaska', 'California', 49 => 'Wisconsin', Wyoming);
