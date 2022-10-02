@@ -1424,7 +1424,10 @@ function cb() {
 call_user_func('cb');
 ```
 
-### Type Conversion
+# Converting Between Data Types
+TBD
+
+# Type Conversion
 * When an operator or a statement expects a value of a certain type  
 but a different type is given, PHP does automatic type conversion
 
