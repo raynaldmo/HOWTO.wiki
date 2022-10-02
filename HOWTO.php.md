@@ -156,7 +156,7 @@
       * [Forms](#forms)  
       * [Packagist and Composer](#packagist-and-composer)  
       * [Autoloading](#autoloading)  
-
+# PHP
 * PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open  
 source general-purpose scripting language that is especially suited for web  
 development and can be embedded into HTML
@@ -171,7 +171,6 @@ development and can be embedded into HTML
 # PHP Tags
 * When PHP parses a file, it looks for opening and closing tags, which are :  
 ```<?php and ?>```  
-
 * These tags tell PHP to start and stop interpreting the code between them.
 
 ## Short tags
@@ -229,7 +228,7 @@ or ```settype()``` when data of a certain type is required
 ```
 $status = true;
 ```
-## Converting to boolean
+### Converting to boolean
 * Using cast
 ```
 $x = 100;
@@ -271,7 +270,7 @@ object with zero members
 ```
 var_dump(25/7); // float(3.57142)
 ```
-## Converting to integer
+### Converting to integer
 * Implicitly convert using cast - similar to ```Number()``` in JavaScript
 ```
 $x = (integer)1.0;  // (int)1.0 also works
@@ -287,21 +286,21 @@ intval ('banana');       // 0
 (int)'10 banana';        // 10
 (int)'banana 10';        // 0
 ```
-## Convert boolean to integer
+### Convert boolean to integer
 ```
 // TRUE becomes 1, FALSE becomes 0
 $status = true;
 echo intval($status); // 1
 ```
 
-## Convert float to integer
+### Convert float to integer
 ```
 // floating point number is rounded down
 $f = 3.14;
 echo (int)$f; // 3
 ```
 
-## Convert string to integer 
+### Convert string to integer 
 * similar to C ```strtod()``` function
 
 * If string contain characters '.', 'e', or 'E' and numeric value fits into integer 
