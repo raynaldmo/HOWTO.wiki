@@ -226,8 +226,9 @@ drush gen event-subscriber
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
 * [d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
 * Plugins are a standardized way to new functionality to a Drupal component (for example add new Views filter)
-* Before Plugins there was no standardized way to implement new components / add to components
-* In D6/D7 used ```hook_info()``` was used for this purpose - this solution wasn't extensible though
+* Before Plugins there was no standardized way to implement new components / add to components -  
+  this led to module developers implementing their own solutions
+* In D6/D7 ```hook_info()``` was somtimes used for this purpose - this solution wasn't extensible though
 * If a certain functionality needs user configuration, a _**Plugin**_ should be used. otherwise a _**Service**_ may be
   more appropriate
 * Drupal components that use Plugins
