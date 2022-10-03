@@ -228,34 +228,6 @@ or ```settype()``` when data of a certain type is required
 ```
 $status = true;
 ```
-### Converting to boolean
-* Using cast
-```
-$x = 100;
-$x_b = (bool)$x;    // 'boolean' keyword can also be used
-echo gettype($x_b); // 'boolean';
-```
-* Cast is most times un-necessary since a _**value is automatically converted**_  
-if an operator, function or control structure requires a boolean argument
-
-* Using ```settype()```
-```
-$x = 100;
-settype($x, 'bool');
-echo $x;          // 1
-echo gettype($x); // 'boolean'
-```
-* When a value of different type is converted to boolean the following are considered ```FALSE```  
-```
-boolean FALSE
-integer 0
-float 0.0
-empty string ""
-array with zero elements
-object with zero members
-```
-* All other values are considered TRUE, including any resource value
-
 ## Integer Type
 * PHP doesn't support ```unsigned integer```
 * Integer is a number in set  ```{..., -2, -1, 0, 1, 2,... }```
@@ -270,50 +242,6 @@ object with zero members
 ```
 var_dump(25/7); // float(3.57142)
 ```
-### Converting to integer
-* Implicitly convert using cast - similar to ```Number()``` in JavaScript
-```
-$x = (integer)1.0;  // (int)1.0 also works
-```
-
-* or use ```intval()``` - similar to ```parseInt()``` in JavaScript
-```
-intval(4.2);             // 4
-intval('42');            // 42
-intval(('+42');          // 42
-intval ('10 banana');    // 10
-intval ('banana');       // 0
-(int)'10 banana';        // 10
-(int)'banana 10';        // 0
-```
-### Convert boolean to integer
-```
-// TRUE becomes 1, FALSE becomes 0
-$status = true;
-echo intval($status); // 1
-```
-
-### Convert float to integer
-```
-// floating point number is rounded down
-$f = 3.14;
-echo (int)$f; // 3
-```
-
-### Convert string to integer 
-* similar to C ```strtod()``` function
-
-* If string contain characters '.', 'e', or 'E' and numeric value fits into integer 
-limit (PHP_INT_MAX), string is evaluated as float.  Otherwise string is evaluated as float
-```
-$x = 1 + "10.5";         // float (11.5)
-$x = 1 + 'robin10';      // integer (1)
-$x = 1 + '10robin';      // integer (11)
-$x = 1.0 + "100 apples"; // float(101.0)
-```
-## Convert other types (array, object, resource) to integer
-* Converting from these types to integer is undefined (or may evaluate to 0 or 1)
-
 ## Float/Double Type
 ```
 $f = 1.234;
@@ -325,40 +253,6 @@ $f = 7E-10;
 * Don't compare floating point numbers directly for equality  
   * Use BC math functions ```bccomp(), bcadd() etc.``` to compare and perform operations  
     on float values
-
-## Converting to float
-* Implicitly convert using cast
-```
-$f = (float)100;
-echo $f;          // 100;
-echo gettype($f); // double
-```
-* Use ```floatval()``` function
-```
-$f = floatval("3.14");
-echo $f;          // 3.14
-echo gettype($f); // double
-```
-
-## Convert boolean to float
-```
-// TRUE becomes 1, FALSE becomes 0
-$status = true;
-$f = (float)$status;
-echo $f;             // 1
-echo gettype($f);    // double
-$status = false;
-$f = (float)$status;
-echo $f;             // 0 
-```
-## Convert integer to float
-* Use cast or ```floatval()```
-
-## Convert string to float
-* Use same rule for converting string to integer
-
-## Convert other types (array, object, resource) to float
-* Converting from these types to float is undefined (or may evaluate to 0 or 1)
 
 ## String Type
 * A string is a series of characters, where a character is the same as a byte
@@ -372,7 +266,7 @@ echo $f;             // 0
   * Heredoc syntax
   * Nowdoc syntax
 
-## Single quoted string 
+### Single quoted string 
 ```
 echo 'This is a simple string';
 echo 'You can also have embedded newlines  
@@ -397,7 +291,7 @@ echo 'I have $x {$fruit}s';  // I have $x {$fruit}s
 echo "I have $x ${fruit}s";  // I have 100 apples
 ```
 
-## Double quoted string
+### Double quoted string
 * If a string is double quoted, the following escape character sequences are recognized:
 ```
 \n, \r, \t, \r, \f
@@ -430,7 +324,7 @@ echo "This square is {$square->width}00 centimeters wide"
 echo "Hello $person->name";
 ```
 
-## Heredoc
+### Heredoc
 * Use for long strings with multiple single or double quotes and/or lots of  
 variables. Quotes don't have to be escaped.
 * Variable parsing/interpolation is done inside a Heredoc
@@ -444,7 +338,7 @@ EOD;
 $echo $str; // Example of "string" spanning 2 lines using heredoc syntax
 ```
 
-## Nowdoc
+### Nowdoc
 * Nowdocs are to single-quoted strings what Heredocs are to double-quoted  
 strings. 
 * No variable parsing/interpolation is done inside Nowdoc
@@ -455,7 +349,7 @@ Example string of two lines - line 1
 line 2
 EOD;
 ```
-## Variable parsing
+### Variable parsing
 * Variables in double quoted strings and Heredocs are evaluated/parsed
 ```
 // Ex1 - simple variables
@@ -485,8 +379,7 @@ $person->name = 'Raynald';
 echo "Hello person->name";  // Hello Raynald
 
 ```
-
-## Accessing characters in strings
+### Accessing characters in strings
 ```
 $str = 'This is a string';
 echo $str[0]       // T
@@ -506,7 +399,6 @@ echo $str;         // 'abcd'
 $str[strlen($str) - 2] = 'z';
 echo $str;         // 'abzd'
 ```
-
 * Use ```ord()``` function to get ASCII code of string character
 ```
 $str = 'abcd';
@@ -519,74 +411,7 @@ echo ord($str[1])  // 98
 echo gettype($str[1])  // string
 ```
 
-## Converting to string
-* Implicitly convert using cast
-```
-$val = 100;
-$str = (string)$val;  // Compare with JavaScript String() constructor
-```
-* Use ```strval()``` function
-```
-$f = 10.569;
-$s = strval($f);
-echo $s;          // 10.69
-echo gettype($s); // string
-```
-
-* In an expression, if string type is needed, string conversion is  
-automatically done. This is what happens when using ```echo``` and ```print```  
-constructs
-```
-$x = 100;
-echo 'This is ' . $x; // This is 100
-```
-
-## Convert boolean to string
-```
-// TRUE becomes '1', FALSE becomes "" (empty string)
-```
-#### Convert integer or float to string
-```
-// Converts to string representation
-$x = 100;
-$str = (string)$x; // '100'
-```
-## Convert array to string
-```
-// Array gets converted to string 'Array' and generates
-// PHP Notice
-$arr = [];
-$s = 'This is a string';
-$x = 100;
-echo "$arr $s $x";  // Array This is a string 100
-PHP Notice:  Array to string conversion 
-```
-## Convert object to string
-```
-// Generates fatal error
-// Ex1
-class Test1 { };
-$obj = new Test1();
-echo (string)$obj;
-PHP Catchable fatal error:  Object of class Test1 could not be converted to string
-
-// Ex2
-$obj1 = new stdClass;
-$obj1->name = 'Raynald';
-print_r($obj1);
-stdClass Object
-(
-    [name] => Raynald
-)
-echo (string)$obj1;
-PHP Catchable fatal error:  Object of class stdClass could not be converted to string
-```
-## Convert null to string
-```
-// Null gets converted to empty string ""
-```
-
-## Comparing Strings
+### Comparing Strings
 * ```==``` converts operands to numbers
 ```
 echo (3 == '3' ? 'yes' : 'no');  // yes
@@ -601,11 +426,9 @@ other operand is converted to number
 echo (3 < '4' ? 'yes' : 'no');   // yes
 echo (3 > '4' ? 'yes' : 'no');   // no
 ```
-* Use ```strcmp()``` and ```strcasecmp()``` to explicitly compare two 
-strings as strings
+* Use ```strcmp()``` and ```strcasecmp()``` to explicitly compare two strings as strings
 
-## String Functions
-* Commonly used string functions
+### Common String Functions
 ```
 // convert string to array
 explode()             
@@ -697,7 +520,7 @@ nl2br()         // Inserts HTML line breaks before all newlines in a string
   * Associative 
     * Elements are referenced by strings - ```$key - $value pair```
 
-## Indexed array
+### Indexed Array
 ```
 // Ex1
 $states = array('Alabama', 'Alaska', 'California', 49 => 'Wisconsin', Wyoming);
@@ -708,14 +531,15 @@ echo $states[50];       // 'Wyoming'
 echo $states[3];        // undefined offset
 ```
 
-#### Associative array
+### Associative Array
+* Can be used as a hash table, map, set or dictionary
 ```
 // Ex2
 // Associative arrays - use 'key' => 'value' syntax
 $state = array('AL' => 'Alabama', 'AK' => 'Alaska', 'CA' => 'California');
 echo $state['CA']; // 'California'
 ```
-#### Printing array contents
+### Printing array contents
 * Use ```var_dump()``` or  ```print_r()```
 ```
 var_dump($state);
@@ -737,7 +561,7 @@ Array
 )
 ```
 
-#### Creating arrays
+### Creating Arrays
 * A second method of creating arrays is by means of the array operator ```[]```
 ```
 // Ex1
@@ -763,7 +587,7 @@ array(3) {
 echo $arr{0};   // 10
 ```
 
-#### Multi-dimensional arrays
+### Multi-dimensional arrays
 ```
 // Ex1
 $nba = array(
@@ -838,7 +662,7 @@ array(2) {
 }
 ```
 
-#### Array Iteration
+### Array Iteration
 ```
 // Ex1
 $states = array('AL' => 'Alabama', 'AZ' => 'Arizona', 'CA' => 'California');
@@ -907,7 +731,7 @@ Jermaine
 Tyrone
 ```
 
-#### Array copy by value
+### Array copy by value
 * Arrays by default are copied by value
 * Use reference operator ```&``` to copy array by reference
 ```
@@ -967,8 +791,7 @@ array(2) {
 }
 
 ```
-
-#### Array copy by reference
+### Array copy by reference
 * Use reference operator ```&``` to copy array by reference
 ```
 // Ex1
@@ -1030,7 +853,7 @@ array(2) {
 }
 ```
 
-#### Delete element from array
+### Delete element from array
 * Use ```unset()``` function
 ```
 // Ex1
@@ -1047,76 +870,8 @@ array(1) {
 }
 
 ```
-#### Converting to array
-* For integer, float, string, boolean and resource types converting to array  
-  results in an array with a single element
-* Converting NULL type to an array results in an empty array
-* Implicit conversion using cast
-```
-// Ex1
-$x = 100;
-$f = 3.14;
-$s = 'This is a string';
-$status = true;
-$n = null;
 
-$arr = [ (array)$x, (array)$f, (array)$s, (array)$status, (array)$n ];
-
-var_dump($arr);
-array(5) {
-  [0] =>
-  array(1) {
-    [0] =>
-    int(100)
-  }
-  [1] =>
-  array(1) {
-    [0] =>
-    double(3.14)
-  }
-  [2] =>
-  array(1) {
-    [0] =>
-    string(16) "This is a string"
-  }
-  [3] =>
-  array(1) {
-    [0] =>
-    bool(true)
-  }
-  [4] =>
-  array(0) {
-  }
-}
-```
-
-#### Convert object to array
-* Object is converted to associative array or empty array
-```
-// Ex1
-$obj = new stdClass();
-$arr = (array)$obj;
-$arr = (array)$obj;
-
-// Empty array
-var_dump($arr);
-array(0) {
-}
-
-// Ex2
-$obj1 = new stdClass();
-$obj1->name = 'Ray';
-$arr1 = (array)$obj1;
-
-// Associative array
-var_dump($arr1);
-array(1) {
-  'name' =>
-  string(3) "Ray"
-}
-```
-
-#### Convert array to list of variables 
+### Convert array to list of variables 
 * Use ```list()``` construct
 ```
 // Ex1
@@ -1126,7 +881,7 @@ echo $title;   // 'Black Genius'
 echo $author;  // 'Dick Russell'
 ```
 
-#### Convert between array and string
+### Convert between array and string
 * Use ```explode()/split()``` and ```implode()/join()``` functions
 ```
 // Ex1
@@ -1160,8 +915,7 @@ $str = implode(' ', $fruit);
 echo $str;      // 'apple pear orange'
 ```
 
-#### Array functions
-* Commonly used array functions
+### Commonly used array functions
 * ```count()``` return count of elements in array
 ```
 // Ex1
@@ -1170,14 +924,12 @@ $arr[5]  = 9;
 $arr[10] = 11;
 echo count($arr);    // 3
 ```
-
 * ```in_array()``` check if value exists in an array
 ```
 // Ex1
 $fruit = array('apple', 'grapes', 'cherries');
 in_array('cherries', $fruit);   // true
 ```
-
 * ```list()``` assign variables from array
 ```
 // Ex1
@@ -1186,7 +938,6 @@ $info = array('Ray', 'test@example', 'active');
 list($name, $email, $status) = $info;
 echo "$name $email $status" // 'Ray test@example.com active'
 ```
-
 * ```each()``` return the current key and value pair from an array
   * advanced array 'cursor' with each call
 * _**NOTE:**_ This function has been DEPRECATED as of PHP 7.2.0
@@ -1236,10 +987,9 @@ title: Black Genius
 author: Dick Russell
 published: 1993
 ```
-
 * ```range()``` create an array containing a range of elements
 
-#### Adding and removing array elements
+### Adding and removing array elements
 ```
 array_slice()    // extract a slice of an array
 array_push()     // add one or more elements to end of array
@@ -1248,14 +998,13 @@ array_pop()      // remove element at end of array
 array_shift()    // remove element at beginning of array
 ```
 
-#### Other Array functions
+### Other Array functions
 * ```array_key_exists()```  check if key (or index) exists in array
 ```
 // Ex
 $arr = array('first' => 1, 'second' => 2);
 array_key_exists('first', $arr));  // true
 ```
-
 * ```array_keys()```  return keys of an array
 ```
 // Ex1
@@ -1274,7 +1023,6 @@ Array
 $arr = ('k1' => 'apple', 'k2' => 'orange', 'k3' => 'cherries');
 $arr = array_values($arr);  // 0 => 'apple', 1 => 'orange', 2 => 'cherries'
 ```
-
 * ```array_reverse``` returns an array with elements in reverse order
 ```
 // Ex1
@@ -1290,7 +1038,6 @@ array(3) {
   string(1) "a"
 }
 ```
-
 * ```array_flip()```  exchanges all keys with their associated values in an array
 ```
 // Ex1
@@ -1305,11 +1052,9 @@ Array
     [pears] => 2
 )
 ```
-
 * ```array_walk()```  apply a user supplied function to every member of an array
 * ```array_diff()```  computes the difference of arrays
 * ```array_merge()``` merge one or more arrays
-
 * ```array_combine()``` create an array by using one array for keys and another for its values
 ```
 // Ex1
@@ -1328,91 +1073,71 @@ array(3) {
 }
 ```
 
-#### Sorting Arrays
+### Sorting Arrays
 * ```sort()```   sort indexed array in ascending order
-
 * ```rsort()```  sort indexed array in descending order
-
 * ```asort()```  sort associative array ascending order
-
 * ```arsort()``` sort associative array descending
-
 * ```ksort()```  sort associative array by key ascending
-
 * ```krsort()``` sort associative array by key descending
-
 * ```array_multisort()``` sort multiple arrays at once
 
+## Object Type 
+* See [Classes and Objects](https://www.php.net/manual/en/language.oop5.php)
 
-### Object Type 
-[Classes and Objects](https://www.php.net/manual/en/language.oop5.php)
+### Creating objects
 
-#### Creating objects
+### Printing object contents
 
-#### Printing object contents
+### Object iteration
 
-#### Object Iteration
-
-#### Object copy 
-* Objects are always copied and passed by reference
-
+### Object copy 
+* Objects are always copied and passed by reference - compare to Arrays which by default are passed by value
 ```
-// Ex1
+// Ex 1
 class A {
     public $val = 1;
 }  
 
-$a = new A;
-$b = $a;     // $a and $b are copies of the same identifier
-             // ($a) = ($b) = <id>
+$a = new A();
+$b = $a;     // $a and $b are aliases
 $b->foo = 2;
-echo $a->val . "\n";  // 2
+echo $a->foo ;  // 2
 
-$c = new A;
-$d = &$c;    // $c and $d are references
-             // ($c,$d) = <id>
-
+// Ex 2
+$c = new A();
+$d = &$c;    // $c and $d are aliase
 $d->foo = 2;
-echo $c->val . "\n";  // 2
+echo $c->foo;  // 2
 
-
-$e = new A;
-
+// Ex 3
+$e = new A();
 function f1($obj) {
-    // ($obj) = ($e) = <id>
-    $obj->val = 2;
+  $obj->val = 2;
 }
+echo $e->val;  // 1
 
 f1($e);
-echo $e->val . "\n";  // 2
+echo $e->val;  // 2
 ```
 
-#### Converting to object
-
-#### Convert array to object
-
-### Resource Type
-* A resource type variable is a special variable holding a reference to an  
-external resource - such as a database
+## Resource Type
+* A resource type variable is a special variable holding a reference to an external resource - such as a database
 ```
 // Ex1
 TBD
 ```
-* Converting from any type to resource type is undefined
-* Use ```is_resource()``` to check if variable is resource type
-- Use ```get_resource_type()``` to determine what type of resource
 
-### Null Type 
+## Null Type 
 * ```NULL (or null)```  value represents a variable with no value
 * NULL is the only possible value of type null
 * A variable is considered to be null if
   * it's assigned the constant NULL or null ```$val = NULL```
   * it hasn't yet been set to a value
   * it's been unset
-
 * Use ```isset()``` instead of ```is_null()``` to check if a variable has been set
 
-### Callable Type
+## Callable Type
 * Callable type is basically a callback function
 ```
 // Ex1
@@ -1425,13 +1150,255 @@ call_user_func('cb');
 ```
 
 # Converting Between Data Types
-TBD
+## Convert to boolean
+* Using cast
+```
+$x = 100;
+$x_b = (bool)$x;    // 'boolean' keyword can also be used
+echo gettype($x_b); // 'boolean';
+```
+* Cast is most times un-necessary since a _**value is automatically converted**_  
+if an operator, function or control structure requires a boolean argument
+
+* Using ```settype()```
+```
+$x = 100;
+settype($x, 'bool');
+echo $x;          // 1
+echo gettype($x); // 'boolean'
+```
+* When a value of different type is converted to boolean the following are considered ```FALSE```  
+```
+boolean FALSE
+integer 0
+float 0.0
+empty string ""
+array with zero elements
+object with zero members
+```
+* All other values are considered TRUE, including any resource value
+
+## Convert to integer
+* Implicitly convert using cast - similar to ```Number()``` in JavaScript
+```
+$x = (integer)1.0;  // (int)1.0 also works
+```
+* or use ```intval()``` - similar to ```parseInt()``` in JavaScript
+```
+intval(4.2);             // 4
+intval('42');            // 42
+intval(('+42');          // 42
+intval ('10 banana');    // 10
+intval ('banana');       // 0
+(int)'10 banana';        // 10
+(int)'banana 10';        // 0
+```
+## Convert boolean to integer
+```
+// TRUE becomes 1, FALSE becomes 0
+$status = true;
+echo intval($status); // 1
+```
+
+## Convert float to integer
+```
+// floating point number is rounded down
+$f = 3.14;
+echo (int)$f; // 3
+```
+
+## Convert string to integer 
+* similar to C ```strtod()``` function
+
+* If string contain characters '.', 'e', or 'E' and numeric value fits into integer 
+limit (PHP_INT_MAX), string is evaluated as float.  Otherwise string is evaluated as float
+```
+$x = 1 + "10.5";         // float (11.5)
+$x = 1 + 'robin10';      // integer (1)
+$x = 1 + '10robin';      // integer (11)
+$x = 1.0 + "100 apples"; // float(101.0)
+```
+
+## Convert to float
+* Implicitly convert using cast
+```
+$f = (float)100;
+echo $f;          // 100;
+echo gettype($f); // double
+```
+* Use ```floatval()``` function
+```
+$f = floatval("3.14");
+echo $f;          // 3.14
+echo gettype($f); // double
+```
+
+## Convert boolean to float
+```
+// TRUE becomes 1, FALSE becomes 0
+$status = true;
+$f = (float)$status;
+echo $f;             // 1
+echo gettype($f);    // double
+$status = false;
+$f = (float)$status;
+echo $f;             // 0 
+```
+## Convert integer to float
+* Use cast or ```floatval()```
+
+## Convert string to float
+* Use same rule for converting string to integer
+
+## Convert to string
+* Implicitly convert using cast
+```
+$val = 100;
+$str = (string)$val;  // Compare with JavaScript String() constructor
+```
+* Use ```strval()``` function
+```
+$f = 10.569;
+$s = strval($f);
+echo $s;          // 10.69
+echo gettype($s); // string
+```
+* In an expression, if string type is needed, string conversion is  
+automatically done. This is what happens when using ```echo``` and ```print```  constructs
+```
+$x = 100;
+echo 'This is ' . $x; // This is 100
+```
+
+## Convert boolean to string
+```
+// TRUE becomes '1', FALSE becomes "" (empty string)
+```
+## Convert integer or float to string
+```
+// Converts to string representation
+$x = 100;
+$str = (string)$x; // '100'
+```
+## Convert array to string
+```
+// Array gets converted to string 'Array' and generates
+// PHP Notice
+$arr = [];
+$s = 'This is a string';
+$x = 100;
+echo "$arr $s $x";  // Array This is a string 100
+PHP Notice:  Array to string conversion 
+```
+## Convert object to string
+```
+// Generates fatal error
+// Ex1
+class Test1 { };
+$obj = new Test1();
+echo (string)$obj;
+PHP Catchable fatal error:  Object of class Test1 could not be converted to string
+
+// Ex2
+$obj1 = new stdClass;
+$obj1->name = 'Raymond';
+print_r($obj1);
+stdClass Object
+(
+    [name] => Raymond
+)
+echo (string)$obj1;
+PHP Catchable fatal error:  Object of class stdClass could not be converted to string
+```
+## Convert null to string
+```
+// Null gets converted to empty string ""
+```
+## Convert to array
+* For integer, float, string, boolean and resource types converting to array  
+  results in an array with a single element
+* Converting NULL type to an array results in an empty array
+* Implicit conversion using cast
+```
+// Ex1
+$x = 100;
+$f = 3.14;
+$s = 'This is a string';
+$status = true;
+$n = null;
+
+$arr = [ (array)$x, (array)$f, (array)$s, (array)$status, (array)$n ];
+
+var_dump($arr);
+array(5) {
+  [0] =>
+  array(1) {
+    [0] =>
+    int(100)
+  }
+  [1] =>
+  array(1) {
+    [0] =>
+    double(3.14)
+  }
+  [2] =>
+  array(1) {
+    [0] =>
+    string(16) "This is a string"
+  }
+  [3] =>
+  array(1) {
+    [0] =>
+    bool(true)
+  }
+  [4] =>
+  array(0) {
+  }
+}
+```
+
+## Convert object to array
+* Object is converted to associative array or empty array
+```
+// Ex1
+$obj = new stdClass();
+$arr = (array)$obj;
+
+// Empty array
+var_dump($arr);
+array(0) {
+}
+
+// Ex2
+$obj1 = new stdClass();
+$obj1->name = 'Ray';
+$arr1 = (array)$obj1;
+
+// Associative array
+var_dump($arr1);
+array(1) {
+  'name' =>
+  string(3) "Ray"
+}
+```
+## Convert to object
+
+## Convert array to object
+
+## Convert other types (array, object, resource) to float
+* Converting from these types to float is undefined (or may evaluate to 0 or 1)
+
+## Convert other types (array, object, resource) to integer
+* Converting from these types to integer is undefined (or may evaluate to 0 or 1)
+* Converting from any type to resource type is undefined
+* Use ```is_resource()``` to check if variable is resource type
+* Use ```get_resource_type()``` to determine what type of resource
 
 # Type Conversion
 * When an operator or a statement expects a value of a certain type  
 but a different type is given, PHP does automatic type conversion
 
-#### Arithmetic Operators ```+, -, *, /, %, **```
+## Arithmetic Operators ```+, -, *, /, %, **```
 * Allowed operand types are ```integer```, ```float```, ```string```, ```boolean``` , ```null```
 * For other types, ```array```, ```object``` etc., result is undefined and will most 
 likely throw an exception
@@ -1476,8 +1443,8 @@ var_dump($res);
 double(3.14)
 ```
 * If both operands are strings, string is converted to integer or float
-and the result is integer or float. String will be converted to 0 if it can't 
-be parsed as a number
+and the result is integer or float
+* String will be converted to 0 if it can't be parsed as a number
 ```
 // Ex1
 // string converted to float
@@ -1494,10 +1461,10 @@ var_dump($s1 + $s2);
 int(1300)
 ```
 * If one operand is string and other is integer, string is converted to 
-integer and result is integer. String will be converted to 0 if it can't 
-be parsed as a number
+integer and result is integer
+* String will be converted to 0 if it can't be parsed as a number
 
-#### Comparison Operators ```==, === !=, !== <>, <, >, <=, >=```
+## Comparison Operators ```==, === !=, !== <>, <, >, <=, >=```
 * In general same type conversion behavior applies as with **Arithmetic operators**
 * Above behavior also applies when using switch statement
 * Type conversion is _**not**_ performed for ```===, !==``` operators
@@ -1505,23 +1472,18 @@ be parsed as a number
 and comparison is performed numerically. If string can't be parsed to number,
 it's set to 0
 
-#### Bitwise Operators ```&, |, ^, ~, <<, >>```
-* For ```&, | and ^```, if both operands are strings, then ASCII value of characters
-that make up string will be used and result is string. Otherwise both operands are 
-converted to integers and result is integer
-
-#### Logical Operators ```&&, ||, and, or, xor, !```
+## Logical Operators ```&&, ||, and, or, xor, !```
 * Both operands are converted to boolean
 * Operation always returns boolean value
 * ```&& or ||``` operators can't be used to set a value
 
 ```
-// Ex1
+// Ex 1
 $x = 100;
 $y = 1000;
 $f = 3.14;
 $s1 = 'string';
-$s2 = '';
+$s2 = ''; // empty string
 $n = null;
 
 var_dump($x && $y);
@@ -1539,7 +1501,7 @@ bool(false)
 var_dump($s1 || $s2);
 bool(true)
 
-// Ex2
+// Ex 2
 // can't use || operator to set a value
 // compare with JavaScript, which would set $res to 'avocado'
 $res = 0 || 'avocado';
@@ -1555,7 +1517,7 @@ var_dump($res);
 string(7) "avocado"
 ```
 
-#### String Operators ```., .=``` 
+## String Operators ```., .=``` 
 * Perform string concatenation
 * _**Operands are treated as strings**_
 ```
@@ -1565,14 +1527,17 @@ echo 1 + 2;      // 3
 echo '1.0 ' . 1  // 1.01
 ```
 
-#### Array Operators ```+, ==, ===, !=, !==, <>```
+## Bitwise Operators ```&, |, ^, ~, <<, >>```
+* For ```&, | and ^```, if both operands are strings, then ASCII value of characters
+that make up string will be used and result is string. Otherwise both operands are 
+converted to integers and result is integer
+
+## Array Operators ```+, ==, ===, !=, !==, <>```
 * ```+``` operator means union
 ```
 // Ex1
 $arr1 = array('k1' => 1, 'k2' => 2);
 $arr2 = ['k3' => 3];
-$arr1 + $arr2;
-
 var_dump($arr1 + $arr2);
 array(3) {
   'k1' =>
@@ -1585,13 +1550,12 @@ array(3) {
 ```
 * See PHP Manual for more examples
 
-### Shorthand Comparison Operators
+## Shorthand Comparison Operators
 * [Shorthand Comparison Operators](https://stitcher.io/blog/shorthand-comparisons-in-php)
-* Shorthand ternary operator (```?:```)
-  * Used to shorten if/else structures
+* Shorthand ternary operator (```?:```) - Used to shorten if/else structures
 ```
 // Ex 1
-$initial = false   // or null or 0 or "" or null
+$initial = false   // or null or 0 or ""
 $result = $initial ?: 'default';
 echo $result;  // 'default'
 
@@ -1603,8 +1567,8 @@ echo $result;  // 'some string'
 $result = $initial ? $initial : 'default';
 ```
 * Null coalescing operator (```??```)
-  * Introduced in PHP 7
-  * Used to provide default values _instead of null_
+* Introduced in PHP 7
+* Used to provide default values _instead of null_
 ```
 // Ex 1
 $result = $undefined ?? 'fallback'; 
@@ -1623,7 +1587,6 @@ $assigned ?? 'fallback'; // 'foo'
 0 ?? 'fallback'; // 0
 false ?? 'fallback'; // false
 ```
-
 * Spaceship operator
   * Introduced in PHP 7
   * Used to compare two values (integer, string, array or object)
@@ -1647,12 +1610,8 @@ $dateB = DateTime::createFromFormat('Y-m-d', '2000-01-01');
 $dateA <=> $dateB; // 1
 ```
 
-### Variables
-* In PHP function names, keywords and class names are _**case insensitive**_
-* Variable names though *are* case sensitive
-* Variables must start with a $ and can contain letters, numbers and underscore
-
-#### Variable State
+# Variable State
+* [The Definitive Guide To PHP's isset And empty](http://kunststube.net/isset/)
 * A variable is either _**set or unset**_
 * A variable _**with any value assigned to it**_, true or false, empty or nonempty, is set
 * The language construct ```isset()``` returns true when passed a variable that’s set
@@ -1661,7 +1620,7 @@ or assign NULL to the variable
 * Scalars, arrays, and objects can all be passed to ```unset()```
 * You can also pass ```unset()``` multiple variables to unset them all
 
-##### Examples with scalars
+## Examples with scalars
 ```
 // Ex1
 $var = ''; // empty string
@@ -1688,7 +1647,7 @@ $foo = NULL;
 var_dump(isset($foo));   // FALSE
 ```
 
-##### Examples with arrays
+## Examples with arrays
 ```
 // Ex1
 $a = array ('test' => 1, 'hello' => NULL, 'pie' => array('a' => 'apple'));
@@ -1706,7 +1665,7 @@ var_dump(isset($a['pie']['b']));        // FALSE
 var_dump(isset($a['cake']['a']['b']));  // FALSE
 ```
 
-##### Examples with objects
+## Examples with objects
 ```
 // Ex1
 $obj = new stdClass();
@@ -1716,7 +1675,7 @@ var_dump(isset($obj));
 bool(true)
 ```
 
-##### Empty Variables
+## Empty variables
 * A variable is considered _**empty**_ if it does not exist or if its value 
 equals FALSE
 * Use language construct ```empty()``` to determine if a value is empty
@@ -1768,10 +1727,7 @@ var_dump(isset($no_value));
 bool(false)
 ```
 
-##### Links
-* [The Definitive Guide To PHP's isset And empty](http://kunststube.net/isset/)
-
-#### Variable References
+# Variable References
 * Use ```&``` operator to get _**reference**_ to a variable
 ```
 // Ex1
@@ -1798,7 +1754,7 @@ int(125)
 int(125)
 ```
 
-#### Variable Variables
+# Variable Variables
 * A variable variable takes the _**value**_ of a variable and treats that as the
 name of a variable.
 * Use ```$$``` notation to reference the value of a variable whose name is stored 
@@ -1812,9 +1768,9 @@ var_dump($fruit);
 string(5) "apple"
 ```
 
-#### Predefined Variables
-* PHP provides several predefined/built-in variables
 
+# Predefined Variables
+* PHP provides several predefined/built-in variables
 ```
 Superglobals — built-in variables that are always available in all scopes
 $GLOBALS — References all variables available in global scope
@@ -1833,11 +1789,11 @@ $argc — The number of arguments passed to script
 $argv — Array of arguments passed to script
 ```
 
-#### Superglobals
+## Superglobals
 * Several predefined variables _**Superglobals**_ 
 * Superglobals are available in all scopes throughout a PHP script or
   application
-  * They don't require ```global $variable``` to access them within functions or methods
+* They don't require ```global $variable``` to access them within functions or methods
 ```
 // list of Superglobals
 $GLOBALS
@@ -1851,7 +1807,7 @@ $_REQUEST
 $_ENV
 ```
 
-#### Constants
+# Constants
 * Use ```define()``` function
 ```
 // define ('NAME', value);
@@ -1863,31 +1819,27 @@ define("DB_HOST", "localhost");
 // Ex2
 define ('USERNAME', 'raynaldmo');
 ```
-
 * Constants cannot be put within quotation marks to print
 ```
 // Ex1
 echo "Username is USERNAME";              // this won't work
 echo "Username is " . USERNAME . PHP_EOL; // this works (string concatenation)
 ```
-
 * Like _**Superglobals**_, the scope of a constant is global
 * A constant can be accessed anywhere without regard to scope
 
-### Functions
-#### Basics
-* Defining a function
+# Functions
+## Defining a function
 ```
 function [&] function_name(param1 [,param2]) {
   // statements
 }
 ```
-* Calling a function
+## Calling a function
 ```
 $value = function_name([param, ...])
 ```
-
-#### Function Parameters
+* Function Parameters
 * Pass by value
 ```
 $x = 100;
@@ -1979,7 +1931,7 @@ array(4) {
 }
 ```
 
-* Default parameters
+## Default parameters
 ```
 // Ex1
 function f($default_param = true) {
@@ -1992,7 +1944,7 @@ function f1($p1, $p2 = array(1,2,3) ) {
 }
 ```
 
-#### Variable Scope
+## Variable Scope
 * Any variable used inside a function is by default _**limited to local function scope**_
 ```
 // Ex1
@@ -2028,7 +1980,7 @@ f1();
 echo $a;  // 3
 ```
 
-#### Variable Parameters
+## Variable Parameters
 * Use functions ```func_get_args(), func_num_args(), func_get_arg()``` to process functions
 that have a variable amount of parameters
 ```
@@ -2041,7 +1993,7 @@ function f2() {
 }
 ```
 
-#### Return Values
+## Return Values
 * Use an ```array()``` to return multiple values from a function
 ```
 // Ex1
@@ -2102,7 +2054,7 @@ Array
 )
 ```
 
-#### Static Variables
+## Static Variables
 * Use ```static``` keyword to implement a static variable inside a function
 ```
 // Ex1
@@ -2117,7 +2069,7 @@ var_dump($counter);
 NULL
 ```
 
-#### Variable Functions
+## Variable Functions
 * Store function name in a string
 ```
 // Ex1
@@ -2129,40 +2081,23 @@ foreach ($trig_functions as $f) {
 // sin(45) = 0.707, cos(45) = 0.707, tan(45) = 1
 ```
 
-References
-- Variable references (use & operator)
-
-// Example 1
-$x = &$x1;
-$x = 100;
-echo "$x, $x1"; // 100, 100
-
-// Example 2
-$my_var = 123;
-$my_ref = &$my_var;  // $my_ref is an alias of $my_var;
-$my_ref++;
-echo $my_ref;  // 124
-echo $my_var;  // 124
-
-### Language Constructs
+# Language Constructs
 * The following are PHP _**language constructs**_ and not functions
+  * ```die(), exit()```
+  * ```echo(), print()```
+  * ```return()```
+  * ```empty(), isset(), unset()```
+  * ```eval()```
+  * ```include(), include_once(), require(), require_once()```
+  * ```list()```
   * Parentheses are not necessarily required when using
-* Check with PHP manual as they may not completely behave like normal
-functions
+  * Check with PHP manual as they may not completely behave like normal functions
 
-* ```die(), exit()```
-* ```echo(), print()```
-* ```return()```
-* ```empty(), isset(), unset()```
-* ```eval()```
-* ```include(), include_once(), require(), require_once()```
-* ```list()```
-
-### PHP Regular Expressions
+# PHP Regular Expressions
 * TBD
 
-## PHP OOP
-### OOP Benefits
+# PHP OOP
+## OOP Benefits
 * Re-usability
   * Incorporating methods and data into self-contained classes lends itself to code
     re-use
@@ -2171,24 +2106,19 @@ functions
 * Maintenance
   * Debugging and maintenance is easier since all code/data is encapsulated in a class
 
-### OOP Terms
+## OOP Terms
 * Class
   * A class is a _**template**_ for objects
-
 * Object
   * Instance of a class
-
 * Property/Attribute
   * A variable declared in class
   * Scope can be ```public```, ```private```, ```protected```, ```static```
-
 * Method
   * Function declared inside class
   * Scope can be ```public```, ```private```, ```final```, ```static```, ```abstract```
-
 * Encapsulation
   * Wrapping up of data and functions that operate on that data inside a class
-
 * Inheritance
   * _**Inheritance**_ is the ability to use one class definition (parent class) as the basis of
     another class definition (child class)
@@ -2205,20 +2135,17 @@ class ChildClass extends ParentClass {
   // ...
 }
 ```
-
 * Access Control - _**Scope or Visibility**_
   * Controls the accessibility of class members (_attributes and methods_)
     outside the class and in subclasses of class (public, private, protected)
   * Access control keywords are ```public```, ```private```, ```protected```
-
 * Polymorphism
   * Polymorphism is the _**ability of parent and child classes to define methods with the same name**_
   * _**Method execution is based on the class definition of the method**_
-
 * Design Patterns
   * Recipes for solving common design problems
 
-### Classes and Objects
+## Classes and Objects
 * Defining a class
 ```
 // Ex1
@@ -2234,7 +2161,6 @@ class Person {
   }
 }
 ```
-
 * Creating an object
 ```
 // Ex1
@@ -2249,7 +2175,7 @@ echo $name; // "Ray"
   * Also called _**Access Modifiers**_
 *  **Note:** ```final``` scope is not supported for properties or constants
 
-#### ```public``` scope
+### ```public``` scope
 ```
 // Ex1
 class Employee {
@@ -2260,7 +2186,7 @@ $emp = new Employee();
 $emp->name = "Buffy";  // ok to access outside of class
 ```
 
-#### ```private``` scope
+### ```private``` scope
 ```
 // Ex1
 class Employee {
@@ -2271,7 +2197,7 @@ $emp = new Employee();
 $emp->name = "Bugs Bunny";  // error
 ```
 
-#### ```protected``` scope
+### ```protected``` scope
 ```
 // property is accessible within parent class and child class but not outside of class
 // Ex1
@@ -2304,7 +2230,7 @@ $mgr->setWage(20000);
 echo $mgr->getWage(). PHP_EOL;  // 20000
 ```
 
-#### ```static``` scope
+### ```static``` scope
 ```
 // static properties are class level variables
 // this means they can be accesses without instantiating an object
@@ -2432,7 +2358,7 @@ echo ClassName::class;  // Name\Space\ClassName
 * PHP supports six method scopes 
 * ```public```, ```private```, ```protected```, ```final```, ```static```, ```abstract```
 
-#### ```public``` scope
+### ```public``` scope
 * Method can be used in class or outside of class (via object)
 ```
 // Ex1
@@ -2453,7 +2379,7 @@ $v->sayGoodbye();
 Visitors::greetVisitor(); 
 ```
 
-#### ```private``` scope
+### ```private``` scope
 * Method can only be used within originating class
 * Method cannot be called by object instance or child class
 ```
@@ -2482,7 +2408,7 @@ $mgr->calculateWage();
 $mgr->adjustWage();     // error
 ```
 
-#### ```protected``` scope
+### ```protected``` scope
 * Method can only be called _**within**_ originating class and child classes
 ```
 class Employee {
@@ -2511,7 +2437,7 @@ $mgr = new Manager(123);
 $mgr->verifyEIN(123);  // Fatal error: Cannot access protected function
 ```
 
-#### ```static``` scope
+### ```static``` scope
 * Method is shared by all class instances
 * _Inside of class, static properties and methods are referred to using ```self``` keyword_
 ```
@@ -2527,7 +2453,7 @@ class Visitor {
 echo Visitor:getVisitors(); // 'visitors'
 ```
 
-#### ```final``` scope
+### ```final``` scope
 * Prevents class method from being overridden by a child class
 ```
 // Ex1
@@ -2551,7 +2477,7 @@ $mgr = new Manager();
 $mgr->getName();       // error - cannot over-ride getName() method
 ```
 
-#### ```abstract``` scope
+### ```abstract``` scope
 * Declared only within a parent class but implemented in child class
 * Used to define an API that is to be implemented
 ```
@@ -3025,7 +2951,7 @@ $s = file_get_contents('file.txt');
 $obj = unserialize($s);
 ```
 
-### Inheritance
+## Inheritance
 * _**Inheritance**_ is the ability to use one class definition (parent class) as the basis of
     another class definition (child class)
 ```
@@ -3043,7 +2969,7 @@ class Executive extends Manager {
 }
 ```
 
-#### Constructors
+### Constructors
 * If parent class defines constructor, it executes when child class is
   instantiated unless child class has defined its own constructor
 ```
@@ -3104,9 +3030,7 @@ class Executive extends Manager {
 }
 ```
 
-
-
-### Abstract Classes
+## Abstract Classes
 * An ```abstract``` class is _**template**_ version of a parent class
 * Serves as a parent (base) class to be inherited
 * Used to implement an API for child classes that have a ```'is a'```  
@@ -3149,7 +3073,7 @@ class MySQL extends Database {
 }
 ```
 
-### Interfaces
+## Interfaces
 * An Interface defines a _**specification for implementing some functionality**_
 * Classes that implement Interfaces don't necessarily have an ```'is a'```    
   relationship to the Interface
@@ -3209,27 +3133,25 @@ class Document implements Printable, Scannable {
 }
 ```
 
-### Abstract Class vs Interface differences
+## Abstract Class vs Interface differences
 * **Code**
   * Interfaces can have:
     * abstract methods, constants
     * no need to use ```abstract``` keyword for methods
   * Abstract Classes can have:
     * abstract methods, constants, concrete methods, properties
-
 * **Access Modifiers**
   * Interfaces support:
     * public
   * Abstract Classes support:
     * public, private, protected
-
 * **Number of Parents**
   * Interfaces
     * A child class can implement multiple interfaces
   * Abstract Classes
     * A child class can only inherit from one abstract class
 
-### Traits
+## Traits
 * In PHP a child class can only inherit from a single parent class  
   * At times though we would like to use functionality from multiple classes
   * One way to do this is to _chain_ classes
@@ -3264,7 +3186,7 @@ $class1 = new Class1('I am Class1');
 $class1->log("Look ma, I'm using a Trait!");
 
 ```
-### Polymorphism
+## Polymorphism
 * Polymorphism is the _**ability of parent and child classes to define methods with the same name**_
 * _**Method execution is based on the class definition of the method**_
 ```
@@ -3300,7 +3222,7 @@ $rect = new Rectangle();
 $rect->calcArea(3, 4);
 ```
 
-### Late Static Binding
+## Late Static Binding
 * Late static binding is a feature  which can be used to reference the called  
   class in a context of static inheritance
 * Can be used to achieve _**Polymorphism**_ with static methods/inheritance
@@ -3374,7 +3296,9 @@ $wow = Bar::baz();
 echo "{$wow->msg()}\n";  // 'Bar'
 ```
 
-### Namespaces
+## Namespaces
+* [composer-psr4-example](https://bitbucket.org/raynaldmo/composer-psr4-example/src/master/)
+* [Namespaces and PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)
 * PHP Namespaces provide a way _**to group related classes, interfaces,**_
   _**functions and constants**_
 * Use namespaces to prevent naming collisions between application code  
@@ -3447,7 +3371,6 @@ $res = \MyNamespace\Company\process_department($hr);
 $emp1 = new \MyNamespace\Company\Employee('Sam Smith');
 // ....
 ```
-
 * Use ```use``` operator for aliasing class names
 ```
 // Ex2
@@ -3471,7 +3394,6 @@ $hr = new Department('Human Resources');
 $emp1 = new Employee('Sam Smith');
 // ....
 ```
-
 * Using a class from the current namespace as a type hint
 ```
 // Ex 3
@@ -3498,7 +3420,6 @@ class ChildClass extends MyClass {
   // ...
 }
 ```
-
 * Accessing a global function and constant
 ```
 // global function
@@ -3507,12 +3428,8 @@ $len = \strlen('I am a string');
 // global constant
 $init = \INI_ALL;
 ```
-#### Links
-* [composer-psr4-example](https://bitbucket.org/raynaldmo/composer-psr4-example/src/master/)
-* [Namespaces and PSR-4 Autoloading example with Composer](http://joequery.me/code/composer-psr4-example/)
 
-
-### Exception Handling
+# Exception Handling
 * Exception handling is an elegant way to handle external errors
   * Database access errors
   * API errors
@@ -3563,11 +3480,10 @@ try {
   echo 'Generic error: ' . $e->getMessage();
 }
 ```
-## Dependency Injection
+# Dependency Injection
 * Dependency injection is a way to avoid tight coupling of classes
 * Dependency injection means you pass an object to a class (typically via constructor)  
-  instead of creating the object inside the class or creating object in global space
-
+instead of creating the object inside the class or creating object in global space
 ```
 // Ex1
 // Allow the use of different mailers to send user emails
@@ -3608,8 +3524,7 @@ echo $user->getMailer()->sendMail('Send mail to user.') . PHP_EOL;
 // Mailer2: Send mail to user.
 
 ```
-
-## OOP Design Patterns
+# OOP Design Patterns
 - A design pattern is a best practice programming approach for solving a
 particular design problem.
 
@@ -3631,7 +3546,6 @@ particular design problem.
 * Template
 
 2. Object creation patterns
-
 - Singleton pattern is used when an application requires a single
 instance of some class. This pattern guarantees this same single
 instance is used by all application components/code
@@ -3641,7 +3555,6 @@ created isn't known until run-time. It can dynamically create
 class objects based on user or other input.
 
 3. Structural patterns
-
 - Composite pattern is used in situations where a single entity and
 a collection of these entities need the same functionality
 
@@ -3649,11 +3562,10 @@ Ex. Form and individual form elements need to be displayed,
 validated, added, removed etc.
 
 4. Behavioral patterns
-
 - Strategy pattern allows algorithms to process objects to change
 dynamically
 
-## PHP 7
+# PHP 7
 * PHP 7 adds the following features (over PHP 5)
   * Scalar Type Hinting
   * Compound Type Return Declaration
@@ -3664,17 +3576,15 @@ dynamically
   * ```iterable``` Pseudo-Type _(PHP 7.1)_
   * Multi Exception Catch _(PHP 7.1)_
 
-### Scalar Type Hinting
+## Scalar Type Hinting
+* [PHP 7 Type Hinting in Drupal 8 Module](https://github.com/aghan/typed_drupal)
 * Scalar typing hinting does type checking for scalar variables  
 ```boolean```,  ```integer```, ```float```, ```string```
-
 * Scalar type hinting includes:
   * Scalar return type declaration _(return type hinting)_
   * Scalar parameter declaration   _(parameter type hinting)_
-
 * Using Scalar type hinting is optional
   * Existing PHP code/scripts can remain un-changed
-
 * Scalar type hinting has _**two modes**_
   * _**Weak mode**_ - _default mode_
     * Type conversion of variables is automatically done when needed
@@ -3689,10 +3599,8 @@ dynamically
     * Only type conversion allowed is float type will accept integer argument
       * No other type conversion is allowed.
     * Strict mode also applies to built-in PHP functions
-
 * Valid scalar data types for type hinting
 ```bool```, ```int```, ```float```, ```string```
-
 * Invalid types for type hinting
  ```null```,  ```void```, ```mixed```
 ```
@@ -3702,8 +3610,7 @@ function add(int $a, int $b) : int {
     return $a + $b
 }
 ```
-
-#### Scalar Return Type Declaration
+### Scalar Return Type Declaration
 * Specifies the scalar data type of a return value
 * _**Mode is determined by file where function is defined**_
 * Weak mode
@@ -3711,7 +3618,7 @@ function add(int $a, int $b) : int {
 * Strict mode
   * Return type must match the specified type (or Uncaught TypeError is thrown)
 
-##### Weakly type-checked return values
+### Weakly type-checked return values
 ```
 // Ex1
 // Weakly type-checked return values
@@ -3738,7 +3645,7 @@ echo getString(4.5);   // "4.5" type == 'string'
 echo getBoolean(4.5);  // 1     type == 'boolean'
 ```
 
-##### Strictly type-checked return values
+### Strictly type-checked return values
 ```
 // Ex2
 // Strictly type-checked return values
@@ -3769,7 +3676,7 @@ echo getString(4.5)   // Uncaught TypeError (string must be returned)
 echo getBoolean(4.5)  // Uncaught TypeError (boolean must be returned)
 ```
 
-#### Scalar Parameter Declaration
+### Scalar Parameter Declaration
 * Specifies the scalar data type of function parameters
 * _**Mode is determined by file that calls the function**_
 * If weak mode is specified in file that calls the function:
@@ -3777,7 +3684,7 @@ echo getBoolean(4.5)  // Uncaught TypeError (boolean must be returned)
 * If strict mode is specified in file that calls the function
   * Parameters must match the specified type (or Uncaught TypeError is thrown)
 
-##### Weakly type-checked parameters
+### Weakly type-checked parameters
 ```
 // Ex1
 // Turn on or turn off strict mode
@@ -3809,7 +3716,7 @@ echo upperRev(12345)        // '54321'
 echo isItTrue(3.6)          // 'true'
 ```
 
-##### Strictly type-checked parameters
+### Strictly type-checked parameters
 ```
 // Ex2
 // enforce parameter type checking
@@ -3820,7 +3727,7 @@ echo upperRev(12345)        // Uncaught TypeError
 echo isItTrue(3.6)          // Uncaught TypeError
 ```
 
-#### Scalar Type Hints Summary
+### Scalar Type Hints Summary
 * Return type declarations
   * _**Mode is determined by the file that defines the function**_
 * Parameter type declarations
@@ -3829,10 +3736,7 @@ echo isItTrue(3.6)          // Uncaught TypeError
 * Strict mode enforces use of the specified type
 * Mode also applies to PHP built-in functions
 
-#### Scalar Type Hints Resources
-* [PHP 7 Type Hinting in Drupal 8 Module](https://github.com/aghan/typed_drupal)
-
-### Compound Type Return Declaration
+## Compound Type Return Declaration
 * Specifies compound data type returned by a function or method
   * Valid compound types
     * ```Class name```, ```Interface name```, ```self```, ```parent```, ```array```, ```callable```
@@ -3906,11 +3810,9 @@ function S(string $input = null): <data_type> {
 }
 ...
 
-
 ```
 
-
-### Error Handling
+## Error Handling
 * In PHP 7 most fatal errors are handled like exceptions
   * Fatal errors are _**not**_ exceptions and are implemented in a separate ```Error``` class
   * Fatal errors throw _Uncaught Error_
@@ -3932,7 +3834,7 @@ try {
 }
 ```
 
-#### Throwable Interface
+## Throwable Interface
 * PHP 7 adds the ```Throwable``` interface to consolidate _**Exception**_ and _**Error**_ handling
 * Specify ```Throwable``` in catch block to catch Exceptions _**and**_ Errors
 * ```Exception``` implements ```Throwable```
@@ -3956,8 +3858,7 @@ try {
   // 
 ```
 
-## Error Reporting
-### Configuration
+# Error Reporting
 * Display errors in browser - Can also set in php.ini file
 ```
 ini_set('display_errors', '0'); // don't show errors in browser
@@ -3967,20 +3868,17 @@ ini_set('display_errors', '1'); // show errors in browser
 ```
 ini_set('display_startup_errors', '1');
 ```
-
 * Set error level
 ```
 error_reporting(E_ALL);             // report all errors
 error_reporting(0);                 // report no errors
 error_reporting(E_ALL & ~E_NOTICE); // suppress notices
 ```
-
 * Suppress errors with ```@``` symbol
 ```
 @f1();
 $res = @f2($a, $b, $c)
 ```
-
 * Triggering an error - use ```trigger_error()``` function
 ```
 $message = 'An event of interest occurred';
@@ -3988,7 +3886,6 @@ trigger_error($message, E_USER_NOTICE);
 trigger_error($message, E_USER_WARNING);
 trigger_error($message, E_USER_ERROR);
 ```
-
 * Define custom error handler
 ```
 function error_handler($e_number, $e_message, $e_file, $e_line, $e_vars) {
@@ -3997,7 +3894,7 @@ function error_handler($e_number, $e_message, $e_file, $e_line, $e_vars) {
 set_error_handler('error_handler');
 ```
 
-### Logging
+# Logging
 * Configuration
 ```
 ini_set('log_errors', '1'); // always log
@@ -4010,7 +3907,6 @@ error_log( $message, 0);                    // log message to /var/log/syslog
 error_log( $message, 3,  /var/tmp/log.txt); // log message to file
 error_log ($message, 1, $contact_email);    // Send email.
 ```
-
 * Example - custom error handler
 ```
 $debug = 1;
@@ -4059,15 +3955,13 @@ function error_handler($errno, $errstr, $errfile, $errline, $errcontext) {
 }
 set_error_handler('report_errors');
 ```
-
-## Preserving State
+# Preserving State
 * Browser/client requests to a web server _**are independent of any previous requests**_
 * When a Web server receives a request to run a PHP script, the server loads 
 the script into its memory, runs it, then removes all trace of it from memory
 * In many applications though (shopping cart, user management. ) there is a need  
 to preserve the current state of a user's interaction with an application from  
 one request to the next
-
 * There's basically _**four**_ ways to preserve application state between browser requests
   * Use hidden fields in forms
   * Query strings - _store small amount of data in URL_
@@ -4075,7 +3969,7 @@ one request to the next
   * Sessions - _securely store even larger amount of data on server_
     * Data is stored in file or database on server
 
-### Form Hidden Fields
+## Form Hidden Fields
 * Each time script is run, update ```value``` to keep state
 ```
 <form action="file.php" method="get">
@@ -4084,15 +3978,13 @@ one request to the next
   ...
 </form>
 ```
-
-### Query Strings
+## Query Strings
 * Query string in URL appears after ```?``` and consists of ```name=value``` pairs separated by ```&```
 ```
 https://www.example.com/page1.php?name=Fred&status=Active
 ```
 * Get method in form will populate form variables as query string in URL
   * The entire query string will be visible in browser address bar
-
 * Query string/URL can also be put in links
 ```
 // Ex1
@@ -4125,7 +4017,7 @@ sets $_GET['search'] to president and $_GET['status'] to the empty string
 * Only certain characters can appear in a query string - e.g. no spaces
 * Use ```urlencode()``` to encode each variable or use ```http_build_query()```
 
-### Cookies
+## Cookies
 * Cookies are a _**mechanism for storing data (small text strings) in a browser**_
 * Server tells browser to store (set) cookies via HTTP header
 * Browser sends cookies (in HTTP header) for each server request
@@ -4160,7 +4052,6 @@ setcookie('fontSize', 3); // cookie lasts until browser is closed
 print_r($_COOKIE);
 echo $_COOKIE['fontSize']; // 3
 ```
-
 * Delete cookie
 ```
 setcookie('fontSize', '', time() - 3600); // set expires to time in past
@@ -4183,14 +4074,11 @@ if (!isset($_COOKIE['user_name'])) {
 }
 // ...
 ```
-
-### Sessions
+## Sessions
 * Much like setting a cookie, starting a session will enable a web app to  
 recognize subsequent requests from the same user/web browser
-
 * Session data is stored in flat files in the server’s /tmp directory by default
   * Session data can also be stored in a database or memcache
-
 * To start a session, call ```session_start()``` and populate ```$_SESSION[]``` superglobal
 array
 ```
@@ -4213,11 +4101,11 @@ $_SESSION = array();
 session_destroy();
 ```
 
-## Security
-### Data Validation
+# Security
+## Data Validation
 * **_TODO_** - data validation routines
 
-### Cross-Site Scripting (XSS)
+## Cross-Site Scripting (XSS)
 * Malicious code (html or JavaScript) is entered by user in a form or URL and
 re-displayed in a browser
 * Or malicious code is retrieved via AJAX
@@ -4229,8 +4117,7 @@ htmlentities($string)
 htmlspecialchars($string)
 striptags($string)
 ```
-
-### SQL Injection
+## SQL Injection
 * User/hacker enters form or url data that results in database access on server
 * Potential exists that entered data can be used to add, delete or change  
 database data
@@ -4267,7 +4154,7 @@ just user jsmith
     * Using a prepared statement, sql string is parsed and validated first, if 
       ok then call ```msqli_stmt_execute()```
 
-### Cross-site Request Forgery (CSRF)
+## Cross-site Request Forgery (CSRF)
 * Hacker tricks user into making a request to a third-party malicious website
 
 // Example
@@ -4288,23 +4175,21 @@ Clicking a link or an image will always generate a GET request to the server
 2. For forms that do generate a POST request, store user token in form
 hidden field and validate token when processing POST request
 
-## Time & Date
+# Time & Date
 
+# File System
 
-## File System
-
-
-## Database
+# Database
 * PDO (PHP Data Objects) is a PHP extension through which we can access  
 and work with databases
 * PDO has the following features
   * Works with a variety of databases MySQL, MariaDB, PostgreSQL, SQLite, Oracle
   * Object oriented at its core
   * Provides better protection against hackers
-
 * **Examples (TBD)**
 
-## Forms
+# Forms
+* [How To Retrieve HTML Form Data With PHP](https://www.ostraining.com/blog/coding/retrieve-html-form-data-with-php/)
 * Basic Form
 ```
 <!doctype html>
@@ -4334,16 +4219,12 @@ if (isset($_POST['submit'])) {
   echo "<p>Email: " . $email . "</p>";
 }
 ?>
-
 </body>
-
 </html>
 ```
-* [How To Retrieve HTML Form Data With PHP](https://www.ostraining.com/blog/coding/retrieve-html-form-data-with-php/)
-
-## Packagist and Composer
+# Packagist and Composer
 * Packagist is a PHP code repository
 * Composer is a dependency manager which allows code download from Packagist
 
-## Autoloading
+# Autoloading
 * Autoloading allows us to use PHP classes without the need to ```require()``` or ```include()```
