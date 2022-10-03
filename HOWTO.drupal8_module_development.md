@@ -1646,7 +1646,7 @@ via the ```$sandbox``` parameter
 * [DRUPAL 8 INSTALLATION PROFILES](https://www.adcisolutions.com/knowledge/drupal-8-installation-profiles)  
 * [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
 
-## Views
+## Views API
 * [How to create views programmatically in Drupal 8](http://subhojit777.in/create-views-programatically-drupal8/)  
 * [Alter an existing view definition](https://drupal.stackexchange.com/questions/214488/alter-an-existing-view-definition)  
 * [Creating a custom Views field in Drupal 8](https://www.webomelette.com/creating-custom-views-field-drupal-8)
@@ -1656,7 +1656,8 @@ via the ```$sandbox``` parameter
 *  ```Drupal\views\EntityViewsData:getViewsData()``` is the base handler _Content entities_ use to expose their data to views
 * Contents entities can provide their own views handler -  
 for example Node Entity (```Node.php```) uses ```Drupal\node\NodeViewsData:getViewsData()```
-
+* See ```views.api.php``` for all Views hooks
+* Use ```hook_views_data()``` to expose custom data (i.e custom database tables) to Views
 
 ## UUID
 * [UUID Tutorial](https://www.youtube.com/watch?v=VavxBLYL9oI)
