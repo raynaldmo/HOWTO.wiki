@@ -225,12 +225,12 @@ drush gen event-subscriber
 * [Custom Plugin Types](https://www.sitepoint.com/drupal-8-custom-plugin-types/)
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
 * [d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
-* Plugins are one of the main ways a module can add new features
-* Plugins are a standardized way to provide new functionality (i.e. add new Image style effect)
-* Before Plugins (in D6/D7) ```hook_info()``` was used - this was a messy solution
+* Plugins are a standardized way to new functionality to a Drupal component (for example add new Views filter)
+* Before Plugins there was no standardized way to implement new components / add to components
+* In D6/D7 used ```hook_info()``` was used for this purpose - this solution wasn't extensible though
 * If a certain functionality needs user configuration, a _**Plugin**_ should be used. otherwise a _**Service**_ may be
   more appropriate
-* Drupal functionality that use Plugins
+* Drupal components that use Plugins
   * Blocks
   * Render API elements
   * Actions which can be triggered on configurable events
@@ -238,8 +238,8 @@ drush gen event-subscriber
   * Entity types
   * Field types, field widgets, and field formatters
   * Navigation menu items
-  * Text filters
-  * Views filters, sorting
+  * CKEditor Text filters
+  * Views fields, filters, sorting
 * Pieces of the Plugin System
   * Plugin manager: Central controlling class (Defines Plugin type, how Plugin type is discovered, how instantiated)
     * ```class <plugin_name>PluginManager extends DefaultPluginManager```
