@@ -218,15 +218,17 @@ drush event
 drush gen event-subscriber
 ```
 ### Plugins
-* [Plugin API](https://www.drupal.org/docs/8/api/plugin-api)  
+* [Plugin API Overview](https://www.drupal.org/docs/8/api/plugin-api)  
+* [Plugin API](https://api.drupal.org/api/drupal/core%21core.api.php/group/plugin_api/9.4.x)
 * [Hooks, Plugins and Events (drupalize.me)](https://drupalize.me/tutorial/what-are-hooks)  
 * [Drupal 8: Hooks, Events, and Event Subscribers](https://www.daggerhart.com/drupal-8-hooks-events-event-subscribers/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_329_03_08_2018)  
 * [ Unraveling the Drupal 8 Plugin System](https://drupalize.me/blog/201409/unravelling-drupal-8-plugin-system)
 * [Custom Plugin Types](https://www.sitepoint.com/drupal-8-custom-plugin-types/)
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
 * [d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
-* Plugins are a standardized way to new functionality to a Drupal component (for example add new Views filter)
-* Before Plugins there was no standardized way to implement new components / add to components -  
+* Plugins provide a standardized way of adding new or extending core or module functionality / components
+* An example of adding to existing functionality is adding a new Views filter
+* Before Plugins, there was no standardized way of implementing new or extending functionality / components -  
   this led to module developers implementing their own solutions
 * In D6/D7 ```hook_info()``` was somtimes used for this purpose - this solution wasn't extensible though
 * If a certain functionality needs user configuration, a _**Plugin**_ should be used. otherwise a _**Service**_ may be
