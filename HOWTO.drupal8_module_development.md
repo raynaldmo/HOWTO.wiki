@@ -1648,10 +1648,10 @@ via the ```$sandbox``` parameter
 * [How to Write a Drupal 8 Installation Profile](https://www.drupal.org/docs/8/creating-distributions/how-to-write-a-drupal-8-installation-profile#info)  
 
 ## Views API
-* [How to create views programmatically in Drupal 8](http://subhojit777.in/create-views-programatically-drupal8/)  
-* [Alter an existing view definition](https://drupal.stackexchange.com/questions/214488/alter-an-existing-view-definition)  
+* [Views API](https://api.drupal.org/api/drupal/core!modules!views!views.api.php/group/views_overview/9.4.x)
+* [Drupalize.me | Views for Developers](https://drupalize.me/series/views-developers) 
 * [Creating a custom Views field in Drupal 8](https://www.webomelette.com/creating-custom-views-field-drupal-8)
-* [Drupalize.me | Views for Developers](https://drupalize.me/series/views-developers)
+* [Alter an existing view definition](https://drupal.stackexchange.com/questions/214488/alter-an-existing-view-definition)  
 * Views is a tool for creating and displaying lists of data
 * This data can be almost anything, but the majority of the time entities are used
 *  ```Drupal\views\EntityViewsData:getViewsData()``` is the base handler _Content entities_ use to expose their data to views
