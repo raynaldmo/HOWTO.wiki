@@ -1653,6 +1653,7 @@ via the ```$sandbox``` parameter
 * [Views API](https://api.drupal.org/api/drupal/core!modules!views!views.api.php/group/views_overview/9.4.x)
 * [Drupalize.me | Views for Developers](https://drupalize.me/series/views-developers) 
 * [Creating a custom Views field in Drupal 8](https://www.webomelette.com/creating-custom-views-field-drupal-8)
+* [Video | Developing Custom Views Plugins ](https://youtu.be/DneKTwoP8i4)
 * [Alter an existing view definition](https://drupal.stackexchange.com/questions/214488/alter-an-existing-view-definition)  
 * Views is a tool for creating and displaying lists of data
 * This data can be almost anything, but the majority of the time entities are used
