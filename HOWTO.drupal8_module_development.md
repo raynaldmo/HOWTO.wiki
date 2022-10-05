@@ -1659,8 +1659,10 @@ via the ```$sandbox``` parameter
 *  ```Drupal\views\EntityViewsData:getViewsData()``` is the base handler _Content entities_ use to expose their data to views
 * Contents entities can provide their own views handler -  
 for example Node Entity (```Node.php```) uses ```Drupal\node\NodeViewsData:getViewsData()```
-* See ```views.api.php``` for all Views hooks
-* Use ```hook_views_data()``` to expose custom data (i.e custom database tables) to Views
+* Views Hooks
+  * Use ```hook_views_data_alter()``` to modify an existing view table and field information
+  * Use ```hook_views_data()``` to expose _custom data (i.e custom database tables)_ to Views
+  * See ```views.api.php``` for all Views hooks
 
 ## UUID
 * [UUID Tutorial](https://www.youtube.com/watch?v=VavxBLYL9oI)
