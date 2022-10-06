@@ -109,8 +109,8 @@ Table of Contents
 * [Theme System Overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.4.x)
 * [Theming Drupal](https://www.drupal.org/docs/8/theming)  
 * [CSS File Organization](https://www.drupal.org/docs/develop/standards/css/css-file-organization-for-drupal-8)
+* [Managing CSS and JavaScript files in Drupal 8 with Libraries](https://ffwagency.com/insights/blog/managing-css-and-javascript-files-drupal-8-libraries)
 * [Lullabot | Drupal 8 Theming Fundamentals](https://www.lullabot.com/articles/drupal-8-theming-fundamentals-part-1)
-
 
 # Theme Components
 * ```THEME.info.yml``` file
