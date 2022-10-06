@@ -1703,7 +1703,6 @@ TBD
 * [Developing for Drupal](https://www.drupal.org/docs/develop)
 * [Drupal.org - Getting Involved Guide](https://www.drupal.org/getting-involved-guide)  
 * [Getting started with Git on Drupal.org](https://www.drupal.org/node/1013552)  
-* [Patches](https://www.drupal.org/patch)  
 * [Making a Drupal patch with Git](https://www.drupal.org/node/707484)  
 * [Git Best Practices: Upgrading the Patch Process](https://www.lullabot.com/articles/git-best-practices-upgrading-the-patch-process)  
 * [Advanced patch contributor guide](https://www.drupal.org/node/1054616)  
