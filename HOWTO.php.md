@@ -154,7 +154,6 @@
    * [Forms](#forms)  
    * [Packagist and Composer](#packagist-and-composer)  
    * [Autoloading](#autoloading)  
-  
 
 # PHP
 * PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used open  
