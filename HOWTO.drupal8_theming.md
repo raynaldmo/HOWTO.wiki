@@ -607,11 +607,11 @@ services:
 ```
 drush cr all
 ```
-## Use Twig ```dump()``` to show variables
+## Use Twig ```dump()``` or ```dsm()``` to show variables
+* Note: Using ```dump()``` causes WSOD, ```dsm()``` works fines
 ```
-{{ dump() }}
-{{ dump(var) }}
-{{ dump(base_path) }}
+{{ dump(content)}}
+{{ dsm(content)}}
 ```
 
 # Creating Themes
