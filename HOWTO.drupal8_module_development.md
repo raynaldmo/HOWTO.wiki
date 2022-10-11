@@ -1697,6 +1697,7 @@ TBD
 * [WebWash: Drupal 8 Debugging Techniques](https://www.webwash.net/drupal-8-debugging-techniques/)  
 * [ WebWash: Debug Site Performance Using Web Profiler in Drupal 8](https://www.webwash.net/debug-site-performance-using-web-profiler-in-drupal-8/)
 * [How to fix "The following module is missing from the file system..." warning messages](https://www.drupal.org/node/2487215)  
+* [How to install Devel and Kint on Drupal 9](https://www.altagrade.com/blog/how-install-devel-and-kint-drupal-9#comments)
 
 # Developing for Drupal
 * NOTE: The following links are being reviewed
