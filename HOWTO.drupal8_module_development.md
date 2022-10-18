@@ -602,8 +602,8 @@ almost limitless customization of website content
 
 ### Content Entities
 * Content entities are field-able and support _Bundles_
-* A _Bundle_ is the name given to an Entity with fields
-* The ability of adding fields to objects other than Node (a.k.a Content) has proven to be useful 
+* A _Bundle_ is the name given to an entity with fields
+* The ability of adding fields to objects other than Node (a.k.a Content) has proven to be very useful 
   * Several D6/D7 modules (Content Profile, Node Comments, Taxonomy Node) were written to treat objects as nodes
   * Follows Drupal-ism "Everything is a Node meme"  
   * "Everything is a node" meme became "Everything is an Entity" meme
@@ -1539,14 +1539,22 @@ $build = [
 * [Drupal 9: Debugging Cache Problems With The Cache Review Module](https://www.hashbangcode.com/article/drupal-9-debugging-cache-problems-cache-review-module?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_554_09_22_2022)
 * Uses ```CacheableDependencyInterface``` or ```RefinableCacheableDependencyInterface``` interface
 * Cacheability metadata is used to describe the _thing_ which is rendered with respect to its dynamism.
+* This metadata is primarily used when working with _**Render Arrays**_
 * Cacheability metadata consists of 3 properties:
   * Cache tags
     * For dependencies on data managed by Drupal, like entities & configuration
   * Cache contexts
     * For variations, i.e. dependencies on the request context
+    * Allows different data to be cached based on user, user role,
   * Cache max-age
     * For time-sensitive caching, i.e. time dependencies
-
+* When should a page be re-rendered (cache flushed) - page content can't be cached forever
+  * Changes in content
+    * Nodes/entities edited, added, deleted
+  * Changes in context
+    * Different user, user role, time zone 
+  * Passage of time
+    * Every 5 min, 30 min, 24hrs etc
 ## Security
 * [Security in Drupal 8](https://www.drupal.org/docs/8/security)
 
