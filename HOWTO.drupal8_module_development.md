@@ -1514,22 +1514,22 @@ $build = [
 * [Ajax Forms](https://www.drupal.org/docs/drupal-apis/javascript-api/ajax-forms)
 * [How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
 
-## Cache API
+## Caching
+### Why Caching ?
+* Assembling and rendering all components of a typical page involves a lot of steps before the final HTML/CSS/JS is produced
+* Caching stores (in database or other storage) the final HTML/CSS/JS of a page and delivers it to a user without  
+having to re-construct the page
+* A common issue with caching systems is when should a cache item be invalidated
+* In Drupal's case, this comes down to when should a page be re-rendered
+* Three main cases -
+  * Changes in content -  Nodes/entities edited, added, deleted
+  * Changes in context - Different user, user role, time zone 
+  * Passage of time - Every 5 min, 30 min, 24hrs etc
+
+### Cache API
 * [Cache API](https://www.drupal.org/docs/8/api/cache-api/cache-api)
-* The Cache system provides the API needed to handle the creation, storage, and invalidation of cached data.
-* It's extensible, allowing us to write our own custom cache back-ends (```CacheBackendInterface```)
-  * Default back-end is ```DatabaseBackend```
-
-### Internal Page Cache (_Page cache core module)_
-* Serves anonymous users with responses that are cached in their entirety
-* Enabled by default
-* Configure via admin/config/development/performance
-
-### Dynamic Page Cache
-* Handles caching of pages for anonymous and authenticated users
-* Caches parts of pages that can be served to all users and handles dynamic content that depends on a context separately
-* Enabled by default
-  
+* The Cache system provides the API needed to handle the creation, storage, and invalidation of cached data
+* It's extensible, allowing custom cache back-ends (```CacheBackendInterface```) - Default back-end is ```DatabaseBackend```
 
 ### Cacheability Metadata
 * [DRUPAL 8 DEVELOPMENT: CACHING ON](https://www.dx-experts.nl/blog/2017/drupal-8-development-caching)  
@@ -1539,22 +1539,35 @@ $build = [
 * [Drupal 9: Debugging Cache Problems With The Cache Review Module](https://www.hashbangcode.com/article/drupal-9-debugging-cache-problems-cache-review-module?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_554_09_22_2022)
 * Uses ```CacheableDependencyInterface``` or ```RefinableCacheableDependencyInterface``` interface
 * Cacheability metadata is used to describe the _thing_ which is rendered with respect to its dynamism.
-* This metadata is primarily used when working with _**Render Arrays**_
 * Cacheability metadata consists of 3 properties:
-  * Cache tags
-    * For dependencies on data managed by Drupal, like entities & configuration
-  * Cache contexts
-    * For variations, i.e. dependencies on the request context
-    * Allows different data to be cached based on user, user role,
-  * Cache max-age
-    * For time-sensitive caching, i.e. time dependencies
-* When should a page be re-rendered (cache flushed) - page content can't be cached forever
-  * Changes in content
-    * Nodes/entities edited, added, deleted
-  * Changes in context
-    * Different user, user role, time zone 
-  * Passage of time
-    * Every 5 min, 30 min, 24hrs etc
+  * Cache Tags
+    * Cache tags are basically labels attached to entities (nodes) and configuration data
+    * These tags enable Drupal to invalidate cached entities / configuration once data dependencies change
+    * Example tags are: ```node:<node_id>, node:<content_type>```
+    * A page that displays different content would have multiple cache tags associcated with it.
+    * Example: If a page displays articles and article node:5 is updated, the cached page would be flushed and the page  
+      would be re-rendered
+  * Cache Contexts
+    * Allows a different version of a particular piece of data to be cached based on a certain context
+    * Context can be based on anonymous vs authenticated user or a particular user or user role. Also can be based  
+      on time of day
+    * _TBD: What are some other contexts ?_
+  * Cache Max-age
+    * Cached content / item is valid for a certain period of time, 1hr,  24hrs etc.
+    * Max-age set to 0 means content / item is never cached.
+* Cache tag, context and max-age are set in _**Render Arrays**_ via the ```#cache``` property
+
+### Built-in Caching Mechanisms
+* Internal Page Cache (_Page cache core module)_
+  * Serves anonymous users with responses that are cached in their entirety
+  * Enabled by default
+  * Configure via admin/config/development/performance
+* Dynamic Page Cache
+  * Handles caching of pages for anonymous and authenticated users
+  * Caches parts of pages that can be served to all users and handles dynamic content that depends on a context separately
+  * Enabled by default
+  
+
 ## Security
 * [Security in Drupal 8](https://www.drupal.org/docs/8/security)
 
