@@ -1515,14 +1515,21 @@ $build = [
 * [How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
 
 ## Cache API
+* [Cache API](https://www.drupal.org/docs/8/api/cache-api/cache-api)
 * The Cache system provides the API needed to handle the creation, storage, and invalidation of cached data.
 * It's extensible, allowing us to write our own custom cache back-ends (```CacheBackendInterface```)
   * Default back-end is ```DatabaseBackend```
-* Internal Page Cache (_Page cache core module)_
-  * Enabled by default
-  * Serves anonymous users with responses that are cached in their entirety
-  * Configure via admin/config/development/performance
-* Dynamic Page Cache
+
+### Internal Page Cache (_Page cache core module)_
+* Serves anonymous users with responses that are cached in their entirety
+* Enabled by default
+* Configure via admin/config/development/performance
+
+### Dynamic Page Cache
+* Handles caching of pages for anonymous and authenticated users
+* Caches parts of pages that can be served to all users and handles dynamic content that depends on a context separately
+* Enabled by default
+  
 
 ### Cacheability Metadata
 * [DRUPAL 8 DEVELOPMENT: CACHING ON](https://www.dx-experts.nl/blog/2017/drupal-8-development-caching)  
