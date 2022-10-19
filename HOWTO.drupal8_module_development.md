@@ -1519,17 +1519,18 @@ $build = [
 * Assembling and rendering all components of a typical page involves a lot of steps before the final HTML/CSS/JS is produced
 * Caching stores (in database or other storage) the final HTML/CSS/JS of a page and delivers it to a user without  
 having to re-construct the page
-* A common issue with caching systems is when should a cache item be invalidated
-* In Drupal's case, this comes down to when should a page be re-rendered
+* A common issue with caching systems is - _When should the cached data be invalidated_
+* In Drupal's case, this translates to when should a page be re-rendered / re-constructed
 * Three main cases -
   * Changes in content -  Nodes/entities edited, added, deleted
-  * Changes in context - Different user, user role, time zone 
+  * Changes in context - Different user, user role, time zone etc
   * Passage of time - Every 5 min, 30 min, 24hrs etc
 
 ### Cache API
 * [Cache API](https://www.drupal.org/docs/8/api/cache-api/cache-api)
-* The Cache system provides the API needed to handle the creation, storage, and invalidation of cached data
-* It's extensible, allowing custom cache back-ends (```CacheBackendInterface```) - Default back-end is ```DatabaseBackend```
+* The Cache API handles the creation, storage, and invalidation of cached data
+* It's extensible, allowing custom cache back-ends (```CacheBackendInterface```)
+* Default back-end is ```DatabaseBackend``` - cached data is stored in the database
 
 ### Cacheability Metadata
 * [DRUPAL 8 DEVELOPMENT: CACHING ON](https://www.dx-experts.nl/blog/2017/drupal-8-development-caching)  
@@ -1544,12 +1545,12 @@ having to re-construct the page
     * Cache tags are basically labels attached to entities (nodes) and configuration data
     * These tags enable Drupal to invalidate cached entities / configuration once data dependencies change
     * Example tags are: ```node:<node_id>, node:<content_type>```
-    * A page that displays different content would have multiple cache tags associcated with it.
+    * A page that displays different content (nodes, blocks, views etc.) has multiple cache tags associcated with it
     * Example: If a page displays articles and article node:5 is updated, the cached page would be flushed and the page  
-      would be re-rendered
+      would need to be re-rendered / re-constructed
   * Cache Contexts
-    * Allows a different version of a particular piece of data to be cached based on a certain context
-    * Context can be based on anonymous vs authenticated user or a particular user or user role. Also can be based  
+    * Allows a different version of a particular piece of content to be cached based on a certain context
+    * Context can be anonymous vs authenticated user or a particular user or user role. Also can be based  
       on time of day
     * _TBD: What are some other contexts ?_
   * Cache Max-age
