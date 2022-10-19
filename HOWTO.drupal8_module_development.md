@@ -1228,8 +1228,78 @@ drush cc all
 ### Theme Hooks
 * [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
 * Theme hooks define _**how a specific piece of data should be rendered**_
-* Modules (and themes) use ```hook_theme()``` to register theme hooks
-* ```MODULE_theme()``` - place in ```MODULE.module``` file
+* Modules and themes use ```hook_theme()``` to register theme hooks
+ * For modules, add theme hook in ```MODULE.module``` file
+ * For themes, add theme hook in ```THEME.theme``` file
+
+### Common Theme Hooks
+* Common theme hooks are provided by Drupal core code and are defined in ```theme.inc:drupal_common_theme()```
+* _Controllers can use these hooks to build content_
+
+#### Lists - ```item_list```
+* Template file - ```item-list.html.twig```
+* Pre-process function - ```template_preprocess_item_list```
+```
+// Example
+// $build render array
+$build['list'] = [
+  '#theme' => 'item_list',  // item_list is theme hook name
+  '#title' => $this->t('A list of items'),  // #title is theme hook variable
+  '#items' => [                            // #items is theme hook variable   
+    $this->t('List item #1'),
+    $this->t('List item #2'),
+   ],
+   '#attributes' => [ 'class' => ['my-list-item'] ],
+];
+....
+// Controller returns
+return $build;  
+```
+
+#### Links - ```links```
+* Template file - ```links.html.twig```
+* Pre-process function - ```template_preprocess_links```
+```
+// Example
+$links = [
+  [
+    'title' => 'Link 1',
+    'url' => Url::fromRoute('<front>'),
+  ],
+  [
+     'title' => 'Link 1',
+     'url' => Url::fromRoute('hello_world.hello'),
+  ]
+];
+...
+// Controller returns
+return [
+  '#theme' => 'links',
+  '#links' => $links,
+  '#set_active_class' => true,
+];
+```
+
+#### Tables - ```table```
+* Template file - ```table.html.twig```
+* Pre-process function - ```template_preprocess_table```
+```
+// Example
+$header = ['Column 1', 'Column 2'];
+$rows = [
+  ['Row 1, Column 1', 'Row 1, Column 2'],
+  ['Row 2, Column 1', 'Row 2, Column 2']
+];
+...
+// Controller returns
+return [
+  '#theme' => 'table',
+  '#header' => $header,
+  '#rows' => $rows,
+];
+```
+### Module Theme Hooks
+* Example module ```hook_theme```
 ```
 /**
  * Implements hook_theme
@@ -1267,125 +1337,10 @@ function template_preprocess_salutation_message(&$variables) {
   $variables['message'] = strtoupper($variables['message']);
 }
 ```
-* Another ```hook_theme()``` example
-```
-function MODULE_theme($existing, $type, $theme, $path) {
-  return [
-    'item_list' => array(
-      'variables' => array('items' => array(), 'title' => '', 'list_type' => 'ul', 'wrapper_attributes' => array(), 'attributes' => array(), 'empty' => NULL, 'context' => array()),
-    ),
-  ];
-}
-```
-* ```item-list.html.twig```
-```
-{#
-/**
- * @file
- * Default theme implementation for an item list.
- *
- * Available variables:
- * - items: A list of items. Each item contains:
- *   - attributes: HTML attributes to be applied to each list item.
- *   - value: The content of the list element.
- * - title: The title of the list.
- * - list_type: The tag for list element ("ul" or "ol").
- * - wrapper_attributes: HTML attributes to be applied to the list wrapper.
- * - attributes: HTML attributes to be applied to the list.
- * - empty: A message to display when there are no items. Allowed value is a
- *   string or render array.
- * - context: A list of contextual data associated with the list. May contain:
- *   - list_style: The custom list style.
- *
- * @see template_preprocess_item_list()
- *
- * @ingroup themeable
- */
-#}
-{% if context.list_style %}
-  {%- set attributes = attributes.addClass('item-list__' ~ context.list_style) %}
-{% endif %}
-{% if items or empty %}
-  {%- if title is not empty -%}
-    <h3>{{ title }}</h3>
-  {%- endif -%}
-  {%- if items -%}
-    <{{ list_type }}{{ attributes }}>
-      {%- for item in items -%}
-        <li{{ item.attributes }}>{{ item.value }}</li>
-      {%- endfor -%}
-    </{{ list_type }}>
-  {%- else -%}
-    {{- empty -}}
-  {%- endif -%}
-{%- endif %}
-
-```
 * Also see [Create custom twig templates for custom module](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/create-custom-twig-templates-for-custom-module) for another basic example
 * Use [hook_theme_registry_alter()](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme_registry_alter/8.2.x) in a custom module to overide template file
 
-### Common Theme Hooks
-* Common theme hooks are provided by Drupal core code and are defined in ```theme.inc:drupal_common_theme()```
-* _Controllers can use these hooks to build content_
 
-#### Lists - ```item_list```
-* Template file - ```item-list.html.twig```
-* Default pre-process function - ```template_preprocess_item_list```
-```
-// Example
-// $build render array
-$build['list'] = [
-  '#theme' => 'item_list',  // item_list is theme hook name
-  '#title' => $this->t('A list of items'),  // #title is theme hook variable
-  '#items' => [                            // #items is theme hook variable   
-    $this->t('List item #1'),
-    $this->t('List item #2'),
-   ],
-   '#attributes' => [ 'class' => ['my-list-item'] ],
-];
-....
-// Controller returns
-return $build;  
-```
-
-#### Links - ```links```
-```
-// Example
-$links = [
-  [
-    'title' => 'Link 1',
-    'url' => Url::fromRoute('<front>'),
-  ],
-  [
-     'title' => 'Link 1',
-     'url' => Url::fromRoute('hello_world.hello'),
-  ]
-];
-...
-// Controller returns
-return [
-  '#theme' => 'links',
-  '#links' => $links,
-  '#set_active_class' => true,
-];
-```
-
-#### Tables - ```table```
-```
-// Example
-$header = ['Column 1', 'Column 2'];
-$rows = [
-  ['Row 1, Column 1', 'Row 1, Column 2'],
-  ['Row 2, Column 1', 'Row 2, Column 2']
-];
-...
-// Controller returns
-return [
-  '#theme' => 'table',
-  '#header' => $header,
-  '#rows' => $rows,
-];
-```
 ### Theme Hook Suggestions
 * [Theme hook suggestions](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#theme-hook-suggestions)
 * Modules can override a template file using ```base hook``` key and ```hook_theme_suggestions_HOOK_alter```
@@ -1439,8 +1394,6 @@ function MODULE_theme_suggestions_salutation_message_alter(&$suggestions, $varia
 
 ### Layouts
 * Modules can use the [Layout API](https://www.drupal.org/docs/drupal-apis/layout-api) to define Layouts used by Layout Builder
-
-
 
 ## Rendering and Render API
 * [Render Array Overview](https://www.drupal.org/docs/7/api/render-arrays/render-arrays-overview)  
