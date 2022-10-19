@@ -1226,9 +1226,8 @@ drush cc all
 * [Theme System Overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.4.x)
 
 ### Theme Hooks
-* [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/8.2.x)
 * Theme hooks define _**how a specific piece of content should be rendered**_
-* Modules and themes use ```hook_theme()``` to register theme hooks
+* Modules and themes use [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/9.4.x) to register theme hooks
  * For modules, add theme hook in ```MODULE.module``` file
  * For themes, add theme hook in ```THEME.theme``` file
 
