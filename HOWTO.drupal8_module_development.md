@@ -1513,10 +1513,12 @@ $build = [
 * [How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
 
 ## Caching
+* [Video | Understanding Caching for Drupal 8](https://youtu.be/6u4ziltJXFI)
 ### Why Caching ?
 * Assembling and rendering all components of a typical page involves a lot of steps before the final HTML/CSS/JS is produced
 * Caching stores (in database or other storage) the final HTML/CSS/JS of a page and delivers it to a user without  
 having to re-construct the page
+* By default, caches are stored in site's database - suitable for small sites
 * A common issue with caching systems is - _When should the cached data be invalidated_
 * In Drupal's case, this translates to when should a page or parts of the page be re-rendered / re-constructed
 * Three main cases -
@@ -1530,17 +1532,14 @@ having to re-construct the page
 
 ### Built-in Caching Mechanisms
 * Drupal out-of-the box comes with a couple of caching mechanisms
-* Internal Page Cache (_Page cache core module)_
+* Internal Page Cache 
   * Serves anonymous users with responses that are cached in their entirety
-  * Enabled by default
+  * Core module enabled by default
   * Configure via admin/config/development/performance
 * Dynamic Page Cache
   * Handles caching of pages for anonymous and authenticated users
   * Caches parts of pages that can be served to all users and handles dynamic content that depends on a context separately
-  * Enabled by default
-
-
-
+  * Core module enabled by default
 
 ### Cacheability Metadata 
 * [Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
@@ -1550,6 +1549,7 @@ having to re-construct the page
 * Cacheability metadata consists of 3 properties: _Cache Tags, Cache Contexts, Cache Max-age_
 
 #### Cache Tags
+* [Cache Tags](https://www.drupal.org/docs/drupal-apis/cache-api/cache-tags)
 * Cache tags are basically labels attached to entities (nodes) and configuration data
 * These tags enable Drupal to invalidate cached entities / configuration once data dependencies change
 * A page that displays different content (nodes, blocks, views etc.) has multiple cache tags associcated with it
@@ -1581,10 +1581,9 @@ would need to be re-rendered / re-constructed
 ### Cacheability Metadata in Render Arrays
 * Cache tag, context and max-age are set in render arrays via the ```#cache``` key
 ```
-// Example: Add cache tag to a render array
+// Example 1: Add cache tag to a render array
 ...
 $current_user = \Drupal::currentUser();
-$config
 $build = [ 
   '#markup' => t('Hello, %name, welcome to the @site!', [
     '%name' -> $current_user->getUserName(),
@@ -1601,6 +1600,24 @@ $renderer->addCacheableDependency($build, $config);
 $renderer->addCacheableDependency($build, $current_user);
 
 // $build now contains all cacheability information
+...
+```
+```
+// Example 2
+...
+$build = [
+  '#markup' => some_dymamic_content(),
+  '#cache' => [
+     'tags' => ['node_list'], // invalidate when any node updates
+     'context' => ['user'], // new cache item per individual user
+     'max-age' => \Drupal\Core\Cache\Cache::PERMANENT,
+   ],
+];
+...
+// More example tags:
+// 'tags' => ['node:1', 'term:2'], // invalidate if node 1 or term 2 changes
+// 'max-age' => 60, invalidate cache after 60 seconds
+// 'max-age' => 0, // never cache
 ...
 ```
 
