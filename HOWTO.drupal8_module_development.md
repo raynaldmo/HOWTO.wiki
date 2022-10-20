@@ -1524,15 +1524,23 @@ having to re-construct the page
   * Changes in context - Different user, user role, time zone etc
   * Passage of time - Every 5 min, 30 min, 24hrs etc
 
-### Cache API
-* [Cache API](https://www.drupal.org/docs/8/api/cache-api/cache-api)
-* The Cache API handles the creation, storage, and invalidation of cached data
-* It's extensible, allowing custom cache back-ends (```CacheBackendInterface```)
-* Default back-end is ```DatabaseBackend``` - cached data is stored in the database
-
 ### Cache Bins
 * [DRUPAL 8 DEVELOPMENT: CACHING ON](https://www.dx-experts.nl/blog/2017/drupal-8-development-caching) 
 * _TBD_
+
+### Built-in Caching Mechanisms
+* Drupal out-of-the box comes with a couple of caching mechanisms
+* Internal Page Cache (_Page cache core module)_
+  * Serves anonymous users with responses that are cached in their entirety
+  * Enabled by default
+  * Configure via admin/config/development/performance
+* Dynamic Page Cache
+  * Handles caching of pages for anonymous and authenticated users
+  * Caches parts of pages that can be served to all users and handles dynamic content that depends on a context separately
+  * Enabled by default
+
+
+
 
 ### Cacheability Metadata 
 * [Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
@@ -1564,7 +1572,13 @@ would need to be re-rendered / re-constructed
 * Cached content / item is valid for a certain period of time, 1hr,  24hrs etc.
 * Max-age set to 0 means content / item is never cached.
 
-#### Render Arrays
+### Cache API
+* [Cache API](https://www.drupal.org/docs/8/api/cache-api/cache-api)
+* The Cache API handles the creation, storage, and invalidation of cached data
+* It's extensible, allowing custom cache back-ends (```CacheBackendInterface```)
+* Default back-end is ```DatabaseBackend``` - cached data is stored in the database
+
+### Cacheability Metadata in Render Arrays
 * Cache tag, context and max-age are set in render arrays via the ```#cache``` key
 ```
 // Example: Add cache tag to a render array
@@ -1589,17 +1603,6 @@ $renderer->addCacheableDependency($build, $current_user);
 // $build now contains all cacheability information
 ...
 ```
-
-### Built-in Caching Mechanisms
-* Internal Page Cache (_Page cache core module)_
-  * Serves anonymous users with responses that are cached in their entirety
-  * Enabled by default
-  * Configure via admin/config/development/performance
-* Dynamic Page Cache
-  * Handles caching of pages for anonymous and authenticated users
-  * Caches parts of pages that can be served to all users and handles dynamic content that depends on a context separately
-  * Enabled by default
-  
 
 ## Security
 * [Security in Drupal 8](https://www.drupal.org/docs/8/security)
