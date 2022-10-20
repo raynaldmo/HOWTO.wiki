@@ -1530,31 +1530,65 @@ having to re-construct the page
 * It's extensible, allowing custom cache back-ends (```CacheBackendInterface```)
 * Default back-end is ```DatabaseBackend``` - cached data is stored in the database
 
-### Cacheability Metadata
-* [DRUPAL 8 DEVELOPMENT: CACHING ON](https://www.dx-experts.nl/blog/2017/drupal-8-development-caching)  
-* [Exploring the Cache API in Drupal 8](https://www.sitepoint.com/exploring-cache-api-drupal-8/)  
+### Cache Bins
+* [DRUPAL 8 DEVELOPMENT: CACHING ON](https://www.dx-experts.nl/blog/2017/drupal-8-development-caching) 
+* _TBD_
+
+### Cacheability Metadata 
 * [Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
-* [Drupal 8 Cache API examples cheat sheet](https://www.mikecr.it/ramblings/drupal-8-cache/?utm_source=drupal-newsletter&utm_medium=email&utm_campaign=drupal-newsletter-20180503)
 * [Drupal 9: Debugging Cache Problems With The Cache Review Module](https://www.hashbangcode.com/article/drupal-9-debugging-cache-problems-cache-review-module?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_554_09_22_2022)
 * Uses ```CacheableDependencyInterface``` or ```RefinableCacheableDependencyInterface``` interface
 * Cacheability metadata is used to describe the _thing_ which is rendered with respect to its dynamism.
-* Cacheability metadata consists of 3 properties:
-  * Cache Tags
-    * Cache tags are basically labels attached to entities (nodes) and configuration data
-    * These tags enable Drupal to invalidate cached entities / configuration once data dependencies change
-    * Example tags are: ```node:<node_id>, node:<content_type>```
-    * A page that displays different content (nodes, blocks, views etc.) has multiple cache tags associcated with it
-    * Example: If a page displays articles and article node:5 is updated, the cached page would be flushed and the page  
-      would need to be re-rendered / re-constructed
-  * Cache Contexts
-    * Allows a different version of a particular piece of content to be cached based on a certain context
-    * Context can be anonymous vs authenticated user or a particular user or user role. Also can be based  
-      on time of day
-    * _TBD: What are some other contexts ?_
-  * Cache Max-age
-    * Cached content / item is valid for a certain period of time, 1hr,  24hrs etc.
-    * Max-age set to 0 means content / item is never cached.
-* Cache tag, context and max-age are set in _**Render Arrays**_ via the ```#cache``` property
+* Cacheability metadata consists of 3 properties: _Cache Tags, Cache Contexts, Cache Max-age_
+
+#### Cache Tags
+* Cache tags are basically labels attached to entities (nodes) and configuration data
+* These tags enable Drupal to invalidate cached entities / configuration once data dependencies change
+* A page that displays different content (nodes, blocks, views etc.) has multiple cache tags associcated with it
+* If the page displays article node 5 and that node is updated, the cached page would be flushed and the page  
+would need to be re-rendered / re-constructed
+* Cache Tag Examples
+  * node:article - clear from cache if article content type changes
+  * node:1 - clear from cache id node 1 changes
+  * node:list - clear from cache if any node has been updated - common cache tag for views
+* Cache tags are automatically provided by _Entities_ 
+* Cache tags (if desired) will need to be explicitly added to render arrays (via ```#cache``` key) in custom code / custom module
+
+#### Cache Contexts
+* Allows a different version of a particular piece of content to be cached based on a certain context
+* Context can be anonymous vs authenticated user or a particular user or user role
+* Also can be based on time of day
+* _TBD: What are some other contexts ?_
+
+#### Cache Max-age
+* Cached content / item is valid for a certain period of time, 1hr,  24hrs etc.
+* Max-age set to 0 means content / item is never cached.
+
+#### Render Arrays
+* Cache tag, context and max-age are set in render arrays via the ```#cache``` key
+```
+// Example: Add cache tag to a render array
+...
+$current_user = \Drupal::currentUser();
+$config
+$build = [ 
+  '#markup' => t('Hello, %name, welcome to the @site!', [
+    '%name' -> $current_user->getUserName(),
+    '@site' => $config->get('name'),
+  ]),
+]
+
+// Set the context to user because content should be cacheable per user
+$build['#cache']['contexts'] = ['user'];
+
+// Merge cacheability information from dependent objects - uses renderer service
+$renderer = \Drupal::service('renderer');
+$renderer->addCacheableDependency($build, $config);
+$renderer->addCacheableDependency($build, $current_user);
+
+// $build now contains all cacheability information
+...
+```
 
 ### Built-in Caching Mechanisms
 * Internal Page Cache (_Page cache core module)_
