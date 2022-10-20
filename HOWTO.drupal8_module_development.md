@@ -1518,7 +1518,7 @@ $build = [
 * Caching stores (in database or other storage) the final HTML/CSS/JS of a page and delivers it to a user without  
 having to re-construct the page
 * A common issue with caching systems is - _When should the cached data be invalidated_
-* In Drupal's case, this translates to when should a page be re-rendered / re-constructed
+* In Drupal's case, this translates to when should a page or parts of the page be re-rendered / re-constructed
 * Three main cases -
   * Changes in content -  Nodes/entities edited, added, deleted
   * Changes in context - Different user, user role, time zone etc
