@@ -523,6 +523,7 @@ nl2br()         // Inserts HTML line breaks before all newlines in a string
 ```
 // Ex1
 $states = array('Alabama', 'Alaska', 'California', 49 => 'Wisconsin', Wyoming);
+$states = ['Alabama', 'Alaska', 'California', 49 => 'Wisconsin', Wyoming];
 echo count($states);    // 4
 echo $states[2];        // 'California'
 echo $states[49];       // 'Wisconsin'
@@ -536,6 +537,7 @@ echo $states[3];        // undefined offset
 // Ex2
 // Associative arrays - use 'key' => 'value' syntax
 $state = array('AL' => 'Alabama', 'AK' => 'Alaska', 'CA' => 'California');
+$state = ['AL' => 'Alabama', 'AK' => 'Alaska', 'CA' => 'California'];
 echo $state['CA']; // 'California'
 ```
 ### Printing array contents
@@ -588,12 +590,20 @@ echo $arr{0};   // 10
 
 ### Multi-dimensional arrays
 ```
-// Ex1
+// Ex1 
+// using array() syntax
 $nba = array(
-        array('city' => 'Golden State', 'team' => 'Warriors'),
-        array('city' => 'Portland', 'team' => 'Trailblazers'),
-        'team' => array('city' => 'Chicago', 'team' => 'Bulls')
-       );
+  array('city' => 'Golden State', 'team' => 'Warriors'),
+  array('city' => 'Portland', 'team' => 'Trailblazers'),
+  'team' => array('city' => 'Chicago', 'team' => 'Bulls')
+);
+
+// using [] array syntax
+$nba = [
+  ['city' => 'Golden State', 'team' => 'Warriors'],
+  ['city' => 'Portland', 'team' => 'Trailblazers'],
+  'team' => ['city' => 'Chicago', 'team' => 'Bulls']
+];
 
 var_dump($nba);
 array(3) {
@@ -630,9 +640,9 @@ echo $nba['team']['team']; // 'Bulls'
 ```
 ```
 // Ex2
-$arr1 = ['foo' => 'bar', 42 => 24,
-         'multi' => ['dimensional' => ['array' => 'foo'] ]
-       ];
+$arr1 = [
+  'foo' => 'bar', 42 => 24,'multi' => ['dimensional' => ['array' => 'foo'] ]
+];
 
 echo ($arr1['foo']);                             // 'bar'
 echo ($arr1['multi']['dimensional']['array']);   // "foo"
