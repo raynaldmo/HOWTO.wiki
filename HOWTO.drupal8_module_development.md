@@ -1433,6 +1433,7 @@ return [
 ];
 ```
 ### Module Theme Hooks
+* Modules can define their own custom theme hooks using the ```hook_theme``` function
 * Example module ```hook_theme```
 ```
 /**
