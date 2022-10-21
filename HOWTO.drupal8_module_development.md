@@ -1378,7 +1378,7 @@ $links = [
   ]
 ];
 ...
-// Controller returns
+// Controller returns render array
 return [
   '#theme' => 'links',
   '#links' => $links,
@@ -1397,7 +1397,7 @@ $rows = [
   ['Row 2, Column 1', 'Row 2, Column 2']
 ];
 ...
-// Controller returns
+// Controller returns render array
 return [
   '#theme' => 'table',
   '#header' => $header,
@@ -1500,7 +1500,6 @@ function MODULE_theme_suggestions_salutation_message_alter(&$suggestions, $varia
 
 ### Layouts
 * Modules can use the [Layout API](https://www.drupal.org/docs/drupal-apis/layout-api) to define Layouts used by Layout Builder
-
 
 ## JavaScript
 * [JavaScript API](https://www.drupal.org/docs/8/api/javascript-api)  
