@@ -1528,14 +1528,25 @@ having to re-construct the page
 
 ### Cache Bins
 * [DRUPAL 8 DEVELOPMENT: CACHING ON](https://www.dx-experts.nl/blog/2017/drupal-8-development-caching) 
-* _TBD_
+* Cache storage is separated into _**Bins**_, each containing various cache items. 
+* If caches are stored in the database, each bin maps to a database table
+* Each bin can be configured separately; see [Configuration](https://api.drupal.org/api/drupal/core!core.api.php/group/cache/8.2.x#configuration).
+* The default bin is called ```default```, with service name ```cache.default``` - used to store common and frequently used caches
+* Other common cache bins
+  * _bootstrap_: Data needed from the beginning to the end of most requests that has a very strict limit 
+    on variations and is invalidated rarely.
+  * _render_: Contains cached HTML strings like cached pages and blocks, can grow to large size
+  * _data_: Contains data that can vary by path or similar context
+  * _discovery_: Contains cached discovery data for things such as plugins, views_data, or YAML discovered  
+    data such as library info.
+* A module can define a custom cache bin by defining a service in its ```<module_name>.services.yml```
 
-### Built-in Caching Mechanisms
-* Drupal out-of-the box comes with a couple of caching mechanisms
+### Built-in Caches
+* Drupal out-of-the box comes with two caches
 * Internal Page Cache 
   * Serves anonymous users with responses that are cached in their entirety
   * Core module enabled by default
-  * Configure via admin/config/development/performance
+  * Configure via ```admin/config/development/performance```
 * Dynamic Page Cache
   * Handles caching of pages for anonymous and authenticated users
   * Caches parts of pages that can be served to all users and handles dynamic content that depends on a context separately
@@ -1544,7 +1555,7 @@ having to re-construct the page
 ### Cacheability Metadata 
 * [Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
 * [Drupal 9: Debugging Cache Problems With The Cache Review Module](https://www.hashbangcode.com/article/drupal-9-debugging-cache-problems-cache-review-module?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_554_09_22_2022)
-* Uses ```CacheableDependencyInterface``` or ```RefinableCacheableDependencyInterface``` interface
+
 * Cacheability metadata is used to describe the _thing_ which is rendered with respect to its dynamism.
 * Cacheability metadata consists of 3 properties: _Cache Tags, Cache Contexts, Cache Max-age_
 
@@ -1577,6 +1588,11 @@ would need to be re-rendered / re-constructed
 * The Cache API handles the creation, storage, and invalidation of cached data
 * It's extensible, allowing custom cache back-ends (```CacheBackendInterface```)
 * Default back-end is ```DatabaseBackend``` - cached data is stored in the database
+
+### Classes and Interfaces
+* ```CacheableMetadata``` - represents cache metadata and methods to apply that metadata to a render array
+* ``CacheableDependencyInterface``` 
+* ```RefinableCacheableDependencyInterface``` 
 
 ### Cacheability Metadata in Render Arrays
 * Cache tag, context and max-age are set in render arrays via the ```#cache``` key
