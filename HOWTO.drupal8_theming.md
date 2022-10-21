@@ -161,12 +161,12 @@ regions:
   * Drupal provides assets like ```jQuery``` in ```core/assets/vendor/``` directory
 * ```THEME.theme``` file
   * Each theme can have one ```THEME.theme``` file
-  * Contains theme specific PHP functions, preprocess functions and hooks
+  * Contains theme specific PHP functions, _**Preprocess Functions**_ and _**Hooks**_
     * All can be used to over-ride core functionality
   * Replaces ```template.php``` in previous Drupal versions
   * Can be used to manipulate dynamic content of template files
 * TWIG template files (```*.html.twig```)
-  * Located in theme _templates_ directory
+  * Located in theme ```templates``` directory
   * Provides the layout and HTML markup of your theme
   * Consists of HTML and TWIG template syntax for dynamic elements
 * ```THEME.breakpoints.yml``` file
@@ -271,7 +271,7 @@ regions:
 * [Adding classes to Drupal Link field ](https://imalabya.co/adding-classes-drupal-link-field)
 * [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 * TWIG template files use variables to output data from the database
-* A preprocess function can be used to create or modify variables and render arrays before they’re 
+* A _**Preprocess Function**_ can be used to create or modify variables and render arrays before they’re 
 rendered and/or passed to a TWIG template
 * A core set of preprocess functions are defined in ```web/core/includes/theme.inc``` 
   * ```template_preprocess_html``` - creates variables for html.html.twig template
