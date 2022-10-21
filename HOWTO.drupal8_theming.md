@@ -272,11 +272,17 @@ regions:
 * TWIG template files use variables to output data from the database
 * A preprocess function can be used to create or modify variables and render arrays before they’re 
 rendered and/or passed to a TWIG template
-* Add preprocess functions to your ```THEME.theme``` file - where ```THEME``` is your theme name
-* See ```theme.api.php``` for hooks and documentation related to the theme and render system
-* Many modules implement ```template_preprocess_HOOK_NAME``` (e.g. ```template_preprocess_node``` etc.)
-  * These hooks fire before ```hook_preprocess_HOOK``` hooks
-* Also see preprocess functions in ```web/core/includes/theme.inc```  
+* A core set of preprocess functions are defined in ```web/core/includes/theme.inc``` 
+  * ```template_preprocess_html``` - creates variables for html.html.twig template
+  * ```template_preprocess_page``` - creates variables for page.html.twig template
+  * ```template_preprocess_node``` - creates variables for node.html.twig template
+* Themes and modules can implement ```hook_preprocess_HOOK``` preprocess functions to add to or override the core  
+```template_preprocess_HOOK_NAME``` preprocess functions
+  *  Examples: ```THEME_preprocess_page```, ```MODULE_preprocess_page```
+* Modules that define a theme hook (via ```hook_theme```) can implement ```template_preprocess_HOOK_NAME```
+* ```template_preprocess_HOOK_NAME``` hooks fire _BEFORE_ ```hook_preprocess_HOOK``` hooks
+* Preprocess functions are added to a ```THEME.theme``` or  ```MODULE.module``` file
+* Alo see ```theme.api.php``` for other hooks related to theming
 
 ### Example Preprocess Functions
 ```
@@ -297,12 +303,8 @@ function THEME_preprocess_page(&$variables) {
  * Implements hook_preprocess_block().
  */
 function THEME_preprocess_block(&$variables) {
-
-  // dsm($variables);
-
   // Add layout class to Featured Blocks
   $featured = array('block-customblockone','block-customblocktwo','block-customblockthree');
-
   $id = $variables['attributes']['id'];
 
   // If block id matches list - add class
@@ -315,8 +317,7 @@ function THEME_preprocess_block(&$variables) {
  * Implements hook_preprocess_field().
  */
 function THEME_preprocess_field__block_content__hero(&$variables) {
-    // dsm($variables);
-    // $variables['my_date'] = '<h3>'. date("Y-m-d") . '</h3>';
+   $variables['my_date'] = '<h3>'. date("Y-m-d") . '</h3>';
 }
 
 /**
@@ -325,11 +326,8 @@ function THEME_preprocess_field__block_content__hero(&$variables) {
 function THEME_preprocess_field__block_content__field_learn_more__hero(&$vars) {
   // <p><a class="btn btn-primary btn-lg" href="#" role="button">Learn more &gt;&gt;</a></p>
 
-  // dsm($vars);
-
   $vars['items'][0]['content']['#options']['attributes']['class'][] = 'btn btn-primary btn-lg';
   $vars['items'][0]['content']['#options']['attributes']['role'] = 'button';
-
   $title = $vars['items'][0]['content']['#title'];
   $title = new FormattableMarkup(
     '@title&nbsp;&nbsp;<span style="font-size:0.7em;" class="glyphicon glyphicon-forward" aria-hidden="true"></span>', [
@@ -343,8 +341,6 @@ function THEME_preprocess_field__block_content__field_learn_more__hero(&$vars) {
  * Implements hook_preprocess_node().
  */
 function THEME_preprocess_node(&$variables) {
-  // dsm($variables);
-
   // Get the node's content type
   $type = $variables['node']->getType();
 
