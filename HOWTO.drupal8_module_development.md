@@ -1555,7 +1555,6 @@ having to re-construct the page
 ### Cacheability Metadata 
 * [Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
 * [Drupal 9: Debugging Cache Problems With The Cache Review Module](https://www.hashbangcode.com/article/drupal-9-debugging-cache-problems-cache-review-module?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_554_09_22_2022)
-
 * Cacheability metadata is used to describe the _thing_ which is rendered with respect to its dynamism.
 * Cacheability metadata consists of 3 properties: _Cache Tags, Cache Contexts, Cache Max-age_
 
@@ -1591,7 +1590,7 @@ would need to be re-rendered / re-constructed
 
 ### Classes and Interfaces
 * ```CacheableMetadata``` - represents cache metadata and methods to apply that metadata to a render array
-* ``CacheableDependencyInterface``` 
+* ```CacheableDependencyInterface``` 
 * ```RefinableCacheableDependencyInterface``` 
 
 ### Cacheability Metadata in Render Arrays
