@@ -1653,7 +1653,7 @@ $build = [
   '#markup' => some_dymamic_content(),
   '#cache' => [
      'tags' => ['node_list'], // invalidate when any node updates
-     'context' => ['user'], // new cache item per individual user
+     'contexts' => ['user'], // new cache item per individual user
      'max-age' => \Drupal\Core\Cache\Cache::PERMANENT,
    ],
 ];
