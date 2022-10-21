@@ -1361,6 +1361,7 @@ $build = [
 
 ### Theme Hooks
 * Theme hooks define _**how a specific piece of content should be rendered**_
+* _Each theme hook maps to a TWIG template file_
 * Modules and themes use [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/9.4.x) to register theme hooks
  * For modules, add theme hook in ```MODULE.module``` file
  * For themes, add theme hook in ```THEME.theme``` file
