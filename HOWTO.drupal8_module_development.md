@@ -1614,15 +1614,18 @@ would need to be re-rendered / re-constructed
 ### Cache API
 * [Cache API](https://www.drupal.org/docs/8/api/cache-api/cache-api)
 * The Cache API handles the creation, storage, and invalidation of cached data
-* It's extensible, allowing custom cache back-ends (```CacheBackendInterface```)
-* Default back-end is ```DatabaseBackend``` - cached data is stored in the database
+* Typically only custom modules will need to use the Cache API - and only when time consuming / expensive  
+calculations or operations need to be performed
 
-### Classes and Interfaces
+#### Classes and Interfaces
+* ```CacheBackendInterface``` - interface for cache implementations
+  * Default back-end is ```DatabaseBackend``` - cached data is stored in the database
 * ```CacheableMetadata``` - represents cache metadata and methods to apply that metadata to a render array
 * ```CacheableDependencyInterface``` 
 * ```RefinableCacheableDependencyInterface``` 
 
 ### Cacheability Metadata in Render Arrays
+* [Drupal 8 Add Cache Metadata to Render Arrays](https://weknowinc.com/blog/drupal-8-add-cache-metadata-render-arrays)
 * Cache tag, context and max-age are set in render arrays via the ```#cache``` key
 ```
 // Example 1: Add cache tag to a render array
