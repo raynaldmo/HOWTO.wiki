@@ -1542,10 +1542,8 @@ function MODULE_theme_suggestions_salutation_message_alter(&$suggestions, $varia
 * [How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
 
 ## Caching
-* [Video | Rendering & caching: a journey through the layers](https://www.youtube.com/watch?v=MQGUzubY35I)
 * [Video | Understanding Caching for Drupal 8](https://youtu.be/6u4ziltJXFI)
-* [Common max-age Pitfalls When Working with Drupal's Page Cache](https://www.lullabot.com/articles/common-max-age-pitfalls-with-drupal-cache)
-* [Bubbling of elements' max-age to the page's headers and the page cache](https://www.drupal.org/node/2352009)
+* [Video | Rendering & caching: a journey through the layers](https://www.youtube.com/watch?v=MQGUzubY35I)
 ### Why Caching ?
 * Assembling and rendering all components of a typical page involves a lot of steps before the final HTML/CSS/JS is produced
 * Caching stores (in database or other storage) the final HTML/CSS/JS of a page and delivers it to a user without  
@@ -1631,6 +1629,8 @@ calculations or operations need to be performed
 * ```RefinableCacheableDependencyInterface``` 
 
 ### Cacheability Metadata in Render Arrays
+* [Common max-age Pitfalls When Working with Drupal's Page Cache](https://www.lullabot.com/articles/common-max-age-pitfalls-with-drupal-cache)
+* [Bubbling of elements' max-age to the page's headers and the page cache](https://www.drupal.org/node/2352009)
 * [Drupal 8 Add Cache Metadata to Render Arrays](https://weknowinc.com/blog/drupal-8-add-cache-metadata-render-arrays)
 * Cache tag, context and max-age are set in render arrays via the ```#cache``` key
 ```
