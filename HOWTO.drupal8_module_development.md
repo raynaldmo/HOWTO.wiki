@@ -1618,8 +1618,8 @@ would need to be re-rendered / re-constructed
 ### Cache API
 * [Cache API](https://www.drupal.org/docs/8/api/cache-api/cache-api)
 * The Cache API handles the creation, storage, and invalidation of cached data
-* Typically only custom modules will need to use the Cache API - and only when time consuming / expensive  
-calculations or operations need to be performed
+* Typically only custom modules will need to explicitly add cacheability metadata to render arrays  
+or otherwise use the Cache API
 
 #### Classes and Interfaces
 * ```CacheBackendInterface``` - interface for cache implementations
