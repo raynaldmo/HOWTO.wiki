@@ -1606,10 +1606,12 @@ would need to be re-rendered / re-constructed
 * Cache tags (if desired) will need to be explicitly added to render arrays (via ```#cache``` key) in custom code / custom module
 
 #### Cache Contexts
-* Allows a different version of a particular piece of content to be cached based on a certain context
-* Context can be anonymous vs authenticated user or a particular user or user role
-* Also can be based on time of day
-* _TBD: What are some other contexts ?_
+* Allows a different version of a particular piece of content to be cached based on a certain _context_
+* Context (or circumstances) can be:
+  * Anonymous vs authenticated user
+  * A particular user or user role
+  * Time of day
+  * _TBD: What are some other contexts ?_
 
 #### Cache Max-age
 * Cached content / item is valid for a certain period of time, 1hr,  24hrs etc.
