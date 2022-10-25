@@ -852,7 +852,7 @@ $node->save();
 $builder = \Drupal::entityTypeManager()->getViewBuilder('node');
 ...
 
-// Covert to render array
+// Convert to render array
 $build = $builder->view($node);
 ```
 ```
@@ -1288,7 +1288,13 @@ drush cc all
   * e.g. ```#markup, #title, #prefix, #weight```
 * Callable properties store PHP callables (functions) 
   * e.g. ```#theme, #pre_render, #post_render```
-* Each render array should have either the ```#markup```, ```#type``` or  ```#theme``` property / key
+* Each render array needs to have either the  
+  * ```#markup```
+  * ```plain_text```
+  * ```#type```
+  * ```#theme```  or
+  * ```#lazy_builder``` property / key
+* The ```#lazy_builder``` is related to caching and is used to defer the building of a render array to a later stage
 * Partial list of render array properties / keys
   * ```#markup```
   * ```#theme```
@@ -1672,6 +1678,20 @@ $build = [
 // 'max-age' => 60, invalidate cache after 60 seconds
 // 'max-age' => 0, // never cache
 ...
+```
+### Placeholders and Lazy Building
+* Auto-placeholdering is the process by which Drupal identifies the render arrays that cannot  
+or should not be cached for the reasons we mentioned before, and replaces them with a placeholder
+* The placeholder is then replaced at the very last possible moment while allowing the rest of the  
+page components to be cached - This is also called Lazy Building
+* Use ```#lazy_builder``` key in a render array to indicate lazy building
+```
+  public function build() {
+    return [
+      '#lazy_builder' => ['<module_service>.lazy_builder:outputSomeContent', []],
+      '#create_placeholder' => TRUE,
+    ];
+  }
 ```
 
 ## Security
