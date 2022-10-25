@@ -447,8 +447,8 @@ Defaults to false
 * Also see [Custom permissions in Drupal 8](https://www.aram.cz/article/custom-permissions-drupal-8)
 * [Node access grants in Drupal 8 in an OOP way](https://www.webomelette.com/node-access-grants-drupal-8-oop-way)   
 * [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys) 
-* Custom access control beyond what's available on the standard permissions page UI (```admin/people/permissions```)  
-  can be implemented
+* Custom (and complex) _Access Control_ beyond what's available on the standard permissions page UI (```admin/people/permissions```)  
+  can be implemented using  ```Drupal\Core\Routing\Access\AccessInterface``` and  ```Drupal\Core\Access\AccessResult```
 
 ## Logging API
 * [Logging API](https://www.drupal.org/node/2595985)  
