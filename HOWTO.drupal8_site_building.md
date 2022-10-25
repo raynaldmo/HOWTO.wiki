@@ -1137,7 +1137,8 @@ is missing from your site. More information about this error```
 * [Drush Site Aliases (D8+)](https://drupalize.me/tutorial/drush-site-aliases?p=2458)
 * [Drush aliases (D6/D7)](https://github.com/drush-ops/drush/blob/master/examples/example.aliases.drushrc.php)  
 * [Switching Drush Versions](https://www.lullabot.com/articles/switching-drush-versions)
-* [Debugging Drush commands with Xdebug and PHPStorm](https://www.lullabot.com/articles/debugging-drush-commands-with-xdebug-and-phpstorm)  
+* [Debugging Drush commands with Xdebug and PHPStorm](https://www.lullabot.com/articles/debugging-drush-commands-with-xdebug-and-phpstorm) 
+* [Learn Drush: The Drupal Shell](https://drupalize.me/series/learn-drush-drupal-shell) 
 
 ## Drush Scripts
 * Use drush php-script command (alias drush scr)
