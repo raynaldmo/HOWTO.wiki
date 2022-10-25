@@ -348,6 +348,7 @@ _TBD_
 * [Paragraphs](https://www.drupal.org/project/paragraphs)  
   * [Flexible Page Layouts and Elements with Paragraphs](https://www.youtube.com/watch?v=7R4Hsf19wCU)  
   * [Paragraphs in Drupal 8](https://www.youtube.com/watch?v=ZkK_w4C2nU4)
+  * [Build Edge-to-edge Sites using Paragraphs in Drupal 8](https://www.webwash.net/courses/build-edge-edge-sites-using-paragraphs-drupal-8/)
 
 ## Twig Templates  
 * [Twig Templates](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#twig-templates)
