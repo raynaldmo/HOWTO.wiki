@@ -50,9 +50,10 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 ```
 
 #### Arrays and Objects
+* [Variables](https://twig.symfony.com/doc/2.x/templates.html#variables)
 * Twig has a special syntax for accessing array and object values
 * array keys, object properties and object methods are called _**variable attributes**_
-* dot ```(.)``` operator is used to access variable attributes (variable can be array or object)
+* dot ```(.)``` operator is used to access variable attributes (variable can be an array or object)
 * Using PHP object operator ```->``` isn't allowed
 * Use dot operator to access object properties and methods (or _attribute()_ function)
 
