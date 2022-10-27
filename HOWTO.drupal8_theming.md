@@ -223,6 +223,7 @@ regions:
 * [How do you add a class to a Twig template in Drupal 8?](https://befused.com/drupal/twig-addclass)
 * [Change a normal submit 'input' type to 'button' type with button tag](https://drupal.stackexchange.com/questions/226491/change-a-normal-submit-input-type-to-button-type-with-button-tag)
 * [How do I write a template file for a specific input field?](https://drupal.stackexchange.com/questions/237461/how-do-i-write-a-template-file-for-a-specific-input-field)
+* [Getting Drupal 8 Field Values in Twig](https://sarahcodes.medium.com/getting-drupal-8-field-values-in-twig-22b80cb609bd)
 * Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
 * _**Twig templates**_ are composed of standard HTML markup and Twig tags and tokens
 * Tags and tokens work to represent dynamic content (from database or other source) that will be substituted into the HTML markup
