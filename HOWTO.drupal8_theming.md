@@ -218,15 +218,18 @@ regions:
 * [An Introduction to Twig in Drupal 8 Themes](https://www.ostraining.com/blog/drupal/twig/)
 * [Working with Twig Templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/working-with-twig-templates)
 * [Twig Template naming conventions](https://www.drupal.org/node/2354645)
-* [Twig Tricks You Need To Know](https://www.unleashed-technologies.com/blog/twig-tricks-you-need-know)
 * [Using Attributes in Templates](https://www.drupal.org/docs/8/theming-drupal-8/using-attributes-in-templates)
+* Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
+* _**Twig templates**_ are composed of standard HTML markup and Twig tags and tokens
+* Tags and tokens work to represent dynamic content (from database or other source) that will be substituted into the HTML markup
+
+## Twig HOWTOs
+* [Twig Tricks You Need To Know](https://www.unleashed-technologies.com/blog/twig-tricks-you-need-know)
 * [How do you add a class to a Twig template in Drupal 8?](https://befused.com/drupal/twig-addclass)
 * [Change a normal submit 'input' type to 'button' type with button tag](https://drupal.stackexchange.com/questions/226491/change-a-normal-submit-input-type-to-button-type-with-button-tag)
 * [How do I write a template file for a specific input field?](https://drupal.stackexchange.com/questions/237461/how-do-i-write-a-template-file-for-a-specific-input-field)
 * [Getting Drupal 8 Field Values in Twig](https://sarahcodes.medium.com/getting-drupal-8-field-values-in-twig-22b80cb609bd)
-* Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
-* _**Twig templates**_ are composed of standard HTML markup and Twig tags and tokens
-* Tags and tokens work to represent dynamic content (from database or other source) that will be substituted into the HTML markup
+* [How to get the valid URL of a Link field from within a Twig template](https://drupal.stackexchange.com/questions/199262/how-to-get-the-valid-url-of-a-link-field-from-within-a-twig-template/247807#247807)
 
 ## Regions and Templates
 * Core TWIG template files are located at: 
@@ -440,6 +443,7 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
 # Theming Views
 * [How to theme Drupal 8 views by overriding default templates](https://redcrackle.com/blog/drupal-8/theme-views-templates)
 * [Template suggestions for views exposed form](https://drupal.stackexchange.com/questions/290165/more-template-suggestion-for-views-exposed-form)
+* [Getting a field value from a view](https://drupal.stackexchange.com/questions/296787/getting-a-field-value-from-a-view)
 
 ## View Structure Diagram  
 ![View Structure Diagram](https://static.packt-cdn.com/products/9781785886966/graphics/B05223_10_01.jpg)
@@ -485,7 +489,7 @@ html.html.twig
         container.html.twig
           views-view.html.twig
 ```
-### Template Suggestions (outermost view template)
+## Template Suggestions (outermost view template)
 * The defautl outermost views template file is ```views-view.html.twig```
 * The following are alternate names
 ```
