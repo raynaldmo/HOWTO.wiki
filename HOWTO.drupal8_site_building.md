@@ -1103,6 +1103,8 @@ composer update "drupal/*" --with-all-dependencies
 * Run 
   * ```drush cst```
   * ```drush cex```
+* Check if ```web/robots.txt``` should be reverted
+  * Also see [drupal-scaffold composer append robots.txt](https://drupal.stackexchange.com/questions/309198/drupal-scaffold-composer-append-robots-txt) 
 * Commit code to git
 * Be careful exporting custom blocks !
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
