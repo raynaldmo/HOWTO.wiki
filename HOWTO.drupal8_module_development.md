@@ -949,7 +949,6 @@ function <module_name>_update_9000(&$sandbox) {
   * Image
   * Text (plain, formatted, long with summary)
   * [ lots more.... ]
-  
 * Field types are defined using the _Plugin System_
 * Each field type has its own class
   * This class provides schema and property information
