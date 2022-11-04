@@ -154,7 +154,7 @@ drush gen
 
 # Generate a module
 # Run from <docroot>, one level up from web/ (<web-root>)
-drush gen module --directory=modules/custom/<optional_subdir_under_custom>
+drush gen module --destination=modules/custom/<optional_subdir_under_custom>
 ```
 ## Books and other resources
 * [Packt | Drupal 9 Module Development](https://subscription.packtpub.com/book/web-development/9781800204621/5/ch05lvl1sec38/summary)
@@ -949,6 +949,7 @@ function <module_name>_update_9000(&$sandbox) {
   * Image
   * Text (plain, formatted, long with summary)
   * [ lots more.... ]
+  
 * Field types are defined using the _Plugin System_
 * Each field type has its own class
   * This class provides schema and property information
@@ -957,17 +958,19 @@ function <module_name>_update_9000(&$sandbox) {
     * Defined by _FieldType Annotation_
     * Enables storage of different types of data (boolean, integer etc.)
     * Fields are added/deleted/configured via _Manage fields_
+    * See ```core/lib/Drupal/Core/Field/Plugin/Field/FieldType/``` for all core defined field types
   * Field Widget
     * Defined by _FieldWidget Annotation_
     * Determines how the field is displayed on _Edit_ forms 
       * Example: boolean field type is rendered as a checkbox
     * Field widgets are configured via _Manage form display_
+    * See ```core/lib/Drupal/Core/Field/Plugin/Field/FieldWidget/``` for all core defined field widgets
   * Field Formatter
     * Defined by _FieldFormatter Annotation_
     * Determines how field is displayed to user (on content page, block etc.)
     * Return a render array (subsequently processed by the theming layer)
     * Field formatters are configured via _Manage display_
-
+    * See ```core/lib/Drupal/Core/Field/Plugin/Field/FieldFormatter/``` for all core defined field formatters
 ```bash
 # View information about fields
 # drupal field:info
