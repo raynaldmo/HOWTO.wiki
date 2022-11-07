@@ -1081,7 +1081,6 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 * Check [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)
 
 ## On Local Site
-* _**Perform site backup**_
 * Run ```composer outdated "drupal/*"``` - should show outdated Drupal core and modules
 * Check for patches in ```composer.json``` - see if core or module update addresses a patch
 * Check ```patches/``` directory for any local patches that maybe affected by update
@@ -1109,6 +1108,7 @@ composer update "drupal/*" --with-all-dependencies
 * Be careful exporting custom blocks !
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
 * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
+* _**Perform site backup**_
 
 ## On Production (or Staging) Site
 1. ```git pull```
