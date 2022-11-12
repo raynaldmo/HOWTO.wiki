@@ -275,8 +275,8 @@ regions:
 * [Adding classes to Drupal Link field ](https://imalabya.co/adding-classes-drupal-link-field)
 * [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 * TWIG template files use variables to output data from the database
-* A _**Preprocess function**_ can be used to create or modify variables and render arrays before they’re 
-rendered and/or passed to a TWIG template
+* A _**Preprocess function**_ can be used to create or modify variables and render arrays before they’re  
+passed to a TWIG template
 * A core set of preprocess functions are defined in ```web/core/includes/theme.inc``` 
   * ```template_preprocess_html``` - creates variables for ```html.html.twig``` template
   * ```template_preprocess_page``` - creates variables for ```page.html.twig``` template
