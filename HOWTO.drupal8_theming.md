@@ -367,7 +367,7 @@ function THEME_preprocess_node(&$variables) {
 ```
 ### Other Example Hooks
 * See ```*.api.php``` for all core and module defined hooks
-* See [form.api.php](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Form%21form.api.php/9.4.x) for all form related hooks
+* For example, see [form.api.php](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Form%21form.api.php/9.4.x) for all form related hooks
 ```
 /**
  * Implements hook_form_FORM_ID_alter
