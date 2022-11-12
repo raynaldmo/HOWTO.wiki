@@ -277,9 +277,9 @@ regions:
 
 ### Preprocess Functions
 * [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
-* TWIG template files use variables to output data from the database
-* A preprocess function is an implementation of ```hook_preprocess_HOOK``
-* Preprocess functions are _**very useful**_ and they can be used to create or modify variables and/or render arrays  
+* A preprocess function is an implementation of ```hook_preprocess_HOOK```
+* TWIG template files use variables to output data retrieved from the database
+* Preprocess functions are _**very useful**_ as they can be used to create or modify variables and/or render arrays  
 before they’re passed to a TWIG template
 * A core set of preprocess functions are defined in ```web/core/includes/theme.inc``` 
   * ```template_preprocess_html``` - creates variables for ```html.html.twig``` template
