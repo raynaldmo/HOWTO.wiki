@@ -204,9 +204,8 @@ a defined set of parameters, and a defined return value
   * Gather a list of data
   * Alter existing data
   * React to an action
-* Core and contrib module define hooks in ```*.api.php``` files
+* **Core and contrib module define hooks in** ```*.api.php``` **files**
 * Code in these files are hook definitions and are never executed - they're for documentation only
-* Can also find information on hooks by going to api.drupal.com
 * ```ModuleHandler``` class is responsible for invoking module hooks
 * Modules that define hooks can use three methods to trigger hook execution
   * ```invoke()```
@@ -1366,26 +1365,26 @@ $build = [
 
 ## Theming
 * [Theme System Overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.4.x)
+* [theme.api.php](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/9.4.x) defines all core theme related _**Hooks**_
+* For modules, add hooks in ```MODULE.module``` file
+* For themes, add hooks in ```THEME.theme``` file
 
-### Theme Hooks
-* Theme hooks define _**how a specific piece of content should be rendered**_
-* _Each theme hook maps to a TWIG template file_
-* Modules and themes use [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/9.4.x) to register theme hooks
- * For modules, add theme hook in ```MODULE.module``` file
- * For themes, add theme hook in ```THEME.theme``` file
+## ```hook_theme`` hooks
+* Theme hooks registered using hook_theme, defined _**how a specific piece of content should be rendered**_
+* _**Each hook name maps to a TWIG template file**_
 
-### Common Theme Hooks
-* Common theme hooks are provided by Drupal core code and are defined in ```theme.inc:drupal_common_theme()```
-* _Controllers can use these hooks to build content_
+### Common ```hook_theme``` hooks
+* These hooks are provided by Drupal core code and are defined in ```theme.inc:drupal_common_theme()```
+* Controllers can use these ```hook_theme``` hooks to build content
 
-#### Lists - ```item_list```
+### Lists - ```item_list```
 * Template file - ```item-list.html.twig```
 * Pre-process function - ```template_preprocess_item_list```
 ```
 // Example
 // $build render array
 $build['list'] = [
-  '#theme' => 'item_list',  // item_list is theme hook name
+  '#theme' => 'item_list',  // item_list is hook name
   '#title' => $this->t('A list of items'),  // #title is theme hook variable
   '#items' => [                            // #items is theme hook variable   
     $this->t('List item #1'),
@@ -1398,7 +1397,7 @@ $build['list'] = [
 return $build;  
 ```
 
-#### Links - ```links```
+### Links - ```links```
 * Template file - ```links.html.twig```
 * Pre-process function - ```template_preprocess_links```
 ```
@@ -1422,7 +1421,7 @@ return [
 ];
 ```
 
-#### Tables - ```table```
+### Tables - ```table```
 * Template file - ```table.html.twig```
 * Pre-process function - ```template_preprocess_table```
 ```
@@ -1440,9 +1439,7 @@ return [
   '#rows' => $rows,
 ];
 ```
-### Module Theme Hooks
-* Modules can define their own custom theme hooks using the ```hook_theme``` function
-* Example module ```hook_theme```
+* Modules can register their own custom theme hooks via ```hook_theme```
 ```
 /**
  * Implements hook_theme
