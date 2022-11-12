@@ -1369,15 +1369,15 @@ $build = [
 * For modules, add hooks in ```MODULE.module``` file
 * For themes, add hooks in ```THEME.theme``` file
 
-## ```hook_theme`` hooks
+### ```hook_theme``` hooks
 * Theme hooks registered using hook_theme, defined _**how a specific piece of content should be rendered**_
 * _**Each hook name maps to a TWIG template file**_
 
-### Common ```hook_theme``` hooks
+### Core ```hook_theme``` hooks
 * These hooks are provided by Drupal core code and are defined in ```theme.inc:drupal_common_theme()```
 * Controllers can use these ```hook_theme``` hooks to build content
 
-### Lists - ```item_list```
+#### Lists - ```item_list```
 * Template file - ```item-list.html.twig```
 * Pre-process function - ```template_preprocess_item_list```
 ```
@@ -1397,7 +1397,7 @@ $build['list'] = [
 return $build;  
 ```
 
-### Links - ```links```
+#### Links - ```links```
 * Template file - ```links.html.twig```
 * Pre-process function - ```template_preprocess_links```
 ```
@@ -1421,7 +1421,7 @@ return [
 ];
 ```
 
-### Tables - ```table```
+#### Tables - ```table```
 * Template file - ```table.html.twig```
 * Pre-process function - ```template_preprocess_table```
 ```
