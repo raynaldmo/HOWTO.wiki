@@ -268,15 +268,18 @@ regions:
 * Copy (and optionally rename) template to ```THEME/templates``` folder
 * Modify template per design requirements
 
-## Preprocess Functions
-* [What are Hooks ?](https://drupalize.me/tutorial/what-are-hooks?p=2766)
-* [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
+## Theme Hooks
+* [theme.api.php](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/9.4.x) defines all core theme related _**Hooks**_
 * [How to use Hooks for building Drupal 8 themes](https://www.hook42.com/blog/how-use-hooks-building-drupal-8-themes)
 * [Adding classes to Drupal Link field ](https://imalabya.co/adding-classes-drupal-link-field)
 * [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
+* Add hooks in ```THEME.theme``` file
+
+## Preprocess Functions
+* [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
 * TWIG template files use variables to output data from the database
-* A _**Preprocess function**_ can be used to create or modify variables and render arrays before they’re  
-passed to a TWIG template
+* A preprocess function is an implementation of ```hook_preprocess_HOOK``
+* Preprocess functions can be used to create or modify variables and/or render arrays before they’re passed to a TWIG template
 * A core set of preprocess functions are defined in ```web/core/includes/theme.inc``` 
   * ```template_preprocess_html``` - creates variables for ```html.html.twig``` template
   * ```template_preprocess_page``` - creates variables for ```page.html.twig``` template
@@ -287,7 +290,6 @@ passed to a TWIG template
 * Modules that define a theme hook (via ```hook_theme```) can implement ```template_preprocess_HOOK_NAME```
 * ```template_preprocess_HOOK_NAME``` hooks fire _BEFORE_ ```hook_preprocess_HOOK``` hooks
 * Preprocess functions are added to a ```THEME.theme``` or  ```MODULE.module``` file
-* Alo see ```theme.api.php``` for other hooks related to theming
 
 ### Example Preprocess Functions
 ```
