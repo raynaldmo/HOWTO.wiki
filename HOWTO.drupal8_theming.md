@@ -275,11 +275,12 @@ regions:
 * [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 * Add hooks in ```THEME.theme``` file
 
-## Preprocess Functions
+### Preprocess Functions
 * [Preprocessing and modifying attributes in a .theme file](https://www.drupal.org/docs/8/theming-drupal-8/modifying-attributes-in-a-theme-file)
 * TWIG template files use variables to output data from the database
 * A preprocess function is an implementation of ```hook_preprocess_HOOK``
-* Preprocess functions can be used to create or modify variables and/or render arrays before they’re passed to a TWIG template
+* Preprocess functions are _**very useful**_ and they can be used to create or modify variables and/or render arrays  
+before they’re passed to a TWIG template
 * A core set of preprocess functions are defined in ```web/core/includes/theme.inc``` 
   * ```template_preprocess_html``` - creates variables for ```html.html.twig``` template
   * ```template_preprocess_page``` - creates variables for ```page.html.twig``` template
@@ -289,7 +290,6 @@ regions:
   *  Examples: ```THEME_preprocess_page```, ```MODULE_preprocess_page```
 * Modules that define a theme hook (via ```hook_theme```) can implement ```template_preprocess_HOOK_NAME```
 * ```template_preprocess_HOOK_NAME``` hooks fire _BEFORE_ ```hook_preprocess_HOOK``` hooks
-* Preprocess functions are added to a ```THEME.theme``` or  ```MODULE.module``` file
 
 ### Example Preprocess Functions
 ```
@@ -364,7 +364,11 @@ function THEME_preprocess_node(&$variables) {
   $variables['attributes']['class'][] = 'node--mode-' . $mode; // ex: node--mode-teaser
   $variables['attributes']['class'][] = 'node--type-' . $type . '--mode-' . $mode; // ex: node--type-article--mode-teaser
 }
-
+```
+### Other Example Hooks
+* See [form.api.php](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Form%21form.api.php/9.4.x) for all form related hooks
+* See ```*.api.php``` for all core and module defined hooks
+```
 /**
  * Implements hook_form_FORM_ID_alter
  */
@@ -385,7 +389,7 @@ function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
 }
 ```
 
-## Theme Hook Suggestions
+### Theme Hook Suggestions
 * [How to Craft Custom Theme Hook Suggestions & Templates](https://www.dannyenglander.com/blog/drupal-8-theming-tutorial-how-craft-custom-theme-hook-suggestions-and-templates/)
 * [Drupal 8 - Understanding theme preprocess hook and suggestions](https://scriptun.com/drupal-8/understanding-theme-preprocess-hook-and-suggestions)
   * [function hook_theme_suggestions_HOOK_alter](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!theme.api.php/function/hook_theme_suggestions_HOOK_alter/9.2.x)
