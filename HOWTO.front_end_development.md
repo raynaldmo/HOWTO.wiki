@@ -2633,19 +2633,17 @@ and is usable in those devices
 /* styles for desktop display are outside of any media queries */
 ...
 
-@media (max-width: 48rem) { 
+@media (max-width: 768px) { 
   /* styles for tablet display */
-  /* 48rem = 768px */
   /* start with this width and adjust as necessary */
-  /* viewport width can be no greater than 48rem for the style(s) to apply
+  /* viewport width can be no greater than 768px for the style(s) to apply
    * If greater than this, style(s) won't apply 
    */   
 }
-@media (max-width: 25rem) {      
+@media (max-width: 400px) {      
   /* styles for mobile display */
-  /* 25rem = 400px */
   /* start with this width and adjust as necessary */
-  /* viewport width can be no greater for the style(s) to apply
+  /* viewport width can be no greater than 400px for the style(s) to apply
    * If greater than this, style(s) won't apply 
    */   
 }
@@ -2654,26 +2652,24 @@ and is usable in those devices
 ### Mobile-First Design
 * Write styles for mobile display
 * Use browser dev tools to determine breakpoints for tablet and desktop view
-* Adjust styles for tablet and mobile display by writing ```min-width``` media queries
+* Adjust styles for tablet and desktop display by writing ```min-width``` media queries
 * _**Styles that apply to mobile display should be outside of any media queries**_
 
 ```css
 /* styles for mobile display are outside of any media queries */
 ...
 
-@media (min-width: 48rem) { 
+@media (min-width: 768px) { 
   /* styles for tablet display */
-  /* 48rem = 768px */
   /* start with this width and adjust as necessary */
-  /* viewport width must be at least 48rem for the style(s) to apply
+  /* viewport width must be at least 768px for the style(s) to apply
    * If less than this, style(s) won't apply 
    */   
 }
-@media (min-width: 64rem) {      
+@media (min-width: 1024px) {      
   /* styles for destop display */
-  /* 64rem = 1024px */
   /* start with this width and adjust as necessary */
-  /* viewport width must be at least 64rem for the style(s) to apply
+  /* viewport width must be at least 1024px for the style(s) to apply
    * If less than this, style(s) won't apply 
    */   
 }
