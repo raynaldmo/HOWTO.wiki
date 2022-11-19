@@ -761,9 +761,11 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [Responsive Images for Media Entities in Drupal 8](https://www.previousnext.com.au/blog/responsive-images-media-entities-drupal-8) 
 
 ## Image Sliders
-* [Owl Carousel v2](https://owlcarousel2.github.io/OwlCarousel2/index.html)
-* [Owl Carousel v1](https://www.jqueryscript.net/demo/Powerful-Customizable-jQuery-Carousel-Slider-OWL-Carousel/)
-* [Flexslider](https://woocommerce.com/flexslider/)
+* [Drupal Flex Slider Module](https://www.drupal.org/project/flexslider)
+  * [Flexslider](https://woocommerce.com/flexslider/)
+* [Drupal Owl Carousel Module](https://www.drupal.org/project/owlcarousel)
+  * [Owl Carousel v2](https://owlcarousel2.github.io/OwlCarousel2/index.html)
+  * [Owl Carousel v1](https://www.jqueryscript.net/demo/Powerful-Customizable-jQuery-Carousel-Slider-OWL-Carousel/)
 
 ## Colorbox
 * [Colorbox](https://www.drupal.org/project/colorbox)
