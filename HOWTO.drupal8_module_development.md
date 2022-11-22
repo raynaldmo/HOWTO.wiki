@@ -628,7 +628,7 @@ almost limitless customization of website content
 
 ### Content Entities
 * Content entities are field-able and support _Bundles_
-* A _Bundle_ is the name given to an entity with fields
+* A _Bundle_ is the name given to an Content Entity with fields
 * The ability of adding fields to objects other than Node (a.k.a Content) has proven to be very useful 
   * Several D6/D7 modules (Content Profile, Node Comments, Taxonomy Node) were written to treat objects as nodes
   * Follows Drupal-ism "Everything is a Node meme"  
@@ -654,7 +654,7 @@ almost limitless customization of website content
       * Data definitions are the objects used to store all that meaning about the underlying data
 * Content Entities support revisions and translations
 * Example Content Entities
-  * Node (Content)
+  * Node (a.k.a _Content Type_)
   * Taxonomy
   * User
   * File
@@ -674,9 +674,8 @@ almost limitless customization of website content
   * Custom entity type
   * Each entity type has an ID, but differ in their fields
 * Bundle
-  * Implementation of an entity type to which fields can be attached
-  * A Bundle is a collection of fields attached to an entity
-  * Most common "Bundles" are implementation of Node entity type (aka Content type)
+  * _A Bundle is an implementation of an entity type to which fields can be attached_
+  * Most common "Bundles" are implementation of Node entity type (a.k.a Content Type)
     * Page
     * Article
     * Blog post
