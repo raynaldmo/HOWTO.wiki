@@ -159,6 +159,8 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 {% endif %}
 
 ```
+
+
 #### Loops
 * Use ```for endfor``` tags
 
@@ -217,6 +219,18 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
   {% endfor %}
 </ul>
 
+```
+### Ternary Operator ```?:```
+```
+{{ foo ? 'yes' : 'no' }}
+{{ foo ?: 'no' }} is the same as {{ foo ? foo : 'no' }}
+{{ foo ? 'yes' }} is the same as {{ foo ? 'yes' : '' }}
+```
+
+### Null-coalescing Operator: ```??```
+```
+{# returns the value of foo if it is defined and not null, 'no' otherwise #}
+{{ foo ?? 'no' }}
 ```
 ### White Space Control
 * [Better White Space Control in Twig Templates](https://symfony.com/blog/better-white-space-control-in-twig-templates)
