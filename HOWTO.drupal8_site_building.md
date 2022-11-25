@@ -800,7 +800,7 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [Drupal 8 Module of the Week: Search API](https://dev.acquia.com/blog/drupal-8-module-of-the-week/drupal-8-module-of-the-week-search-api/29/03/2016/10201)  
 * [How to Implement Faceted search with Solr in Drupal 8](http://valuebound.com/resources/blog/how-to-implement-faceted-search-solr-drupal-8?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
 * [Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)  
-*[Search (drupalize.me)](https://drupalize.me/topic/search)  
+* [Search (drupalize.me)](https://drupalize.me/topic/search)  
 
 ## Core Search
 * [ Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)
@@ -810,6 +810,9 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 
 ## Search API
 * [Search, Search API and Theming Search Results](https://subscription.packtpub.com/book/web_development/9781782168737/11)
+
+## Facets
+[Drupal 8: Search Facets Setup](https://patrickmichael.co.za/drupal-8-search-facets-setup)
 
 # Configuration Management
 * [Configuration Split](https://www.drupal.org/project/config_split)
