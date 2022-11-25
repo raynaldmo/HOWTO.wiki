@@ -803,7 +803,7 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [Search (drupalize.me)](https://drupalize.me/topic/search)  
 
 ## Core Search
-* [ Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)
+* [Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)
 * [How to Create a Search Page in Drupal 8](https://www.webwash.net/how-to-create-a-search-page-in-drupal-8/)
 * Search page configuration is located at ```admin/config/search/pages```
 * Drupal creates two search pages by default ```search/node``` and ```search/user```
@@ -812,7 +812,8 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [Search, Search API and Theming Search Results](https://subscription.packtpub.com/book/web_development/9781782168737/11)
 
 ## Facets
-[Drupal 8: Search Facets Setup](https://patrickmichael.co.za/drupal-8-search-facets-setup)
+* [Drupal 8: Search Facets Setup](https://patrickmichael.co.za/drupal-8-search-facets-setup)
+* [Facets always return lowercase](https://www.drupal.org/project/facets/issues/3063406)
 
 # Configuration Management
 * [Configuration Split](https://www.drupal.org/project/config_split)
