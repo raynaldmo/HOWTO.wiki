@@ -165,7 +165,6 @@ drush gen module --destination=modules/custom/<optional_subdir_under_custom>
 * [d8 Cards](http://www.tanay.co.in/www.d8cards.com)
 * [Articles, reviews and snippets about Drupal 8+](https://www.hashbangcode.com/category/drupal-8)
 * [Drupal Answers](https://drupal.stackexchange.com/)   
-* [The Ultimate Guide to Jumpstart your Drupal Contribution Journey](https://www.specbee.com/blogs/guide-to-start-your-drupal-contribution)
 
 ## Routing (and Controllers)
 * [Routing System](https://www.drupal.org/docs/drupal-apis/routing-system) 
@@ -1853,6 +1852,7 @@ TBD
 
 # Developing for Drupal
 * NOTE: The following links are being reviewed
+* [The Ultimate Guide to Jumpstart your Drupal Contribution Journey](https://www.specbee.com/blogs/guide-to-start-your-drupal-contribution)
 * [Developing for Drupal](https://www.drupal.org/docs/develop)
 * [Drupal.org - Getting Involved Guide](https://www.drupal.org/getting-involved-guide)  
 * [Getting started with Git on Drupal.org](https://www.drupal.org/node/1013552)  
