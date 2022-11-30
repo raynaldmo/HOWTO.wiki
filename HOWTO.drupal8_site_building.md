@@ -801,6 +801,7 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [How to Implement Faceted search with Solr in Drupal 8](http://valuebound.com/resources/blog/how-to-implement-faceted-search-solr-drupal-8?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)  
 * [Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)  
 * [Search (drupalize.me)](https://drupalize.me/topic/search)  
+* [How to Configure Drupal 8 Text Search to Return Better, More Intuitive Search Results](https://medium.com/@easternstandard/how-to-configure-drupal-8-text-search-to-return-better-more-intuitive-search-results-fe0a78136ad7)
 
 ## Core Search
 * [Search Pages in Drupal](https://www.webwash.net/drupal/search-pages-drupal/)
