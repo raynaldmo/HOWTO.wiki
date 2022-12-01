@@ -1851,10 +1851,12 @@ TBD
 * [How to install Devel and Kint on Drupal 9](https://www.altagrade.com/blog/how-install-devel-and-kint-drupal-9#comments)
 
 # Developing for Drupal
-* NOTE: The following links are being reviewed
+* [Contributor Guide](https://www.drupal.org/getting-involved-guide)
+* [Contributor guide reference information](https://www.drupal.org/community/contributor-guide/reference-information)
+* [Contribution areas](https://www.drupal.org/community/contributor-guide/contribution-areas)
+  * [Contribute to modules, themes, or distributions](https://www.drupal.org/community/contributor-guide/contribution-areas/modules-themes-distributions)
 * [The Ultimate Guide to Jumpstart your Drupal Contribution Journey](https://www.specbee.com/blogs/guide-to-start-your-drupal-contribution)
-* [Developing for Drupal](https://www.drupal.org/docs/develop)
-* [Drupal.org - Getting Involved Guide](https://www.drupal.org/getting-involved-guide)  
+* [Developing for Drupal](https://www.drupal.org/docs/develop)  
 * [Getting started with Git on Drupal.org](https://www.drupal.org/node/1013552)  
 * [Using git diff and git apply](https://www.lullabot.com/articles/git-best-practices-upgrading-the-patch-process)    
 * [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
