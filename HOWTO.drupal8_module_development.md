@@ -1912,7 +1912,16 @@ TBD
   *
 
 # Automated Testing
-[Drupalize.me | Automated Testing in Drupal](https://drupalize.me/series/automated-testing-drupal)
+* [Drupal.org | Automated testing](https://www.drupal.org/docs/automated-testing)
+* [Drupalize.me | Automated Testing in Drupal](https://drupalize.me/series/automated-testing-drupal)
+* [Video | Automated testing using PHPUnIt in Drupal Explained](https://youtu.be/N6fbpJepwqk)
+* PHPUnit Installation
+```
+composer require --dev phpunit/phpunit
+composer require --dev phpspec/prophecy-phpunit:^2
+composer require --dev behat/mink-selenium2-driver
+composer require --dev symfony/phpunit-bridge
+```
 
 # Miscellaneous Resources
 https://packagist.drupal-composer.org  
