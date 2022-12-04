@@ -1914,6 +1914,7 @@ TBD
 # Automated Testing
 * [Drupal.org | Automated testing](https://www.drupal.org/docs/automated-testing)
 * [Drupal.org | Automated tests API](https://api.drupal.org/api/drupal/core%21core.api.php/group/testing/9.0.x)
+* Also see ```core/tests/README.md``` file for information on PHPUnit
 * [Drupalize.me | Automated Testing in Drupal](https://drupalize.me/series/automated-testing-drupal)
 * [Video | Automated testing using PHPUnIt in Drupal Explained](https://youtu.be/N6fbpJepwqk)
 * PHPUnit Installation
