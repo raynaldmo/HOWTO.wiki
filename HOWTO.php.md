@@ -3439,6 +3439,7 @@ $init = \INI_ALL;
 ```
 
 # Exception Handling
+* [PHP Exceptions](https://www.php.net/manual/en/spl.exceptions.php)
 * Exception handling is an elegant way to handle external errors
   * Database access errors
   * API errors
@@ -3851,11 +3852,9 @@ try {
   * ```TypeError``` extends ```Error``` - thrown for data type mismatches
   * ```ParseError``` extends ```Error```
   * ```AssertionError``` extends ```Error``` -  assert condition isn't met
-
 * Throwable interface methods:  
 ```getMessage(), getCode(), getFile(), getLine(), getTrace()```    
 ```getTraceAsString(), getPrevious(), __toString()```  
-
 * Custom classes can't implement ```Throwable``` interface directly
 * Custom classes must extend ```Error``` or ```Exception``` class
 
