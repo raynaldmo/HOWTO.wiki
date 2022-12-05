@@ -1924,6 +1924,15 @@ composer require --dev phpspec/prophecy-phpunit:^2
 composer require --dev behat/mink-selenium2-driver
 composer require --dev symfony/phpunit-bridge
 ```
+* Run all ```testXXX``` methods in ```AddClassTest.php```
+```
+# Run from Drupal <doc-root> - one level above web/
+./vendor/bin/phpunit --filter /testAdd$/ web/modules/contrib/examples/modules/phpunit_example/tests/src/Unit/AddClassTest.php
+```
+* Run ```testAdd``` method only - Use regex for the test method filter
+```
+./vendor/bin/phpunit --filter /testAdd$/ web/modules/contrib/examples/modules/phpunit_example/tests/src/Unit/AddClassTest.php
+```
 
 # Miscellaneous Resources
 https://packagist.drupal-composer.org  
