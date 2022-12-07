@@ -1922,6 +1922,19 @@ TBD
 * [Video | Automated testing using PHPUnIt in Drupal Explained](https://youtu.be/N6fbpJepwqk)
 
 ## PHPUnit Installation
+### Method 1 - Use ```drupal/core-dev```
+* Install site using ```drupal/recommended-project``` template
+* If ```drush``` is installed, remove it by running ```composer remove drush/drush```
+  * See [#4385](https://github.com/drush-ops/drush/issues/4385) and [#3123013](https://www.drupal.org/project/drupal/issues/3123013)
+* Install ```drupal/core-dev```
+```
+composer require drupal/core-dev --dev --update-with-all-dependencies
+```
+* Re-install ```drush```
+```
+composer require drush/drush
+```
+### Method 2 - Install PHPUnit and other needed libraries manually
 ```
 composer require --dev phpunit/phpunit
 composer require --dev phpspec/prophecy-phpunit:^2
