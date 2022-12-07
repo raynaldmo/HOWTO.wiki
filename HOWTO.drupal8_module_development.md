@@ -1934,6 +1934,11 @@ composer require drupal/core-dev --dev --update-with-all-dependencies
 ```
 composer require drush/drush
 ```
+* Install ```phpspec/prophecy-phpunit``` - required by PHPUnit 9
+```
+composer require --dev phpspec/prophecy-phpunit:^2
+```
+
 ### Method 2 - Install PHPUnit and other needed libraries manually
 ```
 composer require --dev phpunit/phpunit
