@@ -1915,15 +1915,62 @@ TBD
 * [Drupal.org | Automated testing](https://www.drupal.org/docs/automated-testing)
 * [Drupal.org | Automated tests API](https://api.drupal.org/api/drupal/core%21core.api.php/group/testing/9.0.x)
 * Also see ```core/tests/README.md``` file for information on PHPUnit
+* [Switch to friends of behat MinkBrowserKitDriver for PHP 8 and Symfony 5 compatibility](https://www.drupal.org/node/3209459)
+* [run-tests.sh gives "Deprecated: str_replace(): Passing null to parameter" with PHP 8.0](https://www.drupal.org/project/drupal/issues/3276848)
 * [Drupalize.me | Automated Testing in Drupal](https://drupalize.me/series/automated-testing-drupal)
+* [Drupalize.me | Debug any of Drupal's PHPUnit tests in PhpStorm with a DDEV-Local Environment](https://drupalize.me/blog/debug-any-drupals-phpunit-tests-phpstorm-ddev-local-environment)
 * [Video | Automated testing using PHPUnIt in Drupal Explained](https://youtu.be/N6fbpJepwqk)
-* PHPUnit Installation
+
+## PHPUnit Installation
 ```
 composer require --dev phpunit/phpunit
 composer require --dev phpspec/prophecy-phpunit:^2
 composer require --dev behat/mink-selenium2-driver
 composer require --dev symfony/phpunit-bridge
+composer require --dev friends-of-behat/mink-browserkit-driver:^1.3
 ```
+## Drupal Testing Frameworks
+* Drupal has 4 different types of testing frameworks
+* If you run tests by using PHPUnit with the --testsuite argument they're named  
+```unit, kernel, functional, functional-javascript```
+* If you run tests with the ```run-tests.sh``` test runner with the --types argument, they're named
+```PHPUnit-Unit, PHPUnit-Kernel, PHPUnit-Functional, PHPUnit-FunctionalJavascript```
+
+## Run Drupal Tests with the ```run-tests.sh``` script
+* Run one test class with ```--class```
+```
+php ./web/core/scripts/run-tests.sh --sqlite /tmp/test.sqlite --url https://drupal.ddev.site --class 'Drupal\Tests\system\Functional\Batch\PageTest'
+```
+* Run tests for a group
+```
+php ./web/core/scripts/run-tests.sh --sqlite /tmp/test.sqlite --url https://drupal.ddev.site Batch
+```
+* Speed up execution with ```--concurrency```
+```
+php ./web/core/scripts/run-tests.sh --sqlite /tmp/test.sqlite --url https://drupal.ddev.site --concurrency 5 Batch
+```
+* Use ```--verbose``` output
+```
+php ./web/core/scripts/run-tests.sh --sqlite /tmp/test.sqlite --url https://drupal.ddev.site --concurrency 5 --verbose --non-html Batch
+```
+* Run tests in a module or directory
+```
+php ./web/core/scripts/run-tests.sh --sqlite /tmp/test.sqlite --url https://drupal.ddev.site --module testing_example
+php ./web/core/scripts/run-tests.sh --sqlite /tmp/test.sqlite --url https://drupal.ddev.site --directory modules/contrib/examples/modules/testing_example
+```
+* Run different test types with ```--types```
+```
+php ./web/core/scripts/run-tests.sh --sqlite /tmp/test.sqlite --url https://drupal.ddev.site --concurrency 5 --types PHPUnit-Unit Batch
+php ./web/core/scripts/run-tests.sh --sqlite /tmp/test.sqlite --url https://drupal.ddev.site --concurrency 5 --types PHPUnit-Unit,PHPUnit-Functional Batch
+```
+* Run Functional JavaScript tests
+* In order to run functional JavaScript tests the [Selenium WebDriver](https://www.selenium.dev/documentation/webdriver/) and a browser-driver, such as [ChromeDriver](https://chromedriver.chromium.org/home) must be installed
+* Functional JavaScript tests can't run concurrently
+```
+php ./web/core/scripts/run-tests.sh --verbose --non-html --url --sqlite /tmp/test.sqlite http://drupal.ddev.site --concurrency 1 --types PHPUnit-FunctionalJavascript Ajax
+```
+
+## Run Drupal Tests directly with phpunit
 * Run all ```testXXX``` methods in ```AddClassTest.php```
 ```
 # Run from Drupal <doc-root> - one level above web/
