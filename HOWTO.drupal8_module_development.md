@@ -1953,10 +1953,13 @@ composer require --dev friends-of-behat/mink-browserkit-driver:^1.3
 ```unit, kernel, functional, functional-javascript```
 * If you run tests with the ```run-tests.sh``` test runner with the --types argument, they're named
 ```PHPUnit-Unit, PHPUnit-Kernel, PHPUnit-Functional, PHPUnit-FunctionalJavascript```
+* Before running tests copy ```web/core/phpunit.xml.dist``` to your site ```<doc-root>```, one level above ```web/```
+* See [Configure PHPUnit](https://www.drupal.org/docs/automated-testing/phpunit-in-drupal/running-phpunit-tests#s-configure-phpunit) for example ```phpunit.xml.dist``` configuration
 
 ## Run Drupal Tests with the ```run-tests.sh``` script
 * Run one test class with ```--class```
 ```
+# Run from Drupal site <doc-root> - one level above web/
 php ./web/core/scripts/run-tests.sh --sqlite /tmp/test.sqlite --url https://drupal.ddev.site --class 'Drupal\Tests\system\Functional\Batch\PageTest'
 ```
 * Run tests for a group
@@ -1988,15 +1991,35 @@ php ./web/core/scripts/run-tests.sh --sqlite /tmp/test.sqlite --url https://drup
 php ./web/core/scripts/run-tests.sh --verbose --non-html --url --sqlite /tmp/test.sqlite http://drupal.ddev.site --concurrency 1 --types PHPUnit-FunctionalJavascript Ajax
 ```
 
-## Run Drupal Tests directly with phpunit
-* Run all ```testXXX``` methods in ```AddClassTest.php```
+## Run Drupal Tests directly with PHPUnit
+* Run all tests
 ```
-# Run from Drupal <doc-root> - one level above web/
+# Run from Drupal site <doc-root> - one level above web/
+./vendor/bin/phpunit
+```
+* Run a single test
+```
+./vendor/bin/phpunit web/core/tests/Drupal/Tests/Component/Plugin/DefaultFactoryTest.php
+```
+* Run all tests in directory
+```
+./vendor/bin/phpunit web/modules/contrib/examples/modules/phpunit_example/tests/src/Unit/
+```
+* Run test with --filter (filter argument is a regexp)
+```
+# Run testAdd method only 
 ./vendor/bin/phpunit --filter /testAdd$/ web/modules/contrib/examples/modules/phpunit_example/tests/src/Unit/AddClassTest.php
 ```
-* Run ```testAdd``` method only - Use regex for the test method filter
+* Run test with --filter
 ```
-./vendor/bin/phpunit --filter /testAdd$/ web/modules/contrib/examples/modules/phpunit_example/tests/src/Unit/AddClassTest.php
+# Running tests this way is expensive as the whole Drupal codebase needs to be scanned
+./vendor/bin/phpunit --filter DefaultFactoryTest
+./vendor/bin/phpunit --filter DefaultFactoryTest::testGetPluginClassWithValidArrayPluginDefinition
+```
+* Run all unit tests
+```
+./vendor/bin/phpunit --testsuite unit
+./vendor/bin/phpunit --testsuite unit --filter DefaultFactoryTest
 ```
 
 # Miscellaneous Resources
