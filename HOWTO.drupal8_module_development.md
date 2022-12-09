@@ -1955,6 +1955,7 @@ composer require --dev friends-of-behat/mink-browserkit-driver:^1.3
 ```PHPUnit-Unit, PHPUnit-Kernel, PHPUnit-Functional, PHPUnit-FunctionalJavascript```
 * Before running tests copy ```web/core/phpunit.xml.dist``` to your site ```<doc-root>```, one level above ```web/```
 * See [Configure PHPUnit](https://www.drupal.org/docs/automated-testing/phpunit-in-drupal/running-phpunit-tests#s-configure-phpunit) for example ```phpunit.xml.dist``` configuration
+* See [Drupal.org | Automated tests API](https://api.drupal.org/api/drupal/core%21core.api.php/group/testing/9.0.x) for Testing Framework purpose and scope
 
 ## Run Drupal Tests with the ```run-tests.sh``` script
 * Run one test class with ```--class```
