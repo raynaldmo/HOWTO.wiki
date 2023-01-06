@@ -1063,6 +1063,8 @@ composer update --lock
 * [Drupal Core Release Schedule](https://www.drupal.org/about/core/policies/core-release-cycles/schedule)
 * [Releases for Drupal Core](https://www.drupal.org/project/drupal/releases)
 * [Updating Drupal core via Composer](https://www.drupal.org/docs/updating-drupal/updating-drupal-core-via-composer)
+* [Drupal 9.5.0 is available](https://www.drupal.org/blog/drupal-9-5-0?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_566_01_05_2023)
+* [Drupal 10.0.0 is available](https://www.drupal.org/blog/drupal-10-0-0?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_566_01_05_2023)
 * Drupal minor releases (9.2.x -> 9.3.0) occur every six months
 * Drupal patch releases (9.2.x -> 9.2.y) occur every month
 * Check to see latest release
