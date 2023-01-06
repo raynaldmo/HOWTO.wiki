@@ -1114,6 +1114,7 @@ composer update "drupal/*" --with-all-dependencies
 * Run
   * ```drush updbst```
   * ```drush updb```
+  * ```drush cr```
 * Test that site works ok
 * Run 
   * ```drush cst```
