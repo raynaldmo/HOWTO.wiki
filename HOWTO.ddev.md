@@ -33,7 +33,7 @@ ddev debug migrate-database mariadb:10.4
 ### Debugging
 * [Step Debugging with Xdebug](https://ddev.readthedocs.io/en/latest/users/debugging-profiling/step-debugging/)
   * **Important Note**: In ```settings.local.php```, check that Internal Page Cache and Dynamic Page Cache is disabled, otherwise  
-   breakpoints won't be hit
+breakpoints won't be hit
 ```
 ...
 $settings['cache']['bins']['page'] = 'cache.backend.null';
