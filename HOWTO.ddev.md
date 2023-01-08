@@ -34,7 +34,12 @@ ddev debug migrate-database mariadb:10.4
 * [Step Debugging with Xdebug](https://ddev.readthedocs.io/en/latest/users/debugging-profiling/step-debugging/)
   * **Important Note**: In ```settings.local.php```, check that Internal Page Cache and Dynamic Page Cache is disabled, otherwise  
 breakpoints won't be hit
-* [Running and debugging PHPUnit tests in PHPStorm with DDev and xdebug](https://www.previousnext.com.au/blog/running-and-debugging-phpunit-tests-phpstorm-ddev-and-xdebug)
+```
+...
+$settings['cache']['bins']['page'] = 'cache.backend.null';
+$settings['cache']['bins']['dynamic_page_cache'] = 'cache.backend.null';
+...
+```
 * Enable Xdebug for the project
 ```
 <top-level-project-directory>$ ddev xdebug on
@@ -43,13 +48,8 @@ breakpoints won't be hit
 ```
 <top-level-project-directory>$ ddev xdebug status; ddev xdebug off
 ```
+* [Running and debugging PHPUnit tests in PHPStorm with DDev and xdebug](https://www.previousnext.com.au/blog/running-and-debugging-phpunit-tests-phpstorm-ddev-and-xdebug)
 
-```
-...
-$settings['cache']['bins']['page'] = 'cache.backend.null';
-$settings['cache']['bins']['dynamic_page_cache'] = 'cache.backend.null';
-...
-```
 
 ## VSCode Drupal Setup
 * For Overview, see [Configuring Visual Studio Code](https://www.drupal.org/docs/develop/development-tools/configuring-visual-studio-code)
