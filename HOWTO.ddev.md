@@ -33,7 +33,7 @@ ddev debug migrate-database mariadb:10.4
 ### Debugging
 * [Step Debugging with Xdebug](https://ddev.readthedocs.io/en/latest/users/debugging-profiling/step-debugging/)
   * **Important Note**: In ```settings.local.php```, check that Internal Page Cache and Dynamic Page Cache is disabled, otherwise  
-breakpoints won't be hit
+   breakpoints won't be hit
 ```
 ...
 $settings['cache']['bins']['page'] = 'cache.backend.null';
@@ -48,6 +48,7 @@ $settings['cache']['bins']['dynamic_page_cache'] = 'cache.backend.null';
 ```
 <top-level-project-directory>$ ddev xdebug status; ddev xdebug off
 ```
+### PHPUnit Test Debugging
 * [Running and debugging PHPUnit tests in PHPStorm with DDev and xdebug](https://www.previousnext.com.au/blog/running-and-debugging-phpunit-tests-phpstorm-ddev-and-xdebug)
 
 
