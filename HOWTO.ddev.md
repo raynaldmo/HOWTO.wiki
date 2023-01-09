@@ -1,6 +1,8 @@
 
 ## Docker
 * [Docker Desktop for Mac](https://hub.docker.com/editions/community/docker-ce-desktop-mac)
+* [Getting Started with Docker Desktop](https://www.docker.com/blog/getting-started-with-docker-desktop/)
+* [Docker Hub](https://hub.docker.com/)
 * [Restart Docker from command line](https://forums.docker.com/t/restart-docker-from-command-line/9420/6)
   * ```$ killall Docker && open /Applications/Docker.app```
 
