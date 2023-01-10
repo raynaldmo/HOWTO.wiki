@@ -1,14 +1,18 @@
 
 ## Docker
 * [Docker docs](https://docs.docker.com/)
+* [Docker Compose](https://docs.docker.com/compose/)
 * [Getting Started with Docker Desktop](https://www.docker.com/blog/getting-started-with-docker-desktop/)
 * [Docker Desktop for Mac](https://hub.docker.com/editions/community/docker-ce-desktop-mac)
 * [Docker Hub](https://hub.docker.com/)
+* [Docker Reference](https://docs.docker.com/reference/)
 * [The Ultimate Docker Cheat Sheet](https://dockerlabs.collabnix.com/docker/cheatsheet/)
-* [Docker Compose](https://docs.docker.com/compose/)
 * [Restart Docker from command line](https://forums.docker.com/t/restart-docker-from-command-line/9420/6)
   * ```$ killall Docker && open /Applications/Docker.app```
 
+## Docker Courses
+* [Video | Getting Started with Docker](https://www.youtube.com/watch?v=gAGEar5HQoU)
+* [The Ultimate Docker Course](https://codewithmosh.com/p/the-ultimate-docker-course)
 ## DDEV-Local
 * [DDEV-Local](https://ddev.readthedocs.io/en/latest/)
 * [DDEV Drupal Multisite](https://github.com/drud/ddev-contrib/tree/master/recipes/drupal8-multisite)
