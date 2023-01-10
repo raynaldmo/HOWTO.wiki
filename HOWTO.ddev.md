@@ -1,7 +1,8 @@
 
 ## Docker
-* [Docker Desktop for Mac](https://hub.docker.com/editions/community/docker-ce-desktop-mac)
+* [Docker docs](https://docs.docker.com/)
 * [Getting Started with Docker Desktop](https://www.docker.com/blog/getting-started-with-docker-desktop/)
+* [Docker Desktop for Mac](https://hub.docker.com/editions/community/docker-ce-desktop-mac)
 * [Docker Hub](https://hub.docker.com/)
 * [Docker CLI Cheatsheet](https://docs.docker.com/get-started/docker_cheatsheet.pdf)
 * [Restart Docker from command line](https://forums.docker.com/t/restart-docker-from-command-line/9420/6)
