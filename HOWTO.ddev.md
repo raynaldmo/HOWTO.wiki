@@ -4,7 +4,7 @@
 * [Getting Started with Docker Desktop](https://www.docker.com/blog/getting-started-with-docker-desktop/)
 * [Docker Desktop for Mac](https://hub.docker.com/editions/community/docker-ce-desktop-mac)
 * [Docker Hub](https://hub.docker.com/)
-* [Docker CLI Cheatsheet](https://docs.docker.com/get-started/docker_cheatsheet.pdf)
+* [The Ultimate Docker Cheat Sheet](https://dockerlabs.collabnix.com/docker/cheatsheet/)
 * [Docker Compose](https://docs.docker.com/compose/)
 * [Restart Docker from command line](https://forums.docker.com/t/restart-docker-from-command-line/9420/6)
   * ```$ killall Docker && open /Applications/Docker.app```
