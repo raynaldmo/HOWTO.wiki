@@ -3,12 +3,12 @@
 * [Docker | Main Site](https://www.docker.com/)
 * [Docker Overview](https://docs.docker.com/get-started/overview/)
 * [Docker Docs](https://docs.docker.com/)
+* [Docker Reference](https://docs.docker.com/reference/)
 * [Docker Compose](https://docs.docker.com/compose/)
 * [Get started with Docker for Mac](https://docker-docs.netlify.app/docker-for-mac/)
 * [Getting Started with Docker Desktop](https://www.docker.com/blog/getting-started-with-docker-desktop/)
 * [Docker Desktop for Mac](https://hub.docker.com/editions/community/docker-ce-desktop-mac)
 * [Docker Hub](https://hub.docker.com/)
-* [Docker Reference](https://docs.docker.com/reference/)
 * [The Ultimate Docker Cheat Sheet](https://dockerlabs.collabnix.com/docker/cheatsheet/)
 * [Restart Docker from command line](https://forums.docker.com/t/restart-docker-from-command-line/9420/6)
   * ```$ killall Docker && open /Applications/Docker.app```
