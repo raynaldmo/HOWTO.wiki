@@ -15,7 +15,8 @@
 
 ## Docker Courses
 * [Video | Getting Started with Docker](https://www.youtube.com/watch?v=gAGEar5HQoU)
-* [The Ultimate Docker Course](https://codewithmosh.com/p/the-ultimate-docker-course)
+* [Docker and PHP Complete Tutorial](https://github.com/GaryClarke/docker-php)
+
 ## DDEV-Local
 * [DDEV-Local](https://ddev.readthedocs.io/en/latest/)
 * [DDEV Drupal Multisite](https://github.com/drud/ddev-contrib/tree/master/recipes/drupal8-multisite)
