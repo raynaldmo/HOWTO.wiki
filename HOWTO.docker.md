@@ -16,6 +16,7 @@
 ## Docker Courses
 * [Video | Getting Started with Docker](https://www.youtube.com/watch?v=gAGEar5HQoU)
 * [Docker and PHP Complete Tutorial](https://github.com/GaryClarke/docker-php)
+* [Docker for PHP Developers](https://leanpub.com/docker-for-php-developers)
 
 ## DDEV-Local
 * [DDEV-Local](https://ddev.readthedocs.io/en/latest/)
