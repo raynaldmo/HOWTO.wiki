@@ -18,8 +18,8 @@
 * [Docker and PHP Complete Tutorial](https://github.com/GaryClarke/docker-php)
 * [Docker for PHP Developers](https://leanpub.com/docker-for-php-developers)
 
-## DDEV-Local
-* [DDEV-Local](https://ddev.readthedocs.io/en/latest/)
+## DDEV
+* [DDEV](https://ddev.readthedocs.io/en/latest/)
 * [DDEV Drupal Multisite](https://github.com/drud/ddev-contrib/tree/master/recipes/drupal8-multisite)
 * [Sharing your DDEV-Local site via a public URL using "ddev share" and ngrok](https://www.drupaleasy.com/blogs/ultimike/2019/06/sharing-your-ddev-local-site-public-url-using-ddev-share-and-ngrok)
 
@@ -41,7 +41,15 @@ ddev poweroff && brew upgrade drud/ddev/ddev
 ```
 ddev debug migrate-database mariadb:10.4
 ````
-## PhpStorm Drupal Setup
+## PhpStorm
+* [Getting Started](https://www.jetbrains.com/phpstorm/documentation/)
+* [Documentation | Getting Started](https://www.jetbrains.com/help/phpstorm/getting-started.html)
+* [Learn PhpStorm with PhpStorm Workshop project](https://blog.jetbrains.com/phpstorm/2017/06/learn-phpstorm-with-phpstorm-workshop-project/)
+  * [PhpStorm Workshop](https://www.youtube.com/watch?v=pnfABa6uemM)
+  * [PhpStorm Workshop GitHub Repo](https://github.com/JetBrains/phpstorm-workshop)
+* [PhpStorm Plugins](https://plugins.jetbrains.com/phpstorm)
+
+### PhpStorm Drupal Setup
 * [Drupal | Configuring PHPStorm](https://www.drupal.org/docs/develop/development-tools/editors-and-ides/configuring-phpstorm)
 * [DDEV | PhpStorm Setup](https://ddev.readthedocs.io/en/latest/users/install/phpstorm/)
 * 
