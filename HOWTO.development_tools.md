@@ -47,9 +47,10 @@ ddev debug migrate-database mariadb:10.4
 * [Learn PhpStorm with PhpStorm Workshop project](https://blog.jetbrains.com/phpstorm/2017/06/learn-phpstorm-with-phpstorm-workshop-project/)
   * [PhpStorm Workshop](https://www.youtube.com/watch?v=pnfABa6uemM)
   * [PhpStorm Workshop GitHub Repo](https://github.com/JetBrains/phpstorm-workshop)
+* [Drupalize.me | PhpStorm](https://drupalize.me/topic/phpstorm)
 * [PhpStorm Plugins](https://plugins.jetbrains.com/phpstorm)
 
-### PhpStorm DDEV and Drupal Setup
+### PhpStorm Drupal & DDEV Setup
 * [Drupal | Configuring PHPStorm](https://www.drupal.org/docs/develop/development-tools/editors-and-ides/configuring-phpstorm)
 * [DDEV | PhpStorm Setup](https://ddev.readthedocs.io/en/latest/users/install/phpstorm/)
 * [DDEV | Step Debugging with Xdebug](https://ddev.readthedocs.io/en/latest/users/debugging-profiling/step-debugging/)
