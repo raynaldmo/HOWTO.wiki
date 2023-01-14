@@ -42,10 +42,10 @@ ddev poweroff && brew upgrade drud/ddev/ddev
 ddev debug migrate-database mariadb:10.4
 ````
 ## PhpStorm Drupal Setup
-* [PhpStorm Setup](https://ddev.readthedocs.io/en/latest/users/install/phpstorm/)
-
-### Debugging
-* [Step Debugging with Xdebug](https://ddev.readthedocs.io/en/latest/users/debugging-profiling/step-debugging/)
+* [Drupal | Configuring PHPStorm](https://www.drupal.org/docs/develop/development-tools/editors-and-ides/configuring-phpstorm)
+* [DDEV | PhpStorm Setup](https://ddev.readthedocs.io/en/latest/users/install/phpstorm/)
+* 
+* [DDEV | Step Debugging with Xdebug](https://ddev.readthedocs.io/en/latest/users/debugging-profiling/step-debugging/)
   * **Important Note**: In ```settings.local.php```, check that Internal Page Cache and Dynamic Page Cache is disabled, otherwise  
 breakpoints won't be hit
 ```
