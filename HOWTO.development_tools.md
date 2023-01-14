@@ -49,12 +49,15 @@ ddev debug migrate-database mariadb:10.4
   * [PhpStorm Workshop GitHub Repo](https://github.com/JetBrains/phpstorm-workshop)
 * [PhpStorm Plugins](https://plugins.jetbrains.com/phpstorm)
 
-### PhpStorm Drupal Setup
+### PhpStorm DDEV and Drupal Setup
 * [Drupal | Configuring PHPStorm](https://www.drupal.org/docs/develop/development-tools/editors-and-ides/configuring-phpstorm)
 * [DDEV | PhpStorm Setup](https://ddev.readthedocs.io/en/latest/users/install/phpstorm/)
-* 
+* [Video | Debugging Code in No Time with DDEV-Local, PhpStorm, and Xdebug](https://youtu.be/tvqwkymg6fE)
 * [DDEV | Step Debugging with Xdebug](https://ddev.readthedocs.io/en/latest/users/debugging-profiling/step-debugging/)
-  * **Important Note**: In ```settings.local.php```, check that Internal Page Cache and Dynamic Page Cache is disabled, otherwise  
+* [Running and debugging PHPUnit tests in PHPStorm with DDev and xdebug](https://www.previousnext.com.au/blog/running-and-debugging-phpunit-tests-phpstorm-ddev-and-xdebug)
+
+#### Debugging Notes
+* In ```settings.local.php```, check that Internal Page Cache and Dynamic Page Cache is disabled, otherwise  
 breakpoints won't be hit
 ```
 ...
@@ -70,10 +73,6 @@ $settings['cache']['bins']['dynamic_page_cache'] = 'cache.backend.null';
 ```
 <top-level-project-directory>$ ddev xdebug status; ddev xdebug off
 ```
-### PHPUnit Test Debugging
-* [Running and debugging PHPUnit tests in PHPStorm with DDev and xdebug](https://www.previousnext.com.au/blog/running-and-debugging-phpunit-tests-phpstorm-ddev-and-xdebug)
-
-
 ## VSCode Drupal Setup
 * For Overview, see [Configuring Visual Studio Code](https://www.drupal.org/docs/develop/development-tools/configuring-visual-studio-code)
 
