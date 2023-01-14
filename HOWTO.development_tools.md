@@ -52,8 +52,8 @@ ddev debug migrate-database mariadb:10.4
 ### PhpStorm DDEV and Drupal Setup
 * [Drupal | Configuring PHPStorm](https://www.drupal.org/docs/develop/development-tools/editors-and-ides/configuring-phpstorm)
 * [DDEV | PhpStorm Setup](https://ddev.readthedocs.io/en/latest/users/install/phpstorm/)
-* [Video | Debugging Code in No Time with DDEV-Local, PhpStorm, and Xdebug](https://youtu.be/tvqwkymg6fE)
 * [DDEV | Step Debugging with Xdebug](https://ddev.readthedocs.io/en/latest/users/debugging-profiling/step-debugging/)
+* [Video | Debugging Code in No Time with DDEV-Local, PhpStorm, and Xdebug](https://youtu.be/tvqwkymg6fE)
 * [Running and debugging PHPUnit tests in PHPStorm with DDev and xdebug](https://www.previousnext.com.au/blog/running-and-debugging-phpunit-tests-phpstorm-ddev-and-xdebug)
 
 #### Debugging Notes
