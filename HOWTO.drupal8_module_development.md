@@ -1954,6 +1954,20 @@ composer require --dev friends-of-behat/mink-browserkit-driver:^1.3
 * If you run tests with the ```run-tests.sh``` test runner with the --types argument, they're named
 ```PHPUnit-Unit, PHPUnit-Kernel, PHPUnit-Functional, PHPUnit-FunctionalJavascript```
 ![Drupal Testing Frameworks](https://drupalize.me/sites/default/files/tutorials/frameworks-which.png)
+* Unit Tests
+  * Write a unit test when you know you'll be handling all of the dependencies
+  * Unit tests are great for testing some very fine-grained behavior with few or no dependencies
+  * If you don't need any of the behavior and convenience methods from the kernel test framework,  
+  write a unit test  
+  * Since unit tests don't have to set anything up, they run very quickly
+* Kernel Tests
+  * Kernel tests should be used when we have some dependencies we can't or shouldn't mock.
+  * Use when test doesn't require performing HTTP requests
+* Functional Tests
+  * Functional tests use the Mink framework to provide a virtual HTTP client
+  * The client can perform HTTP requests against an installed Drupal site
+* Functional JavaScript Tests
+  * Same as Functional Tests but adds ability to test JavaScript
 * Before running tests copy ```web/core/phpunit.xml.dist``` to your site ```<doc-root>```, one level above ```web/```
 * See [Configure PHPUnit](https://www.drupal.org/docs/automated-testing/phpunit-in-drupal/running-phpunit-tests#s-configure-phpunit) for example ```phpunit.xml.dist``` configuration
 * See [Drupal.org | Automated tests API](https://api.drupal.org/api/drupal/core%21core.api.php/group/testing/9.0.x) for Testing Framework purpose and scope
