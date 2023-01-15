@@ -55,7 +55,8 @@ ddev debug migrate-database mariadb:10.4
 * [DDEV | PhpStorm Setup](https://ddev.readthedocs.io/en/latest/users/install/phpstorm/)
 * [DDEV | Step Debugging with Xdebug](https://ddev.readthedocs.io/en/latest/users/debugging-profiling/step-debugging/)
 * [Video | Debugging Code in No Time with DDEV-Local, PhpStorm, and Xdebug](https://youtu.be/tvqwkymg6fE)
-* [Running and debugging PHPUnit tests in PHPStorm with DDev and xdebug](https://www.previousnext.com.au/blog/running-and-debugging-phpunit-tests-phpstorm-ddev-and-xdebug)
+* [Running and debugging PHPUnit tests in PHPStorm with DDEV and xdebug](https://www.previousnext.com.au/blog/running-and-debugging-phpunit-tests-phpstorm-ddev-and-xdebug)
+* [ Debug any of Drupal's PHPUnit tests in PhpStorm with a DDEV-Local Environment](https://drupalize.me/blog/debug-any-drupals-phpunit-tests-phpstorm-ddev-local-environment)
 
 #### Debugging Notes
 * In ```settings.local.php```, check that Internal Page Cache and Dynamic Page Cache is disabled, otherwise  
