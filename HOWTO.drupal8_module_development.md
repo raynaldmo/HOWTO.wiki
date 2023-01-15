@@ -1953,6 +1953,7 @@ composer require --dev friends-of-behat/mink-browserkit-driver:^1.3
 ```unit, kernel, functional, functional-javascript```
 * If you run tests with the ```run-tests.sh``` test runner with the --types argument, they're named
 ```PHPUnit-Unit, PHPUnit-Kernel, PHPUnit-Functional, PHPUnit-FunctionalJavascript```
+![Drupal Testing Frameworks](https://drupalize.me/sites/default/files/tutorials/frameworks-which.png)
 * Before running tests copy ```web/core/phpunit.xml.dist``` to your site ```<doc-root>```, one level above ```web/```
 * See [Configure PHPUnit](https://www.drupal.org/docs/automated-testing/phpunit-in-drupal/running-phpunit-tests#s-configure-phpunit) for example ```phpunit.xml.dist``` configuration
 * See [Drupal.org | Automated tests API](https://api.drupal.org/api/drupal/core%21core.api.php/group/testing/9.0.x) for Testing Framework purpose and scope
