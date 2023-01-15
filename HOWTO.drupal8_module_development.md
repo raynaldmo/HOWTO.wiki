@@ -1920,6 +1920,7 @@ TBD
 * [Drupalize.me | Automated Testing in Drupal](https://drupalize.me/series/automated-testing-drupal)
 * [Drupalize.me | Debug any of Drupal's PHPUnit tests in PhpStorm with a DDEV-Local Environment](https://drupalize.me/blog/debug-any-drupals-phpunit-tests-phpstorm-ddev-local-environment)
 * [Video | Automated testing using PHPUnIt in Drupal Explained](https://youtu.be/N6fbpJepwqk)
+* [PHPUnit does not generate HTML output in PhpStorm for Drupal 9](https://stackoverflow.com/questions/71176384/phpunit-does-not-generate-html-output-in-phpstorm-for-drupal-9)
 
 ## PHPUnit Installation
 ### Method 1 - Use ```drupal/core-dev```
