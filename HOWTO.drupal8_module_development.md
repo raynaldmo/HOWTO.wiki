@@ -2019,6 +2019,11 @@ php ./web/core/scripts/run-tests.sh --verbose --non-html --url --sqlite /tmp/tes
 ```
 ./vendor/bin/phpunit web/core/tests/Drupal/Tests/Component/Plugin/DefaultFactoryTest.php
 ```
+* Run single test with browser output
+```
+./vendor/bin/phpunit web/core/tests/Drupal/Tests/Component/Plugin/DefaultFactoryTest.php --printer="\Drupal\Tests\Listeners\HtmlOutputPrinter"
+```
+
 * Run all tests in directory
 ```
 ./vendor/bin/phpunit web/modules/contrib/examples/modules/phpunit_example/tests/src/Unit/
