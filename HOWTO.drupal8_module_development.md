@@ -2028,10 +2028,10 @@ php ./web/core/scripts/run-tests.sh --verbose --non-html --url --sqlite /tmp/tes
 ```
 ./vendor/bin/phpunit web/modules/contrib/examples/modules/phpunit_example/tests/src/Unit/
 ```
-* Run test with --filter (filter argument is a regexp)
+* Run test with --filter
 ```
 # Run testAdd method only 
-./vendor/bin/phpunit --filter /testAdd$/ web/modules/contrib/examples/modules/phpunit_example/tests/src/Unit/AddClassTest.php
+./vendor/bin/phpunit --filter testAdd web/modules/contrib/examples/modules/phpunit_example/tests/src/Unit/AddClassTest.php
 ```
 * Run test with --filter
 ```
