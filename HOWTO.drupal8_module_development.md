@@ -935,6 +935,7 @@ function <module_name>_update_9000(&$sandbox) {
 * [Field Types API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
 * [FieldTypes, FieldWidgets and FieldFormatters](https://www.drupal.org/docs/8/api/entity-api/fieldtypes-fieldwidgets-and-fieldformatters)  
 * [Finding All FieldWidget Types](https://www.hashbangcode.com/article/drupal8-finding-all-fieldwidget-types)
+* [Video | Custom Compound Fields](https://www.youtube.com/watch?v=13lAFqkeUpE)
 * Field Types API is used to **define** _Entity_ fields
   * Out of the box Drupal core provides the following fields (field types)
   * Boolean
