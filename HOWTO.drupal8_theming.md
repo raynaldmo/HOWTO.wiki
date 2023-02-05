@@ -232,6 +232,10 @@ regions:
 * [Getting Drupal 8 Field Values in Twig](https://sarahcodes.medium.com/getting-drupal-8-field-values-in-twig-22b80cb609bd)
 * [How to get the valid URL of a Link field from within a Twig template](https://drupal.stackexchange.com/questions/199262/how-to-get-the-valid-url-of-a-link-field-from-within-a-twig-template/247807#247807)
 
+## Twig Debugging
+* [Debugging Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-twig-templates)
+* With Devel module and Xdebug enabled  place ```{{ devel_breakpoint() }}``` in Twig template
+
 ## Regions and Templates
 * Core TWIG template files are located at: 
   * ```core/modules/system/templates```
