@@ -453,8 +453,11 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
 * [Integrating The Color Module Into Your Drupal 8 Theme](https://medium.codekoalas.com/integrating-the-color-module-into-your-drupal-8-theme-5e9b32db690d)
 
 # Theming Views
+* [Twig Template naming conventions](https://www.drupal.org/node/2354645)
+  * See section on Views
 * [How to theme Drupal 8 views by overriding default templates](https://redcrackle.com/blog/drupal-8/theme-views-templates)
 * [Template suggestions for views exposed form](https://drupal.stackexchange.com/questions/290165/more-template-suggestion-for-views-exposed-form)
+* [Get field values in views-views-unformatted--view-machine-name.html.twig](https://drupal.stackexchange.com/questions/208201/how-to-get-each-field-value-in-views-views-unformatted-view-machine-name-html-t)
 * [Getting a field value from a view](https://drupal.stackexchange.com/questions/296787/getting-a-field-value-from-a-view)
 
 ## View Structure Diagram  
@@ -513,7 +516,7 @@ views-view.html.twig
 ```
 * Use ```hook_theme_suggestions_HOOK``` orh ```hook_theme_suggestions_HOOK_alter``` to customize  
 views template file name
-* Also see [Twig Template naming conventions](https://www.drupal.org/node/2354645)
+
 
 # Page Construction
 ## Home / Front Page
