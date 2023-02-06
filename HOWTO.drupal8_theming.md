@@ -236,6 +236,10 @@ regions:
 * [Debugging Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-twig-templates)
 * With Devel module and Xdebug enabled  place ```{{ devel_breakpoint() }}``` in Twig template
 
+## Twig Related Modules
+* [Twig Field Value](https://www.drupal.org/project/twig_field_value)
+* [Twig Debugger](https://www.drupal.org/project/twig_debugger)
+
 ## Regions and Templates
 * Core TWIG template files are located at: 
   * ```core/modules/system/templates```
