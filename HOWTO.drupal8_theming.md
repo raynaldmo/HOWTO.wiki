@@ -482,6 +482,7 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
   * Rewrite field output (with custom markup)
 * Modify views template files
 * Create your own template files specific to your view_
+
 ## Views Template Hierarchy
 * Example for Table Display format
 ```
@@ -508,19 +509,13 @@ html.html.twig
         container.html.twig
           views-view.html.twig
 ```
-## Template Suggestions (outermost view template)
-* The defautl outermost views template file is ```views-view.html.twig```
-* The following are alternate names
-```
-views-view--machine_name--page.html.twig
-views-view--page.html.twig
-views-view--machine_name.html.twig
-views-view.html.twig
-
-```
-* Use ```hook_theme_suggestions_HOOK``` orh ```hook_theme_suggestions_HOOK_alter``` to customize  
+## Template Name Example
+* For a view named "Features"
+* Main view template - ```views-view--features.html.twig```
+* Template for unformatted rows display - ```views-view-unformatted--features.html.twig```
+* Template to display all the fields in a row - ```views-view-fields--features.html.twig```
+* Can also use ```hook_theme_suggestions_HOOK``` or ```hook_theme_suggestions_HOOK_alter``` to customize  
 views template file name
-
 
 # Page Construction
 ## Home / Front Page
