@@ -617,7 +617,7 @@ drush cget system.site name
 ## Entities
 * [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)
-* Entities in Drupal are _objects_. Drupal uses these objects to represents website content and configuration
+* Drupal calls website content and configuration _Entities_
 * Fields (text field, date field, email field, numbers, lists etc.) can be added to entities -  this feature allows  
 almost limitless customization of website content
 * There are two types of Entities
