@@ -404,6 +404,8 @@ function THEME_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   * [function hook_theme_suggestions_HOOK_alter](https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Render!theme.api.php/function/hook_theme_suggestions_HOOK_alter/9.2.x)
 * [Twig template no file name suggestions](https://www.drupal.org/forum/support/theme-development/2019-06-06/twig-template-no-file-name-suggestions)
 * [Template suggestions for views exposed form](https://drupal.stackexchange.com/questions/290165/more-template-suggestion-for-views-exposed-form)
+* [Custom Theme Suggestion not recognized](https://www.drupal.org/forum/support/theme-development/2017-04-12/custom-theme-suggestion-not-recognised)
+  * _See comment regarding dashes in the template name should be replaced with underscores_
 * When determining which template file to use to theme an element, Drupal uses a list of theme hook suggestions
 * Theme hook preprocess functions are used to specify the template file to be used for a component (region, container, block etc.) or  
 element (node, field, image, link form etc.)
