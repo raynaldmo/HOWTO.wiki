@@ -820,6 +820,7 @@ to control JPEG image quality. See [Optimizing Images with Drupal 8 Core Feature
 * [Configuration Split](https://www.drupal.org/project/config_split)
   * [Set up and Use Configuration Split Module](https://drupalize.me/tutorial/set-and-use-configuration-split-module?p=2458)
 * [Config Ignore](https://www.drupal.org/project/config_ignore)
+* [Video | Advanced Configuration Management in Drupal 8](https://youtu.be/x2kYZhgUSU0)
 * [Config Ignore Auto](https://www.drupal.org/project/config_ignore_auto)
 * [Config Ignore Auto: How To Change Drupal 8 Configuration (Without Bugging A Developer)](https://brooks.digital/articles/config-ignore-auto-how-to-change-drupal-8-configuration-without-bugging-a-developer/)
 * [Advanced Drupal 8 Configuration Management (CMI) Workflows](https://www.liip.ch/en/blog/advanced-drupal-8-cmi-workflows)
