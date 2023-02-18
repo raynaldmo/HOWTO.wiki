@@ -409,10 +409,24 @@ file1 -nt file2
 file1 -ot file2           
 
 # Examples
-if [ -s file ]
+if [ -f "path/to/file" ]
 then
   command
   command
+fi
+
+if [ -d "/path/to/dir" ] 
+then
+    echo "Directory /path/to/dir exists." 
+else
+    echo "Error: Directory /path/to/dir does not exists."
+    exit 1
+fi
+
+if [ ! -d "/path/to/dir" ] 
+then
+    echo "Directory /path/to/dir DOES NOT exists." 
+    exit 9999 # die with error code 9999
 fi
 ```
 #### Checking strings
