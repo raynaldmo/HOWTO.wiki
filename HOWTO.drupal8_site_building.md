@@ -1092,15 +1092,17 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 * Check [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)
 
 ## On Local Site
-* _**Perform site backup**_
+* Go to ```admin/reports/updates``` to view Available updates
+* Check for patches in ```composer.json``` - see if core or module update addresses a patch
+  * Update ```composer.json``` (remove patch etc.) if necessary
+* Check ```patches/``` directory for any local patches that maybe affected by update
 * Run
   * ```git status```
   * ```drush cst```
   * ```drush updbst```
 * Review and resolve uncommitted files, configuration mismatches and any oustanding database updates
+* **Backup site database**
 * Run ```composer outdated "drupal/*"``` - should show outdated Drupal core and modules
-* Check for patches in ```composer.json``` - see if core or module update addresses a patch
-* Check ```patches/``` directory for any local patches that maybe affected by update
 * Go to [Drupal core releases](https://www.drupal.org/project/drupal/releases/)
   * Click on link of desired core release
   * Follow _Install_ directions for updating Drupal core
