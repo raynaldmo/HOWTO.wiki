@@ -2868,6 +2868,9 @@ sass --watch sass/ sass/components/ --output css/ --source-map true --source-map
 * Use Whats My Font Chrome extension to identify fonts
 * Use FireShot Chrome extension for screenshots
 
+# Device Screen Resolution
+* [Screen Resolutions Cheatsheet](https://devhints.io/resolutions)
+
 # Workflow (in Progress)
 ***
 * **General Notes**
