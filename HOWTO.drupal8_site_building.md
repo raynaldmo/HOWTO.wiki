@@ -318,6 +318,9 @@
 * [Menu Import and Export](https://www.drupal.org/project/menu_export)
 * [SVG Image Field](https://www.drupal.org/project/svg_image_field)
 * [Twig Debugger](https://www.drupal.org/project/twig_debugger)
+* [Twig Tweak](https://www.drupal.org/project/twig_tweak)
+* [Responsive Theme Preview](https://www.drupal.org/project/responsive_preview)
+  * Not as good as using FF or Chrome Dev tool or Wordpress built-in preview feature
 
 ## Planning
 _TBD_
