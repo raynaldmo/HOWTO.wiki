@@ -354,6 +354,9 @@ _TBD_
   * [Paragraphs in Drupal 8](https://www.youtube.com/watch?v=ZkK_w4C2nU4)
   * [Build Edge-to-edge Sites using Paragraphs in Drupal 8](https://www.webwash.net/courses/build-edge-edge-sites-using-paragraphs-drupal-8/)
 
+# Content Editor Experience
+* [Video | Content Editor Experience](https://youtu.be/5nCmW40XKuo)
+
 ## Twig Templates  
 * [Twig Templates](https://github.com/raynaldmo/HOWTO/wiki/HOWTO.drupal8_theming#twig-templates)
 * Using a custom Twig template for layout gives complete control of the layout - but requires  
