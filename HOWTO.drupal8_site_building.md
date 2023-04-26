@@ -412,7 +412,7 @@ custom Twig template
   *  Enables the creation of new pages, and allows placing blocks within that page.
   * [Panelizer](https://www.drupal.org/project/panelizer)  
   * Allows you to use panels on any _Entity_ type
-
+* [Component Builder](https://www.drupal.org/project/component_builder)
 ## CKEditor
 * [Buttons not appearing for CKEditor](https://www.drupal.org/project/drupal/issues/2649546)
   * See explanation #4
@@ -721,7 +721,7 @@ to contrib modules to handle media assets.
 
 ## Image Styles
 * [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html) 
-* Image styles allow you to upload a single image but display it in several ways
+* Image styles allow you to upload a single image and display it in several ways
 * Each display variation, or _Image Style_, is the result of applying one or more effects to the original image
 * [How To Manage Image Styles for Media in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-media-image-styles/)
   * Overview
