@@ -1,15 +1,23 @@
-## Twig Templating
+### Resources
 
+* [Drupalize.me: Twig Templating](https://drupalize.me/videos/twig-basics?p=1899)  
+* [Drupalize.me: Twig in Drupal](https://drupalize.me/tutorial/twig-drupal?p=2512)  
+* [Twig coding standards](https://www.drupal.org/node/1823416)  
+
+
+## Twig Templating
 Twig is a templating language for PHP 
  * It is a _**tool**_ used to output variables inside HTML
 
-[Twig](https://twig.symfony.com/)  
-[Twig for Template Designers](https://twig.symfony.com/doc/2.x/templates.html)  
-[Twig Reference](https://twig.symfony.com/doc/2.x/)  
-Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing  
-[Twig in Drupal 8](https://www.drupal.org/docs/8/theming/twig)  
-[Twig coding standards (drupal.org)](https://www.drupal.org/docs/develop/coding-standards/twig-coding-standards)    
-[Drupal Code Standards: Twig](https://drupalize.me/tutorial/drupal-code-standards-twig?p=2902)  
+### Resources
+* [Twig – the Most Popular Stand-Alone PHP Template Engine](https://www.sitepoint.com/twig-popular-stand-alone-php-template-engine/)  
+* [Twig](https://twig.symfony.com/)
+* [Twig for Template Designers](https://twig.symfony.com/doc/2.x/templates.html)  
+* [Twig Reference](https://twig.symfony.com/doc/2.x/)  
+* Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing  
+* [Twig in Drupal 8](https://www.drupal.org/docs/8/theming/twig)  
+* [Twig coding standards (drupal.org)](https://www.drupal.org/docs/develop/coding-standards/twig-coding-standards)     
+* [OSTraining "How to Use the Twig Template video course"](https://bitbucket.org/raynaldmo/twig-tutorial) 
 
 ### Twig Delimiters
 * Use ```{# #}``` delimiter for comments
@@ -236,6 +244,7 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 * [Better White Space Control in Twig Templates](https://symfony.com/blog/better-white-space-control-in-twig-templates)
 
 ### Filters
+* [10 Twig Filters You Should Know](https://levelup.gitconnected.com/10-twig-filters-you-should-know-9719285d1f83)
 * [Filters - Modifying Variables In Twig Templates](https://www.drupal.org/docs/8/theming/twig/filters-modifying-variables-in-twig-templates)  
 * [Merge Filter](https://twig.symfony.com/doc/2.x/filters/merge.html)
 
@@ -252,10 +261,4 @@ Use [TWIGFiddle](https://twigfiddle.com/) for experimenting and testing
 * Template code/markup that should be added to all pages should be added in base template
 * [Including other Templates](https://twig.symfony.com/doc/2.x/templates.html#including-other-templates)
 
-### Resources
-* [Twig – the Most Popular Stand-Alone PHP Template Engine](https://www.sitepoint.com/twig-popular-stand-alone-php-template-engine/)  
-* [Drupalize.me: Twig Templating](https://drupalize.me/videos/twig-basics?p=1899)  
-* [Drupalize.me: Twig in Drupal](https://drupalize.me/tutorial/twig-drupal?p=2512)  
-* [Twig in Drupal 8](https://www.drupal.org/docs/8/theming/twig)  
-* [Twig coding standards](https://www.drupal.org/node/1823416)  
-* [OSTraining "How to Use the Twig Template video course"](https://bitbucket.org/raynaldmo/twig-tutorial)  
+ 
