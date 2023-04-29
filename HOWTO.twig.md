@@ -1,10 +1,3 @@
-### Resources
-
-* [Drupalize.me: Twig Templating](https://drupalize.me/videos/twig-basics?p=1899)  
-* [Drupalize.me: Twig in Drupal](https://drupalize.me/tutorial/twig-drupal?p=2512)  
-* [Twig coding standards](https://www.drupal.org/node/1823416)  
-
-
 ## Twig Templating
 Twig is a templating language for PHP 
  * It is a _**tool**_ used to output variables inside HTML
