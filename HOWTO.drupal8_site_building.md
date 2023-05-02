@@ -321,6 +321,7 @@
 * [Twig Tweak](https://www.drupal.org/project/twig_tweak)
 * [Responsive Theme Preview](https://www.drupal.org/project/responsive_preview)
   * Not as good as using FF or Chrome Dev tool or Wordpress built-in preview feature
+* [Twig Template Suggester](https://www.drupal.org/project/twigsuggest)
 
 ## Planning
 _TBD_
