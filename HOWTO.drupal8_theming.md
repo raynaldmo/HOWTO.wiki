@@ -482,20 +482,13 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
 ![View Structure Diagram](https://static.packt-cdn.com/products/9781785886966/graphics/B05223_10_01.jpg)
 * Views will most likely need custom styling
 * Three ways to approach this
-  * _**Use the Drupal Views UI**_
+  * Use the Drupal Views UI
     * Remove default classes
     * Add your own custom classes
     * Add basic styling to field output
     * Rewrite field output (with custom markup)
-  * _**Modify existing views template files**_
-  * _**Create your own template files specific to your view**_
-* Use the Drupal Views UI
-  * Remove default classes
-  * Add your own custom classes
-  * Add basic styling to field output
-  * Rewrite field output (with custom markup)
-* Modify views template files
-* Create your own template files specific to your view_
+  * Modify existing views template files
+  * Create your own template files specific to your view
 
 ## Views Template Hierarchy
 * Example for Table Display format
