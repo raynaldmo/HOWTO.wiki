@@ -373,6 +373,18 @@ function THEME_preprocess_node(&$variables) {
   $variables['attributes']['class'][] = 'node--mode-' . $mode; // ex: node--mode-teaser
   $variables['attributes']['class'][] = 'node--type-' . $type . '--mode-' . $mode; // ex: node--type-article--mode-teaser
 }
+
+/**
+ * Implements template_preprocess_image
+ */
+function THEME_preprocess_image(&$variables) {
+  // Add class to <img> tag based on the image style
+  // Check the image style.
+  if ($variables['style_name'] == 'blog_image') {
+    // Set class.
+    $variables['attributes']['class'][] = 'img-fluid';
+  }
+}
 ```
 ### Other Example Hooks
 * See ```*.api.php``` for all core and module defined hooks
