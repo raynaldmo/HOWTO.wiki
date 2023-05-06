@@ -322,6 +322,10 @@
 * [Responsive Theme Preview](https://www.drupal.org/project/responsive_preview)
   * Not as good as using FF or Chrome Dev tool or Wordpress built-in preview feature
 * [Twig Template Suggester](https://www.drupal.org/project/twigsuggest)
+  * Note: When using it so far,I didn't find the additional template suggestions that useful
+* [Linkit](https://www.drupal.org/project/linkit)
+  * Provides autocomplete field for links in CKEditor - doesn't allow you to add link attributes (class etc.)
+  * Use [Editor Advanced link](https://www.drupal.org/project/editor_advanced_link) module to handle link attributes
 
 ## Planning
 _TBD_
