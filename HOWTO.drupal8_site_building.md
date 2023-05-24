@@ -326,6 +326,7 @@
 * [Linkit](https://www.drupal.org/project/linkit)
   * Provides autocomplete field for links in CKEditor - doesn't allow you to add link attributes (class etc.)
   * Use [Editor Advanced link](https://www.drupal.org/project/editor_advanced_link) module to handle link attributes
+* [Same Page Preview](https://www.drupal.org/project/same_page_preview)
 
 ## Planning
 _TBD_
