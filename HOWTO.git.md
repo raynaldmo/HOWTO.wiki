@@ -1000,11 +1000,16 @@ git format-patch master
 # create patch based on arbitrary commit
 git format-patch SHA1 -f <location> 
 
+# patching with a diff file
+git apply <diff-file>
+# run from directory where .git directory is located
+git apply --verbose --directory=<file_directory>
+
+# can run with this way too ?
+git apply < <diff-file>
+
 # apply and merge patch
 git am < patch_file.patch
-
-# patching with a diff file
-git apply < <diff-file>
 ```
 
 #### Tagging
