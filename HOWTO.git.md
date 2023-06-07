@@ -53,6 +53,8 @@ Table of Contents
 * [Learn Git](https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud) 
 * [Learn Git-Grep to Boost Your Command Line Search!](https://irian.to/blogs/learn-git-grep-to-boost-your-command-line-search/) 
 * [Clean & Speed Up Your Local Git Repo With Three Commands ](https://dev.to/benvillalobos/clean-speed-up-your-local-git-repo-with-three-commands-5dnd)
+* [Ways to improve git status performance](https://stackoverflow.com/questions/4994772/ways-to-improve-git-status-performance)
+  * See section on UNTRACKED FILES AND PERFORMANCE (answer 5)
 ***
 
 ## Tips
