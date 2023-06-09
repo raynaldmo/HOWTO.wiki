@@ -1139,6 +1139,7 @@ composer update "drupal/*" --with-all-dependencies
 * Be careful exporting custom blocks !
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
 * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
+* Backup site database
 
 ## On Production (or Staging) Site
 1. ```git pull```
