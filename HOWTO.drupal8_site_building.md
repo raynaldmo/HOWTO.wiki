@@ -1105,9 +1105,9 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 
 ## On Local Site
 * Go to ```admin/reports/updates``` to view Available updates
-* Check for patches in ```composer.json``` - see if core or module update addresses a patch
+* _**CHECK FOR PATCHES**_ in ```composer.json``` - see if core or module update addresses a patch
   * Update ```composer.json``` (remove patch etc.) if necessary
-* Check ```patches/``` directory for any local patches that maybe affected by update
+* _**CHECK FOR PATCHES**_ ```patches/``` directory for any local patches that maybe affected by update
 * Run
   * ```git status```
   * ```drush cst```
