@@ -844,11 +844,18 @@ git log origin/master..master
 # see which commits are in origin/master but not in master
 git log master..origin/master
 
-# set up a local tracking branch from remote branch and switch to it
-# assume remote branch is origin/develop
-git checkout develop
+# create a new local branch and switch to it
+git checkout new_branch
+...
+make changes, commit changes
+.....
+# push changes to remote repo
+# this will create new_branch on remote repo
+git push origin new_branch
 
-# or more explicitly
+# set up a local tracking branch from remote branch and switch to it
+# remote branch is origin/develop
+
 git checkout --track origin/develop
 git checkout -t origin/develop
 git checkout -b my_develop --track origin/develop
