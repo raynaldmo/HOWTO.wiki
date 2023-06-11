@@ -1072,6 +1072,11 @@ composer validate
 composer update nothing OR
 composer update --lock
 ```
+## Composer prohibits
+* [How to identify what is preventing Composer from installing latest version of a package?](https://stackoverflow.com/questions/45386572/how-to-identify-what-is-preventing-composer-from-installing-latest-version-of-a)
+```
+composer prohibits drupal/core 10.0.0
+```
 ## Updating Drupal Core
 * [Drupal Core Release Schedule](https://www.drupal.org/about/core/policies/core-release-cycles/schedule)
 * [Releases for Drupal Core](https://www.drupal.org/project/drupal/releases)
