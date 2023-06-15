@@ -729,6 +729,13 @@ to contrib modules to handle media assets.
 * [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html) 
 * Image styles allow you to upload a single image and display it in several ways
 * Each display variation, or _Image Style_, is the result of applying one or more effects to the original image
+* _Image Styles are useful for controlling image file size_
+* Scaling an image will automatically reduce its file size
+  * Example
+    * Original image: 1920x1280 - 4MB file
+    * Thumbnail Image: 100x100 - 50K file
+    * Article post images: 1200x630 - 1MB file
+    * Header Image: 1048x250 - 500K file
 * [How To Manage Image Styles for Media in Drupal 8](https://www.ostraining.com/blog/drupal/drupal-8-media-image-styles/)
   * Overview
   * Set up new Image style (ex Gallery (860x500) )
