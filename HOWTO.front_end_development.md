@@ -1685,10 +1685,12 @@ background-attachment   /* Sets the scrolling behavior of the background image *
 * Use ```background-size and background-position``` to control position and cropping within image container
 * ```background-size: contain``` is like zoom fit
   * ```contain``` adjusts image size to match the larger dimension among width and height
+  * Image is scaled to fill the space without clipping nor distorting.
 * ```background-size: cover``` is like zoom fill
   * ```cover``` adjusts image size to match the smaller dimension among width and height
-
-
+  * Image is scaled and cropped to fill the entire space without being distorted.
+* ```background-size: fill```
+  * Image will be stretched and distorted to completely fill the space.
 ```css
 /* Make image fill container and center image */
 .container {
