@@ -495,7 +495,9 @@ single view with lots of _Displays_.
   * Similar to table but uses CSS (not table tag) to form rows and columns - easier to make responsive
 * Table
   * [How to Add Responsive Tables to Content in Drupal 8](https://drupalize.me/blog/201409/how-add-responsive-tables-content-drupal-8)
-  * Generates HTML table - can be more difficult to make responsive 
+  * Generates HTML table - can be more difficult to make responsive
+* NEW in D10 ! Responsive Grid
+  * [Views Responsive Grid added to Drupal 10 core!](https://herchel.com/articles/views-responsive-grid-added-drupal-10-core)
 * Display Contents - tells Views what to display
   * Fields 
     * Gives complete control on what will be displayed
