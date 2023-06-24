@@ -85,15 +85,14 @@
       * [Export / Import Archive](#export--import-archive)  
       * [Restore archive](#restore-archive)  
 
-
-   
 # Drupal 8 Resources
 * [Drupal Tutorials](https://www.ostraining.com/blog/drupal/)
 * [The Best of 2020 Drupal News](http://www.theweeklydrop.com/archive/issue-467)
 * [Drupal 8 Explained](https://bitbucket.org/raynaldmo/d8dev/downloads/Drupal-8-Explained-8.5x11-OSTraining-23-Aug-2017.pdf)  
 * [Top 5 List of Top Ten Lists about Drupal Talent & Careers in the U.S.](https://www.drupaleasy.com/blogs/gwendolyn/2018/01/top-5-list-top-ten-lists-about-drupal-talent-careers-us?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)
 * [WebWash](https://www.webwash.net/)
-* [Robert Roust Blog](https://robertroose.com/)  
+* [Robert Roust Blog](https://robertroose.com/) 
+* [Video | Build a Module](https://www.youtube.com/@buildamodule/featured)
 
 # Drupal Migration
 * [31 days of Drupal migrations](https://understanddrupal.com/courses/31-days-of-migrations/)
