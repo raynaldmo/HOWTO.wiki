@@ -699,6 +699,7 @@ to contrib modules to handle media assets.
 * [Learn Drupal 8 Media Module](https://www.ostraining.com/class/learn-drupal-8-media-module/)
 * [ Managing Media Assets using Core Media in Drupal 8](https://www.webwash.net/managing-media-assets-using-core-media-in-drupal/)
 * [Embedding media with CKEditor](https://www.drupal.org/docs/core-modules-and-themes/core-modules/media-library-module/embedding-media-with-ckeditor)
+* [Video | The Ultimate Guide to Media Management](https://youtu.be/otq-wvZb8sk)
 * Media Management support is now fully in core !
 * Install Media and Media Library modules - _**both modules are in core**_
   * Media module replaces Media Entity module
