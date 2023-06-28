@@ -1595,11 +1595,9 @@ rather than a third-party server or CDN
 
 ### Working with Stock Images
 * Use [Unsplash](https://unsplash.com/) for free stock images
-* Scale and crop image using [Croppola](https://croppola.com/)
-  * Use auto-crop to crop to standard 4:3, 16:9 etc aspect ratios
-* Use MacOS Preview and export image at reduced quality to reduce image size
-* _**In the future use GIMP to accomplish all the above**_
-* ALTERNATIVE: Use [Pixlr]( https://pixlr.com/)
+* Scale, crop and reduce image size using [Pixlr]( https://pixlr.com/)
+* Also can use MacOS Preview to export image at reduced quality to reduce image size
+* ALTERNATIVE: Use [Croppola](https://croppola.com/)
 
 ### ```<img>``` tag vs ```background-image``` property
 * Using ```<img>``` tag for images is better for accessibility but more difficult to style
