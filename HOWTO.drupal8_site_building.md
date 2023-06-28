@@ -709,7 +709,7 @@ to contrib modules to handle media assets.
 * Go to  ```/admin/structure/media``` to add new media type
 
 # Image Management
-* [Image Dimensions in Common Usage](http://paulbourke.net/dataformats/dimensions/)
+* [Generally recommended image sizes for websites](https://tiny-img.com/blog/best-image-size-for-website/)
 * Image Size
   * [Optimizing Images with Drupal 8 Core Features](https://www.agiledrop.com/blog/optimizing-images-drupal-8-core-features)
   * [7 Ways that You Can Reduce Image Size on a Drupal Site](https://www.optasy.com/blog/7-ways-you-can-reduce-image-size-large-scale-drupal-site-lot-images)
