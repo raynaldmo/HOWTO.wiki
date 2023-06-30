@@ -2674,7 +2674,7 @@ and is usable in those devices
    */   
 }
 ```
-## Bootstrap Responsive Breakpoints
+### Bootstrap Responsive Breakpoints
 * Bootstrap implements a Mobile-First design philosophy for breakpoints
 ```
 // Extra small devices (portrait phones, less than 576px)
