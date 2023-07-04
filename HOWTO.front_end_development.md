@@ -2631,6 +2631,7 @@ and is usable in those devices
 
 ```css
 /* styles for desktop display are outside of any media queries */
+/* Note that the order of the media queries matters - max-width must decrease */
 ...
 
 @media (max-width: 768px) { 
@@ -2657,6 +2658,7 @@ and is usable in those devices
 
 ```css
 /* styles for mobile display are outside of any media queries */
+/* Note that the order of the media queries matters - min-width must increase */
 ...
 
 @media (min-width: 768px) { 
