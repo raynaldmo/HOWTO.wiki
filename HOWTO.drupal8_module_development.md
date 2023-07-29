@@ -1079,6 +1079,7 @@ drupal dpl field.formatter
 ```
 drush updatedb -y; drush config-import -y; drush cache-rebuild
 ```
+* Also see [Drush Deploy command](https://www.drush.org/latest/deploycommand/) and [Drush pre deploy](https://www.drupal.org/project/drush_pre_deploy)
 
 ## Features
 * Features is a module that provides a UI and API for taking different site building components/configuration (content types, views, image styles, taxonomy, roles, permissions, custom modules etc.) and bundles them together into a single custom "features" module. 
