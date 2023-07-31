@@ -1117,6 +1117,7 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
 # Site Update Workflow
 * Check [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)
 * [Deprecated and obsolete extensions](https://www.drupal.org/node/3223395)
+* For major updates see [Lenient Composer Plugin](https://github.com/mglaman/composer-drupal-lenient)
 
 ## On Local Site
 * Go to ```admin/reports/updates``` to view Available updates
