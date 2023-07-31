@@ -1170,7 +1170,7 @@ composer update "drupal/*" --with-all-dependencies
 is missing from your site. More information about this error```
 * From command line:
 ```
- echo '\Drupal::keyValue("system.schema")->delete("module_name");' | ddev drush php-script -
+ echo '\Drupal::keyValue("system.schema")->delete("module_name");' | drush php-script -
 ```
 * Also see https://www.drupal.org/node/3137656
 
