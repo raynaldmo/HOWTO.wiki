@@ -23,7 +23,11 @@
 * [DDEV Drupal Multisite](https://github.com/drud/ddev-contrib/tree/master/recipes/drupal8-multisite)
 * [Sharing your DDEV-Local site via a public URL using "ddev share" and ngrok](https://www.drupaleasy.com/blogs/ultimike/2019/06/sharing-your-ddev-local-site-public-url-using-ddev-share-and-ngrok)
 
-### Installation
+### Docker Installation
+[Docker Installation](https://ddev.readthedocs.io/en/stable/users/install/docker-installation/)
+* Use Colima
+
+### DDEV Installation
 * Homebrew - macOS/Linux
 * For macOS (both amd64 and arm64) and Linux users, we recommend installing and upgrading via Homebrew (macOS)  
  or Homebrew on Linux (Linux)
