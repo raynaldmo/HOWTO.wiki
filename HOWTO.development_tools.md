@@ -25,7 +25,7 @@
 
 ### Docker Installation
 * [Docker Installation](https://ddev.readthedocs.io/en/stable/users/install/docker-installation/)
-* Use Colima
+* Use Colima - _**NOTE:**_ When your computer restarts, run ```colima start```
 
 ### DDEV Installation
 * Homebrew - macOS/Linux
