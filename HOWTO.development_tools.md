@@ -24,7 +24,7 @@
 * [Sharing your DDEV-Local site via a public URL using "ddev share" and ngrok](https://www.drupaleasy.com/blogs/ultimike/2019/06/sharing-your-ddev-local-site-public-url-using-ddev-share-and-ngrok)
 
 ### Docker Installation
-[Docker Installation](https://ddev.readthedocs.io/en/stable/users/install/docker-installation/)
+* [Docker Installation](https://ddev.readthedocs.io/en/stable/users/install/docker-installation/)
 * Use Colima
 
 ### DDEV Installation
