@@ -1771,7 +1771,7 @@ in another variable
 ```
 // Ex1
 $food = 'fruit';
-$$food = 'apple';
+$$food = 'apple'; // Turn 'fruit' into a variable, and set it to 'apple'
 
 var_dump($fruit);
 string(5) "apple"
