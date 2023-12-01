@@ -1059,6 +1059,12 @@ git tag --list Version*
 # annotated tag is a separate object type and not a commit object
 # use annotated tags for code releases
 git tag -a -m "Version 1.0" v1.0
+
+# show information about a tag
+git show -s <tag>
+git show -s v1.0
+
+# use cat-file to show tag information
 git cat-file -t v1.0
 commit
 
