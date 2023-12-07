@@ -728,7 +728,8 @@ to contrib modules to handle media assets.
 * [Field Group Background](https://www.drupal.org/project/field_group_background_image)
 
 ## Image Styles
-* [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html) 
+* [Image Styles](https://www.drupal.org/docs/user_guide/en/structure-image-styles.html)
+* [Image styles in Drupal](https://mariohernandez.io/blog/image-styles-in-drupal/) 
 * [Handling Images in Drupal: Common Mistakes to Avoid](https://www.cmsdrupal.com/blog/handling-images-drupal-common-mistakes-avoid)
 * Image styles allow you to upload a single image and display it in several ways
 * Each display variation, or _Image Style_, is the result of applying one or more effects to the original image
