@@ -1132,7 +1132,6 @@ composer require drupal/core-recommended:8.9.x-dev --update-with-all-dependencie
   * ```drush cst```
   * ```drush updbst```
 * Review and resolve uncommitted files, configuration mismatches and any oustanding database updates
-* **Backup site database**
 * Run ```composer outdated "drupal/*"``` - should show outdated Drupal core and modules
 * Go to [Drupal core releases](https://www.drupal.org/project/drupal/releases/)
   * Click on link of desired core release
@@ -1156,10 +1155,10 @@ composer update "drupal/*" --with-all-dependencies
 * Check if ```web/robots.txt``` should be reverted
   * Also see [drupal-scaffold composer append robots.txt](https://drupal.stackexchange.com/questions/309198/drupal-scaffold-composer-append-robots-txt) 
 * Commit code to git
+* * **Backup site database**
 * Be careful exporting custom blocks !
   * See thread [How to fix a broken or missing block?](https://drupal.stackexchange.com/questions/254852/how-to-fix-a-broken-or-missing-block/254853)
 * Use [Recreate Block Content](https://www.drupal.org/project/recreate_block_content) module to recover custom blocks
-* Backup site database
 
 ## On Production (or Staging) Site
 1. ```git pull```
