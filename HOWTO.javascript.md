@@ -260,13 +260,14 @@ modified
 
 ## Data Types
 * In JavaScript all data types are objects or have an object representation
-* JavaScript has six  _**primitive**_ data types
+* JavaScript has seven  _**primitive**_ data types
   * String (UTF-16)
-  * Symbol
   * Number
   * Boolean
   * Undefined
   * Null
+  * Symbol
+  * BigInt
 
 * _**Any value that isn’t one of the primitive data types is an object**_
   * This includes 
