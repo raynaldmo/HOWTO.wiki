@@ -58,6 +58,7 @@ Table of Contents
 * [Practical Drupal Theming](https://drupalizeme.thinkific.com/courses/practical-drupal-theming?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_477_03_11_2021)
 * [Drupal 8 Theming - YouTube Videos](https://www.youtube.com/watch?v=XOV8VNTAvek)
 * [Drupal Theming Do's and Don'ts](https://evolvingweb.com/blog/drupal-theming-dos-and-donts)
+* [Changes in How We Approach Theming in Drupal](https://drupalize.me/blog/changes-how-we-approach-theming-drupal)
 
 # What is a Theme ?
 * Presentational layer to content
