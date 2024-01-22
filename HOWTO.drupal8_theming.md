@@ -282,7 +282,7 @@ regions:
 ## Theme Hooks
 * [theme.api.php](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/9.4.x) defines all core theme related _**Hooks**_
 * [How to use Hooks for building Drupal 8 themes](https://www.hook42.com/blog/how-use-hooks-building-drupal-8-themes)
-* [Adding classes to Drupal Link field ](https://imalabya.co/adding-classes-drupal-link-field)
+* [Adding helpful CSS classes to elements in Drupal 9 themes](https://sarahcodes.medium.com/adding-helpful-css-classes-to-elements-in-drupal-9-themes-1f38e8fe65b4)
 * [Updating deprecated db_insert(), db_query(), db_select() calls in Drupal 8](https://www.palantir.net/rector/updating-deprecated-dbinsert-dbquery-dbselect-calls-drupal-8)
 * Add hooks in ```THEME.theme``` file
 
