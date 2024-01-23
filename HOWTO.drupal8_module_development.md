@@ -1304,6 +1304,7 @@ drush cc all
   * ```#type```
   * ```#title```
   * ```#attached```
+  * ```#attributes```
   * ```#pre_render / #post_render```
   * ```#theme_wrappers```
   * ```#cache```
