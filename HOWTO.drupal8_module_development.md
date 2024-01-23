@@ -1293,7 +1293,7 @@ drush cc all
   * e.g. ```#theme, #pre_render, #post_render```
 * Each render array needs to have either the  
   * ```#markup```
-  * ```plain_text```
+  * ```#plain_text```
   * ```#type```
   * ```#theme```  or
   * ```#lazy_builder``` property / key
