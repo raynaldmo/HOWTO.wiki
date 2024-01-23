@@ -1372,7 +1372,7 @@ $build = [
 * For themes, add hooks in ```THEME.theme``` file
 
 ### ```hook_theme``` hooks
-* Theme hooks registered using hook_theme, defined _**how a specific piece of content should be rendered**_
+* Theme hooks registered using ```hook_theme```, defined _**how a specific piece of content should be rendered**_
 * _**Each hook name maps to a TWIG template file**_
 
 ### Core ```hook_theme``` hooks
