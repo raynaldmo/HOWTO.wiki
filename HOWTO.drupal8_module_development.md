@@ -1271,6 +1271,7 @@ drush cc all
   * Using arrays enables data to be easily rendered into other formats JSON etc.
 ### Render Array
 * [An Introduction to Drupal's Render Arrays](https://www.rapiddg.com/article/introduction-drupals-render-arrays)
+* [Standard Drupal Render Array Properties](https://www.rapiddg.com/article/standard-drupal-render-array-properties)
 * A render array is implemented as a hierarchical associative array containing - 
   * HTML markup (using ```#markup``` property)
   * _**Render elements**_ (using ```#type``` property)
