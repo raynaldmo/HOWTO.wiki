@@ -193,6 +193,7 @@ drush gen module --destination=modules/custom/<optional_subdir_under_custom>
 * Events and services are the generic Symfony way of extending functionality
 
 ### Hooks
+* [Drupal.org | Hooks](https://api.drupal.org/api/drupal/core%21core.api.php/group/hooks/10)
 * Hooks allow custom code to execute for every page request
 * Used to react to actions or conditions, alter forms and existing configuration, 
 and extend Drupal in various ways
