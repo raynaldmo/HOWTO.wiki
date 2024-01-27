@@ -233,6 +233,7 @@ regions:
 * [How do I write a template file for a specific input field?](https://drupal.stackexchange.com/questions/237461/how-do-i-write-a-template-file-for-a-specific-input-field)
 * [Getting Drupal 8 Field Values in Twig](https://sarahcodes.medium.com/getting-drupal-8-field-values-in-twig-22b80cb609bd)
 * [How to get the valid URL of a Link field from within a Twig template](https://drupal.stackexchange.com/questions/199262/how-to-get-the-valid-url-of-a-link-field-from-within-a-twig-template/247807#247807)
+* [Get Media Image URL in a Custom Block Twig Template - Drupal 8](https://createdbycocoon.com/knowledge/get-media-image-url-custom-block-twig-template-drupal-8)
 
 ## Twig Debugging
 * [Debugging Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-twig-templates)
