@@ -234,6 +234,7 @@ regions:
 * [Getting Drupal 8 Field Values in Twig](https://sarahcodes.medium.com/getting-drupal-8-field-values-in-twig-22b80cb609bd)
 * [How to get the valid URL of a Link field from within a Twig template](https://drupal.stackexchange.com/questions/199262/how-to-get-the-valid-url-of-a-link-field-from-within-a-twig-template/247807#247807)
 * [Get Media Image URL in a Custom Block Twig Template - Drupal 8](https://createdbycocoon.com/knowledge/get-media-image-url-custom-block-twig-template-drupal-8)
+* [How to add a class to the image tag](https://drupal.stackexchange.com/questions/263713/how-to-add-a-class-to-the-image-tag)
 
 ## Twig Debugging
 * [Debugging Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-twig-templates)
@@ -241,6 +242,9 @@ regions:
 
 ## Twig Related Modules
 * [Twig Field Value](https://www.drupal.org/project/twig_field_value)
+* [Twig Tweak](https://www.drupal.org/project/twig_tweak)
+* [Extra Image Field Classes](https://www.drupal.org/project/extra_image_field_classes)
+* [Link class](https://www.drupal.org/project/link_class)
 * [Twig Debugger](https://www.drupal.org/project/twig_debugger)
 
 ## Regions and Templates
