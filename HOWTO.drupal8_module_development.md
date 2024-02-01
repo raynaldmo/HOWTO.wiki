@@ -1273,6 +1273,7 @@ drush cc all
 ### Render Array
 * [An Introduction to Drupal's Render Arrays](https://www.rapiddg.com/article/introduction-drupals-render-arrays)
 * [Standard Drupal Render Array Properties](https://www.rapiddg.com/article/standard-drupal-render-array-properties)
+* [Video | Aha! Understanding and Using Render Arrays in Drupal 8](https://events.drupal.org/neworleans2016/sessions/aha-understanding-and-using-render-arrays-drupal-8.html)
 * A render array is implemented as a hierarchical associative array containing - 
   * HTML markup (using ```#markup``` property)
   * _**Render elements**_ (using ```#type``` property)
