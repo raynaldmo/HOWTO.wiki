@@ -226,7 +226,6 @@ regions:
 * Tags and tokens work to represent dynamic content (from database or other source) that will be substituted into the HTML markup
 
 ## Twig HOWTOs
-
 * [Drupal Core Custom Twig Functions](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/functions-in-twig-templates#s-linktext-uri-attributes)
 * [How do you add a class to a Twig template in Drupal 8?](https://befused.com/drupal/twig-addclass)
 * [Change a normal submit 'input' type to 'button' type with button tag](https://drupal.stackexchange.com/questions/226491/change-a-normal-submit-input-type-to-button-type-with-button-tag)
@@ -235,6 +234,7 @@ regions:
 * [How to get the valid URL of a Link field from within a Twig template](https://drupal.stackexchange.com/questions/199262/how-to-get-the-valid-url-of-a-link-field-from-within-a-twig-template/247807#247807)
 * [Get Media Image URL in a Custom Block Twig Template - Drupal 8](https://createdbycocoon.com/knowledge/get-media-image-url-custom-block-twig-template-drupal-8)
 * [How to add a class to the image tag](https://drupal.stackexchange.com/questions/263713/how-to-add-a-class-to-the-image-tag)
+* [Setting element of an array using Twig merge filter](https://stackoverflow.com/questions/9432534/setting-element-of-array-from-twig)
 
 ## Twig Debugging
 * [Debugging Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-twig-templates)
