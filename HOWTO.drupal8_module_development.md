@@ -1380,7 +1380,7 @@ $build = [
 ### Core ```hook_theme``` hooks
 * These hooks are provided by the System module (```web/core/modules/system/system.module:system_theme()```) and ```theme.inc:drupal_common_theme()```
 * ```theme.inc``` contains _**template_preprocess_xxx**_ functions. These functions are used to create the variables that
-are available in the TWIG template file
+are made available in the TWIG template file.
   * ```template_preprocess_item_list``` creates variables for ```item-list.html.twig```
   * ```template_preprocess_links``` creates variables for ```links.html.twig```
   * ```template_preprocess_table``` creates variables for ```table.html.twig```
