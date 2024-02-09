@@ -1617,7 +1617,9 @@ would need to be re-rendered / re-constructed
 
 #### Cache Max-age
 * Cached content / item is valid for a certain period of time, 1hr,  24hrs etc.
-* Max-age set to 0 means content / item is never cached.
+* Max-age set to 0 means content / item is never cached
+* Max-age set to -1 (CACHE_PERMANENT) means cacheable forever - content will only ever be invalidated due to cache tags  
+See [Cacheability of render arrays](https://www.drupal.org/docs/drupal-apis/render-api/cacheability-of-render-arrays) for cache tag example
 
 ### Cache API
 * [Cache API](https://www.drupal.org/docs/8/api/cache-api/cache-api)
