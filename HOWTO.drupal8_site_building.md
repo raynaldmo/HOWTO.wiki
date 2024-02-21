@@ -316,12 +316,8 @@
   * [How to Export/Import Menus, Custom Blocks & Taxonomies with the Structure Sync Module](https://www.specbee.com/blogs/export-import-menus-customblocks-taxonomies-drupal9-8-structure-sync-module)
 * [Menu Import and Export](https://www.drupal.org/project/menu_export)
 * [SVG Image Field](https://www.drupal.org/project/svg_image_field)
-* [Twig Debugger](https://www.drupal.org/project/twig_debugger)
-* [Twig Tweak](https://www.drupal.org/project/twig_tweak)
 * [Responsive Theme Preview](https://www.drupal.org/project/responsive_preview)
   * Not as good as using FF or Chrome Dev tool or Wordpress built-in preview feature
-* [Twig Template Suggester](https://www.drupal.org/project/twigsuggest)
-  * Note: When using this module, so far, I didn't find the additional template suggestions that useful
 * [Linkit](https://www.drupal.org/project/linkit)
   * Provides autocomplete field for links in CKEditor - doesn't allow you to add link attributes (class etc.)
   * Use [Editor Advanced link](https://www.drupal.org/project/editor_advanced_link) module to handle link attributes
