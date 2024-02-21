@@ -60,6 +60,16 @@ Table of Contents
 * [Drupal Theming Do's and Don'ts](https://evolvingweb.com/blog/drupal-theming-dos-and-donts)
 * [Changes in How We Approach Theming in Drupal](https://drupalize.me/blog/changes-how-we-approach-theming-drupal)
 
+# Useful Modules
+* [Twig Debugger](https://www.drupal.org/project/twig_debugger)
+* [Twig Tweak](https://www.drupal.org/project/twig_tweak)
+* [Bamboo Twig](https://www.drupal.org/project/bamboo_twig)
+* [Twig Template Suggester](https://www.drupal.org/project/twigsuggest)
+  * Note: When using this module, so far, I didn't find the additional template suggestions that useful
+* [Image URL Formatter](https://www.drupal.org/project/image_url_formatter)
+* [Formdazzle!](https://www.drupal.org/project/formdazzle)
+  * Creates template file suggestions (much more than that provided by Drupal core) for forms and form elements 
+  * _**Very useful for theming**_
 # What is a Theme ?
 * Presentational layer to content
 * Consists of HTML markup, CSS JavaScript and assets (images, video, audio)
