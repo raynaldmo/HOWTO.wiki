@@ -1835,7 +1835,10 @@ for example Node Entity (```Node.php```) uses ```Drupal\node\NodeViewsData:getVi
 * [Capturing Webhooks in Drupal 8](https://atendesigngroup.com/blog/capturing-webhooks-in-drupal-8?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_328_03_01_2018)
 
 ## URL/URI
-[The Real Difference Between a URL and a URI](https://danielmiessler.com/p/difference-between-uri-url/)
+* [The Real Difference Between a URL and a URI](https://danielmiessler.com/p/difference-between-uri-url/)
+* In a nutshell, URI is a name, URL is name plus location  
+  * google.com is a URI because it is only the name of a resource
+  * https://google.com is a URL because it’s both the name and how to get there
 
 ## Headless Drupal
 * [RESTFUL WEB SERVICES IN DRUPAL 8: QUICK START GUIDE](https://www.adcisolutions.com/knowledge/restful-web-services-drupal-8-quick-start-guide)  
