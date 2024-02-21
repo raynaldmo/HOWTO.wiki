@@ -233,6 +233,7 @@ regions:
 * [Getting Drupal 8 Field Values in Twig](https://sarahcodes.medium.com/getting-drupal-8-field-values-in-twig-22b80cb609bd)
 * [How to get the valid URL of a Link field from within a Twig template](https://drupal.stackexchange.com/questions/199262/how-to-get-the-valid-url-of-a-link-field-from-within-a-twig-template/247807#247807)
 * [Get Media Image URL in a Custom Block Twig Template - Drupal 8](https://createdbycocoon.com/knowledge/get-media-image-url-custom-block-twig-template-drupal-8)
+* [Get image URL from media field in twig](https://gbyte.dev/blog/get-image-url-from-media-field-twig)
 * [How to add a class to the image tag](https://drupal.stackexchange.com/questions/263713/how-to-add-a-class-to-the-image-tag)
 * [Setting element of an array using Twig merge filter](https://stackoverflow.com/questions/9432534/setting-element-of-array-from-twig)
 
