@@ -1,0 +1,1 @@
+* [cannot adjust block and section height adequately](https://forum.squarespace.com/topic/258808-cannot-adjust-block-and-section-height-adequately/)
