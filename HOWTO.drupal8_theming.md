@@ -487,7 +487,9 @@ function THEME_theme_suggestions_image_alter(&$suggestions, $vars) {
 * [Using custom theme settings in templates in Drupal 8](https://sarahcodes.medium.com/using-custom-theme-settings-in-templates-in-drupal-8-925391b8cff1)
 ## Color Module 
 * [Integrating The Color Module Into Your Drupal 8 Theme](https://medium.codekoalas.com/integrating-the-color-module-into-your-drupal-8-theme-5e9b32db690d)
-
+# Theming Paragraphs
+* [Drupal 8 Architecture: How to Get a Value from a Paragraph's Parent Entity](https://www.dannyenglander.com/blog/drupal-8-architecture-how-to-get-a-value-from-a-paragraphs-parent-entity/)
+* [Drupal 8 pass variable from parent paragraph to child paragrap in a twig file](https://stackoverflow.com/questions/52746821/drupal-8-pass-variable-from-parent-paragraph-to-child-paragrap-in-a-twig-file)
 # Theming Views
 * [Twig Template naming conventions](https://www.drupal.org/node/2354645)
   * See section on Views
