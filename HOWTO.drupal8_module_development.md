@@ -448,6 +448,7 @@ Defaults to false
 * [Drupal 7 Node Access: Grants, Locks, and Keys](https://www.phase2technology.com/blog/drupal-7-node-access-grants-locks-and-keys) 
 * Custom (and complex) _Access Control_ beyond what's available on the standard permissions page UI (```admin/people/permissions```)  
   can be implemented using  ```Drupal\Core\Routing\Access\AccessInterface``` and  ```Drupal\Core\Access\AccessResult```
+* BUG FIX: [Script to clean permissions](https://www.drupal.org/node/3193348)
 
 ## Logging API
 * [Logging API](https://www.drupal.org/node/2595985)  
