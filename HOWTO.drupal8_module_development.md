@@ -1041,8 +1041,11 @@ drupal dpl field.formatter
 * Attaches custom data fields to Drupal entities  
 * Allows custom data fields to be attached to Drupal entities  
 * Takes care of storing, loading, editing, and rendering field data  
-
-
+* BUG FIX: 
+```
+Drupal\Core\Field\FieldException: Attempted to create an instance of field with name bp_background on entity type paragraph when the field storage does not exist. in Drupal\field\Entity\FieldConfig->getFieldStorageDefinition() (line 316 of core/modules/field/src/Entity/FieldConfig.php)
+```
+  * See https://www.drupal.org/project/yoast_seo/issues/2896729 #22
 ## Update API
 * [Update API](https://www.drupal.org/docs/8/api/update-api)  
 * [Hook Update Deploy Tools](https://www.drupal.org/project/hook_update_deploy_tools)  
