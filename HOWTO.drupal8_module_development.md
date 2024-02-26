@@ -256,7 +256,7 @@ drush gen event-subscriber
 * An example of adding to existing functionality is adding a new Views filter
 * Before Plugins, there was no standardized way of implementing new or extending functionality / components -  
   this led to module developers implementing their own solutions
-* In D6/D7 ```hook_info()``` was somtimes used for this purpose - this solution wasn't extensible though
+* In D6/D7 ```hook_info()``` was sometimes used for this purpose - this solution wasn't extensible though
 * If a certain functionality needs user configuration, a _**Plugin**_ should be used. otherwise a _**Service**_ may be
   more appropriate
 * Drupal components that use Plugins
@@ -505,7 +505,6 @@ Defaults to false
 
 $private_file_path = $this->settings->get('file_private_path');
 ```
-
 ## Configuration API
 * [Configuration API](https://www.drupal.org/docs/drupal-apis/configuration-api)
 * [Drupalize.me | Introducing the Configuration System](https://drupalize.me/tutorial/introducing-configuration-system?p=2458) 
@@ -619,7 +618,7 @@ drush cget system.site name
 ## Entities
 * [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)
-* Drupal calls website content and configuration _Entities_
+* Drupal refers to website content and configuration data as _Entities_
 * Fields (text field, date field, email field, numbers, lists etc.) can be added to entities -  this feature allows  
 almost limitless customization of website content
 * There are two types of Entities
