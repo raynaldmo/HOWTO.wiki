@@ -501,7 +501,7 @@ cat .git/refs/heads/master
 ```
 
 #### Undoing Changes
-
+* [Git Remove Last Commit – How to Undo a Commit in Git](https://www.freecodecamp.org/news/git-remove-last-commit-how-to-undo-a-commit-in-git/)
 ```bash
 # revert a modified file
 git checkout -- <file>
@@ -517,8 +517,10 @@ git reset # --mixed and HEAD is assumed
 # un-stage a staged file (removes file from index)
 git reset HEAD <file>
 git reset --mixed HEAD <file> 
-
 git reset SHA1 <file>
+
+# undo last commit
+git reset --soft HEAD~
 
 # un-stage all staged files and discard changes
 # restore deleted contents of working directory
