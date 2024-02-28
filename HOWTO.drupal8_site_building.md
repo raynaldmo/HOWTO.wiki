@@ -378,11 +378,12 @@ custom Twig template
   * Contact Forms
   * Users (under People -> Account Settings)
 * [Drupal Gutenberg](https://www.drupal.org/project/gutenberg)
-  * [Gutenberg - User friendly authoring](https://drupalgutenberg.org/)
-  * [Gutenber Editor FAQs](https://www.drupal.org/docs/contributed-modules/gutenberg/faq)
-  * [How to Use Gutenberg Editor](https://www.drupal.org/docs/8/modules/gutenberg/how-to-use-gutenberg-editor)
-  * [OSTraining - Learn the Gutenberg Editor in Drupal](https://www.ostraining.com/class/learn-the-gutenberg-editor-in-drupal/)
+  * [Drupal.org |Gutenberg - User friendly authoring](https://drupalgutenberg.org/)
+  * [Drupal.org | Gutenber Editor FAQs](https://www.drupal.org/docs/contributed-modules/gutenberg/faq)
+  * [Drupal.org | How to Use Gutenberg Editor](https://www.drupal.org/docs/8/modules/gutenberg/how-to-use-gutenberg-editor)
+  * [Webwash | Getting Started with Gutenberg (Block Editor) in Drupal (2024)](https://www.webwash.net/getting-started-with-gutenberg-block-editor-in-drupal/#create-gutenberg-blocks)
   * [WebWash - Create Pages using Gutenberg (WordPress Editor) in Drupal 8](https://www.webwash.net/create-pages-using-gutenberg-wordpress-editor-in-drupal/)
+  * [OSTraining - Learn the Gutenberg Editor in Drupal](https://www.ostraining.com/class/learn-the-gutenberg-editor-in-drupal/)
   * Gutenberg Notes:
     * Number of available blocks is much less than what Wordpress provides
     * Wordpress has lots of plugins that provide useful blocks - i.e Container block to set section widths.  
@@ -397,10 +398,9 @@ custom Twig template
     * BOTTOM LINE
       * Wordpress support for Gutenberg is far superior to that of Drupal
       * For Drupal, stick with Layout Builder + Paragraphs
- 
 * [Layout Builder](https://www.drupal.org/docs/8/core/modules/layout-builder)
-  * [OSTraining - Drupal 8 Layout Builder](https://www.ostraining.com/class/drupal-8-layout-builder/)
-  * [Drupalize.me - Learn Drupal's Layout Builder](https://drupalize.me/series/learn-drupals-layout-builder)
+  * [OSTraining | Drupal 8 Layout Builder](https://www.ostraining.com/class/drupal-8-layout-builder/)
+  * [Drupalize.me | Learn Drupal's Layout Builder](https://drupalize.me/series/learn-drupals-layout-builder)
   * [Bootstrap Layout Builder](https://www.drupal.org/project/bootstrap_layout_builder)
   * [Layout Builder vs. Paragraphs](https://evolvingweb.ca/blog/designing-flexible-content-model-drupal-layout-builder-paragraphs)
 * [Display Suite](https://www.drupal.org/project/ds)  
