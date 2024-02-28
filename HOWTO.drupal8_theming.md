@@ -226,11 +226,9 @@ regions:
 * If any region is defined in ```THEME.info.yml``` all desired regions must be defined
 
 ## TWIG Templates
-* [Twig in Drupal](https://www.drupal.org/docs/theming-drupal/twig-in-drupal)
+* [Drupal.org | Twig in Drupal](https://www.drupal.org/docs/theming-drupal/twig-in-drupal)
+* [Twig for Drupal 8 Development](https://www.electriccitizen.com/citizen-blog/twig-drupal-8-development-twig-templating-part-1-2)
 * [An Introduction to Twig in Drupal 8 Themes](https://www.ostraining.com/blog/drupal/twig/)
-* [Working with Twig Templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/working-with-twig-templates)
-* [Twig Template naming conventions](https://www.drupal.org/node/2354645)
-* [Using Attributes in Templates](https://www.drupal.org/docs/8/theming-drupal-8/using-attributes-in-templates)
 * Template files ```(*.html.twig)``` are responsible for the HTML markup of every page generated 
 * _**Twig templates**_ are composed of standard HTML markup and Twig tags and tokens
 * Tags and tokens work to represent dynamic content (from database or other source) that will be substituted into the HTML markup
