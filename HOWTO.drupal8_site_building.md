@@ -414,6 +414,7 @@ custom Twig template
   * [Panelizer](https://www.drupal.org/project/panelizer)  
   * Allows you to use panels on any _Entity_ type
 * [Component Builder](https://www.drupal.org/project/component_builder)
+* [Layout Paragraphs](https://www.drupal.org/project/layout_paragraphs)
 ## CKEditor
 * [Buttons not appearing for CKEditor](https://www.drupal.org/project/drupal/issues/2649546)
   * See explanation #4
