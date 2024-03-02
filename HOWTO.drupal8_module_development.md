@@ -765,7 +765,7 @@ hook_entity_info()
 * [QueryInterface API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21Query%21QueryInterface.php/interface/QueryInterface/9.0.x)
 * Use ```entity_type.manager``` service  (```Drupal\Core\Entity\EntityTypeManager```) for CRUD operations
 * See ```entity.api.php``` for entity related hooks
-* Use [Entity API cheat sheet](https://www.metaltoad.com/blog/drupal-8-entity-api-cheat-sheet) for example CRUD operations
+* Use [Drupal 8 Entity API cheat sheet](https://gist.github.com/msankhala/d93ca2d0307a122e2df7512a60403c81) for example CRUD operations
 * [EntityQuery Examples](https://www.drupaleasy.com/blogs/ultimike/2020/07/entityquery-examples-everybody)
 * [More EntityQuery Examples](https://drupalsun.com/zhilevan/2017/01/14/query-drupal-8-entityquery#)
 * [BUG | Drupal 8: convert node id from string to integer](https://stackoverflow.com/questions/64139601/drupal-8-convert-node-id-from-string-to-integer)
