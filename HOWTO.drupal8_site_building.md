@@ -1042,7 +1042,7 @@ composer install --no-dev
 
 ## Patching Modules
 * [ cweagans / composer-patches ](https://github.com/cweagans/composer-patches)
-* [Composer-Patches: The Dependency You Never Knew You Needed ](https://www.mediacurrent.com/blog/composer-patches-dependency-your-project-needs/)
+* [  Composer Patches ](https://docs.cweagans.net/composer-patches/)
 * Steps
   * Check that ```cweagans/composer-patches``` is installed
   * Add patch to ```composer.json extra/patches``` section
