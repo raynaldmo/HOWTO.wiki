@@ -1045,6 +1045,7 @@ composer install --no-dev
 * [  Composer Patches ](https://docs.cweagans.net/composer-patches/)
 * Steps
   * Check that ```cweagans/composer-patches``` is installed
+    * If not install as follows: ```composer require cweagans/composer-patches:~1.0``
   * Add patch to ```composer.json extra/patches``` section
   * Run 
     * ```composer validate``` - check that ```composer.json``` file is ok (no syntax errors)
