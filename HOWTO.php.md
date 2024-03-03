@@ -2159,7 +2159,7 @@ foreach ($trig_functions as $f) {
   * Check with PHP manual as they may not completely behave like normal functions
 
 # PHP Regular Expressions
-* TBD
+* [ RegEX cheatsheet](https://quickref.me/regex.html)
 
 # PHP OOP
 ## OOP Benefits
