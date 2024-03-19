@@ -1040,8 +1040,9 @@ composer install --no-dev
 ```
 
 ## Patching Modules
-* [ cweagans / composer-patches ](https://github.com/cweagans/composer-patches)
-* [  Composer Patches ](https://docs.cweagans.net/composer-patches/)
+* [cweagans / composer-patches](https://github.com/cweagans/composer-patches)
+* [Composer Patches](https://docs.cweagans.net/composer-patches/)
+* [How to apply a patch in Drupal](https://gorannikolovski.com/blog/how-to-apply-a-patch-in-drupal)
 * Steps
   * Check that ```cweagans/composer-patches``` is installed
     * If not install as follows: ```composer require cweagans/composer-patches:~1.0```
