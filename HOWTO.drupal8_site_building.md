@@ -87,7 +87,7 @@
 
 # Drupal 8 Resources
 * [OSTraining | Drupal Tutorials](https://www.ostraining.com/blog/drupal/) 
-* [Modern Drupal developer's quick code reference for versions 9 and 10](https://selwynpolit.github.io/d9book/)
+* [Drupal Book](https://selwynpolit.github.io/d9book/)
 * [Top 5 List of Top Ten Lists about Drupal Talent & Careers in the U.S.](https://www.drupaleasy.com/blogs/gwendolyn/2018/01/top-5-list-top-ten-lists-about-drupal-talent-careers-us?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_325_02_08_2018)
 * [WebWash](https://www.webwash.net/)
 * [Robert Roust Blog](https://robertroose.com/) 
