@@ -235,6 +235,13 @@ regions:
 * _**Twig templates**_ are composed of standard HTML markup and Twig tags and tokens
 * Tags and tokens work to represent dynamic content (from database or other source) that will be substituted into the HTML markup
 
+## Twig Related Modules
+* [Twig Field Value](https://www.drupal.org/project/twig_field_value)
+* [Twig Tweak](https://www.drupal.org/project/twig_tweak)
+* [Extra Image Field Classes](https://www.drupal.org/project/extra_image_field_classes)
+* [Link class](https://www.drupal.org/project/link_class)
+* [Twig Debugger](https://www.drupal.org/project/twig_debugger)
+
 ## Twig HOWTOs
 * [Drupal Core Custom Twig Functions](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/functions-in-twig-templates#s-linktext-uri-attributes)
 * [How do you add a class to a Twig template in Drupal 8?](https://befused.com/drupal/twig-addclass)
@@ -246,17 +253,29 @@ regions:
 * [Get image URL from media field in twig](https://gbyte.dev/blog/get-image-url-from-media-field-twig)
 * [How to add a class to the image tag](https://drupal.stackexchange.com/questions/263713/how-to-add-a-class-to-the-image-tag)
 * [Setting element of an array using Twig merge filter](https://stackoverflow.com/questions/9432534/setting-element-of-array-from-twig)
+## Twig Tweak HOWTOs
+* [Twig Tweak Cheatsheet (3.x)](https://git.drupalcode.org/project/twig_tweak/-/blob/3.x/docs/cheat-sheet.md)
+* Get image URI, URL, Render image
+```
+{# Twig Tweak file_uri filter #}
+{% set image_uri = 
+   paragraph.field_image|file_uri // also node.field_image works
+%}
+{% if image_uri is not empty %}
+  {# Use Twig Tweak image_style filter to get url #}
+  {% set image_url = 
+   image_uri|image_style('image_style_machine_name')
+  %}
+{% endif %}
+{% if image_uri is not empty %}
+  {# Use Twig Tweak to render image #}
+  {{ drupal_image(image_uri, 'image_style_machine_name') }} // 
+{% endif %
 
+```
 ## Twig Debugging
 * [Debugging Twig templates](https://www.drupal.org/docs/theming-drupal/twig-in-drupal/debugging-twig-templates)
 * With Devel module and Xdebug enabled  place ```{{ devel_breakpoint() }}``` in Twig template
-
-## Twig Related Modules
-* [Twig Field Value](https://www.drupal.org/project/twig_field_value)
-* [Twig Tweak](https://www.drupal.org/project/twig_tweak)
-* [Extra Image Field Classes](https://www.drupal.org/project/extra_image_field_classes)
-* [Link class](https://www.drupal.org/project/link_class)
-* [Twig Debugger](https://www.drupal.org/project/twig_debugger)
 
 ## Regions and Templates
 * Core TWIG template files are located at: 
