@@ -480,9 +480,9 @@ entities, rather than the View Type that has references to it. This will generat
 * **TIP:** It's better to have separate views with one or two _Displays_ than have a 
 single view with lots of _Displays_.
 
-## Display Formats
+## Display Formats / Row Style
 * Tell Views how to _format_ data
-* D8 has four built-in Display Formats - modules can add more
+* D8 has four built-in Display Formats / Row Styles - modules can add more
 * Unformatted List
   * Use if output is to be mainly styled using custom CSS
 * HTML List
