@@ -159,6 +159,7 @@ drush gen module --destination=modules/custom/<optional_subdir_under_custom>
 ## Books and other resources
 * [Packt | Drupal 9 Module Development](https://subscription.packtpub.com/book/web-development/9781800204621/5/ch05lvl1sec38/summary)
 * [Drupal Book - Drupal developer's quick reference](https://selwynpolit.github.io/d9book/)
+* [Drupal 8 API tutorials ](http://www.jpstacey.info/d8api.html)
 * [Examples for Developers](https://www.drupal.org/project/examples)  
 * [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/) 
 * [LeanPub | Learning Drupal 9 as a Framework](https://stefvanlooveren.me/courses/drupal-9-framework)
