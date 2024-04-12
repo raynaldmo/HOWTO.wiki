@@ -1173,6 +1173,7 @@ is missing from your site. More information about this error```
  echo '\Drupal::keyValue("system.schema")->delete("module_name");' | drush php-script -
 ```
 * Also see https://www.drupal.org/node/3137656
+* [How do I fix a "Mismatched entity and/or field definitions" error on my configuration?](https://drupal.stackexchange.com/questions/198628/how-do-i-fix-a-mismatched-entity-and-or-field-definitions-error-on-my-configur)
 
 ## Content
 * Use rsync script
