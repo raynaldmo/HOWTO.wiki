@@ -63,6 +63,7 @@ Table of Contents
 # Bootstrap
 * [How to Bootstrap](http://bootstrap.themes.guide/how-to.html)
 # Useful Modules
+* [Fences](https://www.drupal.org/project/fences)
 * [Twig Debugger](https://www.drupal.org/project/twig_debugger)
 * [Twig Tweak](https://www.drupal.org/project/twig_tweak)
 * [Bamboo Twig](https://www.drupal.org/project/bamboo_twig)
@@ -72,6 +73,7 @@ Table of Contents
 * [Formdazzle!](https://www.drupal.org/project/formdazzle)
   * Creates template file suggestions (much more than that provided by Drupal core) for forms and form elements 
   * _**Very useful for theming**_
+* [Twig - Remove HTML comments](https://www.drupal.org/project/twig_remove_html_comments)
 # What is a Theme ?
 * Presentational layer to content
 * Consists of HTML markup, CSS JavaScript and assets (images, video, audio)
