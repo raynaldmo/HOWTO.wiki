@@ -2,8 +2,8 @@
 * [Your First Week With Node.js, 2nd Edition](https://www.sitepoint.com/premium/books/your-first-week-with-node-js-2nd-edition/read/1)
 * [A Beginner’s Guide to npm, the Node Package Manager](https://www.sitepoint.com/npm-guide/)
 * [Installing Multiple Versions of Node.js Using nvm](https://www.sitepoint.com/quick-tip-multiple-versions-node-nvm/) 
-
-
+* [Node Version Manager](https://github.com/nvm-sh/nvm)
+* [How to install NVM (Node Version Manager) on macOS](https://sukiphan.medium.com/how-to-install-nvm-node-version-manager-on-macos-d9fe432cc7db)
 ## Installation
 ***
 ### OSX
