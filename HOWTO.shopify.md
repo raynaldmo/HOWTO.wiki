@@ -5,3 +5,5 @@
 * https://shopify.dev/docs/api/liquid
 * [Setting Up A Local Environment For Shopify Theme Development](https://dev.to/quratulaiinn/setting-up-a-local-environment-for-shopify-theme-development-2ema)
 * [Shopify Cheat Sheet](https://www.shopify.com/partners/shopify-cheat-sheet)
+* [Video | How to use JSON Templates with Shopify Themes](https://youtu.be/bbd8zLhtONA?si=qps8C9NKNRyFUrAp)
+* [Video | How to use the Shopify CLI for Building Themes ](https://youtu.be/0EUSvAqxFEA?si=Nq3y9sz7fr_Zh6Xh)
