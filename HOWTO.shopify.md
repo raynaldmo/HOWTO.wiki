@@ -11,5 +11,7 @@
 * [Video | How to use the Shopify CLI for Building Themes ](https://youtu.be/0EUSvAqxFEA?si=Nq3y9sz7fr_Zh6Xh)
 * [How to Quickly & Safely Edit Shopify Theme Files to Create A Truly Custom Store](https://getshogun.com/learn/shopify-edit-theme-files/)
 
+## Code Resources
+* [Code That Converts](https://www.codethatconverts.com/)
 ## Liquid
 ``{{unless}}`` - ask yourself if the expression is _**false**_
