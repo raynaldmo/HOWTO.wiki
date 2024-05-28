@@ -1,7 +1,7 @@
 # Resources
 * https://partners.shopify.com/
 * https://academy.shopify.com
-* https://shopify.dev/docs/themes
+* [Build Shopify Themes](https://shopify.dev/docs/themes)
 * https://shopify.dev/docs/api/liquid
 * https://shopify.dev/docs/api/shopify-cli
 * [Setting Up A Local Environment For Shopify Theme Development](https://dev.to/quratulaiinn/setting-up-a-local-environment-for-shopify-theme-development-2ema)
