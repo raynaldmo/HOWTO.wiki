@@ -235,6 +235,14 @@
 * Elements are the basis of HTML document structure (p, div, img, span, h1)
 * _**Every HTML element generates a box that contains the element's content**_
 * Replaced elements also generate boxes in their display
+### Semantic Elements
+```<header>``` - Header of the Layout
+```<footer>``` - Footer of the Layout
+```<nav>```    - Navigation area
+```<main>```   - The main content area
+```<article>``` - Publication area
+```<section>``` - Grouped area
+```<aside>``` - Sidebar/secondary content
 
 ```html
 <!-- Replaced elements -->
