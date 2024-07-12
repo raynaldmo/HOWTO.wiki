@@ -238,11 +238,11 @@
 ### Semantic Elements
 - ```<header>``` - Header of the Layout
 - ```<footer>``` - Footer of the Layout
-```<nav>```    - Navigation area
-```<main>```   - The main content area
-```<article>``` - Publication area
-```<section>``` - Grouped area
-```<aside>``` - Sidebar/secondary content
+- ```<nav>```    - Navigation area
+- ```<main>```   - The main content area
+- ```<article>``` - Publication area
+- ```<section>``` - Grouped area
+- ```<aside>``` - Sidebar/secondary content
 
 ```html
 <!-- Replaced elements -->
