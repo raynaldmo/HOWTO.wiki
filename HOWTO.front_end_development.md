@@ -1089,10 +1089,8 @@ line-height: 1.7;
     * Margin
 * Every web page element has Box Model components
     * Different elements may have different default characteristics (browser dependent)
-* Box Model - Content Box  
-
-![Box Model - Content Box](https://learning.oreilly.com/library/view/css-in-depth/9781617293450/ifcfig01.jpg)  
-
+![Box Model](https://upload.wikimedia.org/wikipedia/commons/7/7a/Boxmodell-detail.png)
+  
 1. Content
 * Holds content (text, images, video)
     * Content width, height, padding and borders will increase "content box"
