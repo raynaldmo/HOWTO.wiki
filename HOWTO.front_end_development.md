@@ -2901,6 +2901,9 @@ sass --watch sass/ sass/components/ --output css/ --source-map true --source-map
 # Device Screen Resolution
 * [Screen Resolutions Cheatsheet](https://devhints.io/resolutions)
 
+# Emmet
+* [Emmet Documentation](https://docs.emmet.io/)
+* [Emmet Cheatsheet](https://docs.emmet.io/cheat-sheet/)
 # Workflow (in Progress)
 ***
 * **General Notes**
