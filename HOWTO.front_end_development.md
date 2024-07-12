@@ -1143,10 +1143,10 @@ margin: 20px 10px 10px 30px;
 ```
 ### box-sizing property
 * ```box-sizing``` property controls element width and height calculation
-```css
- * Set ```box-sizing:content-box``` to _**exclude**_ border and padding in setting
- * element width and height
- */
+* Set ```box-sizing: content-box``` to _**exclude**_ border and padding in setting  
+element width and height
+
+```
 selector {
   ...
   box-sizing: content-box; /* default setting */
