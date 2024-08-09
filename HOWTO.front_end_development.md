@@ -553,6 +553,7 @@ div.is-active.dropdown {display: block;}
 ```
 
 ### Attribute Selector
+* [Attribute selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors)
 * Targets elements based on presence and/or value of HTML attributes and is declared using square brackets
 
 ```css
