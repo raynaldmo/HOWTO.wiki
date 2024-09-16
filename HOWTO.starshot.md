@@ -12,3 +12,4 @@
 ~/Projects/drupal-sites/starshot $ ddev config --project-type=drupal --php-version=8.3 --docroot=web
 ~/Projects/drupal-sites/starshot $ ddev start
 ```
+* Login: admin / vj82cjfm
