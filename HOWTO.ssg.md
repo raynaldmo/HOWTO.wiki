@@ -16,4 +16,4 @@
 * Copy into ```<new-post>.md```
 
 ## Build site
-```hugo```
+* ```hugo```
