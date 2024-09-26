@@ -678,6 +678,7 @@ git cherry-pick --continue
 # A common use for git rebase is to keep a series of commits 
 # that you are developing up to date with respect to another branch
 
+# Example 1
 # bring feature/x branch up to date with master branch
 # you always want to be in the branch you're making the change to
 git checkout feature/x
@@ -710,6 +711,13 @@ git rebase -i HEAD^
 
 # interactive rebase of the two most recent commits
 git rebase -i HEAD~2
+
+# Example 2
+# Rebase after commit to <branch> from GUI (GitHub, GitLab or Bitbucket)
+# Example branch is dev
+git checkout dev
+git fetch
+git rebase origin/dev
 ```
 #### Resources
 [Git Questions – How and When do I Merge or Rebase?](https://blog.jetbrains.com/phpstorm/2017/07/git-questions-how-and-when-do-i-merge-or-rebase/?mkt_tok=eyJpIjoiWkRaallUbGpaalkyTWpNNSIsInQiOiJ5Wm9OclJqQjlnSHlVSjMwamRLZXNxNFo0OUdhVlRlQWM2STVaK3dnOG9QRm1sU3JKV1JPaFliWjdQbEw4elhjdXNkTWw3QlVEMVFlYkJ1bmhcL0x4dnJURUtBbnJTV0I1R011c2V6SG8xa2oybzFOXC95ZUVtNm9RVGkyVGNxY0o5In0%3D)  
