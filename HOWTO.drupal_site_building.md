@@ -1231,7 +1231,8 @@ drush ard --destination=Development/backups/08-01-2021-backup.tar --tar-options=
 ```
 drush archive-restore Development/backups/08-01-2021-backup.tar --destination="<project_root>" --overwrite --db-url=mysql://<db_user>:<db_passwd>@localhost/<db_name>
 ```
-
+# Drupal 11
+* [Exploring the Drupal 11 Release: New Features and Major Enhancements](https://imagexmedia.com/blog/drupal-11-released-whats-new)
 
 
 
