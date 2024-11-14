@@ -3,6 +3,7 @@
 ## Resources
 * [Trial Experience](https://www.drupal.org/about/starshot/trial-experience)
 * [GitHub - Starshot prototype (obsolete)](https://github.com/phenaproxima/starshot-prototype?tab=readme-ov-file)
+* [Drupal Forge](https://www.drupal.org/project/drupalforge)
 
 ## Test Starshot demo site
 * Access demo site at https://project.pages.drupalcode.org/drupal_cms/
