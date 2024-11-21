@@ -1,8 +1,7 @@
 # Starshot / Drupal CMS
-
+* [Installing Drupal CMS (or Drupal Starshot) using DDEV](https://dri.es/installing-drupal-cms-or-drupal-starshot-using-ddev?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_660_11_21_2024&mc_cid=65aef925c8&mc_eid=f98527ed6d)
 ## Resources
 * [Trial Experience](https://www.drupal.org/about/starshot/trial-experience)
-* [GitHub - Starshot prototype (obsolete)](https://github.com/phenaproxima/starshot-prototype?tab=readme-ov-file)
 * [Drupal Forge](https://www.drupal.org/project/drupalforge)
 
 ## Test Starshot demo site
