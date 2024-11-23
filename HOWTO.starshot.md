@@ -14,3 +14,7 @@
 ~/Projects/drupal-sites/starshot $ ddev start
 ```
 * Login: admin / vj82cjfm
+
+# Recipes
+* [Recipes Initiative Documentation](https://git.drupalcode.org/project/distributions_recipes/-/tree/1.0.x)
+* [Velir Drupal recipe](https://www.velir.com/ideas/2024/06/18/drupal-recipes-have-officially-landed-in-drupal-10-3)
