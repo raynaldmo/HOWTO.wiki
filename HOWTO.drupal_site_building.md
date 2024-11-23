@@ -87,8 +87,7 @@
 # Drupal 11
 * [Exploring the Drupal 11 Release: New Features and Major Enhancements](https://imagexmedia.com/blog/drupal-11-released-whats-new)
 
-# Recipes
-* [Velir Drupal recipe](https://www.velir.com/ideas/2024/06/18/drupal-recipes-have-officially-landed-in-drupal-10-3)
+
 
 # Drupal 8+ Resources
 * [OSTraining | Drupal Tutorials](https://www.ostraining.com/blog/drupal/) 
