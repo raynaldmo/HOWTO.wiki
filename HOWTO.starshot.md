@@ -19,4 +19,4 @@
 * [Recipes Initiative](https://www.drupal.org/project/distributions_recipes)
 * [Drupal Recipe Roadmap](https://git.drupalcode.org/project/distributions_recipes/-/blob/1.0.x/docs/recipe_roadmap.md)
 * [Recipes Initiative Documentation](https://git.drupalcode.org/project/distributions_recipes/-/tree/1.0.x)
-* 11-23-24 Based on roadmap and uns-resolved issued doesn't seem like Recipes are ready for prime time. Revisit after Starshot 1.0 launch
+* 11-23-24 Based on roadmap and un-resolved issues it doesn't seem like Recipes are ready for prime time. Revisit after Starshot 1.0 launch
