@@ -1876,7 +1876,8 @@ TBD
 * [How to create and apply a patch with Git Diff and Git Apply commands for your Drupal website](https://www.specbee.com/blogs/how-create-and-apply-patch-git-diff-and-git-apply-commands-your-drupal-website)    
 * [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
 * [Maintaining contrib modules using drush qd and PHPStorm](https://www.achieveinternet.com/enterprise-drupal-blogs/maintaining-contrib-modules-using-drush-qd-and-phpstorm)
-
+## Novice Issues
+* [Novice Issues for Drupal Core](https://www.drupal.org/project/issues/search/drupal?text=&assigned=&submitted=&project_issue_followers=&issue_tags_op=%3D&issue_tags=Novice)
 ## GitLab Links
 * _TBD_
  
