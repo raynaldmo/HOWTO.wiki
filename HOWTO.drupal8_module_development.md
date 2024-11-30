@@ -1868,9 +1868,8 @@ TBD
 * [Contributor guide reference information](https://www.drupal.org/community/contributor-guide/reference-information)
 * [Contribution areas](https://www.drupal.org/community/contributor-guide/contribution-areas)
   * [Contribute to modules, themes, or distributions](https://www.drupal.org/community/contributor-guide/contribution-areas/modules-themes-distributions)
-* [The Ultimate Guide to Jumpstart your Drupal Contribution Journey](https://www.specbee.com/blogs/guide-to-start-your-drupal-contribution)
 * [Developing for Drupal](https://www.drupal.org/docs/develop)  
-* [Getting started with Git on Drupal.org](https://www.drupal.org/node/1013552)  
+* [Git version control system](https://www.drupal.org/docs/develop/git)
 * [Using git diff and git apply](https://www.lullabot.com/articles/git-best-practices-upgrading-the-patch-process)
 * [How to create and apply a patch with Git Diff and Git Apply commands for your Drupal website](https://www.specbee.com/blogs/how-create-and-apply-patch-git-diff-and-git-apply-commands-your-drupal-website)    
 * [Dorgflow: a tool to automate your drupal.org patch workflow](http://www.noreiko.com/blog/dorgflow-tool-automate-your-drupalorg-patch-workflow)  
@@ -1885,6 +1884,7 @@ TBD
 
 ## Other Links
 * [Greg Boggs / Drupal Merge Requests](https://www.gregboggs.com/drupal-merge-requests/)
+* [My Drupal issue queue RTBC cheat sheet](https://www.kristen.org/content/my-drupal-issue-queue-rtbc-cheat-sheet)
 
 ## Steps to Fixing a Drupal Contributed Module Issue / Bug
 * Prerequistes
