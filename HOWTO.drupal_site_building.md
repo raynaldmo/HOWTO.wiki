@@ -733,6 +733,8 @@ to contrib modules to handle media assets.
 * [Handling Images in Drupal: Common Mistakes to Avoid](https://www.cmsdrupal.com/blog/handling-images-drupal-common-mistakes-avoid)
 * Image styles allow you to upload a single image and display it in several ways
 * Each display variation, or _Image Style_, is the result of applying one or more effects to the original image
+* Example - you might upload a high-resolution image with a 4:3 aspect ratio, and display it scaled down, 
+square cropped, or black-and-white (or any combination of these effects).
 * _Image Styles are useful for controlling image file size_
 * Scaling an image will automatically reduce its file size
   * Example
