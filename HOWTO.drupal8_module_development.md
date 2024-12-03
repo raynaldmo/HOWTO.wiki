@@ -624,10 +624,11 @@ drush cget system.site name
 * There are two types of Entities
   * Content       - _supports adding fields (field-able)_
   * Configuration - _not field-able_
-* Fields (text field, date field, email field, numbers, lists etc.) can be added to content Entities 
-* The [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api) is the programming interface to entities
+* Fields (text, HTML markup, date, email, number, image, file, list etc.) can be added to content Entities 
+* The [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api) is the programming interface to Entities
 
 ### Content Entities
+* [Drupalize.me | Content Entities and Fields](https://drupalize.me/tutorial/user-guide/planning-data-types)
 * Content entities are field-able and support _Bundles_
 * A _Bundle_ is the name given to an Content Entity with fields
 * The ability of adding fields to objects other than Node (a.k.a Content) has proven to be very useful 
