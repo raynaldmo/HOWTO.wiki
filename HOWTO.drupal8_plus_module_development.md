@@ -1,6 +1,6 @@
 Table of Contents  
 =================
-   * [Drupal 8 Module Development](#drupal-8-module-development)  
+   * [Drupal 8+ Module Development](#drupal-8-module-development)  
       * [Development Environment](#development-environment)  
       * [Installing Drupal](#installing-drupal)  
          * [Configuring local site for Development](#configuring-local-site-for-development)  
@@ -111,7 +111,24 @@ Table of Contents
    * [Automated Testing](#automated-testing)  
    * [Miscellaneous Resources](#miscellaneous-resources)  
 
-# Drupal 8 Module Development
+# Drupal 8+ Module Development
+## Books and other resources
+* [Packt | Drupal 9 Module Development](https://subscription.packtpub.com/book/web-development/9781800204621/5/ch05lvl1sec38/summary)
+* [Drupal Book - Drupal developer's quick reference](https://selwynpolit.github.io/d9book/)
+* [Drupal 8 API tutorials ](http://www.jpstacey.info/d8api.html)
+* [Examples for Developers](https://www.drupal.org/project/examples)  
+* [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/) 
+* [LeanPub | Learning Drupal 9 as a Framework](https://stefvanlooveren.me/courses/drupal-9-framework)
+* [Symfony 5 Deep Dive](https://symfonycasts.com/screencast/deep-dive)
+* [d8 Cards](http://www.tanay.co.in/www.d8cards.com)
+* [Articles, reviews and snippets about Drupal 8+](https://www.hashbangcode.com/category/drupal-8)
+* [Drupal Answers](https://drupal.stackexchange.com/)
+
+## Object-Oriented PHP
+* [Learn OOP](http://knpuniversity.com/tracks/oo)  
+* [The essentials of Object Oriented PHP](https://leanpub.com/the-essentials-of-object-oriented-php)
+* [Using @var tag](https://www.drupal.org/project/drupal/issues/2305593)
+
 ## Development Environment
 * Use ddev
 * _**More to come**_
@@ -126,15 +143,7 @@ Table of Contents
 * Disabling Twig Cache
 * rebuild.php
 
-## Object-Oriented PHP
-* [Learn OOP](http://knpuniversity.com/tracks/oo)  
-* [The essentials of Object Oriented PHP](https://leanpub.com/the-essentials-of-object-oriented-php)
-* [Using @var tag](https://www.drupal.org/project/drupal/issues/2305593)
-
-## Symfony Components
-TBD
-
-## Standard files and directories in a module
+## Standard Files and Directories In a Module
 * ```MODULE_NAME.info.yml``` (required): Contains metadata about the module. It's the only required file. It's located in the root of the module directory.
 * ```MODULE_NAME.module```: Holds hooks and procedural PHP code. It's optional and follows a strict naming convention.
 * ```composer.json```: Manages the module's dependencies.
@@ -146,7 +155,7 @@ TBD
 * ```templates/``` directory: Holds Twig templates for rendering output.
 
 ## Drupal APIs    
-* [Drupal 8 APIs](https://www.drupal.org/docs/8/api) 
+* [Drupal 8+ APIs](https://www.drupal.org/docs/8/api) 
 * [Drupal API Reference](https://api.drupal.org/api/drupal)   
   
 ## Creating Modules
@@ -165,18 +174,6 @@ drush gen
 # Run from <docroot>, one level up from web/ (<web-root>)
 drush gen module --destination=modules/custom/<optional_subdir_under_custom>
 ```
-## Books and other resources
-* [Packt | Drupal 9 Module Development](https://subscription.packtpub.com/book/web-development/9781800204621/5/ch05lvl1sec38/summary)
-* [Drupal Book - Drupal developer's quick reference](https://selwynpolit.github.io/d9book/)
-* [Drupal 8 API tutorials ](http://www.jpstacey.info/d8api.html)
-* [Examples for Developers](https://www.drupal.org/project/examples)  
-* [Sitepoint - Daniel Sipos](https://www.sitepoint.com/author/dsipos/) 
-* [LeanPub | Learning Drupal 9 as a Framework](https://stefvanlooveren.me/courses/drupal-9-framework)
-* [Symfony 5 Deep Dive](https://symfonycasts.com/screencast/deep-dive)
-* [d8 Cards](http://www.tanay.co.in/www.d8cards.com)
-* [Articles, reviews and snippets about Drupal 8+](https://www.hashbangcode.com/category/drupal-8)
-* [Drupal Answers](https://drupal.stackexchange.com/)   
-
 ## Routing (and Controllers)
 * [Routing System](https://www.drupal.org/docs/drupal-apis/routing-system) 
 * [Routing API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Routing%21routing.api.php/group/routing/8.4.x)  
@@ -298,38 +295,12 @@ drush gen event-subscriber
   * Menu local task: Define a local task. For example, edit tabs on content pages
   * Views field: Add a new field option to Views
 
-```bash
-# show Plugin types
-drupal plugin:debug
- ------------------------------------------------------------------------------------------------
-  Plugin type                  Plugin manager class
- ------------------------------------------------------------------------------------------------
-  action                       Drupal\Core\Action\ActionManager
-  archiver                     Drupal\Core\Archiver\ArchiverManager
-  block                        Drupal\Core\Block\BlockManager
-  ckeditor.plugin              Drupal\ckeditor\CKEditorPluginManager
-....
-```
 * Creating a new Plugin Type
   * Create a plugin manager, and define it as a service (in service container)
   * Choose a discovery method. Annotations (default) or YAML file.
   * Define an interface for plugin instances
   * Define an annotation class (Assuming Annotations are being used for discovery)
   * Provide a base class (Provides example for implementers)
-
-```bash
-# Use drupal console to generate boilerplate code
-drupal generate:module
-drupal generate:plugin:type:annotation
-
-# Show Plugin generate commands
-drupal list generate:plugin
-Available commands for the "generate:plugin" namespace:
-  generate:plugin:block (gpb)            Generate a plugin block
-  generate:plugin:ckeditorbutton         Generate CKEditor button plugin.
-...
-
-```
 
 ## Services and Dependency Injection
 * [Symfony | Service Container](http://symfony.com/doc/current/service_container.html)
