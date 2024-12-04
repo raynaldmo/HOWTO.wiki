@@ -134,6 +134,17 @@ Table of Contents
 ## Symfony Components
 TBD
 
+## Standard files and directories in a module
+* ```MODULE_NAME.info.yml``` (required): Contains metadata about the module. It's the only required file. It's located in the root of the module directory.
+* ```MODULE_NAME.module```: Holds hooks and procedural PHP code. It's optional and follows a strict naming convention.
+* ```composer.json```: Manages the module's dependencies.
+* ```MODULE_NAME.api.php```: Defines hooks for other modules.
+```*.yml files```: Files with a .yml extension other than .info.yml are all optional, and are used to provide module-specific configuration for things like routes, asset libraries, and some YAML-based plugin systems like menu links and migrations.
+* ```src/``` directory: Contains PHP classes, following PSR-4 standards.
+* ```tests/``` directory: Stores automated tests, typically PHPUnit tests.
+* ```config/``` directory: Provides default configuration and schema definitions.
+* ```templates/``` directory: Holds Twig templates for rendering output.
+
 ## Drupal APIs    
 * [Drupal 8 APIs](https://www.drupal.org/docs/8/api) 
 * [Drupal API Reference](https://api.drupal.org/api/drupal)   
@@ -141,10 +152,8 @@ TBD
 ## Creating Modules
 * [Drupal.org | Creating custom modules](https://www.drupal.org/docs/8/creating-custom-modules) 
 * [Drupal.org | Basic module building tutorial | Lorem Ipsum Generator](https://www.drupal.org/docs/creating-custom-modules/step-by-step-tutorial/tutorial-introduction)
-* [Drupalize.me | Drupal 8 Module Development Guide](https://drupalize.me/series/module-development-guide)
-* [Drupalize.me | Coding Standards](https://drupalize.me/blog/201708/new-free-series-coding-standards)
+* [Drupalize.me | Coding Standards](https://drupalize.me/tutorial/what-are-drupal-code-standards)
 * [Core version requirements](https://www.drupal.org/node/3070687)
-* [Best practices for handling external libraries in Drupal 8](https://www.drupal.org/node/2605130)
 * [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)
 * Module Code Generation
   * Use drush code generations commands
