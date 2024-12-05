@@ -367,6 +367,7 @@ legacy and/or procedural code that can't use constructor injection or setter met
   * Use [Structure Sync](https://www.drupal.org/project/structure_sync) or [Menu Import and Export](https://www.drupal.org/project/menu_export) module to import / export menu links
 
 ### Menu Link Types 
+![Menu Items and Links](https://drupalize.me/sites/default/files/styles/max_1280w/public/tutorials/images/routes--overview-menu-items-and-links-diagram.png?itok=rCowUCUf)
 * Local tasks (also known as _Tabs_)
   * Used to group together related links on a page 
     * Example: _Content, Files, Media_ tabs on /admin/content
