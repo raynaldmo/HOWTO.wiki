@@ -333,6 +333,41 @@ drush gen event-subscriber
 * _Dependency injection_ means that if a class needs an object or some configuration we pass 
 it into (inject) the class (via constructor) instead of  globally defining the 
 object or configuration
+* Drupal controllers and plugins normally use the ```create()``` factory method for Dependency injection
+```
+use Drupal\Core\Database\Connection;
+use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+
+class ExampleService implements ContainerInjectionInterface {
+   protected $database;
+   
+   public function __construct(Connection $database) {
+     $this->database = $database;
+   }
+   
+   public static function create(ContainerInterface $container) {
+     return new static($container->get('database'));
+   }
+}
+
+// The following will initialize an instance of ExampleService - this call will be made in the HTTP request processing flow
+$example = ExampleService::create($container);
+```
+* Setter Injection
+  * Setter injection uses setter methods to set dependencies after object instantiation
+  * This method is less common but useful in specific scenarios
+```
+use Drupal\Core\Logger\LoggerChannelInterface;
+
+class AnotherExampleService {
+   protected $logger;
+   
+   public function setLogger(LoggerChannelInterface $logger) {
+     $this->logger = $logger;
+   }
+}
+```
 * Using services (objects) and service container seems to add unnecessary complexity but benefits are -
   * Class files are auto-loaded only when object is instantiated - application memory footprint is reduced
   * Objects can be instantiated (and methods called) without service container but with service 
