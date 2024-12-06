@@ -384,6 +384,7 @@ custom Twig template
   * [Drupal.org |Gutenberg - User friendly authoring](https://drupalgutenberg.org/)
   * [Drupal.org | Gutenber Editor FAQs](https://www.drupal.org/docs/contributed-modules/gutenberg/faq)
   * [Drupal.org | How to Use Gutenberg Editor](https://www.drupal.org/docs/8/modules/gutenberg/how-to-use-gutenberg-editor)
+  * [Gin Gutenberg Integration](https://www.drupal.org/project/gin_gutenberg)
   * [Webwash | Getting Started with Gutenberg (Block Editor) in Drupal (2024)](https://www.webwash.net/getting-started-with-gutenberg-block-editor-in-drupal/#create-gutenberg-blocks)
   * [WebWash - Create Pages using Gutenberg (WordPress Editor) in Drupal 8](https://www.webwash.net/create-pages-using-gutenberg-wordpress-editor-in-drupal/)
   * [OSTraining - Learn the Gutenberg Editor in Drupal](https://www.ostraining.com/class/learn-the-gutenberg-editor-in-drupal/)
