@@ -327,8 +327,8 @@ drush gen event-subscriber
   * Reading configuration
 
 ```bash
-  # get list of services
-  drush dcs
+  # get list of services use Devel module
+  drush devel:service
 ```
 * _Dependency injection_ means that if a class needs an object or some configuration we pass 
 it into (inject) the class (via constructor) instead of  globally defining the 
@@ -376,7 +376,7 @@ class AnotherExampleService {
   * A user can substitute the class that implements a particular service with another implementation
   * Core services are defined in ```CoreServiceProvider.php``` and ```core.services.yml```
 * Steps to using a service
-  * Create service : ```drupal generate:service```
+  * Create service : ```drush gen custom-service```
   * In your controller use create() method to instantiate service
 * Useful "utility" services
   * logger.factory
