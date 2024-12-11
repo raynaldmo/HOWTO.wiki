@@ -1397,11 +1397,14 @@ $build = [
 * For modules, add hooks in ```MODULE.module``` file
 * For themes, add hooks in ```THEME.theme``` file
 
-### ```hook_theme``` hooks
-* Theme hooks registered using ```hook_theme```, defined _**how a specific piece of content should be rendered**_
-* _**Each hook name maps to a TWIG template file**_
+### Theme Hooks
+* A _**theme hook**_ is a unique identifier that specifies how a chunk of data should be rendered
+* Modules use theme hooks to connect data from the module to a HTML template
+* During page rendering, Drupal uses the theme hook associated with each data chunk to determine the  
+appropriate template file
+* Theme hooks are registered using ```hook_theme()``` - Each hook name maps to a TWIG template file
 
-### Core ```hook_theme``` hooks
+### Core Theme Hooks
 * These hooks are provided by the System module (```web/core/modules/system/system.module:system_theme()```) and ```theme.inc:drupal_common_theme()```
 * ```theme.inc``` contains _**template_preprocess_xxx**_ functions. These functions are used to create the variables that
 are made available in the TWIG template file.
@@ -1462,7 +1465,7 @@ return [
   '#rows' => $rows,
 ];
 ```
-* Modules can register their own custom theme hooks via ```hook_theme```
+* Modules can register their own custom theme hooks by implementing ```hook_theme```
 ```
 /**
  * Implements hook_theme
