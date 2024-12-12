@@ -1411,7 +1411,7 @@ appropriate template file
     made available in the Twig template file
 * To build content, a module code can define a render array with the ```#theme``` property  
 * The ```#theme``` property defines the theme hook (and thus the Twig template) of the content
-// Example 1 - List of items
+* Example 1 - List of items
 ```
 // item_list theme hook (defined in theme.inc)
 'item_list' => [
