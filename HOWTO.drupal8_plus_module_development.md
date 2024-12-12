@@ -1411,8 +1411,8 @@ appropriate template file
     made available in the Twig template file
 * To build content, a module code can define a render array with the ```#theme``` property  
 * The ```#theme``` property defines the theme hook (and thus the Twig template) of the content
-* Example 1 - List of items
 ```
+// Example 1 - List of items
 // item_list theme hook (defined in theme.inc)
 'item_list' => [
    'variables' => ['items' => [], 'title' => '', 'list_type' => 'ul', 
@@ -1421,8 +1421,8 @@ appropriate template file
    ],
 ]
 ```
-// Controller constructs a render array for the list using the ```item_list``` theme hook
 ```
+// Controller constructs a render array for the list using the item_list theme hook
 ...
 $build['list'] = [
   '#theme' => 'item_list',  // item_list is hook name
@@ -1441,15 +1441,17 @@ used to render the list
 * A theme or module can over-ride this template
 * ```theme.inc:template_preprocess_item_list``` creates the variables for ```item-list.html.twig```
 
-
-  * ```template_preprocess_links``` creates variables for ```links.html.twig```
-  * ```template_preprocess_table``` creates variables for ```table.html.twig```
-
-
-
-
 ```
 // Example 2 - Links
+// links theme hook (defined in theme.inc)
+'links' => [
+  'variables' => ['links' => [], 'attributes' => ['class' => ['links']], 
+   'heading' => [], 'set_active_class' => FALSE],
+  ]
+```
+```
+// Controller constructs a render array for links using the links theme hook
+...
 $links = [
   [
     'title' => 'Link 1',
@@ -1461,15 +1463,20 @@ $links = [
   ]
 ];
 ...
-// Controller returns render array
 return [
   '#theme' => 'links',
   '#links' => $links,
   '#set_active_class' => true,
 ];
 ```
+* ```web/core/modules/system/templates/links.html.twig``` is the default links template  
+used to render the links
+* A theme or module can over-ride this template
+* ```theme.inc:template_preprocess_links``` creates the variables for ```links.html.twig```
+
+
 ```
-// Example
+// Example 3 - Table
 $header = ['Column 1', 'Column 2'];
 $rows = [
   ['Row 1, Column 1', 'Row 1, Column 2'],
@@ -1483,6 +1490,16 @@ return [
   '#rows' => $rows,
 ];
 ```
+
+
+
+
+  * ```template_preprocess_links``` creates variables for ```links.html.twig```
+  * ```template_preprocess_table``` creates variables for ```table.html.twig```
+
+
+
+
 * Modules can register their own custom theme hooks by implementing ```hook_theme```
   * Modules add hooks in  the ```MODULE.module``` file
   * Themes can also define hooksFor themes, add hooks in ```THEME.theme``` file
