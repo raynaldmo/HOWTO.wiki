@@ -1406,9 +1406,9 @@ appropriate template file
 * These hooks are provided by the Drupal core system module 
   * ```web/core/modules/system/system.module:system_theme()``` and 
   * ```theme.inc:drupal_common_theme()```
-* ```theme.inc``` contains _**template_preprocess_xxx**_ functions
-* These functions are used to create the variables that are made available in the Twig template file  
-defined by the theme hook
+* ```theme.inc``` also contains _**template_preprocess_xxx**_ functions
+  * These functions are used to create the variables that are defined by the theme hook and
+    made available in the Twig template file
 * To build content, a module code can define a render array with the ```#theme``` property  
 * The ```#theme``` property defines the theme hook (and thus the Twig template) of the content
 ```
