@@ -1526,7 +1526,17 @@ function MODULE_theme($existing, $type, $theme, $path) {
 }
 ```
 ```
-// salutation-message.html.twig
+// Controller constructs render array
+...
+$message = 'This is the message';
+...
+return [
+ '#theme' => 'salutation_message',
+ '#message => this->t($message),
+]
+```
+```
+// web/custom/MODULE/templates/salutation-message.html.twig
 <div {{ attributes }}>
   {{ message }}
 </div>
