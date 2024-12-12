@@ -1525,16 +1525,14 @@ function MODULE_theme($existing, $type, $theme, $path) {
   ];
 }
 ```
-* ```salutation-message.html.twig```
 ```
+// salutation-message.html.twig
 <div {{ attributes }}>
   {{ message }}
 </div>
-
 ```
 * Modules can optionally also implement ```template_preprocess_HOOK_name()```  
 * This function allows data to be pre-processed before sending to the Twig template file
-* ```template_preprocess_salutation_message()```
 ```
 /**
  * Template preprocess function for salutation_message hook
