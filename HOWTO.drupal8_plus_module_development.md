@@ -1396,7 +1396,7 @@ $build = [
 * [theme.api.php](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/9.4.x) defines all core theme related _**Hooks**_
 
 ### Theme Hooks
-* A _**theme hook**_ specifies how a chunk of data should be rendered
+* A _**theme hook**_ is used to specify how a chunk of data (a list, a table etc.) should be rendered
 * Modules use theme hooks to connect data from the module to a Twig template
 * During page rendering, Drupal uses the theme hook associated with each data chunk to determine the  
 appropriate template file
