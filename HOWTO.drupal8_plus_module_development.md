@@ -1397,7 +1397,6 @@ $build = [
 
 ### Theme Hooks
 * A _**theme hook**_ specifies how a chunk of data should be rendered
-
 * Modules use theme hooks to connect data from the module to a Twig template
 * During page rendering, Drupal uses the theme hook associated with each data chunk to determine the  
 appropriate template file
