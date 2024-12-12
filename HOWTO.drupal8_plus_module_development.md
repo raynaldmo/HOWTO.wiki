@@ -1418,7 +1418,7 @@ appropriate template file
    'variables' => ['items' => [], 'title' => '', 'list_type' => 'ul', 
     'wrapper_attributes' => [], 'attributes' => [], 
     'empty' => NULL, 'context' => []
-   ],
+   ]
 ]
 ```
 ```
@@ -1446,8 +1446,9 @@ used to render the list
 // links theme hook (defined in theme.inc)
 'links' => [
   'variables' => ['links' => [], 'attributes' => ['class' => ['links']], 
-   'heading' => [], 'set_active_class' => FALSE],
+   'heading' => [], 'set_active_class' => FALSE
   ]
+]
 ```
 ```
 // Controller constructs a render array for links using the links theme hook
@@ -1474,36 +1475,42 @@ used to render the links
 * A theme or module can over-ride this template
 * ```theme.inc:template_preprocess_links``` creates the variables for ```links.html.twig```
 
-
 ```
 // Example 3 - Table
+// table theme hook (defined in theme.inc)
+'table' => [
+  'variables' => ['header' => NULL, 'rows' => NULL, 'footer' => NULL, 
+    'attributes' => [], 'caption' => NULL, 'colgroups' => [],
+    'sticky' => FALSE, 'responsive' => TRUE, 'empty' => ''
+  ]
+]
+```
+```
+// Controller constructs a render array for links using the table theme hook
+...
 $header = ['Column 1', 'Column 2'];
 $rows = [
   ['Row 1, Column 1', 'Row 1, Column 2'],
   ['Row 2, Column 1', 'Row 2, Column 2']
 ];
 ...
-// Controller returns render array
 return [
   '#theme' => 'table',
   '#header' => $header,
   '#rows' => $rows,
 ];
 ```
+* ```web/core/modules/system/templates/table.html.twig``` is the default table template  
+used to render the table
+* A theme or module can over-ride this template
+* ```theme.inc:template_preprocess_table``` creates the variables for ```table.html.twig```
 
-
-
-
-  * ```template_preprocess_links``` creates variables for ```links.html.twig```
-  * ```template_preprocess_table``` creates variables for ```table.html.twig```
-
-
-
-
-* Modules can register their own custom theme hooks by implementing ```hook_theme```
-  * Modules add hooks in  the ```MODULE.module``` file
-  * Themes can also define hooksFor themes, add hooks in ```THEME.theme``` file
+### Custom Theme Hooks
+* Modules can register their own theme hooks by implementing ```hook_theme``` in the  
+```MODULE.module``` file
+* Themes can also define theme hooks in the ```THEME.theme``` file
 ```
+// Example 1
 /**
  * Implements hook_theme
  */
@@ -1513,7 +1520,7 @@ function MODULE_theme($existing, $type, $theme, $path) {
       'variables' => [
         'message' => '', 
       ],
-      'template' => 'salutation-message', // maps to salutation-message.html.twig TWIG template
+      'template' => 'salutation-message', // maps to salutation-message.html.twig Twig template
     ],
   ];
 }
@@ -1526,7 +1533,7 @@ function MODULE_theme($existing, $type, $theme, $path) {
 
 ```
 * Modules can optionally also implement ```template_preprocess_HOOK_name()```  
-* This function allows data to be pre-processed before sending to the TWIG template file
+* This function allows data to be pre-processed before sending to the Twig template file
 * ```template_preprocess_salutation_message()```
 ```
 /**
