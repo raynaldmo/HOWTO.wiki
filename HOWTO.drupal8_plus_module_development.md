@@ -1394,29 +1394,38 @@ $build = [
 ## Theming
 * [Theme System Overview](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/group/themeable/9.4.x)
 * [theme.api.php](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/9.4.x) defines all core theme related _**Hooks**_
-* For modules, add hooks in ```MODULE.module``` file
-* For themes, add hooks in ```THEME.theme``` file
 
 ### Theme Hooks
-* A _**theme hook**_ is a unique identifier that specifies how a chunk of data should be rendered
-* Modules use theme hooks to connect data from the module to a HTML template
+* A _**theme hook**_ specifies how a chunk of data should be rendered
+
+* Modules use theme hooks to connect data from the module to a Twig template
 * During page rendering, Drupal uses the theme hook associated with each data chunk to determine the  
 appropriate template file
-* Theme hooks are registered using ```hook_theme()``` - Each hook name maps to a TWIG template file
+* Theme hooks are registered using ```hook_theme()``` - Each hook maps to a Twig template file
 
 ### Core Theme Hooks
-* These hooks are provided by the System module (```web/core/modules/system/system.module:system_theme()```) and ```theme.inc:drupal_common_theme()```
-* ```theme.inc``` contains _**template_preprocess_xxx**_ functions. These functions are used to create the variables that
-are made available in the TWIG template file.
-  * ```template_preprocess_item_list``` creates variables for ```item-list.html.twig```
-  * ```template_preprocess_links``` creates variables for ```links.html.twig```
-  * ```template_preprocess_table``` creates variables for ```table.html.twig```
-
+* These hooks are provided by the Drupal core system module 
+  * ```web/core/modules/system/system.module:system_theme()``` and 
+  * ```theme.inc:drupal_common_theme()```
+* ```theme.inc``` contains _**template_preprocess_xxx**_ functions
+* These functions are used to create the variables that are made available in the Twig template file  
+defined by the theme hook
 * To build content, a module code can define a render array with the ```#theme``` property  
-The ```#theme``` property defines the theme hook (and thus the Twig template) of the content.
+* The ```#theme``` property defines the theme hook (and thus the Twig template) of the content
 ```
-// Example
-// $build render array
+// Example 1 - List of items
+* ```item_list``` theme hook (defined in ```theme.inc```)
+```
+'item_list' => [
+   'variables' => ['items' => [], 'title' => '', 'list_type' => 'ul', 
+    'wrapper_attributes' => [], 'attributes' => [], 
+    'empty' => NULL, 'context' => []
+   ],
+]
+```
+// Controller constructs a render array for the list using the ```item_list``` theme hook
+```
+...
 $build['list'] = [
   '#theme' => 'item_list',  // item_list is hook name
   '#title' => $this->t('A list of items'),  // #title is theme hook variable
@@ -1426,12 +1435,23 @@ $build['list'] = [
    ],
    '#attributes' => [ 'class' => ['my-list-item'] ],
 ];
-....
-// Controller returns
+...
 return $build;  
 ```
+* ```web/core/modules/system/templates/item-list.html.twig``` is the default item_list template  
+used to render the list
+* A theme or module can over-ride this template
+* ```theme.inc:template_preprocess_item_list``` creates the variables for ```item-list.html.twig```
+
+
+  * ```template_preprocess_links``` creates variables for ```links.html.twig```
+  * ```template_preprocess_table``` creates variables for ```table.html.twig```
+
+
+
+
 ```
-// Example
+// Example 2 - Links
 $links = [
   [
     'title' => 'Link 1',
@@ -1466,6 +1486,8 @@ return [
 ];
 ```
 * Modules can register their own custom theme hooks by implementing ```hook_theme```
+  * Modules add hooks in  the ```MODULE.module``` file
+  * Themes can also define hooksFor themes, add hooks in ```THEME.theme``` file
 ```
 /**
  * Implements hook_theme
