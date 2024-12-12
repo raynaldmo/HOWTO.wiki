@@ -1541,6 +1541,7 @@ return [
   {{ message }}
 </div>
 ```
+### Preprocess Functions
 * Modules can optionally also implement ```template_preprocess_HOOK_name()```  
 * This function allows data to be pre-processed before sending to the Twig template file
 ```
