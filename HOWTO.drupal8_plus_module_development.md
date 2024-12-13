@@ -1773,34 +1773,122 @@ page components to be cached - This is also called Lazy Building
     ];
   }
 ```
-
 ## Security
 * [Security in Drupal 8](https://www.drupal.org/docs/8/security)
 
-## Translation API
+## Internationalization and Localization
 * [Translation API](https://www.drupal.org/docs/drupal-apis/translation-api-code-text)
 * [Drupalize.me | Drupal Code Standards: The t() Function](https://drupalize.me/tutorial/drupal-code-standards-t-function?p=2902)  
 * [Drupalize.me | Make Strings Translatable](https://drupalize.me/tutorial/make-strings-translatable?p=2512)  
 * [Dynamic strings with placeholders](https://www.drupal.org/docs/7/api/localization-api/dynamic-strings-with-placeholders)  
 * [ $this->t() versus t()](https://drupal.stackexchange.com/questions/224665/best-practice-this-t-versus-t/224667)  
-* ```t()``` is implemented in trait ```StringTranslationTrait```
-* Use ```t()``` to wrap user facing strings
-* ```t()``` uses ```Drupal\Component\Render\FormattableMarkup::placeholderFormat()``` to process placeholders
-* ```A FormattableMarkup``` object can be used directly if translation isn't needed
+* Internationalization and Localization are terms used in a multilingual site
+* A multilingual site is any site that has content in more than 1 language
+* Users can switch between languages
+* Internationalization is the underlying structure that allows software to be adapted to different languages
+* Localization is the process of actually translating the software for use by a specific locale
+* When we write code that adds UI elements to the page, we're concerned with internationalization
+  * We want to make sure that all user interface strings in our application are translatable.
+  * As a rule, any text you add to templates, or strings you add in render arrays need to be translatable
+* Any time you display UI text using PHP code in a Drupal modul
+  * Pass it through either the global ```t()``` function or the ```t()``` method on the class
 ```
-  public function page($name) {
-    $output['translated'] = [
-      '#markup' => $this->t('Sample page with service translated: Hello @name', ['@name' => $name]),
+// Example
+// Simple string.
+$build = [
+  '#markup' => $this->t('Hello, World!')
+];
+```
+* For plurals (like 1 degree, 2 degrees) use 
+  * ```\Drupal\Core\StringTranslation\PluralTranslatableMarkup::createFromTranslatedString()``` global
+  * or ```formatPlural()``` method on the class
+  * Classes can use the ```\Drupal\Core\StringTranslation\StringTranslationTrait``` to get these methods
+```
+// Example
+use Drupal\Core\StringTranslation\StringTranslationTrait;
+
+class MyClass {
+  use StringTranslationTrait;
+  public function myMethod() {
+    // Simple translation in a render array.
+    $output_simple = [
+      '#markup' => $this->t('Hello, World!')
     ];
 
-    $output['un-translated'] = [
-      '#prefix' => '<p>',
-      '#markup' => new FormattableMarkup('Sample page with service un-translated: Hello @name', ['@name' => $name]),
-      '#suffix' => '</p>',
+    // With placeholders for dynamic content.
+    $output_with_placeholder = [
+      '#markup' => $this->t('Hello, @name!', ['@name' => $username])
     ];
-    return $output;
- }
+    
+    // To account for plural variation of the string.
+    $output_plural = [
+        '#markup' => $this->formatPlural($count, '@count degree', '@count degrees', ['@count' => $count])
+    ];
+
+  }
+}
 ```
+* Pass any dates displayed in the UI through the 'date' service class' ```\Drupal\Core\Datetime\Date::format()```
+```
+// Example
+$date_service = \Drupal::service('date');
+$formatted_date = $date_service->format($timestamp, 'custom', 'Y-m-d H:i:s', NULL, $langcode);
+
+$output_date = [
+  '#markup' => $formatted_date
+];
+```
+* For Twig templates, use the ```t``` or ```trans``` filters to indicate translatable text
+* Use the plural tag to define a plural variation of a variable's value
+```
+// Example
+{# Simple translation #}
+{{ 'Hello, World!'|t }}
+
+{# With placeholders for dynamic content #}
+{{ 'Hello, @name!'|t({'@name': username}) }}
+
+{# Or use the set tag #}
+{% set title = '@label Introduction'|t({'@label': node.title.value}) %}
+<h1>{{ title }}</h1>
+
+{# Use trans filter for longer texts or with HTML #}
+{% trans %}
+  Hello, <strong>@name</strong>!
+{% endtrans %}
+
+{# With plural variation #}
+{% trans %}
+There is 1 comment.
+{% plural count %}
+There are {{ count }} comments.
+{% endtrans %}
+```
+* In JavaScript code, use ```Drupal.t()``` and ```Drupal.formatPlural()``` to translate UI text
+```
+// Example
+// For a simple translation of a string.
+Drupal.t('Hello, World!');
+
+// With placeholders for dynamic content.
+Drupal.t('Hello, @name!', {'@name': username});
+
+// Handling plurals.
+Drupal.formatPlural(count, '@count apple', '@count apples', {'@count': count});
+```
+* All these methods accept placeholders to allow for substituting dynamic content into a translated string
+* Placeholders can take the following form:
+```
+    @variable: Use for most strings, supplied value is escaped using \Drupal\Component\Utility\Html::escape(). Can also be used to substitute HTML via \Drupal\Component\Render\MarkupInterface objects.
+    %variable: Escapes and then wraps supplied string in <em> tags.
+    :variable: Supplied string is escaped and filtered for dangerous URL protocols. Use for scenarios where the supplied string is used in an HTML attribute. Example <a href=":url">Click here</a>.
+```
+* Just because your code allows user interface strings to be translated doesn't mean that they will be
+* By default, Drupal only uses the string as-entered in your code
+* Best practice is to use English
+* To allow users of another language to see the strings in their own language, you'll need to  
+configure Drupal's localization modules 
+  * See [Drupalize.me | Making Your Site Multilingual](https://drupalize.me/course/user-guide/multilingual-chapter)
 
 ## Files and Images
 ### Drupal Filesystems
