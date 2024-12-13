@@ -1782,7 +1782,7 @@ page components to be cached - This is also called Lazy Building
 * [Drupalize.me | Make Strings Translatable](https://drupalize.me/tutorial/make-strings-translatable?p=2512)  
 * [Dynamic strings with placeholders](https://www.drupal.org/docs/7/api/localization-api/dynamic-strings-with-placeholders)  
 * [ $this->t() versus t()](https://drupal.stackexchange.com/questions/224665/best-practice-this-t-versus-t/224667)  
-* Internationalization and Localization are terms used in a multilingual site
+* Internationalization and Localization are terms used for a multilingual site
 * A multilingual site is any site that has content in more than 1 language
 * Users can switch between languages
 * Internationalization is the underlying structure that allows software to be adapted to different languages
