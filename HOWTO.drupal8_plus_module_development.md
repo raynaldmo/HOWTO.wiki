@@ -294,7 +294,6 @@ drush gen event-subscriber
   * Menu link: Define a menu link
   * Menu local task: Define a local task. For example, edit tabs on content pages
   * Views field: Add a new field option to Views
-
 * Creating a new Plugin Type
   * Create a plugin manager, and define it as a service (in service container)
   * Choose a discovery method. Annotations (default) or YAML file.
