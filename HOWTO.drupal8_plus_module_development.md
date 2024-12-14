@@ -277,12 +277,10 @@ drush gen event-subscriber
   * Navigation menu items
   * CKEditor Text filters
   * Views fields, filters, sorting
-* Pieces of the Plugin System
-  * Plugin manager: Central controlling class (Defines Plugin type, how Plugin type is discovered, how instantiated)
-    * ```class <plugin_name>PluginManager extends DefaultPluginManager```
-    * Plugin manager is a service i.e requires ```<module_name>.services.yml``` file
-  * Plugin type: Definition of what functionality is provided (Block is a Plugin type, Image Effect is a Plugin type)  
-  * Plugin: An individual unit of functionality (One Block, One Field Formatter, One Image effect)
+* Plugin System Components
+  * Plugin type: Categories for plugins; for example, blocks or field formatters
+  * Plugin manager: A service for discovering and instantiating plugins of a specific plugin type
+  * Plugin (or Plugin instance): An individual unit of functionality (One Block, One Field Formatter, One Image effect)
   * Plugin consumer: Custom code that leverages the functionality provided by plugins
 * Example use case: Image Styles
   * Plugin type -> Image Effect
@@ -294,12 +292,13 @@ drush gen event-subscriber
   * Menu link: Define a menu link
   * Menu local task: Define a local task. For example, edit tabs on content pages
   * Views field: Add a new field option to Views
-* Creating a new Plugin Type
-  * Create a plugin manager, and define it as a service (in service container)
-  * Choose a discovery method. Annotations (default) or YAML file.
-  * Define an interface for plugin instances
-  * Define an annotation class (Assuming Annotations are being used for discovery)
-  * Provide a base class (Provides example for implementers)
+
+#### Creating a new Plugin Type
+* Create a plugin manager, and define it as a service (in service container)
+* Choose a discovery method. PHP attributes (new default), Annotations (previous default) or YAML file
+* Define an interface for plugin instances
+* Define an annotation class (Assuming Annotations are being used for discovery)
+* Provide a base class (Provides example for implementers)
 
 ## Services and Dependency Injection
 * [Symfony | Service Container](http://symfony.com/doc/current/service_container.html)
