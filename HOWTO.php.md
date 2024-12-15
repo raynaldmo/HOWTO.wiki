@@ -4019,6 +4019,9 @@ function error_handler($errno, $errstr, $errfile, $errline, $errcontext) {
 }
 set_error_handler('report_errors');
 ```
+# PHP 8.0+
+* [PHP 8.0: What's New and Changed](https://php.watch/versions/8.0)
+
 # Preserving State
 * Browser/client requests to a web server _**are independent of any previous requests**_
 * When a Web server receives a request to run a PHP script, the server loads 
