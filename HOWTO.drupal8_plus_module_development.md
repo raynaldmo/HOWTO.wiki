@@ -1836,6 +1836,31 @@ class MyClass {
   }
 }
 ```
+### Placeholders
+```@variable```
+* Use this style of placeholder for most use-cases. Special characters in the text will be converted to HTML entities
+```
+t('Hello @name, welcome back!', ['@name' => $user->getDisplayName()]);
+
+// Hello Ray, welcome back!
+```
+```%variable```
+* Use this style of placeholder to pass text through ```drupal_placeholder()``` which will result 
+in the text being HTML escaped, and then wrapped with ```<em>``` tags
+```
+t('The file was saved to %path.', ['%path' => $path_to_file ]);
+
+// The file was saved to <em class="placeholder">sites/default/files/myfile.txt</em>.
+```
+```:variable```
+* Use this style of placeholder when substituting the value of an href attribute
+* Values will be HTML escaped and filtered for dangerous protocols
+```
+t('Hello <a href=":url">@name</a>', array(':url' => 'http://example.com', '@name' => $name));
+
+// Hello <a href="http://example.com">Ray</a>
+```
+
 * Pass any dates displayed in the UI through the 'date' service class' ```\Drupal\Core\Datetime\Date::format()```
 ```
 // Example
@@ -1885,12 +1910,6 @@ Drupal.t('Hello, @name!', {'@name': username});
 Drupal.formatPlural(count, '@count apple', '@count apples', {'@count': count});
 ```
 * All these methods accept placeholders to allow for substituting dynamic content into a translated string
-* Placeholders can take the following form:
-```
-    @variable: Use for most strings, supplied value is escaped using \Drupal\Component\Utility\Html::escape(). Can also be used to substitute HTML via \Drupal\Component\Render\MarkupInterface objects.
-    %variable: Escapes and then wraps supplied string in <em> tags.
-    :variable: Supplied string is escaped and filtered for dangerous URL protocols. Use for scenarios where the supplied string is used in an HTML attribute. Example <a href=":url">Click here</a>.
-```
 * Just because your code allows user interface strings to be translated doesn't mean that they will be
 * By default, Drupal only uses the string as-entered in your code
 * Best practice is to use English
