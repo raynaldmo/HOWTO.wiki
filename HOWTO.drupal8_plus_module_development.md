@@ -527,8 +527,19 @@ $build = [
     * Examples - text fields, password fields, file upload buttons, vertical tabs
 * See [Form and render elements](https://api.drupal.org/api/drupal/elements/8.2.x) for list of elements 
 
+## Form API
+* [Form API](https://www.drupal.org/docs/drupal-apis/form-api)
+* See ```form.api.php``` for form API hooks
+* Drupal's Form API (FAPI) is a comprehensive framework for managing forms within Drupa
+* The Form API extends the Render API, providing a structured approach to form creation, validation,  
+  and submission
+* It offers an abstraction layer over HTML forms and HTTP form handling, simplifying the process  
+  of capturing and processing user input securely and efficiently
+* The Form API extends the [Render API](https://drupalize.me/tutorial/concept-render-api), 
+  providing form-related render elements (```#type```) to handle all kinds of user input in a consistent manner
+* It uses render arrays to define, display, validate, and process forms in a Drupal site
+
 ### Form Arrays and Elements
-* Form arrays are a subset of render arrays - representing HTML forms
 * Form elements are a subset of render elements - representing HTML elements for forms. 
 * Example Form render elements are select list, radio button, text, textarea, input etc.
    ```
@@ -548,15 +559,6 @@ $build = [
    ```
 * See [Form and render elements](https://api.drupal.org/api/drupal/elements/8.4.x)
 * See also [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/8.4.x) for forms, form processing, and form arrays.  
-
-## Form API
-* [Form API](https://www.drupal.org/docs/drupal-apis/form-api)
-* See ```form.api.php``` for form API hooks
-* Drupal's Form API (FAPI) is a comprehensive framework for managing forms within Drupa
-* The Form API extends the Render API, providing a structured approach to form creation, validation,  
-  and submission
-* It offers an abstraction layer over HTML forms and HTTP form handling, simplifying the process  
-  of capturing and processing user input securely and efficiently
 
 ## Third Party Settings API
 * [ThirdPartySettingsInterface](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Config%21Entity%21ThirdPartySettingsInterface.php/interface/ThirdPartySettingsInterface/9.4.x)
