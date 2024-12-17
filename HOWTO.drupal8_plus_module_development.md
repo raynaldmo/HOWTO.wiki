@@ -465,9 +465,8 @@ legacy and/or procedural code that can't use constructor injection or setter met
 * Theme developers can alter render arrays in order to change the resulting HTML output
 * Render arrays are rendered by the renderer service (RendererInterface), which traverses the array and recursively renders each level
 
-![](https://drupalize.me/sites/default/files/tutorials/render-array-diagram.png)
-
 ### Render Array Properties
+* [Render Array Properties](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties) 
 * Properties (_associative array keys_) start with ```#```
 * Two type of properties - value and callable
 * Value properties store strings, integers, boolean values 
@@ -492,16 +491,15 @@ legacy and/or procedural code that can't use constructor injection or setter met
   * ```#theme_wrappers```
   * ```#cache```
   * ```#weight```
-* See full list of render array properties are in [Form API Reference](https://api.drupal.org/api/drupal/developer%21topics%21forms_api_reference.html/7.x#properties)  
-
+ 
 ## Basic Render Array
 ```
 $build = [
   '#markup' => '<p>The simplest <b>render array</b> possible.</p>',
 ];
 ```
-
 ### Render Elements
+* [Render elements](https://api.drupal.org/api/drupal/elements/8.2.x
 * Elements are 'under the hood' pre-packaged render arrays - expanded during rendering process
 * Example elements are links, buttons, fields, images, nodes, blocks, pages, pager, status messages
 * The ```#type``` property in a render array identifies the render element
@@ -525,7 +523,7 @@ $build = [
     * Examples - links, tables, drop buttons 
   * Form input elements
     * Examples - text fields, password fields, file upload buttons, vertical tabs
-* See [Form and render elements](https://api.drupal.org/api/drupal/elements/8.2.x) for list of elements 
+
 
 ## Form API
 * [Form API](https://www.drupal.org/docs/drupal-apis/form-api)
