@@ -492,7 +492,7 @@ legacy and/or procedural code that can't use constructor injection or setter met
   * ```#cache```
   * ```#weight```
  
-## Basic Render Array
+### Basic Render Array
 ```
 $build = [
   '#markup' => '<p>The simplest <b>render array</b> possible.</p>',
