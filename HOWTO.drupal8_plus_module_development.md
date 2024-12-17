@@ -499,7 +499,7 @@ $build = [
 ];
 ```
 ### Render Elements
-* [Render Elements](https://api.drupal.org/api/drupal/elements/8.2.x)
+* [Form and Render Elements](https://api.drupal.org/api/drupal/elements/8.2.x)
 * Elements are 'under the hood' pre-packaged render arrays - expanded during rendering process
 * Example elements are links, buttons, fields, images, nodes, blocks, pages, pager, status messages
 * The ```#type``` property in a render array identifies the render element
@@ -524,12 +524,10 @@ $build = [
   * Form input elements
     * Examples - text fields, password fields, file upload buttons, vertical tabs
 
-
 ## Form API
 * [Form API](https://www.drupal.org/docs/drupal-apis/form-api)
-* [Form Elements](https://www.drupal.org/docs/drupal-apis/form-api/form-render-elements)
 * [Drupalize.me | Form Element Reference](https://drupalize.me/tutorial/form-element-reference)
-* See ```form.api.php``` for form API hooks
+* [Form and Render Elements](https://api.drupal.org/api/drupal/elements/8.2.x)
 * Drupal's Form API (FAPI) is a comprehensive framework for managing forms within Drupa
 * The Form API extends the Render API, providing a structured approach to form creation, validation,  
   and submission
