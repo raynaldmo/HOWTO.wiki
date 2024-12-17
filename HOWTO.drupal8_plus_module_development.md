@@ -499,7 +499,7 @@ $build = [
 ];
 ```
 ### Render Elements
-* [Render elements](https://api.drupal.org/api/drupal/elements/8.2.x
+* [Render elements](https://api.drupal.org/api/drupal/elements/8.2.x)
 * Elements are 'under the hood' pre-packaged render arrays - expanded during rendering process
 * Example elements are links, buttons, fields, images, nodes, blocks, pages, pager, status messages
 * The ```#type``` property in a render array identifies the render element
