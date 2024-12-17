@@ -529,6 +529,7 @@ $build = [
 
 ## Form API
 * [Form API](https://www.drupal.org/docs/drupal-apis/form-api)
+* [Form Render Elements](https://www.drupal.org/docs/drupal-apis/form-api/form-render-elements)
 * [Drupalize.me | Form Element Reference](https://drupalize.me/tutorial/form-element-reference)
 * See ```form.api.php``` for form API hooks
 * Drupal's Form API (FAPI) is a comprehensive framework for managing forms within Drupa
