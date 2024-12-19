@@ -527,8 +527,7 @@ $build = [
 
 ## Form API
 * [Form API](https://www.drupal.org/docs/drupal-apis/form-api)
-* [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/8.4.x) for forms,  
-  form processing, and form arrays
+* [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/11.x) 
 * Drupal's Form API (FAPI) is a comprehensive framework for managing forms within Drupa
 * The Form API extends the Render API, providing a structured approach to form creation, validation,  
   and submission
