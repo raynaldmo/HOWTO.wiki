@@ -769,8 +769,9 @@ drush cget system.site name
 * Configuration data are configuration entities
 * Fields (text, HTML markup, date, email, number, image, file, list etc.) can be added to content Entities 
 * Fields cannot be added to configuration entities
-* The [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api) is the programming interface to Entities
-
+* The [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api) is the programming interface to content entities
+* The [Configuration API](https://www.drupal.org/docs/drupal-apis/configuration-api) is the programming interface to
+  configuration entities
 ### Content Entities
 * [Drupalize.me | Content Entities and Fields](https://drupalize.me/tutorial/user-guide/planning-data-types)
 * Content entities are field-able and support _Bundles_
