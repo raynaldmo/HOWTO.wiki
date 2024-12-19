@@ -1411,7 +1411,7 @@ drush cc all
 * Modules use theme hooks to connect content from the module to a Twig template
 * During page rendering, Drupal uses the theme hook associated with the content to determine the  
 appropriate template file
-* Theme hooks are registered using ```hook_theme()``` - Each hook maps to a Twig template file
+* Theme hooks are registered using  [hook_theme](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Render%21theme.api.php/function/hook_theme/11.x) - Each hook maps to a Twig template file
 
 ### Core Theme Hooks
 * These hooks are provided by the Drupal core system module 
