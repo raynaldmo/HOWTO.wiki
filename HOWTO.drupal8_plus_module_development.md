@@ -504,7 +504,7 @@ $build = [
 * Example elements are links, buttons, fields, images, nodes, blocks, pages, pager, status messages
 * The ```#type``` property in a render array identifies the render element
 * Elements are implemented as _**Plugins**_
- ```php
+ ```
   // Example - link render element
   $build['examples_link'] = [
     '#title' => $this->t('Examples'),
@@ -512,22 +512,23 @@ $build = [
     '#url' => Url::fromRoute('examples.description')
    ];
 ```
-* Why render elements ?
-  * Render elements allow for encapsulation of complex display logic into re-usable components
-  * Using a library of elements to define common components on a page allows for consistent display and handling of those elements
-  * Similar to a front-end developer pattern library, or a UX designer style guide.
+* Why Render Elements ?
+* Render elements allow for encapsulation of complex display logic into re-usable components
+* Using a library of elements to define common components on a page allows for consistent display and handling of those elements
+* Similar to a front-end developer pattern library, or a UX designer style guide.
 
 #### Render Element Types
+* There are two render element types, Generic elements and Form input elements
 * Generic elements
   * Encapsulate logic for generating HTML and attaching relevant CSS and JavaScript to the page. 
-    * Examples - links, tables, drop buttons 
-  * Form input elements
-    * Examples - text fields, password fields, file upload buttons, vertical tabs
+  * Examples - links, tables, drop buttons 
+* Form input elements
+  * Examples - text fields, password fields, file upload buttons, vertical tabs, checkboxes
 
 ## Form API
 * [Form API](https://www.drupal.org/docs/drupal-apis/form-api)
-* [Drupalize.me | Form Element Reference](https://drupalize.me/tutorial/form-element-reference)
-* [Form and Render Elements](https://api.drupal.org/api/drupal/elements/8.2.x)
+* [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/8.4.x) for forms,  
+  form processing, and form arrays
 * Drupal's Form API (FAPI) is a comprehensive framework for managing forms within Drupa
 * The Form API extends the Render API, providing a structured approach to form creation, validation,  
   and submission
@@ -537,9 +538,12 @@ $build = [
   providing form-related render elements (```#type```) to handle all kinds of user input in a consistent manner
 * It uses render arrays to define, display, validate, and process forms in a Drupal site
 
-### Form Arrays and Elements
-* Form elements are a subset of render elements - representing HTML elements for forms. 
-* Example Form render elements are select list, radio button, text, textarea, input etc.
+### Form Elements
+* [Drupalize.me | Form Element Reference](https://drupalize.me/tutorial/form-element-reference)
+* [Form and Render Elements](https://api.drupal.org/api/drupal/elements/8.2.x)
+* Form elements are a subset of render elements. They represent form HTML elements. 
+* Example Form render elements are button, checkbox, date, select list, radio button, text, textarea, table  
+  and many others
    ```
    // Example of form in a render array
    $build = [
@@ -555,8 +559,7 @@ $build = [
    ];
    return $build;
    ```
-* See [Form and render elements](https://api.drupal.org/api/drupal/elements/8.4.x)
-* See also [Form Generation](https://api.drupal.org/api/drupal/core%21core.api.php/group/form_api/8.4.x) for forms, form processing, and form arrays.  
+
 
 ## Third Party Settings API
 * [ThirdPartySettingsInterface](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Config%21Entity%21ThirdPartySettingsInterface.php/interface/ThirdPartySettingsInterface/9.4.x)
