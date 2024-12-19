@@ -763,11 +763,12 @@ drush cget system.site name
 ## Entities
 * [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)
-* Drupal refers to website content and configuration as _Entities_
-* There are two types of Entities
-  * Content       - _supports adding fields (field-able)_
-  * Configuration - _not field-able_
+* Drupal refers to website content (page content, article content, images etc.) and configuration 
+(site settings, content types, views etc.) as _Entities_
+* Content data are called content entities
+* Configuration data are called content entities
 * Fields (text, HTML markup, date, email, number, image, file, list etc.) can be added to content Entities 
+* Fields cannot be added to configuration entities
 * The [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api) is the programming interface to Entities
 
 ### Content Entities
