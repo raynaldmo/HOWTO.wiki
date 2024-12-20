@@ -540,11 +540,42 @@ $build = [
 ### Form Elements
 * [Drupalize.me | Form Element Reference](https://drupalize.me/tutorial/form-element-reference)
 * [Form and Render Elements](https://api.drupal.org/api/drupal/elements/8.2.x)
-* Form elements are a subset of render elements. They represent form HTML elements. 
+* Form elements are a subset of render elements. They represent form HTML elements
 * Example Form render elements are button, checkbox, date, select list, radio button, text, textarea, table  
   and many others
-   ```
-   // Example of form in a render array
+* Example Form using ```Drupal\Core\Form\FormInterface:buildForm()``` method
+buildForm(array $form, FormStateInterface $form_state) {
+```
+    $form['description'] = [
+      '#type' => 'item',
+      '#markup' => $this->t('This basic example shows a single text input element and a submit button'),
+    ];
+
+    $form['title'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Title'),
+      '#description' => $this->t('Title must be at least 5 characters in length.'),
+      '#required' => TRUE,
+    ];
+
+    // Group submit handlers in an actions element with a key of "actions" so
+    // that it gets styled correctly, and so that other modules may add actions
+    // to the form. This is not required, but is convention.
+    $form['actions'] = [
+      '#type' => 'actions',
+    ];
+
+    // Add a submit button that handles the submission of the form.
+    $form['actions']['submit'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Submit'),
+    ];
+
+    return $form;
+  }
+```
+* Example of form in a render array using the ```form_builder``` service
+```
    $build = [
      'header' => [
        '#prefix' => '',
@@ -557,9 +588,7 @@ $build = [
      ],
    ];
    return $build;
-   ```
-
-
+```
 ## Third Party Settings API
 * [ThirdPartySettingsInterface](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Config%21Entity%21ThirdPartySettingsInterface.php/interface/ThirdPartySettingsInterface/9.4.x)
 * [Custom data on configuration entities using the ThirdPartySettingsInterface](https://www.webomelette.com/drupal-8-custom-data-configuration-entities-using-thirdpartysettingsinterface)
