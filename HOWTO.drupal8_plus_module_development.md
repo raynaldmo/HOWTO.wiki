@@ -685,16 +685,16 @@ $private_file_path = $this->settings->get('file_private_path');
 ## Configuration API
 * [Configuration API](https://www.drupal.org/docs/drupal-apis/configuration-api)
 * [Drupalize.me | Introducing the Configuration System](https://drupalize.me/tutorial/introducing-configuration-system?p=2458) 
+* The Configuration API provides a standardized method for storing and managing site configuration
 * Drupal's configuration system is designed to move configuration between instances of the _**same**_ site
   * e.g. Development site -> Production site
-* Provides a unified way to store configuration
-* Provides a process by which configuration can be imported/exported between instances of the _**same**_ site
+* It provides a process by which configuration can be imported/exported between instances of the _**same**_ site
 * Each site has a _UUID_ - Universally Unique Identifier
-* When importing configuration, site UUID must match
+* When importing configuration, site UUIDs must match
   * New instances of a site must be created as a _clone_
     * Create dev site (files and database)
     * Copy dev site files to prod site and import dev site database
-* Configuration system doesn't replace Features module - _**Is this still true ?**_
+* The configuration system doesn't replace Features module - _Is Features still used ?_
   * Use Features module for packaging configuration into re-usable "features" modules
   * Features leverages the configuration system
   * Don't use Features module to deploy configuration for entire site
@@ -704,15 +704,15 @@ $private_file_path = $this->settings->get('file_private_path');
 * Configuration Storage
   * Configuration is staged in YAML files but is stored (by default) in database
   * Storage is configurable - can be file based, can use Redis, MongoDB etc.
-* There are two types of configuration data -
-  * Simple configuration - only one instance is allowed
-    * Examples: ```core/modules/system/config/install/system.site.yml```
-                ```core/modules/user/config/install/user.mail.yml```
+* There are two types of configuration data - Simple Configuration and Configuration Entitied
+* Simple configuration - only one instance is allowed
+  * Examples: ```core/modules/system/config/install/system.site.yml``` 
+    ```core/modules/user/config/install/user.mail.yml```
   * Configuration Entities
     * Configuration Entities describe a type - more than one configuration entity may be created
-    * Allows you to store multiple sets of configuration (going beyond Simple Configuration)  
+    * Allows you to store multiple sets of configuration (beyond Simple Configuration)  
     * Part of Entity API
-      * Define custom CRUD functions
+      * Defines custom CRUD functions
       * Implemented as plugins: Uses Annotation, extends ConfigEntityBase
       * Structure is defined YAML files in module config/schema directory
     * Requires a module to implement (use Configuration API)
