@@ -747,7 +747,7 @@ $private_file_path = $this->settings->get('file_private_path');
     * See [Updating Configuration in Drupal 8](https://www.drupal.org/node/2535454)  
 
 ### Configuration Schema
-* [Configuration schema/metadata](https://www.drupal.org/node/1905070)
+* [Configuration schema/metadata](https://www.drupal.org/docs/drupal-apis/configuration-api/configuration-schemametadata)
 * [Drupal 8 configuration schema cheat sheet ](https://www.drupal.org/files/ConfigSchemaCheatSheet2.0.pdf)
 * _**Schemas**_ are a way to define configuration items and specify what kind of data (string, boolean integer) they store
 * There are three main reasons why configuration needs a schema definition
@@ -755,7 +755,9 @@ $private_file_path = $this->settings->get('file_private_path');
   * Type enforcement - Enables enforcement of type consistency and validation
   * Configuration entity validation 
 * See ```core.data_types.schema.yml``` for schema properties/types/keys
-* Configuration schema is located in ```<module_dir>/config/schema/<module>.schema.yml```
+* Modules that have configuration _**should**_ implement a configuration schema 
+* Default configuration values, applied upon module installation, can optionally be provided
+* Module configuration schema is a YAML file located in ```<module_dir>/config/schema/<module>.schema.yml```
 
 ### Configuration Commands
 ```bash
