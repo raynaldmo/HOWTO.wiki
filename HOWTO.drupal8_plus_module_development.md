@@ -687,8 +687,8 @@ $private_file_path = $this->settings->get('file_private_path');
 * [Drupalize.me | Introducing the Configuration System](https://drupalize.me/tutorial/introducing-configuration-system?p=2458) 
 * Drupal's configuration system is designed to move configuration between instances of the _**same**_ site
   * e.g. Development site -> Production site
-* It provides a process by which configuration can be imported/exported between instances of the _**same**_ site
-* The Configuration API is the programming interface used by the configuration system for storing and managing site configuration
+* It provides a process by which configuration can be exported/imported between instances of the _**same**_ site
+* The Configuration API is the programming interface used by the configuration system for exporting/imporing site configuration
 * Each site has a _UUID_ - Universally Unique Identifier
 * When importing configuration, site UUIDs must match
   * New instances of a site must be created as a _clone_
