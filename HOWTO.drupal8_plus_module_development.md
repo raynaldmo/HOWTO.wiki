@@ -544,8 +544,9 @@ $build = [
 * Example Form render elements are button, checkbox, date, select list, radio button, text, textarea, table  
   and many others
 * Example Form using ```Drupal\Core\Form\FormInterface:buildForm()``` method
-buildForm(array $form, FormStateInterface $form_state) {
 ```
+public function buildForm(array $form, FormStateInterface $form_state) {
+
     $form['description'] = [
       '#type' => 'item',
       '#markup' => $this->t('This basic example shows a single text input element and a submit button'),
