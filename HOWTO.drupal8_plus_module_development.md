@@ -541,19 +541,19 @@ $build = [
 * [Drupalize.me | Form Element Reference](https://drupalize.me/tutorial/form-element-reference)
 * [Form and Render Elements](https://api.drupal.org/api/drupal/elements/8.2.x)
 * Form elements are a subset of render elements. They represent form HTML elements
-* Example Form render elements are button, checkbox, date, select list, radio button, text, textarea, table  
+* Example Form render elements are button, checkbox, date, select list, radio button, textfield, textarea, table  
   and many others
 * Example Form using ```Drupal\Core\Form\FormInterface:buildForm()``` method
 ```
 public function buildForm(array $form, FormStateInterface $form_state) {
 
     $form['description'] = [
-      '#type' => 'item',
+      '#type' => 'item', // item form element
       '#markup' => $this->t('This basic example shows a single text input element and a submit button'),
     ];
 
     $form['title'] = [
-      '#type' => 'textfield',
+      '#type' => 'textfield', // textfield form element
       '#title' => $this->t('Title'),
       '#description' => $this->t('Title must be at least 5 characters in length.'),
       '#required' => TRUE,
