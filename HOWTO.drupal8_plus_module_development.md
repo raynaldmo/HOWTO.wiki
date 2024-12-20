@@ -694,7 +694,7 @@ $private_file_path = $this->settings->get('file_private_path');
   * New instances of a site must be created as a _clone_
     * Create dev site (files and database)
     * Copy dev site files to prod site and import dev site database
-* Configuration system doesn't replace Features module
+* Configuration system doesn't replace Features module - _**Is this still true ?**_
   * Use Features module for packaging configuration into re-usable "features" modules
   * Features leverages the configuration system
   * Don't use Features module to deploy configuration for entire site
@@ -734,9 +734,9 @@ $private_file_path = $this->settings->get('file_private_path');
     * Use ```language_manager``` service 
 ### Module Default Configuration
 * Default configuration locations
-  * ```docroot/modules/my_module/config/install```
+  * ```webroot/modules/{contrib,custom}/my_module/config/install```
     * Only read once at module install time
-  * ```docroot/modules/my_module/config/optional```
+  * ```webroot/modules/{contrib,custom}/my_module/config/optional```
     * Use for configuration with dependencies
     * Scanned every time modules are installed
     * Configuration will be applied/installed when dependencies are met
@@ -748,7 +748,6 @@ $private_file_path = $this->settings->get('file_private_path');
 
 ### Configuration Schema
 * [Configuration schema/metadata](https://www.drupal.org/docs/drupal-apis/configuration-api/configuration-schemametadata)
-* [Drupal 8 configuration schema cheat sheet ](https://www.drupal.org/files/ConfigSchemaCheatSheet2.0.pdf)
 * _**Schemas**_ are a way to define configuration items and specify what kind of data (string, boolean integer) they store
 * There are three main reasons why configuration needs a schema definition
   * Multilingual support - Provides a standardized way of handling translation of configurations
@@ -756,7 +755,6 @@ $private_file_path = $this->settings->get('file_private_path');
   * Configuration entity validation 
 * See ```core.data_types.schema.yml``` for schema properties/types/keys
 * Modules that have configuration _**should**_ implement a configuration schema 
-* Default configuration values, applied upon module installation, can optionally be provided
 * Module configuration schema is a YAML file located in ```<module_dir>/config/schema/<module>.schema.yml```
 
 ### Configuration Commands
