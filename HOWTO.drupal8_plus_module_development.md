@@ -1117,13 +1117,15 @@ function <module_name>_update_9000(&$sandbox) {
 }
 ```
 ## Field Types API
-* [Field (Types) API Overview (drupalize.me)](https://drupalize.me/tutorial/field-api-overview?p=2766)  
-* [Field Types API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
+* [Drupalize.me | Field API Overview ](https://drupalize.me/tutorial/field-api-overview?p=2766)  
+* [Field API](https://api.drupal.org/api/drupal/core%21modules%21field%21field.api.php/group/field_types/8.5.x)  
 * [FieldTypes, FieldWidgets and FieldFormatters](https://www.drupal.org/docs/8/api/entity-api/fieldtypes-fieldwidgets-and-fieldformatters)  
 * [Finding All FieldWidget Types](https://www.hashbangcode.com/article/drupal8-finding-all-fieldwidget-types)
 * [Video | Custom Compound Fields](https://www.youtube.com/watch?v=13lAFqkeUpE)
-* Field Types API is used to **define** _Entity_ fields
-  * Out of the box Drupal core provides the following fields (field types)
+* Content entities can have fields
+* Field data is entered using Field widgets and displayed with Field formatters
+* The Field API provides developers with means to define/customize fields, widgets, and formatters
+* Out of the box Drupal core provides the following fields (field types)
   * Boolean
   * Date (datetime)
   * Email
@@ -1231,6 +1233,7 @@ drupal dpl field.formatter
 Drupal\Core\Field\FieldException: Attempted to create an instance of field with name bp_background on entity type paragraph when the field storage does not exist. in Drupal\field\Entity\FieldConfig->getFieldStorageDefinition() (line 316 of core/modules/field/src/Entity/FieldConfig.php)
 ```
   * See https://www.drupal.org/project/yoast_seo/issues/2896729 #22
+
 ## Update API
 * [Update API](https://www.drupal.org/docs/8/api/update-api)  
 * [Hook Update Deploy Tools](https://www.drupal.org/project/hook_update_deploy_tools)  
