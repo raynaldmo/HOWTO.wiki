@@ -795,13 +795,13 @@ drush cget system.site name
 ## Entities
 * [Drupal Entities](http://www.bluespark.com/blog/drupal-entities-part-1-moving-beyond-nodes)  
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)
-* Drupal refers to website content (page content, article content, images, users and other site visible data)  
+* Drupal refers to website content (pages, articles, comments, taxonomy tersm, images, users and other site visible data)  
   and configuration (site settings, content types, views etc.) as _Entities_
 * Content data are content entities
 * Configuration data are configuration entities
 * Fields (text, HTML markup, date, email, number, image, file, list etc.) can be added to content Entities 
-* Fields cannot be added to configuration entities
-* The [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api) is the programming interface to entities
+* Configuration entities are not field-able
+* The [Entity API](https://drupal.org/docs/drupal-apis/entity-api) is the programming interface to entities
 
 ### Content Entities
 * [Drupalize.me | Content Entities and Fields](https://drupalize.me/tutorial/user-guide/planning-data-types)
@@ -850,7 +850,10 @@ drush cget system.site name
   * Taxonomy term entity type
   * Image entity type
   * Custom entity type
-  * Each entity type has an ID, but differ in their fields
+  * Each entity type has an ID, but differ in their fields and may differ in access control and storage mechanisms
+  * Entity types are defined as plugins
+* Entity
+  * An Entity is an instance (individual unit of data) of a particular Entity Type or of a Bundle
 * Bundle
   * _A Bundle is an implementation of an entity type to which fields can be attached_
   * Most common "Bundles" are implementation of Node entity type (a.k.a Content Type)
@@ -868,9 +871,7 @@ drush cget system.site name
   * In above Node Entity type example, Id, Vid, status, Author, Title are Properties
 * Fields
   * Data (information) that's configurable per Bundle
-  * In above example, Body, Image, Tags, Caption, Image are Fields
-* Entity
-  * An Entity is an instance of a particular Entity Type or of a Bundle
+  * For the Node entity type, by default the Article bundle has a body, image, tags, and image fields
 * Summary (in OOP terms)
   * An _Entity Type_ is a base class
   * A _Bundle_ is an extended class
@@ -881,7 +882,7 @@ drush cget system.site name
   * New fields can easily be added
 
 ### Configuration Entities
-* D8 introduced the concept of "Configuration Entities (Configurables)
+* Drupal 8 introduced the concept of "Configuration Entities (Configurables)
   * Configuration Entities are not field-able and represent a configuration within a site
   * No revision support
   * Leverages the entity system's CRUD and pluggable storage functionality
@@ -894,7 +895,7 @@ drush cget system.site name
   * Taxonomy vocabularies
   * Contact forms
   * Image styles
-* Essentially then _Configuration Entities_ are exportable sets of configuration values
+*  _Configuration Entities_ are exportable sets of site configuration values
 
 ## Entity API (D7)
 * [How to use EntityFieldQuery for Drupal 7](https://www.drupal.org/docs/7/creating-custom-modules/howtos/how-to-use-entityfieldquery-for-drupal-7) 
@@ -931,7 +932,13 @@ hook_entity_info()
 * [Entity API (api.drupal.org)](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_api/8.4.x)  
 * [Entity CRUD, editing, and view hooks](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_crud/8.4.x)    
 * [Drupal 8 Entity API (drupalize.me)](https://drupalize.me/tutorial/entity-api-overview?p=2792)  
-* [Entity routing via YAML or via a routing provider is ambiguous in docs](https://www.drupal.org/node/2801409)   
+* [Entity routing via YAML or via a routing provider is ambiguous in docs](https://www.drupal.org/node/2801409) 
+* The Entity API provides a way to manage data with minimal code
+* The Entity API abstracts direct database access
+  * Provides methods for performing CRUD (Create, Read, Update, Delete) operations on entities
+  * Instead of writing SQL, you can use the Entity API to manipulate both content and configuration data
+* Entity validation happens at the Entity API level rather than the Form API level
+  * This ensures that validation logic is applied regardless of whether the entity is created via an HTML form, a JSON:API request, or in code
 * _Entities use the Plugin system_
   * ```EntityTypeManager``` service is the Plugin manager and provides discovery and handling of entities
   * ```ConfigEntityStorage``` class interacts with the Configuration management system to load/save/delete config entities
