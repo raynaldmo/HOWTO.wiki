@@ -1157,7 +1157,7 @@ function <module_name>_update_9000(&$sandbox) {
     * Return a render array (subsequently processed by the theming layer)
     * Field formatters are configured via _Manage display_
     * See ```core/lib/Drupal/Core/Field/Plugin/Field/FieldFormatter/``` for all core defined field formatters
-### Drush Field Commands
+* Drush field commands
 ```
 drush | grep field:
 field:                                                                                                                          
@@ -1170,6 +1170,7 @@ field:
   field:types                                            Lists field types.                                                     
   field:widgets                                          Lists field widgets. 
 ```
+* Field List is available at ```admin/reports/fields```
 
 ### Field CRUD
 * [Typed Data API](https://www.drupal.org/docs/8/api/typed-data-api)  
@@ -1188,7 +1189,32 @@ field:
 Drupal\Core\Field\FieldException: Attempted to create an instance of field with name bp_background on entity type paragraph when the field storage does not exist. in Drupal\field\Entity\FieldConfig->getFieldStorageDefinition() (line 316 of core/modules/field/src/Entity/FieldConfig.php)
 ```
   * See https://www.drupal.org/project/yoast_seo/issues/2896729 #22
+#### Acessing Field Data
+* Use the entity type manager service to load entities and access field values
+* Load an entity
+```
+$entity_type = 'node';
+$storage = \Drupal::entityTypeManager()->getStorage($entity_type);
 
+// Load a single entity by its ID.
+$node = $storage->load(1);
+```
+* Access a field instance
+```
+$field = $node->get('field_vendor_contact_name');
+```
+* Retrieve a raw field value
+```
+$contact_name = $node->get('field_vendor_contact_name')->value;
+```
+* Accessing base fields
+```
+// Base fields may have separate helper methods for accessing their values.
+
+/ Example:
+
+$title = $node->getTitle();
+```
 ## Update API
 * [Update API](https://www.drupal.org/docs/8/api/update-api)  
 * [Hook Update Deploy Tools](https://www.drupal.org/project/hook_update_deploy_tools)  
