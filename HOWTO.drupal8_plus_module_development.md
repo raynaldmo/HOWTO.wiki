@@ -1157,64 +1157,18 @@ function <module_name>_update_9000(&$sandbox) {
     * Return a render array (subsequently processed by the theming layer)
     * Field formatters are configured via _Manage display_
     * See ```core/lib/Drupal/Core/Field/Plugin/Field/FieldFormatter/``` for all core defined field formatters
-```bash
-# View information about fields
-# drupal field:info
-drupal fii
-
-# Display a list of all plugins
-# drupal debug:plugin
-drupal dpl
-...
-Plugin type                           Plugin manager class
-field.field_type                      Drupal\Core\Field\FieldTypePluginManager
-field.formatter                       Drupal\Core\Field\FormatterPluginManager
-field.widget                          Drupal\Core\Field\WidgetPluginManager
-...
-
-# Display info about field.field_type plugin
-drupal dpl field.field_type
- ------------------- -----------------------------------------------------------------
-  Plugin ID           Plugin class
- ------------------- -----------------------------------------------------------------
-  boolean             Drupal\Core\Field\Plugin\Field\FieldType\BooleanItem
-  changed             Drupal\Core\Field\Plugin\Field\FieldType\ChangedItem
-  comment             Drupal\comment\Plugin\Field\FieldType\CommentItem
-  created             Drupal\Core\Field\Plugin\Field\FieldType\CreatedItem
-  datetime            Drupal\datetime\Plugin\Field\FieldType\DateTimeItem
-....
-
-# Display info about field.widget plugin
-drupal dpl field.widget
-
- ------------------------------------ ----------------------------------------------------------------------------------
-  Plugin ID                            Plugin class
- ------------------------------------ ----------------------------------------------------------------------------------
-  boolean_checkbox                     Drupal\Core\Field\Plugin\Field\FieldWidget\BooleanCheckboxWidget
-  comment_default                      Drupal\comment\Plugin\Field\FieldWidget\CommentWidget
-  datetime_datelist                    Drupal\datetime\Plugin\Field\FieldWidget\DateTimeDatelistWidget
-  datetime_default                     Drupal\datetime\Plugin\Field\FieldWidget\DateTimeDefaultWidget
-  datetime_timestamp                   Drupal\Core\Datetime\Plugin\Field\FieldWidget\TimestampDatetimeWidget
-  email_default                        Drupal\Core\Field\Plugin\Field\FieldWidget\EmailDefaultWidget
-...
-
-# Display info about field.formatter plugin
-drupal dpl field.formatter
-
- -------------------------------- -------------------------------------------------------------------------------------
-  Plugin ID                        Plugin class
- -------------------------------- -------------------------------------------------------------------------------------
-  author                           Drupal\user\Plugin\Field\FieldFormatter\AuthorFormatter
-  basic_string                     Drupal\Core\Field\Plugin\Field\FieldFormatter\BasicStringFormatter
-  boolean                          Drupal\Core\Field\Plugin\Field\FieldFormatter\BooleanFormatter
-...
-
-  datetime_custom                  Drupal\datetime\Plugin\Field\FieldFormatter\DateTimeCustomFormatter
-  datetime_default                 Drupal\datetime\Plugin\Field\FieldFormatter\DateTimeDefaultFormatter
-  datetime_plain                   Drupal\datetime\Plugin\Field\FieldFormatter\DateTimePlainFormatter
-  datetime_time_ago                Drupal\datetime\Plugin\Field\FieldFormatter\DateTimeTimeAgoFormatter
-...
-
+### Drush Field Commands
+```
+drush | grep field:
+field:                                                                                                                          
+  field:base-info (fbi)                                  List all base fields of an entity type                                 
+  field:base-override-create (bfoc)                      Create a new base field override                                       
+  field:create (fc)                                      Create a new field                                                     
+  field:delete (fd)                                      Delete a field                                                         
+  field:formatters                                       Lists field formatters.                                                
+  field:info (fi)                                        List all configurable fields of an entity bundle                       
+  field:types                                            Lists field types.                                                     
+  field:widgets                                          Lists field widgets. 
 ```
 
 ### Field CRUD
