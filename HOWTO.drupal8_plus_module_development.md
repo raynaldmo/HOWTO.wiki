@@ -266,7 +266,7 @@ drush gen event-subscriber
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
 * [d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
 * Plugins provide a standardized way of -
-  * Extending core or module functionality
+  * Extending Drupal core or Drupal module functionality
     * Example: Create a custom block or Create a new Views filter
   * Adding some new functionality
     * Example: [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links) contrib  
