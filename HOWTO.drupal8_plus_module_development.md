@@ -159,8 +159,7 @@ Table of Contents
 * [Drupal API Reference](https://api.drupal.org/api/drupal)   
   
 ## Creating Modules
-* [Drupal.org | Creating custom modules](https://www.drupal.org/docs/8/creating-custom-modules) 
-* [Drupal.org | Basic module building tutorial | Lorem Ipsum Generator](https://www.drupal.org/docs/creating-custom-modules/step-by-step-tutorial/tutorial-introduction)
+* [Drupal.org | Creating modules](https://www.drupal.org/docs/develop/creating-modules) 
 * [Drupalize.me | Coding Standards](https://drupalize.me/tutorial/what-are-drupal-code-standards)
 * [Core version requirements](https://www.drupal.org/node/3070687)
 * [Change records for Drupal core](https://www.drupal.org/list-changes/drupal)
