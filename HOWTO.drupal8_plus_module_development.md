@@ -177,8 +177,7 @@ drush gen module --destination=modules/custom/<optional_subdir_under_custom>
 ## Routing (and Controllers)
 * [Routing System](https://www.drupal.org/docs/drupal-apis/routing-system) 
 * [Routing API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Routing%21routing.api.php/group/routing/8.4.x)  
-* ControllerBase class provides useful helper methods
- * keyValue() for key-value storage
+* [Drupalize.me | Overview: Routes, Controllers, and Responses](https://drupalize.me/tutorial/overview-routes-controllers-and-responses?p=3134)
 
 ## Annotations
 * [Annotations](https://drupalize.me/tutorial/annotations?p=2766)  
