@@ -961,9 +961,9 @@ hook_entity_info()
   * or find entities created by a particular author, 
   * or locate some content based on a particular set of criteria
   * etc.
-Rather than querying the database directly, use EntityQuery to make things a bit easier
+Rather than querying the database directly, use ```EntityQuery``` to make things a bit easier
+* Example 1 - Get content nodes
 ```
-// ex 1 - Get content nodes from a query
 /** @var \Drupal\Core\Entity\Query\QueryInterface $query */
 $query = \Drupal::entityQuery('node')->condition('type', 'article');
 $ids = $query->execute();
@@ -985,8 +985,8 @@ foreach ($nodes as $n) {
 }
 
 ```
+* Example 2 -  Load content entities
 ```
-// ex 2 -  Loading content entities
 // Returns array of EntityInterface objects (in this case NodeInterface)
 /** @var \Drupal\node\NoteInterface $nodes */
 $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($ids);
@@ -999,8 +999,8 @@ $node = \Drupal::entityTypeManager()->getStorage('node')->load(array_shift($id))
 /** @var \Drupal\node\NoteInterface $nodes */
 $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'article']);
 ```
+* Example 3 - Reading content entities
 ```
-// ex 3 - Reading content entities
 //  Get node with id 3 - Use a _query_ to get the $id of the node you're interested in
 /** @var \Drupal\node\Entity\Node $node */
 $node = Node::load(3); // $id = 3
@@ -1015,9 +1015,8 @@ $body = $node->get('body');
 // This gets the node body field
 $value = $body->value;
 ```
-
+* Example 4 -  Creating content entities
 ```
-// ex 4 -  Creating content entities
 $values = [
   'type' => 'article',
   'title' => 'My title'
@@ -1029,8 +1028,8 @@ $node->set('field_custom', 'some text');
 $node->save();
 
 ```
+* Example 5 -  Rendering content entities
 ```
-// ex 5 -  Rendering content entities
 // Get NodeInterface object $node
 ...
 /** @var NodeViewBuilder $builder */
@@ -1040,8 +1039,8 @@ $builder = \Drupal::entityTypeManager()->getViewBuilder('node');
 // Convert to render array
 $build = $builder->view($node);
 ```
+* Example 6 - Rendering content entities using theme hook
 ```
-// ex 6 - Rendering content entities using theme hook
 // The steps are:
 * Define a theme hook with variables
 * Query and load entities
@@ -1049,8 +1048,8 @@ $build = $builder->view($node);
 * Create a render array that uses the theme hook
 
 ```
+* Example 7 - ```hook_entity_view()```
 ```
-// ex 7 - hook_entity_view()
 function module_name_entity_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode) {
   if ($entity->getEntityTypeId() == 'node' && $view_mode == 'full') {
     $build['disclaimer'] = [
