@@ -414,13 +414,15 @@ legacy and/or procedural code that can't use constructor injection or setter met
   * Defined in ```<module_name>.links.menu.yml``` file
 * Local tasks (also known as _Tabs_)
   * Used to group together related links on a page 
-    * Example: _Content, Files, Media_ tabs on /admin/content
+    * Examples
+      * Content, Files, Media tabs at ```/admin/content```
+      * View, Edit, Delete, Revisions tabs at ```/node/{node}```
   * Defined in ```<module_name>.links.task.yml``` file
   * Can be altered using ```hook_menu_local_tasks_alter()```
 * Local actions
   * Local actions are links that relate to a given route 
   * Used for operations
-    * Example: _+Add content button_ on /admin/content is an 'Action' link.
+    * Example: _+Add content button_ on ```/admin/content``` is an 'Action' link.
   * Defined in ```<module_name>.links.action.yml``` file
   * Can be altered using ```hook_menu_local_actions_alter()```
 * Contextual links 
