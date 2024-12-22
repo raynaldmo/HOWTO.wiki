@@ -1215,6 +1215,22 @@ $contact_name = $node->get('field_vendor_contact_name')->value;
 
 $title = $node->getTitle();
 ```
+* Updating field values
+```
+// After loading an entity by its type, use set() to modify field values, then save() to update the database
+// Load an entity of type 'node' with an ID of 1.
+$node = \Drupal::entityTypeManager()->getStorage('node')->load(1);
+// Set the value of the desired field 
+$node->set('field_vendor_contact_name', "tester");
+// Save the new value to the database.
+try {
+  $node->save();
+}
+catch (EntityStorageException $exception) {
+  // Handle the error.
+}
+```
+
 ## Update API
 * [Update API](https://www.drupal.org/docs/8/api/update-api)  
 * [Hook Update Deploy Tools](https://www.drupal.org/project/hook_update_deploy_tools)  
