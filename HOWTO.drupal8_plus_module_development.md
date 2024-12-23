@@ -929,7 +929,7 @@ hook_entity_info()
 ```
 ## Entity API (D8+)
 * [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api)      
-* [Drupalize.me | Drupal 8 Entity API](https://drupalize.me/tutorial/entity-api-overview?p=2792)
+* [Drupalize.me | Entity API Overview](https://drupalize.me/tutorial/entity-api-overview?p=2792)
 * [Drupal 8 Entity API cheat sheet](https://gist.github.com/msankhala/d93ca2d0307a122e2df7512a60403c81)
 * [EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)  
 * The Entity API provides a way to manage data with minimal code
@@ -978,7 +978,7 @@ $blogs = [
 ];
 
 // Load the complete entity objects using the entity type manager service
-$nodes = $this->entityTypeManager->getStorage($entity_type)->loadMultiple($blogs);
+$nodes = $this->entityTypeManager->getStorage('node')->loadMultiple($blogs);
 
 foreach ($nodes as $node) {
   // do something with $node
