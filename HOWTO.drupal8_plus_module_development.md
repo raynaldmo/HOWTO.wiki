@@ -955,7 +955,8 @@ hook_entity_info()
   and abstraction from storage / database details
 * Use EntityTypeManager and [QueryInterface](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21Query%21QueryInterface.php/interface/QueryInterface/11.x) for CRUD operations
 ```
-/ Using EntityTypeManager service with dependency injection.
+// Using EntityTypeManager service with dependency injection
+$entity_type = 'node';
 $query = $this->entityTypeManager->getStorage($entity_type)->getQuery();
 
 // Using the Drupal global service.
