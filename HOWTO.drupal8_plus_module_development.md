@@ -953,7 +953,7 @@ hook_entity_info()
 * Entity queries are the standard method for retrieving, filtering, and sorting lists of entities
 * Entity queries work seamlessly with Drupal's entity system, including support for access control 
   and abstraction from storage / database details
-* Use EntityTypeManager and [QueryInterface](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21Query%21QueryInterface.php/interface/QueryInterface/11.x)Query for CRUD operations
+* Use EntityTypeManager and [QueryInterface](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21Query%21QueryInterface.php/interface/QueryInterface/11.x) for CRUD operations
 ```
 / Using EntityTypeManager service with dependency injection.
 $query = $this->entityTypeManager->getStorage($entity_type)->getQuery();
@@ -978,8 +978,9 @@ $blogs = [
 
 // Load the complete entity objects using the entity type manager service
 $nodes = $this->entityTypeManager->getStorage($entity_type)->loadMultiple($blogs);
+
 foreach ($nodes as $node) {
-  // do somethigng with $node
+  // do something with $node
 }
 ```
 
