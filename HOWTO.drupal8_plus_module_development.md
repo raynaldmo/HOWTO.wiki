@@ -928,11 +928,10 @@ hook_entity_info()
 // Classes
 ```
 ## Entity API (D8+)
-* [Entity API](https://www.drupal.org/docs/8/api/entity-api)  
-* [Entity API (api.drupal.org)](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_api/8.4.x)  
-* [Entity CRUD, editing, and view hooks](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21entity.api.php/group/entity_crud/8.4.x)    
-* [Drupal 8 Entity API (drupalize.me)](https://drupalize.me/tutorial/entity-api-overview?p=2792)  
-* [Entity routing via YAML or via a routing provider is ambiguous in docs](https://www.drupal.org/node/2801409) 
+* [Entity API](https://www.drupal.org/docs/drupal-apis/entity-api)      
+* [Drupalize.me | Drupal 8 Entity API](https://drupalize.me/tutorial/entity-api-overview?p=2792)
+* [Drupal 8 Entity API cheat sheet](https://gist.github.com/msankhala/d93ca2d0307a122e2df7512a60403c81)
+* [EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)  
 * The Entity API provides a way to manage data with minimal code
 * The Entity API abstracts direct database access
   * Provides methods for performing CRUD (Create, Read, Update, Delete) operations on entities
@@ -944,22 +943,46 @@ hook_entity_info()
   * ```ConfigEntityStorage``` class interacts with the Configuration management system to load/save/delete config entities
 * Entity API integrates seamlessly with the multilingual system to bring fully translatable content and configuration entities
 * D8+ entity API is more robust than D7 - offers a layer that reduces the need to query the database directly
+* See ```entity.api.php``` for Entity related hooks
 
 ### Entity CRUD
-* [EntityManager has been split into 11 classes](https://www.drupal.org/node/2549139)
-* [QueryInterface API](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21Query%21QueryInterface.php/interface/QueryInterface/9.0.x)
-* Use ```entity_type.manager``` service  (```Drupal\Core\Entity\EntityTypeManager```) for CRUD operations
-* See ```entity.api.php``` for entity related hooks
-* Use [Drupal 8 Entity API cheat sheet](https://gist.github.com/msankhala/d93ca2d0307a122e2df7512a60403c81) for example CRUD operations
+* [Drupalize.me | Entity Queries](https://drupalize.me/tutorial/concept-entity-queries?p=3243)
 * [EntityQuery Examples](https://www.drupaleasy.com/blogs/ultimike/2020/07/entityquery-examples-everybody)
 * [More EntityQuery Examples](https://drupalsun.com/zhilevan/2017/01/14/query-drupal-8-entityquery#)
 * [BUG | Drupal 8: convert node id from string to integer](https://stackoverflow.com/questions/64139601/drupal-8-convert-node-id-from-string-to-integer)
-* When needed to - 
-  * display a list of nodes, 
-  * or find entities created by a particular author, 
-  * or locate some content based on a particular set of criteria
-  * etc.
-Rather than querying the database directly, use ```EntityQuery``` to make things a bit easier
+* Entity queries are the standard method for retrieving, filtering, and sorting lists of entities
+* Entity queries work seamlessly with Drupal's entity system, including support for access control 
+  and abstraction from storage / database details
+* Use EntityTypeManager and [QueryInterface](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21Query%21QueryInterface.php/interface/QueryInterface/11.x)Query for CRUD operations
+```
+/ Using EntityTypeManager service with dependency injection.
+$query = $this->entityTypeManager->getStorage($entity_type)->getQuery();
+
+// Using the Drupal global service.
+$query = \Drupal::entityQuery($entity_type);
+```
+* Example Query
+```
+$blogs = $query
+  ->accessCheck(TRUE)
+  ->condition('type', 'blog')
+  ->condition('status', 1)
+  ->sort('created', 'DESC')
+  ->execute();
+
+// Queries return an array of entity IDs
+$blogs = [
+  8 => '5',
+  9 => '6',
+];
+
+// Load the complete entity objects using the entity type manager service
+$nodes = $this->entityTypeManager->getStorage($entity_type)->loadMultiple($blogs);
+foreach ($nodes as $node) {
+  // do somethigng with $node
+}
+```
+
 * Example 1 - Get content nodes
 ```
 /** @var \Drupal\Core\Entity\Query\QueryInterface $query */
