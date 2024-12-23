@@ -1078,6 +1078,10 @@ are manipulate via a REST web service
   * A node (Page, Article etc.) title has a built in constraint that it can't be empty
   * An application may want to specify a minimum length for a node title
 * Entity data is validated by various Validators (also _Plugins_) - validator runs when attempting to store data
+* Generate Constraint Plugin
+```
+drush gen constraint
+```
 
 ### Configuration Entities CRUD
 * Examples
