@@ -955,6 +955,7 @@ hook_entity_info()
 * Entity queries work seamlessly with Drupal's entity system, including support for access control 
   and abstraction from storage / database details
 * Use EntityTypeManager and [QueryInterface](https://api.drupal.org/api/drupal/core%21lib%21Drupal%21Core%21Entity%21Query%21QueryInterface.php/interface/QueryInterface/11.x) for CRUD operations
+* [Entities are now rendered by a view builder](https://www.drupal.org/node/1819308)
 ```
 // Using EntityTypeManager service with dependency injection
 $entity_type = 'node';
