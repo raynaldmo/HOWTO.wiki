@@ -333,7 +333,7 @@ drush gen event-subscriber
   * Cache handling
   * Reading configuration
 
-```bash
+```
   # get list of services use Devel module
   drush devel:service
 ```
@@ -390,6 +390,7 @@ class AnotherExampleService {
   * keyvalue
 * class ```Drupal``` is available as a static service container wrapper for 
 legacy and/or procedural code that can't use constructor injection or setter method injection
+  * Example: ```\Drupal::getContainer()->get('service_name')``` OR shortcut method ```\Drupal::service('service_name')```
   * Example: ```\Drupal::logger('module_name')->notice('Message using from global logger')```
 
 ## Menus
