@@ -1054,14 +1054,14 @@ $node->save();
 ```
 * Example 5 -  Rendering content entities using EntityViewBuilder
 ```
-// Get NodeInterface object $node
-...
-/** @var NodeViewBuilder $builder */
-$builder = \Drupal::entityTypeManager()->getViewBuilder('node');
-...
+// Get $nid with query
+....
+$node = \Drupal::entityTypeManager()->getStorage('node')->load($nid);
+$view_mode = 'teaser';
 
-// Convert to render array
-$build = $builder->view($node);
+// View builders convert entity objects to renderable arrays
+$build = \Drupal::entityTypeManager()->getViewBuilder('node')->view($node, $view_mode);
+
 ```
 * Example 6 - Rendering content entities using theme hook
 ```
