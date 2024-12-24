@@ -1052,7 +1052,7 @@ $node->set('field_custom', 'some text');
 $node->save();
 
 ```
-* Example 5 -  Rendering content entities
+* Example 5 -  Rendering content entities using EntityViewBuilder
 ```
 // Get NodeInterface object $node
 ...
