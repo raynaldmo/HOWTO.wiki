@@ -798,7 +798,7 @@ drush cget system.site name
 * [Knowing when to use content types and when to use custom entities](https://shomeya.com/articles/knowing-when-to-use-content-types-and-when-to-use-custom-entities)
 * [Entity Construction Kit (ECK)](https://www.drupal.org/project/eck)
 * Drupal refers to website content (pages, articles, comments, taxonomy terms, images, users and other site visible data)  
-  and configuration (site settings, content types, views etc.) as _Entities_
+  and configuration (site settings, content types, views etc.) as _**Entities**_
 * Content data are _**Content Entities**_
 * Configuration data are _**Configuration Entities**_
 * Fields (text, HTML markup, date, email, number, image, file, list etc.) can be added to content Entities 
