@@ -194,7 +194,7 @@ drush gen module --destination=modules/custom/<optional_subdir_under_custom>
 ## PHP Attributes
 * [Attribute-based plugins](https://www.drupal.org/docs/drupal-apis/plugin-api/attribute-based-plugins)
 * [PHP Attributes for Drupal Plugins](https://drupalize.me/blog/php-attributes-drupal-plugins)
-* PHP attributes (introduced in PHP 8.0 are a native PHP feature that allows metadata to be attached  
+* PHP attributes (introduced in PHP 8.0) are a native PHP feature that allows metadata to be attached  
   to classes, methods, and properties in a structured manner
 * Prior to Drupal 10.2, the Plugin system used (Symfony Doctrine) Annotations to accomplish the same  
   thing that PHP attributes are used for now
