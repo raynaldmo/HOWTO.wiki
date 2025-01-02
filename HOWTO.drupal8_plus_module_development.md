@@ -265,16 +265,16 @@ drush gen event-subscriber
 * [Custom Plugin Types](https://www.sitepoint.com/drupal-8-custom-plugin-types/)
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
 * [d8dev - celebrate module (Example Text format filter Plugin)](https://bitbucket.org/raynaldmo/d8dev/src/94bf106592b4366a51450deac6500ae434d8c5f1/modules/custom/miscellaneous/celebrate/?at=master)
-* Plugins provide a standardized way of -
-  * Extending Drupal core or Drupal module functionality
-    * Example: Create a custom block or Create a new Views filter
-  * Adding some new functionality
-    * Example: [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links) contrib  
-      uses Plugins to support different Icon sets
-* Before Plugins, there was no standardized way of implementing new or extending functionality / components -  
-  this led to module developers implementing their own solutions
+* Plugins provide a modular and standardized way of extending Drupal core or Drupal module functionality
+  * Example: Plugins are used to create custom block, create a new views filter, create a new field type and  
+    much more
+* Plugins also provide a modular way for implementing new, custom functionality
+  * Example: [Social Media Links Block and Field](https://www.drupal.org/project/social_media_links) contrib module  
+    uses Plugins to support different Icon sets
+* Before Plugins, there was no standardized way of implementing new or extending functionality - 
+  This led to module developers implementing their own solutions
 * In D6/D7 ```hook_info()``` was sometimes used for this purpose - this solution wasn't extensible though
-* If a certain functionality needs user configuration, a _**Plugin**_ should be used. otherwise a _**Service**_ may be
+* If a certain functionality needs _user configuration_, a _**Plugin**_ should be used. otherwise a _**Service**_ may be
   more appropriate
 * Drupal components that use Plugins
   * Blocks
