@@ -302,6 +302,67 @@ drush gen event-subscriber
   * Menu local task: Define a local task. For example, edit tabs on content pages
   * Views field: Add a new field option to Views
 
+#### Get list of all Plugins
+```
+drush ev 'foreach (\Drupal::getContainer()->getServiceIds() as $id) { $a[$id] = is_object(\Drupal::service($id)) ? get_class(\Drupal::service($id)) : ""; } dump($a);' | grep plugin
+
+  "plugin.manager.config_action" => "Drupal\Core\Config\Action\ConfigActionManager"
+  "plugin.manager.link_relation_type" => "Drupal\Core\Http\LinkRelationTypeManager"
+  "plugin_form.factory" => "Drupal\Core\Plugin\PluginFormFactory"
+  "plugin.manager.entity_reference_selection" => "Drupal\Core\Entity\EntityReferenceSelection\SelectionPluginManager"
+  "plugin.manager.block" => "Drupal\Core\Block\BlockManager"
+  "plugin.manager.field.field_type" => "Drupal\Core\Field\FieldTypePluginManager"
+  "plugin.manager.field.field_type_category" => "Drupal\Core\Field\FieldTypeCategoryManager"
+  "plugin.manager.field.widget" => "Drupal\Core\Field\WidgetPluginManager"
+  "plugin.manager.field.formatter" => "Drupal\Core\Field\FormatterPluginManager"
+  ...
+  "plugin.manager.image.effect" => "Drupal\image\ImageEffectManager"
+  ...
+```
+#### Get all image effect plugins
+```
+drush ev "dump(\Drupal::service('plugin.manager.image.effect')->getDefinitions())"
+^ array:7 [
+  "image_crop" => array:5 [
+    "class" => "Drupal\image\Plugin\ImageEffect\CropImageEffect"
+    "provider" => "image"
+    "id" => "image_crop"
+    "label" => Drupal\Core\StringTranslation\TranslatableMarkup^ {#2694
+      #string: "Crop"
+      #arguments: []
+      #translatedMarkup: null
+      #options: []
+      #stringTranslation: null
+    }
+    "description" => Drupal\Core\StringTranslation\TranslatableMarkup^ {#2695
+      #string: "Resizing will make images an exact set of dimensions. This may cause images to be stretched or shrunk disproportionately."
+      #arguments: []
+      #translatedMarkup: null
+      #options: []
+      #stringTranslation: null
+    }
+  ]
+  "image_scale_and_crop" => array:5 [
+    "class" => "Drupal\image\Plugin\ImageEffect\ScaleAndCropImageEffect"
+    "provider" => "image"
+    "id" => "image_scale_and_crop"
+    "label" => Drupal\Core\StringTranslation\TranslatableMarkup^ {#2696
+      #string: "Scale and crop"
+      #arguments: []
+      #translatedMarkup: null
+      #options: []
+      #stringTranslation: null
+    }
+    "description" => Drupal\Core\StringTranslation\TranslatableMarkup^ {#2697
+      #string: "Scale and crop will maintain the aspect-ratio of the original image, then crop the larger dimension. This is most useful for creating perfectly square thumbnails without stretching the image."
+      #arguments: []
+      #translatedMarkup: null
+      #options: []
+      #stringTranslation: null
+    }
+  ]
+...
+```
 #### Creating a new Plugin Type
 * Create a plugin manager, and define it as a service (in service container)
 * Choose a discovery method. PHP attributes (new default), Annotations (previous default) or YAML file
