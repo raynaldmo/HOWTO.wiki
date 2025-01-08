@@ -286,7 +286,9 @@ drush gen event-subscriber
   * Views fields, filters, sorting
 * Plugin System Components
   * Plugin type: Categories for plugins; for example, blocks or field formatters
-  * Plugin manager: A service for discovering and instantiating plugins of a specific plugin type
+  * Plugin manager: Defines how the plugins of a particular type will be _discovered_ and _instantiated_
+    * Creating a nee plugin manager defines a new plugin type
+    * Plugin managers are _services_ generally prefixed with ```plugin.manager.*```
   * Plugin (or Plugin instance): An individual unit of functionality (One Block, One Field Formatter, One Image effect)
   * Plugin consumer: Custom code that leverages the functionality provided by plugins
 * Example use case: Image Styles
