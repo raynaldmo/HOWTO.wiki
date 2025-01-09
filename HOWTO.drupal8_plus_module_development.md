@@ -1768,10 +1768,14 @@ function MODULE_theme_suggestions_salutation_message_alter(&$suggestions, $varia
 * [Ajax Forms](https://www.drupal.org/docs/drupal-apis/javascript-api/ajax-forms)
 * [How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
 
-## Caching
+## Caching & Cache API
 * [Drupalize.me | Caching](https://drupalize.me/tutorial/concept-caching?p=3244)
 * [Video | Understanding Caching for Drupal 8](https://youtu.be/6u4ziltJXFI)
 * [Video | Rendering & caching: a journey through the layers](https://www.youtube.com/watch?v=MQGUzubY35I)
+* [Cache API](https://www.drupal.org/docs/8/api/cache-api/cache-api)
+* The Cache API handles the creation, storage, and invalidation of cached data
+* Typically only custom modules will need to explicitly add cacheability metadata to render arrays  
+or otherwise use the Cache API
 ### Why Caching ?
 * Assembling and rendering all components of a typical page involves a lot of steps before the final HTML/CSS/JS is produced
 * Caching stores (in database or other storage) the final HTML/CSS/JS of a page and delivers it to a user without  
@@ -1844,12 +1848,6 @@ would need to be re-rendered / re-constructed
 * Max-age set to 0 means content / item is never cached
 * Max-age set to -1 (CACHE_PERMANENT) means cacheable forever - content will only ever be invalidated due to cache tags  
 See [Cacheability of render arrays](https://www.drupal.org/docs/drupal-apis/render-api/cacheability-of-render-arrays) for cache tag example
-
-### Cache API
-* [Cache API](https://www.drupal.org/docs/8/api/cache-api/cache-api)
-* The Cache API handles the creation, storage, and invalidation of cached data
-* Typically only custom modules will need to explicitly add cacheability metadata to render arrays  
-or otherwise use the Cache API
 
 #### Classes and Interfaces
 * ```CacheBackendInterface``` - interface for cache implementations
