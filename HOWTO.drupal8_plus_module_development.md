@@ -262,6 +262,8 @@ drush gen event-subscriber
 * [ Drupalize.me | Hooks, Plugins and Events](https://drupalize.me/tutorial/what-are-hooks)  
 * [Drupal 8: Hooks, Events, and Event Subscribers](https://www.daggerhart.com/drupal-8-hooks-events-event-subscribers/?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_329_03_08_2018)  
 * [Custom Plugin Types](https://www.sitepoint.com/drupal-8-custom-plugin-types/)
+* [Using Drupal 8 Plugin Derivatives](https://www.sitepoint.com/tutorial-on-using-drupal-8-plugin-derivatives-effectively/)
+* [Dynamic menu links in Drupal 8 with plugin derivatives](https://www.webomelette.com/dynamic-menu-links-drupal-8-plugin-derivatives)
 * [Adding CKEditor plugins to Drupal 8](http://activelamp.com/blog/drupal/drupal8-ckeditor-plugin/)  
 * Plugins provide a modular and standardized way of extending Drupal core or Drupal module functionality
   * Example: Plugins are used to create custom block, create a new views filter, create a new field type and  
@@ -281,7 +283,7 @@ drush gen event-subscriber
   * Image manipulation effects
   * Entity types
   * Field types, field widgets, and field formatters
-  * Navigation menu items
+  * Menu Links
   * CKEditor Text filters
   * Views fields, filters, sorting
 * Plugin System Components
