@@ -1815,6 +1815,11 @@ having to re-construct the page
   * Caches parts of pages that can be served to all users and handles dynamic content that depends on a context separately
   * Core module enabled by default
 
+### Cache Backend Services
+* A cache backend service (```cache.default``` and others) interacts with cache storage
+* A cache service can be used to cache custom data (from slow/expensive operations ) or interact with cache bins programmatically
+* See [To use the Cache API](https://api.drupal.org/api/drupal/core%21core.api.php/group/cache/10)
+
 ### Cacheability Metadata 
 * [Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
 * [Drupal 9: Debugging Cache Problems With The Cache Review Module](https://www.hashbangcode.com/article/drupal-9-debugging-cache-problems-cache-review-module?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_554_09_22_2022)
@@ -1856,7 +1861,7 @@ See [Cacheability of render arrays](https://www.drupal.org/docs/drupal-apis/rend
 * ```CacheableDependencyInterface``` 
 * ```RefinableCacheableDependencyInterface``` 
 
-### Cacheability Metadata in Render Arrays
+#### Cacheability Metadata in Render Arrays
 * [Common max-age Pitfalls When Working with Drupal's Page Cache](https://www.lullabot.com/articles/common-max-age-pitfalls-with-drupal-cache)
 * [Bubbling of elements' max-age to the page's headers and the page cache](https://www.drupal.org/node/2352009)
 * [Drupal 8 Add Cache Metadata to Render Arrays](https://weknowinc.com/blog/drupal-8-add-cache-metadata-render-arrays)
@@ -1901,7 +1906,7 @@ $build = [
 // 'max-age' => 0, // never cache
 ...
 ```
-### Placeholders and Lazy Building
+#### Placeholders and Lazy Building
 * Auto-placeholdering is the process by which Drupal identifies the render arrays that cannot  
 or should not be cached for the reasons we mentioned before, and replaces them with a placeholder
 * The placeholder is then replaced at the very last possible moment while allowing the rest of the  
