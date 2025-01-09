@@ -1769,6 +1769,7 @@ function MODULE_theme_suggestions_salutation_message_alter(&$suggestions, $varia
 * [How to build a simple form using AJAX in Drupal 8](http://valuebound.com/resources/blog/how-to-build-a-simple-form-using-ajax-drupal-8)  
 
 ## Caching
+* [Drupalize.me | Caching](https://drupalize.me/tutorial/concept-caching?p=3244)
 * [Video | Understanding Caching for Drupal 8](https://youtu.be/6u4ziltJXFI)
 * [Video | Rendering & caching: a journey through the layers](https://www.youtube.com/watch?v=MQGUzubY35I)
 ### Why Caching ?
