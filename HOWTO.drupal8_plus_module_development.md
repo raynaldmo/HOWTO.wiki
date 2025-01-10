@@ -1865,13 +1865,10 @@ See [Cacheability of render arrays](https://www.drupal.org/docs/drupal-apis/rend
 * [Common max-age Pitfalls When Working with Drupal's Page Cache](https://www.lullabot.com/articles/common-max-age-pitfalls-with-drupal-cache)
 * [Bubbling of elements' max-age to the page's headers and the page cache](https://www.drupal.org/node/2352009)
 * [Drupal 8 Add Cache Metadata to Render Arrays](https://weknowinc.com/blog/drupal-8-add-cache-metadata-render-arrays)
-* Whenever custom code outputs a _render array_ use the ```#cache``` property to define the  
-  cacheability of the content
-* This includes -
-  * cache context
-  * cache tags
-  * max-age
-* The ```#cache``` property can be added to custom block, page controller etc. _render array_ output
+* Whenever custom code outputs a _render array_ use the ```#cache``` property to define the cacheability of the content
+* The render array ```#cache``` property is used to define the _cache context_, _cache tags_, and _max-age_ of an  
+  element and its children
+* The ```#cache``` property can be added to any render array output (from custom block, page controller etc.)
 ```
 // Example 1: Add cache tag to a render array
 ...
