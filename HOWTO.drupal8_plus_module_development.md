@@ -1820,6 +1820,13 @@ having to re-construct the page
 * A cache service can be used to cache custom data (from slow/expensive operations ) or interact with cache bins programmatically
 * See [To use the Cache API](https://api.drupal.org/api/drupal/core%21core.api.php/group/cache/10)
 
+#### Classes and Interfaces
+* ```CacheBackendInterface``` - interface for cache implementations
+  * Default back-end is ```DatabaseBackend``` - cached data is stored in the database
+* ```CacheableMetadata``` - represents cache metadata and methods to apply that metadata to a render array
+* ```CacheableDependencyInterface``` 
+* ```RefinableCacheableDependencyInterface``` 
+
 ### Cacheability Metadata 
 * [Drupal 8: Quick Handbook On Cache API](https://www.axelerant.com/resources/team-blog/drupal-8-quick-handbook-on-cache-api)  
 * [Drupal 9: Debugging Cache Problems With The Cache Review Module](https://www.hashbangcode.com/article/drupal-9-debugging-cache-problems-cache-review-module?utm_source=The+Weekly+Drop&utm_medium=email&utm_campaign=The_Weekly_Drop_Issue_554_09_22_2022)
@@ -1841,6 +1848,7 @@ would need to be re-rendered / re-constructed
 * Cache tags (if desired) will need to be explicitly added to render arrays (via ```#cache``` key) in custom code / custom module
 
 #### Cache Contexts
+* [Cache contexts](https://www.drupal.org/docs/drupal-apis/cache-api/cache-contexts)
 * Allows a different version of a particular piece of content to be cached based on a certain _context_
 * Context (or circumstances) can be:
   * Anonymous vs authenticated user
@@ -1849,17 +1857,11 @@ would need to be re-rendered / re-constructed
   * _TBD: What are some other contexts ?_
 
 #### Cache Max-age
+* [Cache max-age](https://www.drupal.org/docs/drupal-apis/cache-api/cache-max-age)
 * Cached content / item is valid for a certain period of time, 1hr,  24hrs etc.
 * Max-age set to 0 means content / item is never cached
 * Max-age set to -1 (CACHE_PERMANENT) means cacheable forever - content will only ever be invalidated due to cache tags  
 See [Cacheability of render arrays](https://www.drupal.org/docs/drupal-apis/render-api/cacheability-of-render-arrays) for cache tag example
-
-#### Classes and Interfaces
-* ```CacheBackendInterface``` - interface for cache implementations
-  * Default back-end is ```DatabaseBackend``` - cached data is stored in the database
-* ```CacheableMetadata``` - represents cache metadata and methods to apply that metadata to a render array
-* ```CacheableDependencyInterface``` 
-* ```RefinableCacheableDependencyInterface``` 
 
 #### Cacheability Metadata in Render Arrays
 * [Common max-age Pitfalls When Working with Drupal's Page Cache](https://www.lullabot.com/articles/common-max-age-pitfalls-with-drupal-cache)
