@@ -1844,7 +1844,7 @@ would need to be re-rendered / re-constructed
   * node:article - clear from cache if article content type changes
   * node:1 - clear from cache id node 1 changes
   * node:list - clear from cache if any node has been updated - common cache tag for views
-* Cache tags are automatically provided by _Entities_ 
+* **Cache tags are automatically provided by Entities**
 * Cache tags (if desired) will need to be explicitly added to render arrays (via ```#cache``` key) in custom code / custom module
 
 #### Cache Contexts
