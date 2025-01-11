@@ -41,6 +41,14 @@ brew install drud/ddev/ddev
 ```
 ddev poweroff && brew upgrade drud/ddev/ddev
 ```
+* Update to a specific version
+```
+# If previous version was installed by Homebrew
+brew unlink ddev
+
+# Install specific version
+curl -fsSL https://ddev.com/install.sh | bash -s v1.24.1
+```
 ## Tips
 * Update / Change database
 ```
