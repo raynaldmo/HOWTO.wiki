@@ -222,7 +222,6 @@ Table of Contents
 
 # JavaScript
 * A complete JavaScript implementation is made up of
-
 1. The core (ECMAScript)
 2. Document Object Model (DOM)
 3. Browser Object Model (BOM)
