@@ -268,16 +268,13 @@ modified
   * Null
   * Symbol
   * BigInt
-
 * _**Any value that isn’t one of the primitive data types is an object**_
   * This includes 
     * Arrays  ```[]```
     * Object Literals ```{}```
     * Functions ```function() {}```
-
 * Because of _loose typing_, there needs to be a way to determine data type
 * Use ```typeof``` operator to determine a data type
-
 ```
 typeof undefined;    // 'undefined'
 typeof null;         // 'object'
