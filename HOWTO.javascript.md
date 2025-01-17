@@ -221,10 +221,10 @@ Table of Contents
 
 
 # JavaScript
-* A complete JavaScript implementation is made up of
-1. The core (ECMAScript)
-1. Document Object Model (DOM)
-1. Browser Object Model (BOM)
+A complete JavaScript implementation is made up of  
+* The core (ECMAScript)
+* Document Object Model (DOM)
+* Browser Object Model (BOM)
 
 1. ECMAScript/ECM-262 describes the JavaScript language
 * syntax
