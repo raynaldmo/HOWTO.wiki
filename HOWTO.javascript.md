@@ -374,11 +374,11 @@ console.log(x);               // 200
 
 ### ```let``` vs ```var``` keyword
 * Previous to JavaScript ES6, variables were declared using the keyword ```var```
-* Once a variable is declared using ```let``` it can't re-declare using ```var``` and
+* Once a variable is declared using ```let``` it can't re-declare using ```let``` or ```var``` and
 vice-versa
 ```
 let x = 100;
-let x = 100;   // ok
+let x = 100;   // Uncaught SyntaxError: Identifier 'x' has already been declared
 var x = 100;   // Uncaught SyntaxError: Identifier 'x' has already been declared
 const x = 100; // Uncaught SyntaxError: Identifier 'x' has already been declared
 
