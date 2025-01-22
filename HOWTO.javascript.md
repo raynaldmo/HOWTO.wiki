@@ -847,8 +847,9 @@ var b = !!12345;    // typeof b == 'boolean', b == true
 ##### Logical AND (&&)
 * Can be used with any operand type
 * Used as _'short circuit'_ operator
-* _If first value evaluates to false, second value is never evaluated_
-* _If first value evaluates to true, second value is evaluated_
+* If first value evaluates to false, second value is never evaluated
+* If first value evaluates to true, second value is evaluated
+* Overall, AND returns the first _**falsy**_ value or the last value if none were found
 ```
 let found = false;
 let res = found && undeclaredVariable;  // res == false
@@ -865,8 +866,9 @@ res = {} && "I am a string";    // res == "I am a string"
 
 ##### Logical OR (||)
 * Also can be used as _'short-circuit'_ operator
-* _If first operand evaluates to false, second operand is evaluated_
-* _If first operand evaluates to true, second operand is never evaluated_
+* If first operand evaluates to false, second operand is evaluated
+* If first operand evaluates to true, second operand is never evaluated
+* Overall, OR returns the first _**truthy**_ value or the last value if none were found
 ```
 // ex 1
 let someObj;
