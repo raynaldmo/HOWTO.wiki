@@ -881,6 +881,16 @@ someObj = { x : 1 };
 let obj = someObj || {};  
 obj;     // { x : 1 }
 ```
+#### Null Coelescing Operator ```??```
+* The result of ```a ?? b``` is:
+  * if a is not null or undefined, then a,
+  * otherwise b
+
+* ```??``` returns the first argument if it’s not null/undefined. Otherwise, the second one.
+* We can rewrite ```result = a ?? b``` using the operators that we already know, like this
+```
+result = (a !== null && a !== undefined) ? a : b;
+```
 
 #### Bitwise Operators ```~, &, | ^```
 * Bitwise operators work with operands as 32-bit integers
