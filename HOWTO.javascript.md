@@ -936,7 +936,7 @@ true < null;  // converts to 1 < 0, false
 
 ```
 let a = 0 || "4";  // a ==  "4"
-let b = 0 && "4";  // a == 0
+let b = 0 && "4";  // b == 0
 ```
 
 ## Reference Types
