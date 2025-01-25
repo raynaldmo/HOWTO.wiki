@@ -254,7 +254,7 @@ modified
 ## References
 * [Tools for Web Developers](https://developers.google.com/web/tools)
 * [The Modern JavaScript Tutorial](https://javascript.info/)
-* [JavaScript Basics Before You Learn React](https://dev.to/nsebhastian/javascript-basics-before-you-learn-react-38en#es6-classes)
+* [JavaScript Refresher for React Beginners – Key JS Concepts to Know](https://www.freecodecamp.org/news/javascript-refresher-for-react-beginners/)
 * [Can I use](https://caniuse.com/)
 
 ## Data Types
