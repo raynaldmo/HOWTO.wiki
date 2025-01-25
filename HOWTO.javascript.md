@@ -732,10 +732,8 @@ typeof z == 'undefined';  // true, z set to undefined
 * null usually represents an empty object pointer
 * When defining a variable meant to hold an object but value hasn't been
 assigned, set it to null
-
 * In general, values tend to be set to ```undefined``` by JavaScript
 whereas values are usually set to ```null``` manually (explicitly) by the programmer
-
 ```
 var obj = null;
 typeof obj;   // 'object';
