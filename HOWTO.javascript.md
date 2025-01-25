@@ -259,14 +259,14 @@ modified
 
 ## Data Types
 * In JavaScript all data types are objects or have an object representation
-* JavaScript has seven  _**primitive**_ data types
-  * String (UTF-16)
-  * Number
-  * Boolean
-  * Undefined
-  * Null
-  * Symbol
-  * BigInt
+* JavaScript has seven  _**primitive**_ data types and two complex data types
+  * string (UTF-16) - for strings, Javascript doesn't have a char type
+  * number - used for both integer and floating point numbers
+  * bigint - for integer numbers of arbitrary length
+  * boolean - for logical values ```true/false```
+  * undefined - a type with a single value ```undefined```, meaning "not assigned"
+  * null - a type with a single value ```null```, meaning "empty" or "does not exist"
+  * object and symbol - used for complex data structures
 * _**Any value that isn’t one of the primitive data types is an object**_
   * This includes 
     * Arrays  ```[]```
