@@ -259,7 +259,7 @@ modified
 
 ## Data Types
 * In JavaScript all data types are objects or have an object representation
-* JavaScript has seven  _**primitive**_ data types and two complex data types
+* JavaScript has seven  _**primitive**_ data types and two _**complex**_ data types
   * string (UTF-16) - for strings, Javascript doesn't have a char type
   * number - used for both integer and floating point numbers
   * bigint - for integer numbers of arbitrary length
