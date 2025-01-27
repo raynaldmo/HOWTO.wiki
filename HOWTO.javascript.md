@@ -1896,7 +1896,8 @@ user1 instanceof User;      // true
 ```
 
 #### Clone Object
-* Use ```JSON.stringify()``` and ```JSON.parse()```
+* Use ```Object.assign()``` or ```structuredClone()```
+* Can also use ```JSON.stringify()``` and ```JSON.parse()```
 ```
 // ex 1
 const obj = {
@@ -1916,6 +1917,7 @@ obj.o.fruit         // 'apples', proves obj1 is a clone of obj
 obj.o.f()           // 'fruit is apples'
 obj1.o.f()          // throws reference error, technique above doesn't work for functions
 ```
+
 ### Object ```prototype```
 * Use object ```constructor``` property , ```Object.getPrototypeOf()```  or 
 ```__proto__``` to get an object's prototype
