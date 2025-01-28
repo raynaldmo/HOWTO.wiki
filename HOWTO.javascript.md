@@ -4736,6 +4736,7 @@ typeof p1;      // "object"
 ```
 // ex 1
 function Person(name, age, job) {
+  // this = {} (implicitly)
   this.name = name;
   this.age = age;
   this.job = job;
@@ -4747,6 +4748,7 @@ function Person(name, age, job) {
   // this is wasteful code duplication
 
   this.sayName = () => console.log(this.name);
+  // return this; (implicitly)
 }
 
 let p1 = new Person("Ray", 53, "Web Developer");
