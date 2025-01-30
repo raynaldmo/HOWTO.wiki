@@ -716,8 +716,9 @@ if (message) {  // message is automatically converted to Boolean type
 ```
 
 ### Undefined Type
-* Undefined is a JavaScript data type with single/special value of ```undefined```
-
+* If a variable is declared, but not assigned or never declared then its type and value is ```undefined```
+* A variable can also be set to ```undefined``` but normally a variable is set to ```null``` to assign an  
+  "empty" or unknown value
 ```
 let x;
 // let y;
@@ -735,7 +736,7 @@ assigned, set it to null
 * In general, values tend to be set to ```undefined``` by JavaScript
 whereas values are usually set to ```null``` manually (explicitly) by the programmer
 ```
-var obj = null;
+let obj = null;
 typeof obj;   // 'object';
 typeof null;  // 'object';
 ```
