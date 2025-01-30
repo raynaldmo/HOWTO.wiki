@@ -1312,6 +1312,15 @@ const square = Function('x', 'return x * x');
 
 #### Arrow Function (```=>```)
 * Introduced in ES6
+* Basic syntax
+```
+let func = (arg1, arg2, ..., argN) => expression;
+
+// Equivalent to
+let func = function(arg1, arg2, ..., argN) {
+  return expression;
+};
+```
 * Arrow function advantages:
   * Much less verbose than normal function declaration
   * Single parameter doesn't need parentheses
