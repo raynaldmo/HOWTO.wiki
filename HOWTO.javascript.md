@@ -903,11 +903,9 @@ result = (a !== null && a !== undefined) ? a : b;
 * When an operator or a statement expects a value of a certain type
 but a different type is given, JavaScript does automatic type conversion
 
-#### ```+``` operator (string concatenation)
-
+#### ```+``` operator (String Concatenation)
 * When one operand is a string and the other is not, the other operand is
 converted to a string and the result is concatenated
-
 * In any other case (_neither operand is a string_), the operands are converted
 to numbers and the results are added
 ```
@@ -920,7 +918,7 @@ z = null + true ;               // 1
 z = undefined + true;           // NaN
 ```
 
-#### Arithmetic ``` -, *, /, %, ++, --``` Operators
+#### Arithmetic ```-, *, /, %, ++, --``` Operators
 * Non-numeric operands are converted to numbers or NaN
 
 #### Comparison Operator ```==``` 
