@@ -1322,7 +1322,7 @@ let func = function(arg1, arg2, ..., argN) {
 };
 ```
 * Arrow function advantages:
-  * Much less verbose than normal function declaration
+  * Much less verbose than normal _function expression_
   * Single parameter doesn't need parentheses
   * Single line body doesn't need braces
   * ```return``` keyword isn’t required if single line body
