@@ -663,17 +663,13 @@ Number.isInteger(nObj.valueOf());  // true
 ```
 * Because of rounding errors avoid testing for specific floating point values
 ```
-let a = 0.1;
-let b = 0.2;
-
-if ( (a + b) == 0.3 ) { // avoid testing for specific floating point value
-  console.log('equal');
-} else {
-  console.log('not equal');
-}
-// not equal
+(0.1 + 0.2) == 0.3 // false , value is actually 0.30000000000000004
 ```
-
+* Use toFixed() as a workaround
+```
+let sum = 0.1 + 0.2;
++sum.toFixed(2); // 0.30
+```
 * Use ```parseInt()```, ```parseFloat()``` or ```Number()``` to convert non-numeric values
 into numbers
 
