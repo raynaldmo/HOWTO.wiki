@@ -625,6 +625,7 @@ console.log(4/0);    // Infinity
 ```
 typeof NaN;                // 'number'
 console.log('hello' * 5);  // NaN
+NaN === NaN; /// false, this value is not normal as it doesn't even equal itself!
 ```
 
 * Use ```isNaN()``` method to test if variable is a number
@@ -646,8 +647,10 @@ Number.isNaN('blue');   // false
 ```
 Number.isFinite(100);    // true
 Number.isFinite(1/0);    // false
+Number.isFinite(Infinity);    // false
 Number.isFinite(NaN);    // false
 Number.isFinite(100.0);  // true
+Number.isFinite('this is a string');  // false
 ```
 
 * Use ```Number.isInteger()``` method to test for an integer
