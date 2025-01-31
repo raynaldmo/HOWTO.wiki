@@ -627,23 +627,24 @@ typeof NaN;                // 'number'
 console.log('hello' * 5);  // NaN
 NaN === NaN; /// false, this value is not normal as it doesn't even equal itself!
 ```
-
-* Use ```isNaN()``` method to test if variable is a number
+* Use ```isNaN(val)``` method to test if variable is a number
+* ```isNaN(val)``` converts its argument to a number and then tests it for being NaN
 ```
 isNaN(1);       // false
 isNaN('blue');  // true
 isNaN('1');     // false
 isNaN(3.14159); // false
 ```
-
-* Use ```Number.isNaN()``` method to check if a value is NaN
+* Use ```Number.isNaN(val)``` method to check if a value is NaN
+* ```Number.isNaN(val)``` checks whether val belongs to the number type, and if so, tests it for being NaN
 ```
 Number.isNaN(NaN);      // true
 Number.isNaN(5);        // false
-Number.isNaN('blue');   // false
+Number.isNaN('blue');   // false, compare to isNaN('blue')
 ```
-
-* Use ```Number.isFinite()``` method to test for a number
+* ```isFinite(val)`` converts its argument to a number and then tests it for not being ```NaN/Infinity/-Infinity```
+* ```Number.isFinite(val)``` checks whether its argument belongs to the number type,  
+and if so, tests it for not being ```NaN/Infinity/-Infinity```
 ```
 Number.isFinite(100);    // true
 Number.isFinite(1/0);    // false
@@ -652,9 +653,7 @@ Number.isFinite(NaN);    // false
 Number.isFinite(100.0);  // true
 Number.isFinite('this is a string');  // false
 ```
-
 * Use ```Number.isInteger()``` method to test for an integer
-
 * Numbers can also be created using the ```Number()``` constructor but returns
 an object
 ```
@@ -675,7 +674,6 @@ let sum = 0.1 + 0.2;
 ```
 * Use ```parseInt()```, ```parseFloat()``` or ```Number()``` to convert non-numeric values
 into numbers
-
 ```
 let x = parseInt('1 is a number');  // x == 1
 typeof x;         // 'number'
@@ -687,7 +685,6 @@ n = Number('42'); // n == 42
 n = Number('this is a string'); // n == NaN
 ```
 * Unary ```+``` operator can also do _string to number conversion_
-
 ```
 let str = '70';
 typeof str;             // 'string'
