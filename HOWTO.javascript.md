@@ -642,7 +642,15 @@ Number.isNaN(NaN);      // true
 Number.isNaN(5);        // false
 Number.isNaN('blue');   // false, compare to isNaN('blue')
 ```
-* ```isFinite(val)``` converts its argument to a number and then tests it for not being ```NaN/Infinity/-Infinity```
+* ```isFinite(val)``` _**converts**_ its argument to a number and then tests it for not being ```NaN/Infinity/-Infinity```
+```
+isFinite(100);    // true
+isFinite(1/0);    // false
+isFinite(Infinity);    // false
+isFinite(NaN);    // false
+isFinite(100.0);  // true
+isFinite('this is a string');  // false
+```
 * ```Number.isFinite(val)``` checks whether its argument belongs to the number type,  
 and if so, tests it for not being ```NaN/Infinity/-Infinity```
 ```
