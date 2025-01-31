@@ -430,8 +430,8 @@ an underscore, _, or dollar character, $ and are case sensitive
 ### String Type
 * A string in JavaScript is a sequence of zero or more 16-bit unicode (UTF-16)
 characters/values
+* JavaScript has no separate type for a single character
 * Length of a string is number of 16-bit values
-
 ```
 // ex 1
 let s = 'fruit';
@@ -452,11 +452,9 @@ const s = 'This is a string';
 s[0];             // 'T'
 s[s.length - 1];  // 'g'
 ```
-
 * Strings are _**immutable**_ - Once a string is created, its value can't be changed
 * To change a string, the original value is destroyed and a new string is
 created
-
 ```
 // ex 1
 // Create string literal
@@ -471,15 +469,14 @@ s;     // 'This is a string'
 s += "... add more";
 s;     // 'This is a string... add more'
 ```
-
-* Strings can be created using single quotes ```'``` or double quotes ```"```
+* Strings can be created using single quotes ```'```, double quotes ```"``` or backtics
 ```
 // ex 1
 const cStr = 'It is a string';
 const cStr1 = "It's a string";
+const cStr1 = `It's a string`;
 const cStr2 = 'It\'s a string';
 ```
-
 * The backslash ```\``` is used to escape special characters in strings
   * Single quote marks ```\'```
   * Double quote marks ```\"``` 
@@ -487,13 +484,21 @@ const cStr2 = 'It\'s a string';
   * Carriage return ```\r``` 
   * Tab ```\t```
   * Backlash ```\\```
-
 ```
 // ex 2     
 const bs = 'This is a backslash \\'
 console.log(bs);  // "This is a backslash \"
 ```
-
+* Backticks allow a string to span multiple lines
+```
+// ex 3
+let guestList = `Guests:
+ * John
+ * Pete
+ * Mary
+`;
+alert(guestList); // a list of guests, multiple lines
+```
 * Strings can also be created using the ```String()``` constructor but returns
 an object
 ```
@@ -502,11 +507,9 @@ let sObject = new String('This is a string');
 typeof sObject;                 // object
 console.log(sObject.valueOf()); // 'This is a string'
 ```
-
 * Use ```String()``` or ```toString()``` method to convert numbers, booleans, objects to
 a string
 * Also can use string concatenator ```+``` to do string conversion
-
 ```
 // ex 1
 let age = 54;
