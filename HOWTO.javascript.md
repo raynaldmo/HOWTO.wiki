@@ -741,7 +741,7 @@ typeof null;  // 'object';
 * In JavaScript the following values are considered to be _**false**_
   * ```false```
   * ```0 or -0```
-  * ```"" or ''```  // empty string
+  * ```""``` or ```''```  // empty string
   * ``              // empty template literal
   * ```NaN```
   * ```null```
