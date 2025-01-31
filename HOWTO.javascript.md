@@ -627,20 +627,25 @@ typeof NaN;                // 'number'
 console.log('hello' * 5);  // NaN
 NaN === NaN; /// false, this value is not normal as it doesn't even equal itself!
 ```
-* Use ```isNaN(val)``` method to test if variable is a number
-* ```isNaN(val)``` converts its argument to a number and then tests it for being NaN
+* ```isNaN(val)``` _**converts**_ its argument to a number and then tests it for being NaN
 ```
 isNaN(1);       // false
-isNaN('blue');  // true
 isNaN('1');     // false
+isNaN(NaN);     // true
+isNaN(null);    // false
+isNaN(undefined); // true
+isNaN('blue');  // true
 isNaN(3.14159); // false
 ```
-* Use ```Number.isNaN(val)``` method to check if a value is NaN
 * ```Number.isNaN(val)``` checks whether val belongs to the number type, and if so, tests it for being NaN
 ```
-Number.isNaN(NaN);      // true
-Number.isNaN(5);        // false
+Number.isNaN(1);       // false
+Number.isNaN('1');     // false
+Number.isNaN(NaN);     // true
+Number.isNaN(null);    // false
+Number.isNaN(undefined); // false
 Number.isNaN('blue');   // false, compare to isNaN('blue')
+Number.isNaN(3.14159); // false
 ```
 * ```isFinite(val)``` _**converts**_ its argument to a number and then tests it for not being ```NaN/Infinity/-Infinity```
 ```
