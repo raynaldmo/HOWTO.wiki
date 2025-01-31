@@ -676,15 +676,24 @@ typeof nObj;                       // object
 console.log(nObj.valueOf());       // 100
 Number.isInteger(nObj.valueOf());  // true
 ```
+#### Rounding Errors
 * Because of rounding errors avoid testing for specific floating point values
 ```
 (0.1 + 0.2) == 0.3 // false , value is actually 0.30000000000000004
+```
+* The following will result in an infinite loop. ```i``` will never exactly equal 10
+```
+let i = 0;
+while (i != 10) {
+  i += 0.2;
+}
 ```
 * Use toFixed() as a workaround
 ```
 let sum = 0.1 + 0.2;
 +sum.toFixed(2); // 0.30
 ```
+#### ```parseInt()``` and ```parseFloat()```
 * Use ```parseInt()```, ```parseFloat()``` or ```Number()``` to convert non-numeric values
 into numbers
 ```
