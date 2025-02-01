@@ -477,9 +477,9 @@ s += "... add more";
 s;     // 'This is a string... add more'
 
 // ex 2
-let s1 = 'Hello';
-s1 = 'h' + str[1]; // replace the string
-s1; // 'hello'
+let s1 = 'Hi';
+s1 = 'h' + s[1]; // replace the string
+s1; // 'hi'
 ```
 * Strings can be created using single quotes ```'```, double quotes ```"``` or backticks
 ```
