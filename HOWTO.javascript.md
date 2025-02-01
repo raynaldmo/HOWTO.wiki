@@ -540,7 +540,6 @@ let age = 54;
 let s = 'My age is ' + age;
 console.log(age);   // 'My age is 54'
 ```
-
 #### Common Properties and Methods
 ```
 let name = 'Ray';
@@ -555,6 +554,68 @@ name.indexOf('w');   // -1
 name.lastIndexOf('a'); // 1
 name.concat(' Williams'); // "Ray Williams"
 ```
+#### String Search
+* Use ```str.indexOf(substr, pos)```
+* (Also can use ```str.lastIndexOf(substr, pos)``` to search from end of string)
+```
+// ex 1
+let str = 'Widget with id';
+str.indexOf('Widget'); // 0, because 'Widget' is found at the beginning
+str.indexOf('widget'; // -1, not found, the search is case-sensitive
+str.indexOf("id") ); // 1
+
+// ex 2
+// Find all occurences of target
+let str = "As sly as a fox, as strong as an ox";
+let target = "as";
+let pos = -1;
+while ((pos = str.indexOf(target, pos + 1)) != -1) {
+  alert( pos );
+}
+```
+* Use ```str.includes(substr, pos)``` to return true/false
+```
+"Widget with id".includes("Widget"); // true
+"Hello".includes("Bye"); // false
+"Widget".includes("id"); // true
+"Widget".includes("id", 3); // false
+```
+* Can also use ```str.StartsWith()``` and ```str.endsWith()```
+```
+"Widget".startsWith("Wid"); // true, "Widget" starts with "Wid"
+"Widget".endsWith("get"); // true, "Widget" ends with "get"
+```
+
+#### Getting a substring
+* Use ```str.slice(start [, end])```
+* (Note: ```str.substring()``` and ```str.substr()``` are also available)
+```
+// ex 1
+let str = "stringify";
+str.slice(0, 5); // 'strin', the substring from 0 to 5 (not including 5)
+str.slice(0, 1); // 's', from 0 to 1, but not including 1, so only character at 0
+
+// ex 2
+let str = "stringify";
+str.slice(2); // 'ringify', from the 2nd position till the end
+
+// ex 3
+let str = "stringify";
+// start at the 4th position from the right, end at the 1st from the right
+str.slice(-4, -1); // 'gif'
+```
+
+### Comparing Strings
+* String characters are compared by their numeric code
+* ```str.codePointAt(pos)``` and ```str.fromCodePoint(code)``` for numeric code conversions
+* All lowercase letters go after uppercase letters because their codes are greater
+```
+'a' > 'Z' // true
+'Z' > 'A'; // true
+'Glow' > 'Glee'; // true
+'Bee' > 'Be'; // true
+```
+* Use ```str.localeCompare(str2)``` to compare strings factoring in language rules
 
 ### Template Literals
 * _**Template literals**_ are a special type of strings that were introduced in ES6
