@@ -469,7 +469,7 @@ s;     // 'This is a string'
 s += "... add more";
 s;     // 'This is a string... add more'
 ```
-* Strings can be created using single quotes ```'```, double quotes ```"``` or backtics
+* Strings can be created using single quotes ```'```, double quotes ```"``` or backticks
 ```
 // ex 1
 const cStr = 'It is a string';
