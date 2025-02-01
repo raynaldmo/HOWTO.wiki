@@ -1163,7 +1163,6 @@ arr1;     // [ 1, 2, 3, 4, 5]
 * Destructuring an array takes values out of an array and assigns
 them as individual values
 * Works similarly to PHP ```list()``` construct
-
 * See [Destructuring Assignment](https://www.sitepoint.com/es6-destructuring-assignment/)
 ```
 const [x, s, o] = [1, 'a string', {}];
@@ -1242,7 +1241,6 @@ for (let i=0, max = arr.length; i < max; i++) {
   console.log(arr[i]);
 }
 ```
-
 * ES6 added the ```for-of``` loop
 ```
 let arr = [1,2,3,4,5];
@@ -1251,7 +1249,6 @@ for (const val of arr) {   // Note that val has local scope
 }
 val;      // Uncaught ReferenceError: val is not defined
 ```
-
 * Use ```Array.forEach()``` method
 ```
 // ex 1
@@ -1295,7 +1292,6 @@ let arr = [1, 2, 3];
 let arr1 = [ ...arr, ...[ 4,5,6] ];
 arr1;          // [1, 2, 3, 4, 5, 6]
 ```
-
 * Use to concatenate objects
 ```
 // ex 3
