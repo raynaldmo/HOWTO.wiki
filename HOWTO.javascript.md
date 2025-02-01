@@ -1178,6 +1178,12 @@ o;          // {}
 ```
 let arr = [1, 'two', 3, 'four'];
 ```
+* ```at```
+```
+arr.at(-1); // 'four'
+arr.at(0); // 1
+arr.at(1); // 'two'
+```
 * ```join()```
 ```
 // Convert array to string
