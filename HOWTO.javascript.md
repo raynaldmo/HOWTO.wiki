@@ -603,6 +603,10 @@ str.slice(2); // 'ringify', from the 2nd position till the end
 let str = "stringify";
 // start at the 4th position from the right, end at the 1st from the right
 str.slice(-4, -1); // 'gif'
+
+// ex 4
+let ucFirst = str =>  str[0].toUpperCase() + str.slice(1); 
+ucFirst('rayford'); // "Rayford"
 ```
 
 ### Comparing Strings
