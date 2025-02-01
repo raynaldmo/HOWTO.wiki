@@ -445,12 +445,19 @@ s.length;   // 5
 // Properties can also be accessed using square bracket notation
 s['length'];  // 5
 ```
-* Access string characters - use index notation
+* Access string characters - use index notation or use ```s.at()```
 ```
 // ex 1
 const s = 'This is a string';
 s[0];             // 'T'
+s.at(0)           // 'T'
 s[s.length - 1];  // 'g'
+```
+* Iterate over string characters using ```for..of```
+```
+for (let char of "Hello") {
+  console.log(char); // H,e,l,l,o (char becomes "H", then "e", then "l" etc)
+}
 ```
 * Strings are _**immutable**_ - Once a string is created, its value can't be changed
 * To change a string, the original value is destroyed and a new string is
@@ -468,6 +475,11 @@ s;     // 'This is a string'
 // contents
 s += "... add more";
 s;     // 'This is a string... add more'
+
+// ex 2
+let s1 = 'Hello';
+s1 = 'h' + str[1]; // replace the string
+s1; // 'hello'
 ```
 * Strings can be created using single quotes ```'```, double quotes ```"``` or backticks
 ```
@@ -532,13 +544,16 @@ console.log(age);   // 'My age is 54'
 #### Common Properties and Methods
 ```
 let name = 'Ray';
-name.length;
-name.toUpperCase();
-name.toLowerCase();
-name.charAt('y');
-name.indexOf('a');
-name.lastIndexOf('a');
-name.concat(' Williams');
+name.length;         // 3
+name.toUpperCase();  // "RAY"
+name.toLowerCase();  // 'ray'
+name.charAt(2);      // 'y'
+name.indexOf('a');   // 0
+name.indexOf('Ra');   // 0
+name.indexOf('a');   // 1
+name.indexOf('w');   // -1
+name.lastIndexOf('a'); // 1
+name.concat(' Williams'); // "Ray Williams"
 ```
 
 ### Template Literals
