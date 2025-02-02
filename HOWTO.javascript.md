@@ -1196,7 +1196,7 @@ arr.join(' & ')   // "1 & two & 3 & four"
 arr.slice(1,3)   // ['two', 3]
 ```
 
-* ```splice()```
+* ```splice()``` method is a Swiss army knife for arrays - It can do everything: insert, remove and replace elements
 ```
 // Array splice
 // Inserts and / or removes array items at a particular position
