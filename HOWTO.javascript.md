@@ -1174,17 +1174,16 @@ typeof o;   // object
 o;          // {}
 ```
 #### Array Methods
-```
-let arr = [1, 'two', 3, 'four'];
-```
 * ```at()```
 ```
+let arr = [1, 'two', 3, 'four'];
 arr.at(-1); // 'four'
 arr.at(0); // 1
 arr.at(1); // 'two'
 ```
 * ```join()```
 ```
+arr = [1, 'two', 3, 'four'];
 // Convert array to string
 arr.join();       // '1, two, 3, four'
 arr.join(' & ')   // "1 & two & 3 & four"
@@ -1192,12 +1191,14 @@ arr.join(' & ')   // "1 & two & 3 & four"
 
 * ```slice()```
 ```
+arr = [1, 'two', 3, 'four'];
 // Slice an array
 arr.slice(1,3)   // ['two', 3]
 ```
 
 * ```splice()``` method is a Swiss army knife for arrays - It can do everything: insert, remove and replace elements
 ```
+arr = [1, 'two', 3, 'four'];
 // Array splice
 // Inserts and / or removes array items at a particular position
 arr.splice(3,1, 'number 4');  // [1, 'two', 3, 'number four']
@@ -1208,16 +1209,19 @@ arr.splice(3,1);  // [1, 'two', 3]
 
 * ```reverse()```
 ```
+arr = [1, 'two', 3, 'four'];
 // Reverse array
 arr.reverse();   // [3, 'two', 1]
 
 // Check for value in Array
+arr = [1, 'two', 3, 'four'];
 arr.indexOf(1);            // 2
 arr.indexOf('number 4');   // -1
 ```
 
 * ```includes()```
 ```
+arr = [1, 'two', 3, 'four'];
 // Check for value in Array - Added in ES6
 arr.includes(1);           // true
 arr.includes('number 4');  // false
