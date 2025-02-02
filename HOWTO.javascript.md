@@ -1253,7 +1253,7 @@ val;      // Uncaught ReferenceError: val is not defined
   and may iterate over non-number keys - _should not use_
 ```
 let arr = [1,2,3,4,5];
-for (const key of arr) {   // Note that val has local scope
+for (const key in arr) {   // Note that key has local scope
    console.log(arr[key]);  // 1, 2, 3, 4, 5
 }
 ```
