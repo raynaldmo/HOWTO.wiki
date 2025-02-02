@@ -1249,6 +1249,14 @@ for (const val of arr) {   // Note that val has local scope
 }
 val;      // Uncaught ReferenceError: val is not defined
 ```
+* Technically can also use ```for-in``` loop (since an array is an object) but is slower  
+  and may iterate over non-number keys - _should not use_
+```
+let arr = [1,2,3,4,5];
+for (const key of arr) {   // Note that val has local scope
+   console.log(arr[key]);  // 1, 2, 3, 4, 5
+}
+```
 * Use ```Array.forEach()``` method
 ```
 // ex 1
