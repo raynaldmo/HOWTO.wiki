@@ -1181,7 +1181,7 @@ fruits.indexOf("grapes"); // 2
 fruits.includes("grapes"); // true
 fruits.indexOf("plum"); // -1
 fruits.indexOf("apple"); // 0 
- fruits.lastIndexOf("apple"); // 5
+fruits.lastIndexOf("apple"); // 5
 ```
 * ```arr.find()```, ```arr.findIndex()```, ```arr.findLastIndex()```
 ```
@@ -1227,8 +1227,30 @@ let users = [
 // returns array of the first two users
 let someUsers = users.filter(item => item.id < 3); // {id: 1, name: "Ray"} and   {id: 2, name: "Pete"}
 ```
-#### Transform an Array
+#### Transforming Arrays
+* Methods that transform and reorder an array
+* Use ```arr.map(), arr.sort(), arr.reverse(), arr.split(), arr.join()```
+```
+let result = arr.map(function(item, index, array) {
+  // returns the new value instead of item
+});
 
+// ex 1
+let fruits = ['apple', 'orange', 'grapes', 'pear', 'cherries', 'apple'];
+// replace each array item (string) with its length
+let itemLen = fruits.map(item => item.length); // [ 5, 6, 6, 4, 8, 5 ]
+
+// ex 2
+let arr = [ 1, 2, 15 ];
+// Comparison function is only required to return a positive number to say “greater” 
+// and a negative number to say “less
+arr.sort(function(a, b) { return a - b; }); // 1, 2, 15
+
+// ex 3
+// Use arrow function
+arr.sort( (a, b) => a - b ); // 1, 2, 15
+
+```
 
 #### Other Useful Array Methods
 * ```arr.at()```
@@ -1275,8 +1297,8 @@ function f() {
 }
 
 f(1, 2, 3);  // [ 1, 2, 3 ]
-
 ```
+
 #### Iterating Arrays
 * Use standard ```for``` loop
 ```
