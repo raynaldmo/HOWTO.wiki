@@ -1398,24 +1398,88 @@ o2;            // {a: 'a', b: 'b', c: 'c'}
 
 ### Set Type
 * Introduced in ES6
-* The Set object lets you store _**unique**_ values of any type (Primitive or Object)
+* [Set Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
+* A ```Set``` is a special type collection – “set of values” (without keys), where each value may occur only once
+* The Set object lets you store _**unique**_ values of any data type - _primitive_ or _object_
 * Useful way to keep track of data without having to check for duplication
-* Reference [Set Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
+```
+// ex 1
+let set = new Set();
+
+let user1 = { name: "Ray" };
+let user2 = { name: "Roy" };
+let user3 = { name: "William" };
+
+// visits, some users come multiple times
+set.add(user1);
+set.add(user2);
+set.add(user3);
+set.add(user1);
+set.add(user2);
+
+// set keeps only unique values
+set.size; // 3
+
+for (let user of set) {
+  user.name; // 'Ray', 'Roy', 'William'
+}
+
+// ex 2
+// Iteration over Set
+let set = new Set(["oranges", "apples", "bananas"]);
+for (let value of set) alert(value);
+
+// the same with forEach:
+set.forEach((value, valueAgain, set) => {
+  alert(value);
+});
+```
 
 ### Map Type
 * Introduced in ES6
-* Used to keep a list of key and value pairs
+* [Map Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
+* A ```Map``` is used to keep a list of key and value pairs
 * Similar to ```hashes``` or ```dictionaries``` in other programming languages
-* Maps are similar to JavaScript objects but have some important differences
-  * Objects are limited to using strings for key values
-    * Maps can use any data type as a key
-  * Use Map size property to efficiently find the number of object key-value pairs
-  * Unlike objects Maps don't use Inheritance (via Prototype Chaining) and are solely 
+* Maps are similar to JavaScript objects but have some important differences:
+  * Objects are limited to using strings for key values - _Maps can use any data type as a key_
+  * Unlike objects, Maps don't use Inheritance (via Prototype Chaining) and are solely 
     focused on the storage and retrieval of key-value pairs
-  * Object properties can be accessed directly, whereas get() method must 
-    be used to retrieve any value
-* Reference [Map Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
+```
+// ex 1
+let map = new Map();
+typeof map; // "object"
 
+map.set('1', 'str1');   // a string key
+map.set(1, 'num1');     // a numeric key
+map.set(true, 'bool1'); // a boolean key
+
+// Regular object would convert keys to string
+// Map keeps the type, so these two are different
+map.get(1); // 'num1'
+map.get('1'); // 'str1'
+map.size; // 3
+
+// ex 2
+// Maps can use objects as keys
+let user1 = { name: "Ray" };
+// for every user, let's store their visits count
+let visitsCountMap = new Map();
+
+// user1 is the key for the map
+visitsCountMap.set(user1, 123);
+visitsCountMap.get(user1); // 123
+
+// ex 3
+// array of [key, value] pairs
+let map = new Map([
+  ['1',  'str1'],
+  [1,    'num1'],
+  [true, 'bool1']
+]);
+map.get(1); // 'num1'
+
+alert( map.get('1') ); // str1
+```
 ## Function Type (Part I)
 * A function is a block of code that is defined once but may be executed,
 or invoked, any number of times
