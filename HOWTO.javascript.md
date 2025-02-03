@@ -554,7 +554,7 @@ name.indexOf('w');   // -1
 name.lastIndexOf('a'); // 1
 name.concat(' Williams'); // "Ray Williams"
 ```
-#### String Search
+#### Searching in a String
 * Use ```str.indexOf(substr, pos)```
 * (Also can use ```str.lastIndexOf(substr, pos)``` to search from end of string)
 ```
@@ -1143,7 +1143,7 @@ arr[0] = 'one';
 arr;      // ['one', 2, 3, 4, 5]
 arr1;     // ['one', 2, 3, 4, 5]
 ```
-* To copy an array by value use slice() or spread syntax ```[...]```
+* To copy an array by value use ```arr.slice()`` or spread syntax ```[...]```
 ```
 let arr = [1,2,3,4,5];
 arr;      // [1, 2, 3, 4, 5]
@@ -1173,30 +1173,85 @@ s;          // 'a string'
 typeof o;   // object
 o;          // {}
 ```
-#### Array Methods
-* ```at()```
+#### Searching in an Array
+* ```arr.indexOf()```, ```arr.lastIndexOf()```, ```arr.includes()```
+```
+let fruits = ['apple', 'orange', 'grapes', 'pear', 'cherries', 'apple'];
+fruits.indexOf("grapes"); // 2
+fruits.includes("grapes"); // true
+fruits.indexOf("plum"); // -1
+fruits.indexOf("apple"); // 0 
+ fruits.lastIndexOf("apple"); // 5
+```
+* ```arr.find()```, ```arr.findIndex()```, ```arr.findLastIndex()```
+```
+let result = arr.find(function(item, index, array) {
+  // if true is returned, item is returned and iteration is stopped
+  // for falsy scenario returns undefined
+});
+
+// ex 1
+let users = [
+  {id: 1, name: "Ray"},
+  {id: 2, name: "Pete"},
+  {id: 3, name: "Mary"},
+  {id: 4, name: "Ray"}
+];
+
+let user = users.find(item => item.id == 1); // arrow function in use
+// array elements (item) are objects, item = users[0], item = users[1] etc.
+// returns object that with id = 1;
+user; // {id:1, name: "Ray"}
+
+// ex 2
+let userIdx = users.findIndex(item => item.id === 1);  // 0
+
+// ex 3
+let lastIdx = users.findLastIndex(item => item.id === 1); // 3
+```
+* ```arr.filter()```
+* Works like ```arr.find()``` but can return multiple values (in an array)
+```
+let results = arr.filter(function(item, index, array) {
+  // if true item is pushed to results and the iteration continues
+  // returns empty array if nothing found
+});
+
+// ex 1
+let users = [
+  {id: 1, name: "Ray"},
+  {id: 2, name: "Pete"},
+  {id: 3, name: "Mary"},
+  {id: 4, name: "Ray"}
+];
+// returns array of the first two users
+let someUsers = users.filter(item => item.id < 3); // {id: 1, name: "Ray"} and   {id: 2, name: "Pete"}
+```
+#### Transform an Array
+
+
+#### Other Useful Array Methods
+* ```arr.at()```
 ```
 let arr = [1, 'two', 3, 'four'];
 arr.at(-1); // 'four'
 arr.at(0); // 1
 arr.at(1); // 'two'
 ```
-* ```join()```
+* ```arr.join()```
 ```
 arr = [1, 'two', 3, 'four'];
 // Convert array to string
 arr.join();       // '1, two, 3, four'
 arr.join(' & ')   // "1 & two & 3 & four"
 ```
-
-* ```slice()```
+* ```arr.slice()```
 ```
 arr = [1, 'two', 3, 'four'];
 // Slice an array
 arr.slice(1,3)   // ['two', 3]
 ```
-
-* ```splice()``` method is a Swiss army knife for arrays - It can do everything: insert, remove and replace elements
+* ```arr.splice()``` method is a Swiss army knife for arrays - It can do everything: insert, remove and replace elements
 ```
 arr = [1, 'two', 3, 'four'];
 // Array splice
@@ -1206,27 +1261,12 @@ arr.splice(3,1, 'number 4');  // [1, 'two', 3, 'number four']
 // Remove array item
 arr.splice(3,1);  // [1, 'two', 3]
 ```
-
-* ```reverse()```
+* ```arr.reverse()```
 ```
 arr = [1, 'two', 3, 'four'];
 // Reverse array
 arr.reverse();   // [3, 'two', 1]
-
-// Check for value in Array
-arr = [1, 'two', 3, 'four'];
-arr.indexOf(1);            // 2
-arr.indexOf('number 4');   // -1
 ```
-
-* ```includes()```
-```
-arr = [1, 'two', 3, 'four'];
-// Check for value in Array - Added in ES6
-arr.includes(1);           // true
-arr.includes('number 4');  // false
-```
-
 * ```Array.from()```
 ```
 // Use to convert array-like variable to real array
@@ -1262,21 +1302,27 @@ for (const key in arr) {   // Note that key has local scope
 }
 ```
 * Use ```Array.forEach()``` method
+* Allows to run a function for every element of the array
+```
+arr.forEach(function(item, index, array) {
+  // ... do something with an item
+});
+```
 ```
 // ex 1
 // print array values
 let arr = [1,2,3,4,5];
 
-arr.forEach(function(val) {
-  console.log(val)
+arr.forEach(function(item, index, array) {
+  console.log(item); // 1,2,3,4,5
 )};
 
 // ex 2
 // Compute the sum of the array elements
 let sum = 0;
 
-arr.forEach(function(val) { 
-  sum += val; }
+arr.forEach(function(item) { 
+  sum += item; }
 );
 sum   // 15
 ```
