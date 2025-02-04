@@ -637,12 +637,12 @@ s = s.concat(` - it's been such a long, long time`);
 ```
 
 ### Symbols
+* [Symbol Type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
 * Symbols were introduced as a new _**primitive**_ value in ES6
 * Use ```Symbol()``` constructor to create a symbol
 * Every value returned from ```Symbol()``` is unique and immutable
-* The purpose of a Symbol is to guarantee unique identifiers for object properties
-  * This avoids naming collisions
-* Reference [Symbol Type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
+* The purpose of a Symbol is to _guarantee unique identifiers for object properties_ - This avoids naming collisions
+
 ```
 // ex 1
 const sym1 = Symbol();
@@ -1305,7 +1305,7 @@ arr = [1, 'two', 3, 'four'];
 // Reverse array
 arr.reverse();   // [3, 'two', 1]
 ```
-* ```Array.from()```
+* ```Array.from(obj [, mapFn, thisArg])```
 ```
 // Use to convert array-like variable to real array
 function f() {
@@ -1394,6 +1394,44 @@ arr1;          // [1, 2, 3, 4, 5, 6]
 const o1 = {a: 'a', b: 'b'};
 const o2 = {c: 'c', ...o1};
 o2;            // {a: 'a', b: 'b', c: 'c'}
+```
+### Iterables
+* ```Iterable``` objects are a generalization of arrays
+* Iterables allow us to make any object useable in a ```for..of``` loop
+* Arrays and strings are "built-in" iterables, plain objects aren't 
+```
+// ex 1
+for (let char of "test") {
+  console.log(char); // t, then e, then s, then t
+}
+
+for (let item of [1,2,3]) {
+  console.log(item); // 1, then 2, then 3
+}
+
+for (let item of {x:1, s: 'string'}) { // TypeError: ({x:1, s:"string"}) is not iterable
+  console.log(item); 
+}
+
+// use for-in for objects
+let obj = {x:1, s: 'string'};
+for (let key in obj) {
+  console.log(obj[key]); // 1, 'string' 
+}
+
+```
+* In summary, _Iterables_ are objects that implement the ```Symbol.iterator``` method
+* _Array-likes_ are objects that have indexes and length, so they look like arrays
+* Use ```Array.from()``` to convert an iterable or array-like value to a real array
+```
+// ex 1
+let arrayLike = {
+  0: "Hello",
+  1: "World",
+  length: 2
+};
+let arr = Array.from(arrayLike);
+arr.pop(); // "World"
 ```
 
 ### Set Type
