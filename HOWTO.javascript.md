@@ -1402,6 +1402,14 @@ o2;            // {a: 'a', b: 'b', c: 'c'}
 * A ```Set``` is a special type collection – “set of values” (without keys), where each value may occur only once
 * The Set object lets you store _**unique**_ values of any data type - _primitive_ or _object_
 * Useful way to keep track of data without having to check for duplication
+
+#### Methods and Properties
+* ```new Set([iterable])``` – creates the set, with optional iterable (e.g. array) of values for initialization.
+* ```set.add(value)``` – adds a value (does nothing if value exists), returns the set itself.
+* ```set.delete(value)``` – removes the value, returns true if value existed at the moment of the call, otherwise false.
+* ```set.has(value)``` – returns true if the value exists in the set, otherwise false.
+* ```set.clear()``` – removes everything from the set.
+* ```set.size``` – is the elements count.
 ```
 // ex 1
 let set = new Set();
@@ -1444,6 +1452,16 @@ set.forEach((value, valueAgain, set) => {
   * Objects are limited to using strings for key values - _Maps can use any data type as a key_
   * Unlike objects, Maps don't use Inheritance (via Prototype Chaining) and are solely 
     focused on the storage and retrieval of key-value pairs
+
+#### Methods and Properties
+* ```new Map()``` – creates the map.
+* ```map.set(key, value)``` – stores the value by the key.
+* ```map.get(key)``` – returns the value by the key, undefined if key doesn’t exist in map.
+* ```map.has(key)``` – returns true if the key exists, false otherwise.
+* ```map.delete(key)``` – removes the element (the key/value pair) by the key.
+* ```map.clear()``` – removes everything from the map.
+* ```map.size``` – returns the current element count
+
 ```
 // ex 1
 let map = new Map();
