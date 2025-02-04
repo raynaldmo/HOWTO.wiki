@@ -1544,6 +1544,34 @@ map.get(1); // 'num1'
 
 alert( map.get('1') ); // str1
 ```
+#### Map Iteration
+* For looping over a map, there are 3 methods:
+* ```map.keys()``` – returns an _Iterable_ for keys,
+* ```map.values()``` – returns an _Iterable_ for values,
+* ```map.entries()``` – returns an _Iterable_ for entries [key, value], it’s used by default in ```for..of```
+```
+let recipeMap = new Map([
+  ['cucumber', 500],
+  ['tomatoes', 350],
+  ['onion',    50]
+]);
+
+// iterate over keys (vegetables)
+for (let vegetable of recipeMap.keys()) {
+  alert(vegetable); // cucumber, tomatoes, onion
+}
+
+// iterate over values (amounts)
+for (let amount of recipeMap.values()) {
+  alert(amount); // 500, 350, 50
+}
+
+// iterate over [key, value] entries
+for (let entry of recipeMap) { // the same as of recipeMap.entries()
+  alert(entry); // cucumber,500 (and so on)
+}
+```
+
 ## Function Type (Part I)
 * A function is a block of code that is defined once but may be executed,
 or invoked, any number of times
@@ -2155,7 +2183,7 @@ of another object called it's _**Prototype**_
   * Query and Set
   * Delete
   * Test
-  * Enumerate
+  * Iteration
 
 ### Object Creation (Part I)
 #### Object Literal 
@@ -2357,7 +2385,7 @@ obj.y !== undefined             // false
 obj.toString() !== undefined    // true
 ```
 
-### Enumerating Properties
+### Object Iteration
 * Use ```for-in``` loop
 ```
 // ex 1
@@ -2382,14 +2410,13 @@ function merge(o1, o2) {
   return o1;
 }
 ```
-* Use Object.keys(), Object.values() and Object.entries() to iterate over
-object keys and values
+* Use ```for-of``` loop with ```Object.keys()```, ```Object.values()``` and ```Object.entries()```
 ```
 // ex 1
 let registered = true;
 const obj = { name: 'Tester', email: 'test@example.com', 
-              status: registered ? true : false
-            };
+  status: registered ? true : false
+};
 
 // enumerate keys
 for (const p of Object.keys(obj)) {
@@ -2409,6 +2436,27 @@ name: Tester
 email: test@example.com
 status: true
 ```
+#### Transforming Objects
+* Use ```Object.entries(obj)``` to get an array of key/value pairs from object.
+* Use ```Object.fromEntries(arr)``` on the resulting array to turn it back into an object
+```
+// ex 1
+// Double the prices of object items
+let fruits = {
+  apple: 1,
+  orange: 2,
+  cherries: 4,
+};
+
+// convert prices to array, map each key/value pair into another pair
+// and then fromEntries gives back the object
+let fruits1 = Object.fromEntries(
+  Object.entries(fruits).map(item => [item[0], item[1] * 2])
+);
+fruits1; // Object { apple: 2, orange: 4, cherries: 8 }
+
+```
+
 
 ### Nested Objects
 * Objects can be nested
