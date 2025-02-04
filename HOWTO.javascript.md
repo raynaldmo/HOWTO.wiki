@@ -1441,6 +1441,14 @@ for (let value of set) alert(value);
 set.forEach((value, valueAgain, set) => {
   alert(value);
 });
+
+// ex 3
+// Filter unique array members
+let fruits = ["apple", "orange", "grapes", "apple",
+  "cherries", "cherries", "orange",
+];
+let unique = fruits => Array.from(new Set(fruits));
+unique(fruits); // ['apple', 'orange', 'grapes', 'cherries']
 ```
 
 ### Map Type
