@@ -220,7 +220,7 @@ Table of Contents
          * [Polymorphism](#polymorphism)  
 
 
-# JavaScript
+# JavaScript Overview
 A complete JavaScript implementation is made up of  
 * The core (ECMAScript)
 * Document Object Model (DOM)
@@ -251,40 +251,15 @@ modified
   * ```screen``` object (provides info about screen resolution)
   * custom objects such as XMLHttpRequest object (used for AJAX)
 
-## References
+# References
 * [Tools for Web Developers](https://developers.google.com/web/tools)
 * [The Modern JavaScript Tutorial](https://javascript.info/)
 * [JavaScript Refresher for React Beginners – Key JS Concepts to Know](https://www.freecodecamp.org/news/javascript-refresher-for-react-beginners/)
 * [Can I use](https://caniuse.com/)
 
-## Data Types
-* In JavaScript all data types are objects or have an object representation
-* JavaScript has seven  _**primitive**_ data types and 1 _**complex**_ data type
-* Primitive types - hold a single value
-  * string (UTF-16) - for strings, Javascript doesn't have a char type
-  * number - used for both integer and floating point numbers
-  * bigint - for integer numbers of arbitrary length
-  * boolean - for logical values ```true/false```
-  * undefined - a type with a single value ```undefined```, meaning "not assigned"
-  * null - a type with a single value ```null```, meaning "empty" or "does not exist"
-  * symbol - used to implement unique keys in objects
-* Complex type (object)
-  * Array  ```[]``` - can hold multiple values
-  * Object ```{}``` - can hold multiple values
-  * Function ```function() {}```
-* Because of _loose typing_, there needs to be a way to determine data type
-* Use ```typeof``` operator to determine a data type
-```
-typeof undefined;    // 'undefined'
-typeof null;         // 'object'
-typeof 'fruit';      // 'string'
-typeof 100;          // 'number'
-typeof true;         // 'boolean'
-typeof { x: 1, s: 'orange' };          // 'object'
-typeof [ 1, 'two', { o: 'object' } ] ; // 'object'
-```
 
-## Variables
+
+# Variables
 * Variables are used to store values and must be declared before they can be used
 * Variables are declared with ```let```  (or older ```var```) or ```const``` keyword
 * Variables may contain two different types of data
@@ -293,7 +268,12 @@ typeof [ 1, 'two', { o: 'object' } ] ; // 'object'
 * Primitive values are simple atomic pieces of data, while reference values are
 objects that may be made up of multiple values
 
-### ```const``` keyword
+## Variable Naming
+* Variable names can start with any upper or lower-case letter
+an underscore, _, or dollar character, $ and are case sensitive
+* Variables can also contain numbers, but cannot start with them
+
+## ```const``` keyword
 * Use ```const``` keyword to declare a variable that won't be reassigned to
 another value
 ```
@@ -301,7 +281,7 @@ const name = 'Ray';
 name = 'Roy;  // Uncaught TypeError: Assignment to constant variable
 ```
 
-### ```let``` keyword
+## ```let``` keyword
 * Use ```let``` keyword to declare a variable that might be reassigned to
 another value
 * Primitive values are _**copied by value**_
@@ -339,17 +319,17 @@ arr1;       // [1, "two", 3, "four"]
 (4000.32).toLocaleString()  // '4,000.32'
 ```
 
-### Variable Scope (Part 1)
+## Variable Scope (Part 1)
 * _**Scope**_ refers to where a variable is accessible by a program
 * There are basically two variable scopes 
   * Global scope
   * Local scope
 
-#### Global Scope
+## Global Scope
 * Any variable declared outside of a block (or function) is said to have global scope
 * This means it is accessible everywhere in a program
 
-#### Local Scope
+## Local Scope
 * A new feature added by ES6 is that _blocks_ can be used to create local scope 
 for a variable
 * Variable _**must**_ be declared using ```let``` or ```const```
@@ -371,8 +351,7 @@ let x = 100;  // global variable x
 { x = 200; console.log(x) };  // 200
 console.log(x);               // 200
 ```
-
-### ```let``` vs ```var``` keyword
+## ```let``` vs ```var``` keyword
 * Previous to JavaScript ES6, variables were declared using the keyword ```var```
 * Once a variable is declared using ```let``` it can't re-declare using ```let``` or ```var``` and
 vice-versa
@@ -386,10 +365,8 @@ var z = 100;
 var z = 100; // ok
 let z = 100; // Uncaught SyntaxError: Identifier 'z' has already been declared
 ```
-
 * Variables declared using ```let``` (and ```const```) have _**block scope**_ 
 whereas variables declared using ```var``` (or no keyword) have global scope
-
 ```
 // ex 1
 let s = 'string 1';   // global variable s
@@ -419,15 +396,33 @@ console.log(i); // 10      // i has global scope
 for (let j = 0; j < 10; ++j) {}
 console.log(j);            // ReferenceError: j is not defined
 ```
-
-### Variable Naming
-* Variable names can start with any upper or lower-case letter
-an underscore, _, or dollar character, $ and are case sensitive
-* Variables can also contain numbers, but cannot start with them
-
-## Primitive Types
-
-### String Type
+# Data Types
+* In JavaScript all data types are objects or have an object representation
+* JavaScript has seven  _**primitive**_ data types and 1 _**complex**_ data type
+* Primitive types - hold a single value
+  * string (UTF-16) - for strings, Javascript doesn't have a char type
+  * number - used for both integer and floating point numbers
+  * bigint - for integer numbers of arbitrary length
+  * boolean - for logical values ```true/false```
+  * undefined - a type with a single value ```undefined```, meaning "not assigned"
+  * null - a type with a single value ```null```, meaning "empty" or "does not exist"
+  * symbol - used to implement unique keys in objects
+* Complex type (object)
+  * Array  ```[]``` - can hold multiple values
+  * Object ```{}``` - can hold multiple values
+  * Function ```function() {}```
+* Because of _loose typing_, there needs to be a way to determine data type
+* Use ```typeof``` operator to determine a data type
+```
+typeof undefined;    // 'undefined'
+typeof null;         // 'object'
+typeof 'fruit';      // 'string'
+typeof 100;          // 'number'
+typeof true;         // 'boolean'
+typeof { x: 1, s: 'orange' };          // 'object'
+typeof [ 1, 'two', { o: 'object' } ] ; // 'object'
+```
+# String Type
 * A string in JavaScript is a sequence of zero or more 16-bit unicode (UTF-16)
 characters/values
 * JavaScript has no separate type for a single character
@@ -540,7 +535,7 @@ let age = 54;
 let s = 'My age is ' + age;
 console.log(age);   // 'My age is 54'
 ```
-#### Common Properties and Methods
+## String Properties and Methods
 ```
 let name = 'Ray';
 name.length;         // 3
@@ -554,7 +549,7 @@ name.indexOf('w');   // -1
 name.lastIndexOf('a'); // 1
 name.concat(' Williams'); // "Ray Williams"
 ```
-#### Searching in a String
+## Searching in a String
 * Use ```str.indexOf(substr, pos)```
 * (Also can use ```str.lastIndexOf(substr, pos)``` to search from end of string)
 ```
@@ -586,7 +581,7 @@ while ((pos = str.indexOf(target, pos + 1)) != -1) {
 "Widget".endsWith("get"); // true, "Widget" ends with "get"
 ```
 
-#### Getting a substring
+## Getting a Substring
 * Use ```str.slice(start [, end])```
 * (Note: ```str.substring()``` and ```str.substr()``` are also available)
 ```
@@ -609,7 +604,7 @@ let ucFirst = str =>  str[0].toUpperCase() + str.slice(1);
 ucFirst('rayford'); // "Rayford"
 ```
 
-### Comparing Strings
+## Comparing Strings
 * String characters are compared by their numeric code
 * ```str.codePointAt(pos)``` and ```str.fromCodePoint(code)``` for numeric code conversions
 * All lowercase letters go after uppercase letters because their codes are greater
@@ -621,7 +616,7 @@ ucFirst('rayford'); // "Rayford"
 ```
 * Use ```str.localeCompare(str2)``` to compare strings factoring in language rules
 
-### Template Literals
+## Template Literals
 * _**Template literals**_ are a special type of strings that were introduced in ES6
 * Template literals use the back-tick character `
 ```
@@ -636,51 +631,7 @@ let s = `Hello it's ${name}!`  // Hello it's me!
 s = s.concat(` - it's been such a long, long time`);
 ```
 
-### Symbols
-* [Symbol Type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
-* Symbols were introduced as a new _**primitive**_ value in ES6
-* Use ```Symbol()``` constructor to create a symbol
-* Every value returned from ```Symbol()``` is unique and immutable
-* The purpose of a Symbol is to _guarantee unique identifiers for object properties_ - This avoids naming collisions
-
-```
-// ex 1
-const sym1 = Symbol();
-const sym2 = Symbol();
-sym1;           // Symbol()
-typeof sym1;    // 'symbol'
-
-// create object using symbols
-// below uses Computed Properties syntax
-let obj = { [sym1] : 'Symbol 1', [sym2] : 'Symbol 2' };
-obj;    // {Symbol(): "Symbol 1", Symbol(): "Symbol 2"}
-
-obj[sym1];  // 'Symbol 1'
-obj[sym2];  // 'Symbol 2'
-
-obj.sym1;   // undefined
-obj.sym2;   // undefined
-
-// sym1 and sym2 keys are guaranteed to be unique
-sym1 === sym2;   // false
-
-// ex 2
-// with non-unique property names, undesired behavior can occur
-// below name value is over-written
-let obj1 = { name: "Name 1", name: "Name 2" };
-obj1;    // {name: "Name 2"}
-
-```
-* Two variables can point to the same symbol using the ```for()``` method
-```
-// ex 1
-const sym1 = Symbol.for('shared symbol');
-const sym2 = Symbol.for('shared symbol');
-
-sym1 === sym2  // true
-```
-
-### Number Type
+# Number Type
 * Number type uses IEEE-754 format to represent both integers and floating
 point values (represented as 64-bit floating point)
 * JavaScript doesn't distinguish between integers and floating point numbers
@@ -691,7 +642,7 @@ let f = 3.14159;
 typeof i;  // number
 typeof f;  // number
 ```
-#### Infinity
+## Infinity
 * ```Infinity``` _**is a special error value**_ representing any number that is too big
 for JavaScript to deal with
 * The biggest number allowed is ```1.7976931348623157e+308```
@@ -702,7 +653,7 @@ console.log(2e308);  // Infinity
 console.log(4/0);    // Infinity
 ```
 
-#### NaN
+## NaN
 * ```NaN``` _**is a special error value**_ that is short for "Not a Number"
 * It's used when an operation is attempted and the result isn’t numerical
 ```
@@ -759,7 +710,7 @@ typeof nObj;                       // object
 console.log(nObj.valueOf());       // 100
 Number.isInteger(nObj.valueOf());  // true
 ```
-#### Rounding Errors
+## Rounding Errors
 * Because of rounding errors avoid testing for specific floating point values
 ```
 (0.1 + 0.2) == 0.3 // false , value is actually 0.30000000000000004
@@ -776,7 +727,7 @@ while (i != 10) {
 let sum = 0.1 + 0.2;
 +sum.toFixed(2); // 0.30
 ```
-#### ```parseInt()``` and ```parseFloat()```
+## ```parseInt()``` and ```parseFloat()```
 * Use ```parseInt()```, ```parseFloat()``` or ```Number()``` to convert non-numeric values
 into numbers
 ```
@@ -797,26 +748,25 @@ let num = +str;
 typeof num == 'number'; // true
 ```
 
-### Boolean Type
+# Boolean Type
 * Boolean type has two values, ```true``` or ```false```
 ```
 let on_off = true;
 ```
-
 * To Convert to Boolean type use ```Boolean()``` constructor
 ```
 let message = 'I am a message';
 let bool = Boolean(message);  // bool == true;
 ```
 
-#### Type conversion to Boolean
+## Type conversion to Boolean
 ```
 if (message) {  // message is automatically converted to Boolean type
   //
 }
 ```
 
-### Undefined Type
+# Undefined Type
 * If a variable is declared, but not assigned or never declared then its type and value is ```undefined```
 * A variable can also be set to ```undefined``` but normally a variable is set to ```null``` to assign an  
   "empty" or unknown value
@@ -829,7 +779,7 @@ typeof y == 'undefined';  // true, y never declared
 typeof z == 'undefined';  // true, z set to undefined
 ```
 
-### Null Type
+# Null Type
 * Null type has only one value, ```null```
 * null usually represents an empty object pointer
 * When defining a variable meant to hold an object but value hasn't been
@@ -842,7 +792,7 @@ typeof obj;   // 'object';
 typeof null;  // 'object';
 ```
 
-### Falsy Values
+# Falsy Values
 * In JavaScript the following values are considered to be _**false**_
   * ```false```
   * ```0 or -0```
@@ -852,7 +802,109 @@ typeof null;  // 'object';
   * ```null```
   * ```undefined```
 
-## Operators
+
+# Objects (Part 1)
+* An _**object**_ is an un-ordered collection of property / key values
+* An object is _**not**_ an ordered list like an ```Array```, ```Set``` or ```Map```
+  * Don't rely on the properties being in a certain order
+  * Properties don’t always appear in the order they were entered
+* Maps strings (properties / keys) to values
+* Object properties / keys are strings
+```
+// ex1
+let obj = {
+  1 : 'integer can be a key',
+  n : 100,
+  s : 'string',
+  a : [1,2,"three"],
+  o : { x : 1000, f : function() { console.log(this.x) }},
+  f1() { console.log('This is shorthand syntax for an object method') }
+};
+
+1, n, s, a , o are properties / keys
+obj.1       // 'integer can be key'
+obj.n       // 100
+obj.s       // 'string'
+obj.a[2]    // 'three'
+obj.o.f()   // 1000
+
+for (const p in obj) {
+  console.log(`p = ${p} typeof p = ${typeof p}`);
+}
+
+// All object keys / properties are strings
+p = 1 typeof p = string
+p = n typeof p = string
+p = s typeof p = string
+p = a typeof p = string
+p = o typeof p = string
+p = f1 typeof p = string
+
+// Same as above loop without Template Literal
+for (p in obj) {
+    console.log('p = ' + p , 'typeof p = ' + typeof p);
+}
+
+// Print object values
+for (const k in obj) {
+    console.log(obj[k]);
+}
+
+'integer can be key'
+100
+string
+(3) [1, 2, 3]
+{x: 100, f: ƒ}
+```
+* In addition to its own set of properties, _**Objects**_ also inherit properties 
+of another object called it's _**Prototype**_
+  * This is known as _**Prototypal Inheritance**_ - See section on JavaScript OOP
+
+# Symbols
+* [Symbol Type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
+* Symbols were introduced as a new _**primitive**_ value in ES6
+* Use ```Symbol()``` constructor to create a symbol
+* Every value returned from ```Symbol()``` is unique and immutable
+* The purpose of a Symbol is to _guarantee unique identifiers for object properties_ - This avoids naming collisions
+
+```
+// ex 1
+const sym1 = Symbol();
+const sym2 = Symbol();
+sym1;           // Symbol()
+typeof sym1;    // 'symbol'
+
+// create object using symbols
+// below uses Computed Properties syntax
+let obj = { [sym1] : 'Symbol 1', [sym2] : 'Symbol 2' };
+obj;    // {Symbol(): "Symbol 1", Symbol(): "Symbol 2"}
+
+obj[sym1];  // 'Symbol 1'
+obj[sym2];  // 'Symbol 2'
+
+obj.sym1;   // undefined
+obj.sym2;   // undefined
+
+// sym1 and sym2 keys are guaranteed to be unique
+sym1 === sym2;   // false
+
+// ex 2
+// with non-unique property names, undesired behavior can occur
+// below name value is over-written
+let obj1 = { name: "Name 1", name: "Name 2" };
+obj1;    // {name: "Name 2"}
+
+```
+* Two variables can point to the same symbol using the ```for()``` method
+```
+// ex 1
+const sym1 = Symbol.for('shared symbol');
+const sym2 = Symbol.for('shared symbol');
+
+sym1 === sym2  // true
+```
+
+# Operators
 ### Comparison Operators ```==, ===```
 #### Soft Equality ```==```
 * _If data type is non-numeric, it's converted to a numeric value_
@@ -867,7 +919,7 @@ false == "0";        // true
 null == undefined;   // true
 ```
 
-#### Hard / Strict Equality ```===```
+## Hard / Strict Equality ```===```
 * Tests for equality but only returns true if and only if values are the same data type
 ```
 " " === 0;            // false
@@ -883,14 +935,14 @@ NaN === NaN           // false - this is JavaScript language quirk
 ```
 * _**Always use hard equality when testing if two values are equal**_
 
-#### Inequality ```!=, !==```
+## Inequality ```!=, !==```
 * Work in a similar way to the soft and hard equality operators
 
-#### Relational ```<, >, <=, >=``` Operators
+## Relational ```<, >, <=, >=``` Operators
 * These operate the same as Soft Equality / Inequality operators so type conversion
 is performed
 
-#### Increment / Decrement Operators ```++, --```
+## Increment / Decrement Operators ```++, --```
 * Works with any data type (Number, String, Boolean, Object)
 * _**Non-numeric operand is converted to a number or NaN**_
 * If operand is an object, define valueOf() function for custom handling
@@ -913,7 +965,7 @@ let obj = {x : 1, valueOf : function() { this.x++; return x;} };
 ++obj;  // 3
 ```
 
-####  Unary Operator ```+, -```
+##  Unary Operator ```+, -```
 * Performs numeric (_string to number_) conversion
 ```
 // ex 1
@@ -922,9 +974,9 @@ let s = '01';
 -s;     // -1
 ```
 
-#### Logical Operators ```!, &&, ||```
+## Logical Operators ```!, &&, ||```
 
-##### Logical NOT (!)
+## Logical NOT (!)
 * Can be applied to any type. Always returns a Boolean value
 ```
 !false      // true
@@ -944,7 +996,7 @@ var b = !!"";       // typeof b == 'boolean', b == false
 var b = !!12345;    // typeof b == 'boolean', b == true
 ```
 
-##### Logical AND (&&)
+## Logical AND (&&)
 * Can be used with any operand type
 * Used as _'short circuit'_ operator
 * If first value evaluates to false, second value is never evaluated
@@ -964,7 +1016,7 @@ res = "I am a string" && {};    // res == {}
 res = {} && "I am a string";    // res == "I am a string"
 ```
 
-##### Logical OR (||)
+## Logical OR (||)
 * Also can be used as _'short-circuit'_ operator
 * If first operand evaluates to false, second operand is evaluated
 * If first operand evaluates to true, second operand is never evaluated
@@ -981,7 +1033,7 @@ someObj = { x : 1 };
 let obj = someObj || {};  
 obj;     // { x : 1 }
 ```
-#### Null Coelescing Operator ```??```
+## Null Coelescing Operator ```??```
 * The result of ```a ?? b``` is:
   * if a is not null or undefined, then a,
   * otherwise b
@@ -992,7 +1044,7 @@ obj;     // { x : 1 }
 result = (a !== null && a !== undefined) ? a : b;
 ```
 
-#### Bitwise Operators ```~, &, | ^```
+## Bitwise Operators ```~, &, | ^```
 * Bitwise operators work with operands as 32-bit integers
 * JavaScript converts values used into a 32-bit integer
 * Operation is performed and result is displayed as decimal value
@@ -1000,11 +1052,11 @@ result = (a !== null && a !== undefined) ? a : b;
 // ex TBD
 ```
 
-### Type Conversion / Coercion
+## Type Conversion / Coercion
 * When an operator or a statement expects a value of a certain type
 but a different type is given, JavaScript does automatic type conversion
 
-#### ```+``` operator (String Concatenation)
+## ```+``` operator (String Concatenation)
 * When one operand is a string and the other is not, the other operand is
 converted to a string and the result is concatenated
 * In any other case (_neither operand is a string_), the operands are converted
@@ -1019,10 +1071,10 @@ z = null + true ;               // 1
 z = undefined + true;           // NaN
 ```
 
-#### Arithmetic ```-, *, /, %, ++, --``` Operators
+## Arithmetic ```-, *, /, %, ++, --``` Operators
 * Non-numeric operands are converted to numbers or NaN
 
-#### Comparison Operator ```==``` 
+## Comparison Operator ```==``` 
 * Non-numeric operands are converted to numbers or NaN
 ```
 "0" == true;  // converts to 0 == 1, comparison is false
@@ -1030,7 +1082,7 @@ z = undefined + true;           // NaN
 "this is a string" == 3; // converts "this is a string" to NaN, comparison is false
 ```
 
-#### Relational ```<, >, <=, >=``` Operators
+## Relational ```<, >, <=, >=``` Operators
 * Non-numeric operands are converted to numbers or NaN
 ```
 true < 2;     // converts to 1 < 2, true
@@ -1039,7 +1091,7 @@ true < null;  // converts to 1 < 0, false
 'this is a string' < 1 // false
 'this is a string' > 1 // false
 ```
-#### ```&& , ||``` logical operators
+## ```&& , ||``` logical operators
 * _**No type conversion is performed**_
 
 ```
@@ -1047,8 +1099,8 @@ let a = 0 || "4";  // a ==  "4"
 let b = 0 && "4";  // b == 0
 ```
 
-## Reference Types
-### Array Type
+
+# Array Type
 * An array is an ordered collection of values
 * Use square brackets and index to access array elements
 * If an element in an array is empty, ```undefined``` is returned
@@ -2120,63 +2172,7 @@ let colors = ['red', 'green', 'blue'];
 colors.map((color, index, array) => `${index} is ${color}. ${array.length} items in total.`);
 ```
 
-## Objects
-* An _**object**_ is an un-ordered collection of property / key values
-* An object is _**not**_ an ordered list like an ```Array```, ```Set``` or ```Map```
-  * Don't rely on the properties being in a certain order
-  * Properties don’t always appear in the order they were entered
-* Maps strings (properties / keys) to values
-* Object properties / keys are strings
-```
-// ex1
-let obj = {
-  1 : 'integer can be a key',
-  n : 100,
-  s : 'string',
-  a : [1,2,"three"],
-  o : { x : 1000, f : function() { console.log(this.x) }},
-  f1() { console.log('This is shorthand syntax for an object method') }
-};
 
-1, n, s, a , o are properties / keys
-obj.1       // 'integer can be key'
-obj.n       // 100
-obj.s       // 'string'
-obj.a[2]    // 'three'
-obj.o.f()   // 1000
-
-for (const p in obj) {
-  console.log(`p = ${p} typeof p = ${typeof p}`);
-}
-
-// All object keys / properties are strings
-p = 1 typeof p = string
-p = n typeof p = string
-p = s typeof p = string
-p = a typeof p = string
-p = o typeof p = string
-p = f1 typeof p = string
-
-// Same as above loop without Template Literal
-for (p in obj) {
-    console.log('p = ' + p , 'typeof p = ' + typeof p);
-}
-
-// Print object values
-for (const k in obj) {
-    console.log(obj[k]);
-}
-
-'integer can be key'
-100
-string
-(3) [1, 2, 3]
-{x: 100, f: ƒ}
-```
-
-* In addition to its own set of properties, _**Objects**_ also inherit properties 
-of another object called it's _**Prototype**_
-  * This is known as _**Prototypal Inheritance**_ - See section on JavaScript OOP
 
 * Fundamental operations that can be performed on objects
   * Create
