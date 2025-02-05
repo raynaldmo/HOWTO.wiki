@@ -2411,8 +2411,12 @@ function merge(o1, o2) {
 }
 ```
 * Use ```for-of``` loop with ```Object.keys()```, ```Object.values()``` and ```Object.entries()```
+* ```Object.keys()```, ```Object.values()``` and ```Object.entries()``` return real arrays not Iterables
 ```
 // ex 1
+Array.isArray(Object.keys({})) // true
+
+// ex 2
 let registered = true;
 const obj = { name: 'Tester', email: 'test@example.com', 
   status: registered ? true : false
@@ -2435,6 +2439,19 @@ for(const [key,val] of Object.entries(obj)) {
 name: Tester
 email: test@example.com
 status: true
+
+// ex 3
+let salaries = {
+  "Ray": 100,
+  "Anika": 300,
+  "Brenda": 250
+};
+// Sum salaries and return result
+function sumSalaries(salaries) {
+  // Object.values(salaries) [100, 200. 250]
+  return Object.values(salaries).reduce((a, b) => a + b, 0 /* initial value */) // 650
+}
+sumSalaries(salaries); // 650
 ```
 #### Transforming Objects
 * Use ```Object.entries(obj)``` to get an array of key/value pairs from object.
