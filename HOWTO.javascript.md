@@ -420,7 +420,7 @@ typeof true;         // 'boolean'
 typeof { x: 1, s: 'orange' };          // 'object'
 typeof [ 1, 'two', { o: 'object' } ] ; // 'object'
 ```
-# String Type
+## String Type
 * A string in JavaScript is a sequence of zero or more 16-bit unicode (UTF-16)
 characters/values
 * JavaScript has no separate type for a single character
@@ -533,7 +533,7 @@ let age = 54;
 let s = 'My age is ' + age;
 console.log(age);   // 'My age is 54'
 ```
-## String Properties and Methods
+### String Properties and Methods
 ```
 let name = 'Ray';
 name.length;         // 3
@@ -547,7 +547,7 @@ name.indexOf('w');   // -1
 name.lastIndexOf('a'); // 1
 name.concat(' Williams'); // "Ray Williams"
 ```
-## Searching in a String
+### Searching in a String
 * Use ```str.indexOf(substr, pos)```
 * (Also can use ```str.lastIndexOf(substr, pos)``` to search from end of string)
 ```
@@ -579,7 +579,7 @@ while ((pos = str.indexOf(target, pos + 1)) != -1) {
 "Widget".endsWith("get"); // true, "Widget" ends with "get"
 ```
 
-## Getting a Substring
+### Getting a Substring
 * Use ```str.slice(start [, end])```
 * (Note: ```str.substring()``` and ```str.substr()``` are also available)
 ```
@@ -602,7 +602,7 @@ let ucFirst = str =>  str[0].toUpperCase() + str.slice(1);
 ucFirst('rayford'); // "Rayford"
 ```
 
-## Comparing Strings
+### Comparing Strings
 * String characters are compared by their numeric code
 * ```str.codePointAt(pos)``` and ```str.fromCodePoint(code)``` for numeric code conversions
 * All lowercase letters go after uppercase letters because their codes are greater
@@ -614,7 +614,7 @@ ucFirst('rayford'); // "Rayford"
 ```
 * Use ```str.localeCompare(str2)``` to compare strings factoring in language rules
 
-## Template Literals
+### Template Literals
 * _**Template literals**_ are a special type of strings that were introduced in ES6
 * Template literals use the back-tick character `
 ```
@@ -629,7 +629,7 @@ let s = `Hello it's ${name}!`  // Hello it's me!
 s = s.concat(` - it's been such a long, long time`);
 ```
 
-# Number Type
+## Number Type
 * Number type uses IEEE-754 format to represent both integers and floating
 point values (represented as 64-bit floating point)
 * JavaScript doesn't distinguish between integers and floating point numbers
@@ -640,7 +640,7 @@ let f = 3.14159;
 typeof i;  // number
 typeof f;  // number
 ```
-## Infinity
+### Infinity
 * ```Infinity``` _**is a special error value**_ representing any number that is too big
 for JavaScript to deal with
 * The biggest number allowed is ```1.7976931348623157e+308```
@@ -651,7 +651,7 @@ console.log(2e308);  // Infinity
 console.log(4/0);    // Infinity
 ```
 
-## NaN
+### NaN
 * ```NaN``` _**is a special error value**_ that is short for "Not a Number"
 * It's used when an operation is attempted and the result isn’t numerical
 ```
@@ -708,7 +708,7 @@ typeof nObj;                       // object
 console.log(nObj.valueOf());       // 100
 Number.isInteger(nObj.valueOf());  // true
 ```
-## Rounding Errors
+### Rounding Errors
 * Because of rounding errors avoid testing for specific floating point values
 ```
 (0.1 + 0.2) == 0.3 // false , value is actually 0.30000000000000004
@@ -746,7 +746,7 @@ let num = +str;
 typeof num == 'number'; // true
 ```
 
-# Boolean Type
+## Boolean Type
 * Boolean type has two values, ```true``` or ```false```
 ```
 let on_off = true;
@@ -757,14 +757,14 @@ let message = 'I am a message';
 let bool = Boolean(message);  // bool == true;
 ```
 
-## Type conversion to Boolean
+### Type conversion to Boolean
 ```
 if (message) {  // message is automatically converted to Boolean type
   //
 }
 ```
 
-# Undefined Type
+## Undefined Type
 * If a variable is declared, but not assigned or never declared then its type and value is ```undefined```
 * A variable can also be set to ```undefined``` but normally a variable is set to ```null``` to assign an  
   "empty" or unknown value
@@ -777,7 +777,7 @@ typeof y == 'undefined';  // true, y never declared
 typeof z == 'undefined';  // true, z set to undefined
 ```
 
-# Null Type
+## Null Type
 * Null type has only one value, ```null```
 * null usually represents an empty object pointer
 * When defining a variable meant to hold an object but value hasn't been
@@ -790,7 +790,7 @@ typeof obj;   // 'object';
 typeof null;  // 'object';
 ```
 
-# Falsy Values
+## Falsy Values
 * In JavaScript the following values are considered to be _**false**_
   * ```false```
   * ```0 or -0```
@@ -801,7 +801,7 @@ typeof null;  // 'object';
   * ```undefined```
 
 
-# Objects (Part 1)
+## Objects (Part 1)
 * An _**object**_ is an un-ordered collection of property / key values
 * An object is _**not**_ an ordered list like an ```Array```, ```Set``` or ```Map```
   * Don't rely on the properties being in a certain order
@@ -858,7 +858,7 @@ string
 of another object called it's _**Prototype**_
   * This is known as _**Prototypal Inheritance**_ - See section on JavaScript OOP
 
-# Symbols
+## Symbols
 * [Symbol Type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
 * Symbols were introduced as a new _**primitive**_ value in ES6
 * Use ```Symbol()``` constructor to create a symbol
@@ -903,8 +903,8 @@ sym1 === sym2  // true
 ```
 
 # Operators
-### Comparison Operators ```==, ===```
-#### Soft Equality ```==```
+## Comparison Operators ```==, ===```
+## Soft Equality ```==```
 * _If data type is non-numeric, it's converted to a numeric value_
   * ```Number()``` is used for the conversion
 ```
@@ -1054,7 +1054,7 @@ result = (a !== null && a !== undefined) ? a : b;
 * When an operator or a statement expects a value of a certain type
 but a different type is given, JavaScript does automatic type conversion
 
-## ```+``` operator (String Concatenation)
+### ```+``` operator (String Concatenation)
 * When one operand is a string and the other is not, the other operand is
 converted to a string and the result is concatenated
 * In any other case (_neither operand is a string_), the operands are converted
@@ -1069,7 +1069,7 @@ z = null + true ;               // 1
 z = undefined + true;           // NaN
 ```
 
-## Arithmetic ```-, *, /, %, ++, --``` Operators
+### Arithmetic ```-, *, /, %, ++, --``` Operators
 * Non-numeric operands are converted to numbers or NaN
 
 ## Comparison Operator ```==``` 
@@ -1080,7 +1080,7 @@ z = undefined + true;           // NaN
 "this is a string" == 3; // converts "this is a string" to NaN, comparison is false
 ```
 
-## Relational ```<, >, <=, >=``` Operators
+### Relational ```<, >, <=, >=``` Operators
 * Non-numeric operands are converted to numbers or NaN
 ```
 true < 2;     // converts to 1 < 2, true
@@ -1089,20 +1089,376 @@ true < null;  // converts to 1 < 0, false
 'this is a string' < 1 // false
 'this is a string' > 1 // false
 ```
-## ```&& , ||``` logical operators
+### ```&& , ||``` logical operators
 * _**No type conversion is performed**_
 
 ```
 let a = 0 || "4";  // a ==  "4"
 let b = 0 && "4";  // b == 0
 ```
+# Functions (Part I)
+* A function is a block of code that is defined once but may be executed,
+or invoked, any number of times
+* In JavaScript functions are _first class objects_
+  * This means _**you can set properties and methods on functions**_ - just like other objects
+* JavaScript functions can be 
+  * Treated as values
+  * Assigned to variables
+  * Stored in properties of objects
+  * Stored as elements of an array
+  * Passed as arguments to functions
+  * Returned from functions
+* Function definitions can be nested within other functions, and have access to
+any variables that were in scope where the function was defined
+  * This means that JavaScript functions are _**closures**_
+* A _**Constructor**_ is a function (using the ```new``` keyword) that creates objects
+* All functions return a value
+  * If this is not explicitly stated, the function will return ```undefined```
 
+## Defining Functions
+* Four ways to define a function
+  * Function Declaration
+  * Function Expression
+  * Function Constructor
+  * Arrow Function
 
-# Array Type
+## Function Declaration
+```
+// ex 1 square a number
+function square(x) {
+  return x * x;
+}
+
+// ex 2
+// Compute the distance between Cartesian points (x1,y1) and (x2,y2).
+function distance(x1, y1, x2, y2) {
+    let dx = x2 - x1;
+    let dy = y2 - y1;
+    return Math.sqrt(dx*dx + dy*dy);
+}
+
+// ex 3 - recursive function
+function factorial(x) {
+    if (x <= 1) return 1;
+    return x * factorial(x-1);
+}
+
+// ex 4 - nested function
+function hypotenuse(a, b) {
+  function square(x) {
+    return x *x;
+  }
+  // square() is a closure - it has access to
+  // variables a, b when it (square() function) is invoked at a later time
+  return Math.sqrt(square(a) + square(b));
+}
+
+// invoke hypotenuse
+hypotenuse(3,4) // 5
+```
+
+## Function Expression
+* Function is assigned to a variable
+* Function can be _**anonymous function or named function**_
+```
+// ex 1
+// Anonymous function 
+let square = function(x) {
+  return x * x;
+};
+
+square(5);  // 25
+
+// Named function
+// In this instance naming the function provides no benefit
+let square1 = function sq(x) {
+  return x * x;
+}
+
+sq(5);       // Uncaught ReferenceError: sq is not defined
+square1(5);  // 25
+
+```
+## Function Constructor
+* A function can also be declared using the constructor ```Function()```
+* The body of the function is entered as a string
+* Functions created this way are also created in the global scope, regardless 
+of where they are actually declared
+```
+const square = Function('x', 'return x * x');
+```
+
+## Arrow Function (```=>```)
+* Introduced in ES6
+* Basic syntax
+```
+let func = (arg1, arg2, ..., argN) => expression;
+
+// Equivalent to
+let func = function(arg1, arg2, ..., argN) {
+  return expression;
+};
+```
+* Arrow function advantages:
+  * Much less verbose than normal _function expression_
+  * Single parameter doesn't need parentheses
+  * Single line body doesn't need braces
+  * ```return``` keyword isn’t required if single line body
+* Arrow functions are always _**anonymous**_, so if you want to refer to them, 
+you must assign them to a variable
+* Arrow functions are _mostly used for short, anonymous functions_
+* Though they provide succinct syntax, Arrow functions have these limitations
+  * Do not have their "own" ```this```
+    * If ```this``` is referenced, it's taken from outside context / function
+  * Do not have ```arguments```
+  * Can’t be called with ```new```
+  * Don’t have ```super``` method
+  * Cannot be used as a constructor
+* Function parameters come before the ```=>``` and the main body of the function comes  
+after the ```=>```
+```
+// ex 1
+// single parameter, value of x*x implicitly returned, no return keyword needed
+const square = x => x*x; // parameter is x, body is x*x
+let res = square(2);
+res;     // 4
+
+// Same as
+const square = function(x) { return x*x; };
+
+// ex 2
+// multiple parameters, value of x + y implicitly returned, no return keyword needed
+const add = (x,y) => x + y;
+
+let res = add(2,3);
+res;    // 5
+
+// Same as
+const add = function(x,y) { return x + y; };
+
+// ex 3
+// multiple parameters, use explicit return keyword
+const add1 = (x,y) => { let val = x + y; return val; }
+
+let res = add(2,3);
+res;    // 5
+
+// ex 4
+// no parameters - use empty parentheses
+let printName = () => console.log('My name is Ray');
+
+printName();    // 'My name is Ray'
+
+// ex 5
+// Multi-line function require braces and explicit return statement
+const tax = (salary) => {
+  let taxable = salary - 8000;
+  const lowerRate = 0.25 * taxable;
+  taxable = taxable - 20000;
+  const higherRate = 0.4 * taxable;
+  return lowerRate + higherRate;
+}
+```
+
+## Invoking a Function
+* Functions can be invoked in four ways
+  * As a function 
+  * As a a method
+  * As a constructor
+  * Indirectly through ```call()``` or ```apply()``` method
+
+### As a Function
+```
+let square = function(x) {
+  return x * x;
+};
+let r = square(10);         // r == 100
+```
+
+### As a Method
+```
+// ex 1
+let obj = { x : 100, f : function() { return 2 * this.x; }};
+obj.f();    // 200
+
+// ex 2
+// shorthand notation
+let obj = { x : 100, f() { return 2 * this.x; }};
+obj.f();    // 200
+```
+
+### As a Constructor using ```new```
+```
+function F(first_name, last_name) {
+  this.name = `${first_name} ${last_name}`;
+}
+
+let obj = new F('Sam', 'Smith');
+obj.name;   // 'Sam Smith'
+
+// this won't work - new keyword is needed to set "this" as calling
+// object
+let obj = F('Sam', 'Smith');
+obj1.name;   Uncaught TypeError: Cannot read property 'name' of undefined
+```
+
+### Indirectly through ```call()``` or ```apply()``` method
+```
+// ex 1
+let obj1 = { x : 100, f1 : function (x) { console.log(x * this.x); } };
+let obj2 = { x : 200 };
+
+obj1.f1(2);              // 200
+obj2.f1(2);              // type error, obj2.f1 is not a function
+obj1.f1.call(obj2, 2);   // 400
+
+// ex 2
+// arguments variable is not true array but use forEach function
+// on it using call method
+function f(arr) {
+  Array.prototype.forEach.call(arguments,function(elem,idx) {
+      console.log(idx, elem);
+  });
+}
+
+f(1,2,'three');
+
+Output:
+0 1
+1 2
+2 "three"
+```
+
+## Argument Passing
+* In JavaScript _**all function arguments are passed by value**_
+* If an argument is an object (reference variable), the effect is the same as 
+passing by reference since JavaScript store objects in heap memory
+* Function _**parameters**_ are set when the function is defined
+* When a function is invoked, it is provided with _**arguments**_
+
+### Passing an argument by value
+* Passing an argument by value means value of variable(s) is/are copied into
+function local variable(s)
+```
+// ex 1
+function f(name) {    // name is a function parameter
+  // name is primitive type, local copy is changed, passed in value is
+  // unchanged
+  name = 'Ray';
+}
+
+let name = 'James';
+f(name);            // name is function argument
+console.log(name);  // 'James'
+```
+### Passing an argument by reference
+* Passing an argument by reference means memory location of variable(s) is/are copied
+into function local variable(s)
+```
+// ex 1
+function f(obj) {
+  obj.name = 'Jewel';
+}
+
+let obj = { name : 'Sam' };
+console.log(obj.name);  // 'Sam'
+f(obj);
+console.log(obj.name);  // 'Jewel'
+```
+
+### ```arguments``` variable
+* Every function has a special variable called ```arguments```
+* ```arguments``` is an _array like_ object that contains every argument passed 
+to the function when it is invoked
+* ```arguments``` has length property but because it's not a true array doesn't have
+normal array methods like ```forEach()```, ```join()``` and ```slice()```
+```
+// ex 1
+function arguments() {
+    return arguments;
+}
+
+let result = arguments('hello', NaN);
+Array.isArray(result);    // false
+typeof result;            // 'object'
+JSON.stringify(result);   // "{"0":"hello","1":null}
+
+result.length             // 2
+result[0];                // 'hello'
+result[1];                // NaN
+```
+
+### ```Rest``` Parameters ```(...)```
+* Introduced in ES6
+* Reference [Rest Parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters)
+* Use Rest parameters in function to accept any number of values
+```
+// ex 1
+function mean(...values) {
+  let total = 0;
+
+  // parameters are converted to an array
+  for(const val of values) {
+    total += val;
+  }
+  return total/values.length;
+}
+
+// compute mean
+let res = mean(2,8,13,11,4,2);
+res;    // 6.666666666667
+```
+* Use ```Rest``` parameters to convert function arguments into real array
+```
+// ex 2
+function F(...args) {   // Rest operator is three dots
+    return args;
+}
+
+let result = F('hello', NaN);
+Array.isArray(result);    // true
+typeof result;            // 'object'
+JSON.stringify(result);   // "["hello",null]"
+result[0];                // "hello"
+result[1];                // NaN
+
+// Use for-of loop to dump array values
+for (const val of result) { 
+   console.log(val);
+}
+hello
+NaN
+```
+
+### Default Parameters
+* ES6 introduced a clean way to specify default parameters for a function
+```
+// ex 1
+function printName(name='No name') {  // default value is 'No name'
+  console.log(`I am ${name}`);
+}
+
+printName();         // 'I am No name'
+printName('Ray');    // 'I am Ray'
+
+// ex 2
+// Default parameters should always come after non-default parameters
+
+function discount(price, discount=10) {
+  return price * (100 - discount) / 100;
+}
+
+// 10% discount
+discount(20);      // 18
+
+// 50% discount
+discount(20, 50);  // 10
+```
+## Array Type
 * An array is an ordered collection of values
 * Use square brackets and index to access array elements
 * If an element in an array is empty, ```undefined``` is returned
-#### Creating Arrays
+### Creating Arrays
 ```
 // ex 1
 // Create array literal
@@ -1156,7 +1512,7 @@ obj.valueOf();    // {1: 'one'}
 non-negative integers less than 2^32, the array automatically maintains the
 value of the length property for you
 
-#### Adding/Deleting Array Elements
+### Adding/Deleting Array Elements
 ```
 // ex 1
 const arr = [];         // Start with an empty array
@@ -1178,7 +1534,7 @@ arr[1];          // undefined
 arr.length       // => 3: delete does not affect array length
 ```
 
-#### Array Copy
+### Array Copy
 * By default arrays are copied by reference
 ```
 // ex1
@@ -1208,21 +1564,7 @@ arr[0] = 'one';
 arr;      // ['one', 2, 3, 4, 5]
 arr1;     // [ 1, 2, 3, 4, 5]
 ```
-#### Destructuring Arrays
-* _**Destructuring**_ was introduced in ES6
-* Destructuring an array takes values out of an array and assigns
-them as individual values
-* Works similarly to PHP ```list()``` construct
-* See [Destructuring Assignment](https://www.sitepoint.com/es6-destructuring-assignment/)
-```
-const [x, s, o] = [1, 'a string', {}];
-typeof x;   // number
-x;          // 1
-typeof s;   // string
-s;          // 'a string'
-typeof o;   // object
-o;          // {}
-```
+
 #### Searching in an Array
 * ```arr.indexOf()```, ```arr.lastIndexOf()```, ```arr.includes()```
 ```
@@ -1621,366 +1963,24 @@ for (let entry of recipeMap) { // the same as of recipeMap.entries()
   alert(entry); // cucumber,500 (and so on)
 }
 ```
-
-## Function Type (Part I)
-* A function is a block of code that is defined once but may be executed,
-or invoked, any number of times
-* In JavaScript functions are _first class objects_
-  * This means _**you can set properties and methods on functions**_ - just like other objects
-* JavaScript functions can be 
-  * Treated as values
-  * Assigned to variables
-  * Stored in properties of objects
-  * Stored as elements of an array
-  * Passed as arguments to functions
-  * Returned from functions
-* Function definitions can be nested within other functions, and have access to
-any variables that were in scope where the function was defined
-  * This means that JavaScript functions are _**closures**_
-* A _**Constructor**_ is a function (using the ```new``` keyword) that creates objects
-* All functions return a value
-  * If this is not explicitly stated, the function will return ```undefined```
-
-### Defining Functions
-* Four ways to define a function
-  * Function Declaration
-  * Function Expression
-  * Function Constructor
-  * Arrow Function
-
-#### Function Declaration
-```
-// ex 1 square a number
-function square(x) {
-  return x * x;
-}
-
-// ex 2
-// Compute the distance between Cartesian points (x1,y1) and (x2,y2).
-function distance(x1, y1, x2, y2) {
-    let dx = x2 - x1;
-    let dy = y2 - y1;
-    return Math.sqrt(dx*dx + dy*dy);
-}
-
-// ex 3 - recursive function
-function factorial(x) {
-    if (x <= 1) return 1;
-    return x * factorial(x-1);
-}
-
-// ex 4 - nested function
-function hypotenuse(a, b) {
-  function square(x) {
-    return x *x;
-  }
-  // square() is a closure - it has access to
-  // variables a, b when it (square() function) is invoked at a later time
-  return Math.sqrt(square(a) + square(b));
-}
-
-// invoke hypotenuse
-hypotenuse(3,4) // 5
-```
-
-#### Function Expression
-* Function is assigned to a variable
-* Function can be _**anonymous function or named function**_
-```
-// ex 1
-// Anonymous function 
-let square = function(x) {
-  return x * x;
-};
-
-square(5);  // 25
-
-// Named function
-// In this instance naming the function provides no benefit
-let square1 = function sq(x) {
-  return x * x;
-}
-
-sq(5);       // Uncaught ReferenceError: sq is not defined
-square1(5);  // 25
+### Destructuring Assignment
+* _**Destructuring**_ was introduced in ES6
+* Destructuring an array takes values out of an array and assigns
+them as individual values
+* Works similarly to PHP ```list()``` construct
 
 ```
-#### Function Constructor
-* A function can also be declared using the constructor ```Function()```
-* The body of the function is entered as a string
-* Functions created this way are also created in the global scope, regardless 
-of where they are actually declared
-```
-const square = Function('x', 'return x * x');
-```
-
-#### Arrow Function (```=>```)
-* Introduced in ES6
-* Basic syntax
-```
-let func = (arg1, arg2, ..., argN) => expression;
-
-// Equivalent to
-let func = function(arg1, arg2, ..., argN) {
-  return expression;
-};
-```
-* Arrow function advantages:
-  * Much less verbose than normal _function expression_
-  * Single parameter doesn't need parentheses
-  * Single line body doesn't need braces
-  * ```return``` keyword isn’t required if single line body
-* Arrow functions are always _**anonymous**_, so if you want to refer to them, 
-you must assign them to a variable
-* Arrow functions are _mostly used for short, anonymous functions_
-* Though they provide succinct syntax, Arrow functions have these limitations
-  * Do not have their "own" ```this```
-    * If ```this``` is referenced, it's taken from outside context / function
-  * Do not have ```arguments```
-  * Can’t be called with ```new```
-  * Don’t have ```super``` method
-  * Cannot be used as a constructor
-* Function parameters come before the ```=>``` and the main body of the function comes  
-after the ```=>```
-```
-// ex 1
-// single parameter, value of x*x implicitly returned, no return keyword needed
-const square = x => x*x; // parameter is x, body is x*x
-let res = square(2);
-res;     // 4
-
-// Same as
-const square = function(x) { return x*x; };
-
-// ex 2
-// multiple parameters, value of x + y implicitly returned, no return keyword needed
-const add = (x,y) => x + y;
-
-let res = add(2,3);
-res;    // 5
-
-// Same as
-const add = function(x,y) { return x + y; };
-
-// ex 3
-// multiple parameters, use explicit return keyword
-const add1 = (x,y) => { let val = x + y; return val; }
-
-let res = add(2,3);
-res;    // 5
-
-// ex 4
-// no parameters - use empty parentheses
-let printName = () => console.log('My name is Ray');
-
-printName();    // 'My name is Ray'
-
-// ex 5
-// Multi-line function require braces and explicit return statement
-const tax = (salary) => {
-  let taxable = salary - 8000;
-  const lowerRate = 0.25 * taxable;
-  taxable = taxable - 20000;
-  const higherRate = 0.4 * taxable;
-  return lowerRate + higherRate;
-}
+const [x, s, o] = [1, 'a string', {}];
+typeof x;   // number
+x;          // 1
+typeof s;   // string
+s;          // 'a string'
+typeof o;   // object
+o;          // {}
 ```
 
-###  Invoking a Function
-* Functions can be invoked in four ways
-  * As a function 
-  * As a a method
-  * As a constructor
-  * Indirectly through ```call()``` or ```apply()``` method
 
-#### As a Function
-```
-let square = function(x) {
-  return x * x;
-};
-let r = square(10);         // r == 100
-```
-
-#### As a Method
-```
-// ex 1
-let obj = { x : 100, f : function() { return 2 * this.x; }};
-obj.f();    // 200
-
-// ex 2
-// shorthand notation
-let obj = { x : 100, f() { return 2 * this.x; }};
-obj.f();    // 200
-```
-
-#### As a Constructor using ```new```
-```
-function F(first_name, last_name) {
-  this.name = `${first_name} ${last_name}`;
-}
-
-let obj = new F('Sam', 'Smith');
-obj.name;   // 'Sam Smith'
-
-// this won't work - new keyword is needed to set "this" as calling
-// object
-let obj = F('Sam', 'Smith');
-obj1.name;   Uncaught TypeError: Cannot read property 'name' of undefined
-```
-
-#### Indirectly through ```call()``` or ```apply()``` method
-```
-// ex 1
-let obj1 = { x : 100, f1 : function (x) { console.log(x * this.x); } };
-let obj2 = { x : 200 };
-
-obj1.f1(2);              // 200
-obj2.f1(2);              // type error, obj2.f1 is not a function
-obj1.f1.call(obj2, 2);   // 400
-
-// ex 2
-// arguments variable is not true array but use forEach function
-// on it using call method
-function f(arr) {
-  Array.prototype.forEach.call(arguments,function(elem,idx) {
-      console.log(idx, elem);
-  });
-}
-
-f(1,2,'three');
-
-Output:
-0 1
-1 2
-2 "three"
-```
-
-### Argument Passing
-* In JavaScript _**all function arguments are passed by value**_
-* If an argument is an object (reference variable), the effect is the same as 
-passing by reference since JavaScript store objects in heap memory
-* Function _**parameters**_ are set when the function is defined
-* When a function is invoked, it is provided with _**arguments**_
-
-#### Passing an argument by value
-* Passing an argument by value means value of variable(s) is/are copied into
-function local variable(s)
-```
-// ex 1
-function f(name) {    // name is a function parameter
-  // name is primitive type, local copy is changed, passed in value is
-  // unchanged
-  name = 'Ray';
-}
-
-let name = 'James';
-f(name);            // name is function argument
-console.log(name);  // 'James'
-```
-#### Passing an argument by reference
-* Passing an argument by reference means memory location of variable(s) is/are copied
-into function local variable(s)
-```
-// ex 1
-function f(obj) {
-  obj.name = 'Jewel';
-}
-
-let obj = { name : 'Sam' };
-console.log(obj.name);  // 'Sam'
-f(obj);
-console.log(obj.name);  // 'Jewel'
-```
-
-#### ```arguments``` variable
-* Every function has a special variable called ```arguments```
-* ```arguments``` is an _array like_ object that contains every argument passed 
-to the function when it is invoked
-* ```arguments``` has length property but because it's not a true array doesn't have
-normal array methods like ```forEach()```, ```join()``` and ```slice()```
-```
-// ex 1
-function arguments() {
-    return arguments;
-}
-
-let result = arguments('hello', NaN);
-Array.isArray(result);    // false
-typeof result;            // 'object'
-JSON.stringify(result);   // "{"0":"hello","1":null}
-
-result.length             // 2
-result[0];                // 'hello'
-result[1];                // NaN
-```
-
-#### ```Rest``` Parameters ```(...)```
-* Introduced in ES6
-* Reference [Rest Parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters)
-* Use Rest parameters in function to accept any number of values
-```
-// ex 1
-function mean(...values) {
-  let total = 0;
-
-  // parameters are converted to an array
-  for(const val of values) {
-    total += val;
-  }
-  return total/values.length;
-}
-
-// compute mean
-let res = mean(2,8,13,11,4,2);
-res;    // 6.666666666667
-```
-* Use ```Rest``` parameters to convert function arguments into real array
-```
-// ex 2
-function F(...args) {   // Rest operator is three dots
-    return args;
-}
-
-let result = F('hello', NaN);
-Array.isArray(result);    // true
-typeof result;            // 'object'
-JSON.stringify(result);   // "["hello",null]"
-result[0];                // "hello"
-result[1];                // NaN
-
-// Use for-of loop to dump array values
-for (const val of result) { 
-   console.log(val);
-}
-hello
-NaN
-```
-
-#### Default Parameters
-* ES6 introduced a clean way to specify default parameters for a function
-```
-// ex 1
-function printName(name='No name') {  // default value is 'No name'
-  console.log(`I am ${name}`);
-}
-
-printName();         // 'I am No name'
-printName('Ray');    // 'I am Ray'
-
-// ex 2
-// Default parameters should always come after non-default parameters
-
-function discount(price, discount=10) {
-  return price * (100 - discount) / 100;
-}
-
-// 10% discount
-discount(20);      // 18
-
-// 50% discount
-discount(20, 50);  // 10
-```
-
+## Functions (Part 2)
 ### Function Hoisting
 * JavaScript source is actually compiled but no executable is generated
 * Compiler makes at least two passes through code
@@ -2171,7 +2171,7 @@ colors.map((color, index, array) => `${index} is ${color}. ${array.length} items
 ```
 
 
-
+# Objects (Part 2)
 * Fundamental operations that can be performed on objects
   * Create
   * Query and Set
