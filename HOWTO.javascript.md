@@ -257,8 +257,6 @@ modified
 * [JavaScript Refresher for React Beginners – Key JS Concepts to Know](https://www.freecodecamp.org/news/javascript-refresher-for-react-beginners/)
 * [Can I use](https://caniuse.com/)
 
-
-
 # Variables
 * Variables are used to store values and must be declared before they can be used
 * Variables are declared with ```let```  (or older ```var```) or ```const``` keyword
