@@ -1988,9 +1988,10 @@ for (let entry of recipeMap) { // the same as of recipeMap.entries()
 }
 ```
 # Destructuring Assignment
-* _**Destructuring**_ was introduced in ES6
-* Array destructuring - Destructuring an array takes values out of an array and assigns
-them as individual values
+* [Destructuring assignment](https://javascript.info/destructuring-assignment)
+* Introduced in ES6
+* Destructuring works on any _Iterable_ (Array, String, Set, Map)
+* It takes values out of the Iterable andand assigns them as individual values
 * Works similarly to PHP ```list()``` construct
 
 ```
@@ -2011,8 +2012,50 @@ lastName;  // "Tester'
 let name = "Test Tester".split(' ');
 firstName = name[0], lastName = name[1];
 
-```
+// ex 3
+let [a, b, c] = "abc"; // ["a", "b", "c"]
+let [one, two, three] = new Set([1, 2, 3]);
+// one == 1, two == 2, three == 3
 
+// ex 4
+let user = {
+  name: "Billie",
+  age: 45
+};
+
+// loop over the keys-and-values
+for (let [key, value] of Object.entries(user)) {
+  console.log(`${key}:${value}`); // name:Billie, then age:45
+}
+
+// ex 5
+// Using spread operator ...
+]et [name1, name2, ...names] = ["June", "Kay", "Ray", "William"];
+// names is an array of items, starting from the 3rd one
+names[0]; // "Ray"
+names[1]); // "William"
+names.length); // 2
+```
+* Object Destructuring
+* The destructuring assignment also works with objects
+```
+let options = {
+  title: "Menu",
+  width: 100,
+  height: 200
+};
+
+let {title, width, height} = options;
+title;  // Menu
+width;  // 100
+height; // 200
+
+// property order doesn't matter - the following also works
+let {height, width, title } = options;
+title;  // Menu
+width;  // 100
+height; // 200
+```
 
 # Functions (Part 2)
 ## Function Hoisting
