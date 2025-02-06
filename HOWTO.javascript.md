@@ -1991,7 +1991,7 @@ for (let entry of recipeMap) { // the same as of recipeMap.entries()
 * [Destructuring assignment](https://javascript.info/destructuring-assignment)
 * Introduced in ES6
 * Destructuring works on any _Iterable_ (Array, String, Set, Map)
-* It takes values out of the Iterable andand assigns them as individual values
+* It takes values out of the Iterable and assigns them as individual values
 * Works similarly to PHP ```list()``` construct
 
 ```
@@ -2036,7 +2036,7 @@ names[0]; // "Ray"
 names[1]); // "William"
 names.length); // 2
 ```
-* Object Destructuring
+## Object Destructuring
 * The destructuring assignment also works with objects
 ```
 let options = {
@@ -2055,6 +2055,26 @@ let {height, width, title } = options;
 title;  // Menu
 width;  // 100
 height; // 200
+```
+## Smart Function Parameters
+* [Smart Function Parameters](https://javascript.info/destructuring-assignment#smart-function-parameters)
+* Pass parameters as an object, and the function immediately destructurizes them into variables
+```
+// we pass object to function
+let options = {
+  title: "My menu",
+  items: ["Item1", "Item2"]
+};
+
+// ...and it immediately expands it to variables
+function showMenu({title = "Untitled", width = 200, height = 100, items = []}) {
+  // title, items – taken from options,
+  // width, height – defaults used
+  console.log( `${title} ${width} ${height}` ); // My Menu 200 100
+  consoe.log( items ); // Item1, Item2
+}
+
+showMenu(options);
 ```
 
 # Functions (Part 2)
