@@ -66,28 +66,28 @@
     + [Default Parameters](#default-parameters)
 - [Data Types (Part 2)](#data-types--part-2-)
   * [Array Type](#array-type)
-  * [Creating Arrays](#creating-arrays)
-  * [Adding/Deleting Array Elements](#adding-deleting-array-elements)
-  * [Array Copy](#array-copy)
-  * [Searching in an Array](#searching-in-an-array)
-  * [Transforming Arrays](#transforming-arrays)
-  * [Common Array Methods](#common-array-methods)
-  * [Iterating Arrays](#iterating-arrays)
-  * [Test For Array](#test-for-array)
-  * [Spread Syntax ```...```](#spread-syntax-------)
+    + [Creating Arrays](#creating-arrays)
+    + [Adding/Deleting Array Elements](#adding-deleting-array-elements)
+    + [Array Copy](#array-copy)
+    + [Searching in an Array](#searching-in-an-array)
+    + [Transforming Arrays](#transforming-arrays)
+    + [Common Array Methods](#common-array-methods)
+    + [Iterating Arrays](#iterating-arrays)
+    + [Test For Array](#test-for-array)
+    + [Spread Syntax ```...```](#spread-syntax-------)
   * [Iterables](#iterables)
   * [Set Type](#set-type)
-  * [Methods and Properties](#methods-and-properties)
+    + [Methods and Properties](#methods-and-properties)
   * [Map Type](#map-type)
-  * [Methods and Properties](#methods-and-properties-1)
-  * [Map Iteration](#map-iteration)
+    + [Methods and Properties](#methods-and-properties-1)
+    + [Map Iteration](#map-iteration)
 - [Destructuring Assignment](#destructuring-assignment)
-  * [Functions (Part 2)](#functions--part-2-)
-    + [Function Hoisting](#function-hoisting)
-    + [Variable Hoisting](#variable-hoisting)
-    + [Callbacks (Part I)](#callbacks--part-i-)
-      - [Sorting Arrays with a Callback](#sorting-arrays-with-a-callback)
-      - [Array Iterators](#array-iterators)
+- [Functions (Part 2)](#functions--part-2-)
+  * [Function Hoisting](#function-hoisting)
+  * [Variable Hoisting](#variable-hoisting)
+  * [Callbacks (Part I)](#callbacks--part-i-)
+  * [Sorting Arrays with a Callback](#sorting-arrays-with-a-callback)
+  * [Array Iterators](#array-iterators)
 - [Objects (Part 2)](#objects--part-2-)
     + [Object Creation (Part I)](#object-creation--part-i-)
       - [Object Literal](#object-literal)
@@ -1482,7 +1482,7 @@ discount(20, 50);  // 10
 * An array is an ordered collection of values
 * Use square brackets and index to access array elements
 * If an element in an array is empty, ```undefined``` is returned
-## Creating Arrays
+### Creating Arrays
 ```
 // ex 1
 // Create array literal
@@ -1536,7 +1536,7 @@ obj.valueOf();    // {1: 'one'}
 non-negative integers less than 2^32, the array automatically maintains the
 value of the length property for you
 
-## Adding/Deleting Array Elements
+### Adding/Deleting Array Elements
 ```
 // ex 1
 const arr = [];         // Start with an empty array
@@ -1558,7 +1558,7 @@ arr[1];          // undefined
 arr.length       // => 3: delete does not affect array length
 ```
 
-## Array Copy
+### Array Copy
 * By default arrays are copied by reference
 ```
 // ex1
@@ -1589,7 +1589,7 @@ arr;      // ['one', 2, 3, 4, 5]
 arr1;     // [ 1, 2, 3, 4, 5]
 ```
 
-## Searching in an Array
+### Searching in an Array
 * ```arr.indexOf()```, ```arr.lastIndexOf()```, ```arr.includes()```
 ```
 let fruits = ['apple', 'orange', 'grapes', 'pear', 'cherries', 'apple'];
@@ -1643,7 +1643,7 @@ let users = [
 // returns array of the first two users
 let someUsers = users.filter(item => item.id < 3); // {id: 1, name: "Ray"} and   {id: 2, name: "Pete"}
 ```
-## Transforming Arrays
+### Transforming Arrays
 * Methods that transform and reorder an array
 * Use ```arr.map(), arr.sort(), arr.reverse(), arr.split(), arr.join()```
 ```
@@ -1684,7 +1684,7 @@ function camelize(str) {
 }
 ```
 
-## Common Array Methods
+### Common Array Methods
 * ```arr.at()```
 ```
 let arr = [1, 'two', 3, 'four'];
@@ -1731,7 +1731,7 @@ function f() {
 f(1, 2, 3);  // [ 1, 2, 3 ]
 ```
 
-## Iterating Arrays
+### Iterating Arrays
 * Use standard ```for``` loop
 ```
 let arr = [1,2,3,4,5];
@@ -1781,13 +1781,13 @@ arr.forEach(function(item) {
 sum   // 15
 ```
 
-## Test For Array
+### Test For Array
 ```
 Array.isArray([])     // true
 Array.isArray({})     // false
 ```
 
-## Spread Syntax ```...```
+### Spread Syntax ```...```
 * Spread Syntax was introduced in ES6
 * When used with array, must be used inside array - otherwise syntax error
 * Use to copy an array by value
@@ -1857,7 +1857,7 @@ arr.pop(); // "World"
 * The Set object lets you store _**unique**_ values of any data type - _primitive_ or _object_
 * Useful way to keep track of data without having to check for duplication
 
-## Methods and Properties
+### Methods and Properties
 * ```new Set([iterable])``` – creates the set, with optional iterable (e.g. array) of values for initialization.
 * ```set.add(value)``` – adds a value (does nothing if value exists), returns the set itself.
 * ```set.delete(value)``` – removes the value, returns true if value existed at the moment of the call, otherwise false.
@@ -1915,7 +1915,7 @@ unique(fruits); // ['apple', 'orange', 'grapes', 'cherries']
   * Unlike objects, Maps don't use Inheritance (via Prototype Chaining) and are solely 
     focused on the storage and retrieval of key-value pairs
 
-## Methods and Properties
+### Methods and Properties
 * ```new Map()``` – creates the map.
 * ```map.set(key, value)``` – stores the value by the key.
 * ```map.get(key)``` – returns the value by the key, undefined if key doesn’t exist in map.
@@ -1960,7 +1960,7 @@ map.get(1); // 'num1'
 
 alert( map.get('1') ); // str1
 ```
-## Map Iteration
+### Map Iteration
 * For looping over a map, there are 3 methods:
 * ```map.keys()``` – returns an _Iterable_ for keys,
 * ```map.values()``` – returns an _Iterable_ for values,
@@ -2004,8 +2004,8 @@ o;          // {}
 ```
 
 
-## Functions (Part 2)
-### Function Hoisting
+# Functions (Part 2)
+## Function Hoisting
 * JavaScript source is actually compiled but no executable is generated
 * Compiler makes at least two passes through code
 * _**Hoisting**_ is the JavaScript interpreter’s action of moving all variable
@@ -2056,7 +2056,7 @@ sum = function (num1, num2) {     // function expressions are not hoisted
 };
 ```
 
-### Variable Hoisting
+## Variable Hoisting
 * Variables declared with ```var``` are hoisted to top during compile stage
 * Best practice is to use ```const``` and ```let``` to declare variables at the 
 beginning of a block - making hoisting unnecessary
@@ -2129,12 +2129,11 @@ d = function() {
 }
 // ... more code
 ```
-
 * Best practice to prevent problems due to hoisting
   * Use function declarations - not function expressions
   * Define function expressions (and function declarations) before invoking them
 
-### Callbacks (Part I)
+## Callbacks (Part I)
 * A function that is passed as an argument to another is known as a _**callback**_
 ```
 // ex 1
@@ -2154,7 +2153,7 @@ function enablePremium(id) {
 checkUser(1, enablePremium, true);  // 'User 1 is premium user'
 ```
 
-#### Sorting Arrays with a Callback
+## Sorting Arrays with a Callback
 * Use sort() method with callback to determine sort order
 ```
 // ex1
@@ -2170,7 +2169,7 @@ arr.sort(function(a,b) {
 
 ```
 
-#### Array Iterators
+## Array Iterators
 * Arrays have a number of methods that utilize _**callbacks**_ to make them more flexible
 * ```forEach()```
 ```
@@ -2193,7 +2192,6 @@ res;    // ['<p>RED</p>', '<p>GREEN</p>', '<p>BLUE</p>']
 let colors = ['red', 'green', 'blue'];
 colors.map((color, index, array) => `${index} is ${color}. ${array.length} items in total.`);
 ```
-
 
 # Objects (Part 2)
 * Fundamental operations that can be performed on objects
