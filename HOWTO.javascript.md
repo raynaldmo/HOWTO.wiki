@@ -1989,18 +1989,28 @@ for (let entry of recipeMap) { // the same as of recipeMap.entries()
 ```
 # Destructuring Assignment
 * _**Destructuring**_ was introduced in ES6
-* Destructuring an array takes values out of an array and assigns
+* Array destructuring - Destructuring an array takes values out of an array and assigns
 them as individual values
 * Works similarly to PHP ```list()``` construct
 
 ```
-const [x, s, o] = [1, 'a string', {}];
+// ex 1
+let [x, s, o] = [1, 'a string', {}];
 typeof x;   // number
 x;          // 1
 typeof s;   // string
 s;          // 'a string'
 typeof o;   // object
 o;          // {}
+
+// ex 2
+let [firstName, lastName] = "Test Tester".split(' ');
+firstName; // "Test"
+lastName;  // "Tester'
+// Same as
+let name = "Test Tester".split(' ');
+firstName = name[0], lastName = name[1];
+
 ```
 
 
