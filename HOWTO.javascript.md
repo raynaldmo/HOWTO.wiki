@@ -416,7 +416,7 @@ console.log(i); // 10      // i has global scope
 for (let j = 0; j < 10; ++j) {}
 console.log(j);            // ReferenceError: j is not defined
 ```
-# Data Types
+# Data Types (Part 1)
 * In JavaScript all data types are objects or have an object representation
 * JavaScript has seven  _**primitive**_ data types and 1 _**complex**_ data type
 * Primitive types - hold a single value
@@ -812,7 +812,7 @@ typeof obj;   // 'object';
 typeof null;  // 'object';
 ```
 
-## Falsy Values
+# Falsy Values
 * In JavaScript the following values are considered to be _**false**_
   * ```false```
   * ```0 or -0```
@@ -823,7 +823,7 @@ typeof null;  // 'object';
   * ```undefined```
 
 
-## Objects (Part 1)
+# Objects (Part 1)
 * An _**object**_ is an un-ordered collection of property / key values
 * An object is _**not**_ an ordered list like an ```Array```, ```Set``` or ```Map```
   * Don't rely on the properties being in a certain order
@@ -880,7 +880,7 @@ string
 of another object called it's _**Prototype**_
   * This is known as _**Prototypal Inheritance**_ - See section on JavaScript OOP
 
-## Symbols
+# Symbols
 * [Symbol Type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
 * Symbols were introduced as a new _**primitive**_ value in ES6
 * Use ```Symbol()``` constructor to create a symbol
@@ -1476,11 +1476,12 @@ discount(20);      // 18
 // 50% discount
 discount(20, 50);  // 10
 ```
+# Data Types (Part 2)
 ## Array Type
 * An array is an ordered collection of values
 * Use square brackets and index to access array elements
 * If an element in an array is empty, ```undefined``` is returned
-### Creating Arrays
+## Creating Arrays
 ```
 // ex 1
 // Create array literal
@@ -1534,7 +1535,7 @@ obj.valueOf();    // {1: 'one'}
 non-negative integers less than 2^32, the array automatically maintains the
 value of the length property for you
 
-### Adding/Deleting Array Elements
+## Adding/Deleting Array Elements
 ```
 // ex 1
 const arr = [];         // Start with an empty array
@@ -1556,7 +1557,7 @@ arr[1];          // undefined
 arr.length       // => 3: delete does not affect array length
 ```
 
-### Array Copy
+## Array Copy
 * By default arrays are copied by reference
 ```
 // ex1
@@ -1587,7 +1588,7 @@ arr;      // ['one', 2, 3, 4, 5]
 arr1;     // [ 1, 2, 3, 4, 5]
 ```
 
-#### Searching in an Array
+## Searching in an Array
 * ```arr.indexOf()```, ```arr.lastIndexOf()```, ```arr.includes()```
 ```
 let fruits = ['apple', 'orange', 'grapes', 'pear', 'cherries', 'apple'];
@@ -1641,7 +1642,7 @@ let users = [
 // returns array of the first two users
 let someUsers = users.filter(item => item.id < 3); // {id: 1, name: "Ray"} and   {id: 2, name: "Pete"}
 ```
-#### Transforming Arrays
+## Transforming Arrays
 * Methods that transform and reorder an array
 * Use ```arr.map(), arr.sort(), arr.reverse(), arr.split(), arr.join()```
 ```
@@ -1682,7 +1683,7 @@ function camelize(str) {
 }
 ```
 
-#### Other Useful Array Methods
+## Common Array Methods
 * ```arr.at()```
 ```
 let arr = [1, 'two', 3, 'four'];
@@ -1729,7 +1730,7 @@ function f() {
 f(1, 2, 3);  // [ 1, 2, 3 ]
 ```
 
-#### Iterating Arrays
+## Iterating Arrays
 * Use standard ```for``` loop
 ```
 let arr = [1,2,3,4,5];
@@ -1779,13 +1780,13 @@ arr.forEach(function(item) {
 sum   // 15
 ```
 
-#### Test For Array
+## Test For Array
 ```
 Array.isArray([])     // true
 Array.isArray({})     // false
 ```
 
-#### Spread Syntax ```...```
+## Spread Syntax ```...```
 * Spread Syntax was introduced in ES6
 * When used with array, must be used inside array - otherwise syntax error
 * Use to copy an array by value
@@ -1809,7 +1810,7 @@ const o1 = {a: 'a', b: 'b'};
 const o2 = {c: 'c', ...o1};
 o2;            // {a: 'a', b: 'b', c: 'c'}
 ```
-### Iterables
+## Iterables
 * ```Iterable``` objects are a generalization of arrays
 * Iterables allow us to make any object useable in a ```for..of``` loop
 * Arrays and strings are "built-in" iterables, plain objects aren't 
@@ -1848,14 +1849,14 @@ let arr = Array.from(arrayLike);
 arr.pop(); // "World"
 ```
 
-### Set Type
+## Set Type
 * Introduced in ES6
 * [Set Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
 * A ```Set``` is a special type collection – “set of values” (without keys), where each value may occur only once
 * The Set object lets you store _**unique**_ values of any data type - _primitive_ or _object_
 * Useful way to keep track of data without having to check for duplication
 
-#### Methods and Properties
+## Methods and Properties
 * ```new Set([iterable])``` – creates the set, with optional iterable (e.g. array) of values for initialization.
 * ```set.add(value)``` – adds a value (does nothing if value exists), returns the set itself.
 * ```set.delete(value)``` – removes the value, returns true if value existed at the moment of the call, otherwise false.
@@ -1903,7 +1904,7 @@ let unique = fruits => Array.from(new Set(fruits));
 unique(fruits); // ['apple', 'orange', 'grapes', 'cherries']
 ```
 
-### Map Type
+## Map Type
 * Introduced in ES6
 * [Map Object](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map)
 * A ```Map``` is used to keep a list of key and value pairs
@@ -1913,7 +1914,7 @@ unique(fruits); // ['apple', 'orange', 'grapes', 'cherries']
   * Unlike objects, Maps don't use Inheritance (via Prototype Chaining) and are solely 
     focused on the storage and retrieval of key-value pairs
 
-#### Methods and Properties
+## Methods and Properties
 * ```new Map()``` – creates the map.
 * ```map.set(key, value)``` – stores the value by the key.
 * ```map.get(key)``` – returns the value by the key, undefined if key doesn’t exist in map.
@@ -1958,7 +1959,7 @@ map.get(1); // 'num1'
 
 alert( map.get('1') ); // str1
 ```
-#### Map Iteration
+## Map Iteration
 * For looping over a map, there are 3 methods:
 * ```map.keys()``` – returns an _Iterable_ for keys,
 * ```map.values()``` – returns an _Iterable_ for values,
@@ -1985,7 +1986,7 @@ for (let entry of recipeMap) { // the same as of recipeMap.entries()
   alert(entry); // cucumber,500 (and so on)
 }
 ```
-### Destructuring Assignment
+# Destructuring Assignment
 * _**Destructuring**_ was introduced in ES6
 * Destructuring an array takes values out of an array and assigns
 them as individual values
