@@ -2950,8 +2950,7 @@ this.z;      // undefined
 
 #### Global Object Properties
 * Several _**global properties**_ are automatically created at JavaScript run-time
-* Examples
-  * ```Math```, ```JSON```, ```undefined```, ```Infinity```, ```NaN```
+* Examples ```Math```, ```JSON```, ```undefined```, ```Infinity```, ```NaN```
 
 #### Math Object
 * ```Math``` object has several properties representing mathematical constants
@@ -2968,15 +2967,47 @@ this.Math.round(2.75)       // 3
 data serialization / configuration and data transfer
 * In JavaScript, JSON is a string representation of an object
 * ```JSON``` object has methods for manipulating JSON data
-  * ```JSON.parse()``` takes a string of data in JSON format and returns an object
-  * ```JSON.stringify()``` takes an object and returns a JSON formatted string
+* ```JSON.parse()``` takes a string of data in JSON format and returns an object
+* ```JSON.stringify()``` takes an object and returns a JSON formatted string
+#### JSON.stringify()
 ```
 // ex1
-// TBD
+// Convert object to string using custom toString() functio
+let user = {
+  name: "Ray",
+  age: 45,
+  toString() {
+    return `{name: "${this.name}", age: ${this.age}}`;
+  }
+};
 
-// ex2
-// TBD
+console.log(user); // {name: "Ray", age: 30}
+
+// easier to use JSON.stringify() especially if embedded arrays or objects
+// ex 2
+let user = {
+  name: "Ray",
+  age: 45,
+  hobbies: ["exercise", "reading", "web design", "travel"],
+};
+let json = JSON.stringify(user);
+console.log(json); // {"name":"Ray","age":45,"hobbies":["exercise","reading","web design","travel"]}
+
 ```
+* ```JSON.stringify()``` ignores function properties (methods), Symbol keys and values, Properties that store ```undefined```
+```
+// ex 1
+let user = {
+  sayHi() { // ignored
+    alert("Hello");
+  },
+  [Symbol("id")]: 123, // ignored
+  something: undefined // ignored
+};
+
+console.log( JSON.stringify(user) ); // {} (empty object
+```
+#### JSON.parse()
 
 #### Global Values
 * ```undefined```, ```Infinity``` and ```NaN``` are global values / properties of
@@ -3011,10 +3042,10 @@ console.log(x);     // 1000
 
 ### Constructors
 * Several _**Constructors**_ are automatically created at JavaScript run-time
-* Examples
-  * ```Date()```, ```RegExp()```
+* Examples ```Date()```, ```RegExp()```
 
 ### Date Object / Constructor 
+* [Date and Time](https://javascript.info/date)
 * Date objects contain information about dates and times
 * Each object represents a single moment in time
 * Consider using [Moment.js](https://momentjs.com/) for managing dates and times in JavaScript
