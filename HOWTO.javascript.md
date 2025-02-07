@@ -3516,7 +3516,7 @@ const re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
 re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jumps"]
 ```
 
-## DOM Scripting
+# DOM Scripting
 * The Document Object Model (_**DOM**_) is an API for representing and manipulating
 HTML document content
   * It allows access to elements (HTML tags, content, attributes) of a web page
@@ -3530,7 +3530,6 @@ HTML document content
   * ```document```
   * Element nodes
   * Text nodes
-
 * Example web page (HTML document)
 ```
 // ex 1
@@ -3565,7 +3564,7 @@ HTML document content
                              "This is a"     "simple"  "document"
 ```
 
-### Selecting Elements
+## Selecting Elements
 * Use global ```document``` object to refer to Document object
 * Document object element select methods return a ```Node``` or ```NodeList``` object
 * NodeList objects are "array like"
@@ -3575,32 +3574,27 @@ HTML document content
 const head = document.head;
 const body = document.body;
 ```
-
 *  Select ```<div>```
 ```
 <div id="sect1">
 const sect1 = document.getElementById("sect1"); // sect1 is a Node object
 ```
-
 * Select ```<p>```
 ```
 const para = document.getElementsByTagName("p");  // para is a NodeList object
 const firstPara = para[0];  // NodeList objects are array like
 ```
-
 * Select descendants of an element
 ```
 <p>Line 1<span>some text</span></p>
 const firstP = document.getElementsByTagName("p")[0];
 const firstSpan = firstP.getElementsByTagName('span')[0]
 ```
-
 * Select element by name
 ```
 <input type="text" id="name1" name="name1">
 var names = document.getElementsByName("name1");  // names is a NodeList object
 ```
-
 * Select all ```<img>``` elements and hide them
 ```
 <img src="picture.jpg" width="100" height="100" alt="A Picture">
@@ -3610,7 +3604,6 @@ for (let i = 0; i < images.length; i++)
   images[i].style.display = "none";
 }
 ```
-
 * Select elements by class
 * ```getElementsByClassName()``` method was added by HTML5 spec and is available 
 as a method on document or HTML element objects
@@ -3625,7 +3618,6 @@ as a method on document or HTML element objects
 const log = document.getElementById("log");
 const fatalErr = log.getElementsByClassName("fatal error");
 ```
-
 * Select elements by CSS selector
 * Use ```querySelector()``` or ```querySelectorAll()``` methods
 ```
@@ -3635,14 +3627,13 @@ const el = document.querySelector(".myclass");
 // Return list of divs with class "note" or class "alert"
 const div = document.querySelectorAll("div.note, div.alert");
 ```
-
-### Traversing Elements
+## Traversing Elements
 * _**Node objects**_ (document, element, text) have a number of properties and 
 methods for navigating  around the document tree
 * Once you have a reference to an element, you can walk along the 
 document tree to find other nodes
 
-#### Node Object Properties
+### Node Object Properties
 * ```parentNode```
 * ```childNodes[]     // includes elements, text and comments ```
 * ```firstChild, lastChild```
@@ -3669,7 +3660,7 @@ elem.nodeType;     // 1
 elem.nodeName;     // "BODY"
 
 ```
-#### Node Object Properties (for Elements only)
+### Node Object Properties (for Elements only)
 * When interested in Element nodes only (ignore text and comment nodes),
 use the following properties
   * ```children[]```
@@ -3689,17 +3680,17 @@ use the following properties
 var ul = document.getElementsByTagName("ul");
 ul.children[0]);      // <li>Item 1</li>
 ```
-### Element Content
+## Element Content
 * To access an element's content use ```innerHTML``` or ```innerText``` property
 
-#### Get Content
+### Get Content
 ```
 // ex 1
 let html = element.innerHTML;   // get content as HTML markup (string)
 let text = element.innerText;   // get content as text (string)
 ```
 
-#### Write Content
+### Write Content
 ```
 // ex 1
 <p>This is a <em>paragraph</em></p>
@@ -3719,8 +3710,7 @@ const ul = document.getElementById("list");
 ul.innerHTML    // "<li>Item 1</li><li>Item 2</li>"
 ul.innerText    // "Item1 Item 2"
 ```
-
-### Create and Insert Element
+## Create and Insert Element
 * Use Element methods
   * ```createElement()``` 
   * ```createTextNode()```
@@ -3772,8 +3762,7 @@ function createElement (tag,text="") {
 }
 
 ```
-
-### Delete Element
+## Delete Element
 * Use ```removeChild()``` method
 ```
 // ex 1
@@ -3792,14 +3781,14 @@ removed;   // <li>One</li>
 ul;        // <ul><li>Two</li></ul>
 ```
 
-### Replace Element
+## Replace Element
 * Use ```replaceChild()``` method
 ```
 // ex 1
 var replaceNode = parentNode.replaceChild(new, old);
 ```
 
-### Element Attributes
+## Element Attributes
 * HTML elements consists of a tag name and attributes (set of name/value pairs)
 * Some global attributes are : ```class, id, title, style, data-*```
 * Attribute values of HTML elements are properties of the HTML object
@@ -3815,7 +3804,6 @@ img.id = "new-id";
 img.id;               // "new-id"
 
 ```
-
 * Can also use element methods 
   *  ```getAttribute()```
   * ```setAttribute()```, 
@@ -3833,8 +3821,7 @@ let align = div1.getAttribute("align");
 div1.setAttribute("align", "center");
 
 ```
-
-### Style Attribute / Property
+## Style Attribute / Property
 * CSS is used to style elements and can be scripted by JavaScript
 ```
 // Basic CSS
@@ -3860,12 +3847,10 @@ el.style.fontWeight = "bold";    // font-weight
 
 // Can also use bracket notation for property name
 el.style['font weight'] = 'normal';
-
 ```
 * Can also use element methods to manipulate styles
   * ```getAttribute()``` 
   * ```setAttribute()``` 
-
 ```
 // ex 1
 // Set element style attribute to string s
@@ -3882,7 +3867,7 @@ let s = el.getAttribute("style");
 let s = el.style.cssText
 ```
 
-#### Check Style Properties
+## Check Style Properties
 * Reading the element ```style``` property _**only shows inline styles**_
 * To see _**all**_ styles applied to an element use 
   * ```getComputedStyle()```
@@ -3895,7 +3880,7 @@ typeof styles;    // 'object'
 let color = styles.getPropertyValue('color');
 ```
 
-#### ```classList``` property
+### ```classList``` property
 * Instead of manipulating individual CSS styles one can use ```classList``` property
 and methods 
   * ```classList.add()```
@@ -3931,12 +3916,12 @@ el.classList.add("my-class");
 el.classList.toggle("my-class");
 ```
 
-## Events
+# Events
 * JavaScript interactivity with HTML is handled mainly through Events
 * Events are subscribed to using listeners (or _handlers_) that execute when
 event occurs
 
-### Event Handlers
+## Event Handlers
 * Events may be user initiated or may be triggered by the browser itself
 * Event handlers may be configured three different ways
   * Inline Event Handler 
@@ -3950,7 +3935,7 @@ event occurs
 * This makes the click event a very useful all-round event covering many 
 types of interaction
 
-#### Inline Event Handler
+### Inline Event Handler
 * The original way of dealing with events in the browser was to use 
 inline attributes that were added directly into HTML
 ```
@@ -3964,7 +3949,7 @@ inline attributes that were added directly into HTML
 </button>
 ```
 
-#### DOM Level 0 Event Handler
+### DOM Level 0 Event Handler
 This method uses Node object event handler properties to attach the handler
 ```
 // ex 1
@@ -3979,7 +3964,7 @@ btn.onclick = function(evt) {
 btn.onclick = null;   // remove handler
 ```
 
-#### DOM Level 2 Event Handler
+### DOM Level 2 Event Handler
 * The recommended way of dealing with events is to use element event listener methods
   * ```addEventListener()```
   * ```removeEventListener()```
@@ -4007,12 +3992,12 @@ addEventListener('click', () => alert('You clicked on the page'));
 ```removeEventListener()```
 * IE8 and below uses ```attachEvent()``` and ```detachEvent()```
 
-### Event Object
+## Event Object
 * Whenever an Event Handler is triggered by an event, the event callback function is
 passed an Event Object
 * This Event Object contains information (via properties) about the event
 
-### Event Properties
+## Event Properties
 * ```target```           
   * element event is actually fired on
 * ```currentTarget```         
@@ -4026,7 +4011,6 @@ passed an Event Object
 * ```pageX, pageY```      
   * show the number of pixels from the left and top of the document
     where the event took place (takes page scrolling into account)
-
 ```
 // ex 1
 var btn = document.getElementById("btn");
@@ -4036,11 +4020,11 @@ btn.onclick = function(evt) {
   var curr_target = evt.currentTarget;
 };
 ```
-### Event Types
+## Event Types
 * Several types of events exist
 * See full list [here](https://developer.mozilla.org/en-US/docs/Web/Events)
 
-#### Mouse Events
+### Mouse Events
 * ```mousedown```, ```mouseup``` events
 * In the below example ```mousedown```, ```mouseup``` and ```click``` events should all fire
 in that order
@@ -4077,19 +4061,18 @@ function highlight(event){
   * ```mousemove``` event whenever the mouse moves
        It will only occur while the cursor is over the element to which it’s applied
 
-#### Keyboard Events
+### Keyboard Events
 * Three events that occur when a user presses a key are -
 * ```keydown``` , ```keypress``` and ```keyup``` 
 
-#### Touch Events
+### Touch Events
 * ```touchstart```, ```touchend```, ```touchmove```, ```touchcenter```, ```touchleave```
 * Use HammerJS or zingtouch libraries to handle swiping and gestures
 
-#### Form Events
+### Form Events
 * ```focus```, ```blur```, ```change```, ```submit```
 
-
-#### Stopping Event Default Behavior
+## Stopping Event Default Behavior
 * Some elements have default behavior associated with certain events
   * When a user clicks on a link, the browser redirects to the 
     address in the ```href``` attribute
@@ -4127,7 +4110,7 @@ form.addEventListener('submit', (evt) => {
 });
 ```
 
-### Event Propagation
+## Event Propagation
 * _When you click on an element, you are actually clicking on all the elements_
 _it’s nested inside of_
 ```
@@ -4148,7 +4131,7 @@ one of two ways or models -
   * _**Capturing**_
 * Bubbling is the default behavior
 
-#### Event Bubbling
+### Event Bubbling
 * Originally implemented by Microsoft IE
 * In this model the event fires on the element clicked on first, 
 then bubbles up the document tree, firing an event on each parent element 
@@ -4174,14 +4157,14 @@ until it reaches the root node
 ```
 * The event sequence is 4) -> 5) -> 6) -> 7)
 
-#### Event Capturing
+### Event Capturing
 * Originally implemented by Netscape
 * In this model the event first fires on the root element, then propagates downwards, 
 firing an event on each child element until it reaches the target element 
 that was clicked on
 * The event sequence is 1) -> 2) -> 3) -> 4)
 
-##### Default Behavior
+### Default Behavior
 * Default behavior is Bubbling
 * To change to Capturing add set capture flag to ```true``` in ```addEventListener()```
 ```
@@ -4191,7 +4174,7 @@ console.log('Clicked on element'),true);
 
 ```
 
-#### Stopping Event Bubbling
+### Stopping Event Bubbling
 * Event Bubbling can be stopped from occurring by invoking event object ```stopPropagation()``` 
 method in the event callback function
 ```
@@ -4205,7 +4188,7 @@ element.addEventListener(
 
 ```
 
-### Event Delegation
+## Event Delegation
 * Event delegation can be used to attach an event listener to a parent element
 in order to capture events that are triggered by its child elements
 * Event bubbles up until it reaches parent element with an attached
@@ -4233,7 +4216,7 @@ ul.onclick = function(evt) {
 };
 ```
 
-### Custom Events
+## Custom Events
 * Custom events can be created using ```Event()``` constructor
 ```
 // ex 1
@@ -4246,12 +4229,12 @@ elem.addEventListener('build', function(evt) {
 elem.dispatchEvent(evnt); // Dispatch/trigger event
 ```
 
-## Forms
+# Forms
 * References
   * [Forms](https://javascript.info/forms-controls)
   * [Client-side From Validation](https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation)
 
-## BOM Scripting
+# BOM Scripting
 * The Browser Object Model (_**BOM**_) is a collection of properties and methods 
 that contain information about the browser and computer screen
 * The _**BOM**_ implements the ```window``` object and only applies in a browser environment
