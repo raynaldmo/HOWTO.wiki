@@ -1477,6 +1477,309 @@ discount(20);      // 18
 // 50% discount
 discount(20, 50);  // 10
 ```
+# Rest Parameters and Spread Syntax
+* [Spread Syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
+
+# Strict Mode
+* ECMAScript 5 introduced a _**strict mode**_ that produces more exceptions and 
+warnings and prohibits the use of some deprecated features
+* Enable strict mode by adding the string ```'use strict';``` as the first line in a file
+or function
+* Strict mode can apply to entire script or to a function
+* Reference [Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
+* _**Rest Parameters**_ are used to create functions that accept any number of arguments
+* The _**Spread Syntax**_ is used to pass an array to functions that normally require a 
+list of many arguments
+
+## Invoke Strict Mode
+* The _**recommended way**_ to invoke strict mode is to place all your code 
+into an _**Immediately Invoked Function Expression**_ (IIFE)
+```
+// ex 1
+(function() {
+    'use strict';
+    // All your code goes here
+}());
+```
+* _**Note:**_ By default _Chrome_ and _Firefox_ JavaScript console launch in non-strict mode
+* Adding ```'use strict';``` statement _**doesn't work**_
+* In browser JS console, use _**IIFE**_ to run and/or test strict mode
+```
+(function() {
+    // code
+}());
+
+```
+* Invoke Strict Mode for entire file
+```
+// ex 1
+app.js :
+
+'use strict';
+....
+```
+
+* Invoke Strict Mode for a function
+```
+// ex 1
+function f1() {
+  'use strict';
+  ...
+  function nested() {
+    // Also in strict mode
+  }
+  ...
+}
+
+function f2() {
+  // Not in strict mode
+}
+```
+
+* Invoke Strict Mode in module or library
+```
+// ex 3 
+let param = 100;
+const app = (function(p) { // IIFE
+  'use strict';
+
+  function init() {
+    console.log('init -> ' + p);
+  }
+
+  function f1() {
+    //
+  }
+  ...
+
+  return {init : init, f1 : f1 };
+})(window.param);
+
+app.init(); // 'init -> 100'
+app.f1();
+```
+
+## Check for Strict Mode
+* Use _**IIFE**_
+* Inside a function declaration, ```this``` is ```undefined```
+* In browser, ```this``` is equal to ```window``` object
+* In node, ```this``` is equal to ```global``` object
+```
+(function() {
+  'use strict';
+   return this === undefined;
+}());     // true
+
+(function() {
+    return this === undefined;
+}());    // false
+
+```
+
+## Strict Mode Effects
+* Using strict mode prevents un-intentional creation of new global variables 
+if variable name is mistyped
+```
+// ex 1
+'use strict';
+let msg1 = "I am message 1";
+
+// meant to type msg1, but since in strict mode will generate reference error
+// if not in strict mode, msg11 global variable would have been created
+msg11 = "New message 1";
+```
+* ```let```, ```const``` or ```var``` keyword must be used in all variable declarations
+```
+// ex 1
+// non-strict mode
+(function() {
+  n = 100;
+  console.log(n);
+}());    // 100
+
+// strict mode
+(function() {
+  'use strict';
+  n = 100;
+  console.log(n);
+}());    // Uncaught ReferenceError: n is not defined
+
+// ex 2
+// Best practice is declare all variables with let or const
+(function() {
+  let n = 100;
+  const c = 'message';
+  console.log(n);
+}());   // 100
+```
+* Un-declared variables inside functions end up in global scope
+```
+// ex 1
+// non-strict mode
+(function() {
+  function f() {
+    msg2 = 'msg2';     // msg2 is un-declared
+  }
+  f();
+  console.log(msg2);   // msg2 is in 'global' scope
+}());       // 'msg2'
+
+// strict mode
+(function() {
+ 'use strict'; 
+ function f() {
+    var msg2 = 'msg2';  // msg2 is local to f()
+ }
+ f();
+ console.log(msg2);    // ReferenceError: msg2 is not defined
+}());
+
+// ex 2
+// using let or const automatically makes msg2 local to function
+// specifying strict mode is un-necessary
+(function() { 
+  function f() {
+    let msg2 = 'msg2';  // msg2 is local to f()
+  }
+  f();
+  console.log(msg2);    // ReferenceError: msg2 is not defined
+}());
+```
+* ```this``` keyword coercion
+```
+// ex 1
+// In strict mode, this === undefined.
+(function() {
+  'use strict';
+  return this === undefined;
+}());     // true
+
+// In non-strict mode, this === window object
+(function() {
+    return this === window;
+}());    // true
+```
+* Deleting variable or function throws an error
+```
+// ex 1
+// non strict mode
+(function() {
+  let x = 100;
+  delete x;        // silently fails
+  console.log(x); 
+}());    // 100
+
+// strict mode
+(function() {
+  'use strict';
+  let x = 100;
+  delete x;     
+  console.log(x); 
+}());    // Uncaught SyntaxError: Delete of an unqualified identifier in strict mode
+
+```
+* Duplicate property names in objects are not allowed
+```
+'use strict';
+var obj { x : 100, x : 'string x' };  // throws error
+```
+* Function parameters must be unique
+```
+'use strict';
+function f(a, a, b) { // throws syntax error
+  //
+}
+```
+# Variable Scope (Part 2)
+* JavaScript supports global and starting with ES6, block level scope
+
+## Ways to Create New Variable Scope
+* Curly braces with ```let``` or ```const``` keyword
+```
+// ex 1
+if (true) {
+    let a;
+}
+console.log(a); // ReferenceError: a is not defined
+
+while (true) {
+    const b;
+}
+console.log(b); // ReferenceError: b is not defined
+
+function foo() {
+    let c;
+}
+console.log(c); // ReferenceError: c is not defined
+                // This should be unsurprising, as 
+                // a var declaration would also throw an Error
+
+// standalone block
+{
+    const d;
+}
+console.log(d); // ReferenceError: d is not defined
+```
+* Use ```let``` or ```const``` in loops
+```
+// ex 2
+// using var makes variables global
+for (var i=0; i<3; i++) {
+  console.log(i);
+}
+console.log(i);   // 3
+
+for (let i=0; i<3; i++) {
+  console.log(i);
+}
+console.log(i);   // ReferenceError: i is not defined
+```
+* Use _**IIFE**_
+```
+// ex 1
+let fruit = 'grapes';
+(function() {
+  var fruit = 'banana';   // 'let' also works
+  console.log(fruit);     // 'banana';
+})();
+
+fruit;   // 'grapes'
+```
+* Create a Namespace
+```
+// ex 1
+const ns = (function() {
+  // ... bunch of variables, function declarations etc.
+  ...
+  function init () { console.log('init');}
+  return { init : init, x : 1000 , s : 'string', o : { z : 2 } };
+})();
+
+ns.init();    // 'init'
+ns.x          // 1000
+ns.s          // 'string'
+ns.o.z        // 2
+```
+* Catch Block
+_TBD_
+
+## Lexical Scoping
+* In JavaScript variables are _**lexically scoped**_ - i.e. _compile time scoping_
+* This means that the scope of variable is defined by its location within the
+source code
+```
+// ex 1
+function init() {
+  let name = 'Bugs Bunny';    // name is lexically scoped
+  function displayName() {    // displayName() is a closure
+    console.log(name);
+  }
+  displayName();
+}
+
+init();         // calls displayName(), 'Bugs Bunny';
+displayName();  // ReferenceError: displayName is not defined
+```
 # Data Types (Part 2)
 ## Array Type
 * An array is an ordered collection of values
@@ -2274,8 +2577,8 @@ colors.map((color, index, array) => `${index} is ${color}. ${array.length} items
   * Test
   * Iteration
 
-### Object Creation (Part I)
-#### Object Literal 
+## Object Creation (Part I)
+### Object Literal 
 * Inherits properties from ```Object.prototype```
 ```
 // ex 1
@@ -2292,7 +2595,7 @@ let user = { name: name, email: email };
 // short syntax ES6 way
 let user = { name, email };
 ```
-#### Use Constructor
+### Use Constructor
 * Use ```new``` keyword
 ```
 // ex 1
@@ -2307,7 +2610,7 @@ corresponding prototype object
   * a inherits properties and methods from ```Array.prototype``` and ```Object.prototype```
   * d inherits properties and methods from ```Date.prototype``` and ```Object.prototype```
 
-#### Use ```Object.create()```
+### Use ```Object.create()```
 ```
 // ex 1
 // Create new object obj using Object.create()
@@ -2321,7 +2624,7 @@ const p = { x : 1 };
 const o = Object.create(p);
 p.isPrototypeOf(o)    // true
 ```
-#### Use _obj_.```constructor``` Property
+### Use _obj_.```constructor``` Property
 * All objects have a ```constructor``` property
 * _obj.constructor_ returns the constructor function that created it
 ```
@@ -2347,7 +2650,7 @@ user1 = new user.constructor();
 user1 instanceof User;      // true
 ```
 
-#### Clone Object
+### Clone Object
 * Use ```Object.assign()``` or ```structuredClone()```
 * Can also use ```JSON.stringify()``` and ```JSON.parse()```
 ```
@@ -2370,7 +2673,7 @@ obj.o.f()           // 'fruit is apples'
 obj1.o.f()          // throws reference error, technique above doesn't work for functions
 ```
 
-### Object ```prototype```
+## Object ```prototype```
 * Use object ```constructor``` property , ```Object.getPrototypeOf()```  or 
 ```__proto__``` to get an object's prototype
 ```
@@ -2403,7 +2706,7 @@ own property isn't
     its class will inherit the new properties and methods automatically even if 
     that instance has already been created
 
-### Query/Set Object properties
+## Query/Set Object properties
 * Use dot notation or brackets to access object properties
   * ```obj.property```     // property used as identifier
   * ```obj["property"]```  // property used as string
@@ -2421,7 +2724,7 @@ obj.s = 'This is a string';
 obj;    // {x: 1, s: "This is a string"}
 ```
 
-#### Computed Properties
+## Computed Properties
 * ES6 introduced the ability to create objects with computed property values
 * JavaScript code can be placed inside square brackets
   * Property will be the return value of that code
@@ -2443,7 +2746,7 @@ obj[sym1];  // 'Symbol 1'
 obj[sym2];  // 'Symbol 2'
 ```
 
-### Deleting Object Properties
+## Deleting Object Properties
 * Use ```delete``` keyword
 ```
 // ex 1
@@ -2453,7 +2756,7 @@ delete obj.x;           // ok, does nothing
 delete obj.toString();  // does nothing, can't delete inherited method
 ```
 
-### Testing Object Properties
+## Testing Object Properties
 * Use ```in``` operator or ```Object.hasOwnProperty()```
 ```
 // ex 1
@@ -2474,7 +2777,7 @@ obj.y !== undefined             // false
 obj.toString() !== undefined    // true
 ```
 
-### Object Iteration
+## Object Iteration
 * Use ```for-in``` loop
 ```
 // ex 1
@@ -2542,7 +2845,7 @@ function sumSalaries(salaries) {
 }
 sumSalaries(salaries); // 650
 ```
-#### Transforming Objects
+## Transforming Objects
 * Use ```Object.entries(obj)``` to get an array of key/value pairs from object.
 * Use ```Object.fromEntries(arr)``` on the resulting array to turn it back into an object
 ```
@@ -2563,8 +2866,7 @@ fruits1; // Object { apple: 2, orange: 4, cherries: 8 }
 
 ```
 
-
-### Nested Objects
+## Nested Objects
 * Objects can be nested
 ```
 const nbaTeams = {
@@ -2576,7 +2878,7 @@ nbaTeams.teams[0].city;      // 'Golden State'
 nbaTeams.teams[0].teamName;  // 'Warriors'
 
 ```
-### Objects as Parameters
+## Objects as Parameters
 ```
 // ex1
 let obj = { greeting: "Hello", name: "Ray", age: 54 };
@@ -2602,7 +2904,7 @@ res = greet({name: 'Ray', age: 54});
 res;   // "Hello! Name is Ray and I'm 54"
 ```
 
-### ```this``` keyword
+## ```this``` keyword
 * All JavaScript functions are implicitly passed
   * ```arguments``` array
   * ```this``` object
@@ -2613,7 +2915,7 @@ that was in context when a function or method is invoked
   * global object
   * user defined object
 
-#### ```this``` in Global Function
+### ```this``` in Global Function
 ```
 // ex 1
 // global function
@@ -2635,7 +2937,7 @@ window.f();   // true, window object invoked f()
 f();          // false
 ```
 
-#### ```this``` in Object Method
+### ```this``` in Object Method
 ```
 // ex 1
 function print_name() {
@@ -2650,11 +2952,11 @@ print_name();         // 'William'
 obj1.print_name();    // 'Julie' (this == obj1)
 obj2.print_name();    // 'Dante' (this == obj2)
 ```
-#### ```this``` Binding Rules
+### ```this``` Binding Rules
 * There are four rules for determining ```this``` value (or how ```this``` value gets bound)
 * All rules depend on _**call site**_ - the place in code where function gets executed
 
-#### Default Binding Rule
+### Default Binding Rule
 * This rule has lowest precedence
 * In strict mode, ```this``` ===```undefined```
 * In non-strict mode, ```this``` == ```window``` or ```global``` (node.js)
@@ -2686,7 +2988,7 @@ this.x    // undefined
 window.x  // undefined
 ```
 
-#### Implicit Binding Rule
+### Implicit Binding Rule
 ```
 // ex 1
 let obj = { x : 1 , f : function(x) { this.x = x; } };
@@ -2695,7 +2997,7 @@ obj.f(100);   // inside function f, this == obj
 obj.x;        // 100
 ```
 
-#### Explicit Binding Rule
+### Explicit Binding Rule
 * Use ```Function.prototype.call()``` or ```Function.prototype.apply()``` methods to force
 ```this``` binding
 * Both ```call()``` and ```apply()``` _**take first parameter**_ as ```this``` value to use in
@@ -2713,7 +3015,7 @@ f('William');         // 'William Jones'
 f.call(obj, 'Sam');   // 'Sam Smith'
 ```
 
-#### Hard Binding
+### Hard Binding
 * Force ```this``` to be a given object
 ```
 // ex 1
@@ -2774,7 +3076,7 @@ f = f.bind2(f,obj);
 f('Julio');   // Julio Sanchez
 ```
 
-#### Hard Binding with ```bind()``` method
+### Hard Binding with ```bind()``` method
 * ```Function.prototype.bind()``` lets you specify the object that should 
 be used as ```this``` for all calls to the given function
 * Reference  [Function Binding](https://javascript.info/bind)
@@ -2791,7 +3093,7 @@ f1('William');   // 'William Jones'
 
 ```
 
-#### ```this``` Binding
+### ```this``` Binding
 * Be aware of this binding in nested functions and callbacks
 * In the below example inside ```forEach()``` callback, ```this``` loses its scope
 and will refer to a ```name``` variable in global space - this variable most
@@ -2869,7 +3171,7 @@ Ray : three
 ...
 ```
 
-#### How to determine ```this```
+### How to determine ```this```
 * Steps in determining ```this``` value / Precedence rules
   * If function was called with ```new```, ```this``` refers to the object returned
   * If function was called with ```call()``` or ```apply()``` method, 
@@ -2878,7 +3180,7 @@ Ray : three
     object (_**Implicit Binding**_)
   * Otherwise, ```this``` == ```window``` or ```global``` object (except in strict mode)
 
-### Object Property Flags and Descriptors
+## Object Property Flags and Descriptors
 * Reference [Object Property Flags and Descriptors](https://javascript.info/property-descriptors)
 * In addition to a value, object properties have three special attributes / flags
   * ```writable``` – if true, the value can be changed, otherwise it’s read-only
@@ -2892,7 +3194,7 @@ to get object property flags
 * Use ```Object.defineProperty()``` or ```Object.defineProperties()```  
 to create a properties and / or set property flags
 
-### Property Getters and Setters
+## Property Getters and Setters
 * _Accessor_ properties are represented by “getter” and “setter” methods
 * In an object literal they are denoted by the ```get``` and ```set``` keywords
 ```
@@ -2922,7 +3224,7 @@ user.name);      // 'Bugs'
 user.surname;    // 'Bunny'
 ```
 
-### Global Object
+# Global Object
 * At run-time, the JavaScript interpreter creates an object called the 
 _**global object**_ and assigns properties to it
 * In a browser the global object is ```window``` or ```this```
@@ -2930,7 +3232,7 @@ _**global object**_ and assigns properties to it
 * _**Properties and methods**_ of the global object are globally defined symbols available 
 to a JavaScript program
 
-#### Global Variables
+## Global Variables
 * ```let``` and ```const``` behave differently than ```var```
 ```
 // ex 1
@@ -2948,11 +3250,11 @@ window.z;    // undefined
 this.z;      // undefined
 ```
 
-#### Global Object Properties
+## Global Object Properties
 * Several _**global properties**_ are automatically created at JavaScript run-time
 * Examples ```Math```, ```JSON```, ```undefined```, ```Infinity```, ```NaN```
 
-#### Math Object
+## Math Object
 * ```Math``` object has several properties representing mathematical constants
 * Also has methods that carry out a number of common mathematical operations
 ```
@@ -2961,18 +3263,17 @@ Math.round(2.75);           // 3
 window.Math.round(2.75)     // 3
 this.Math.round(2.75)       // 3
 ```
-
-#### JSON Object
+## JSON Object
 * JSON (JavaScript Object Notation) is a data storage format used for 
 data serialization / configuration and data transfer
 * In JavaScript, JSON is a string representation of an object
-* ```JSON``` object has methods for manipulating JSON data
-* ```JSON.parse()``` takes a string of data in JSON format and returns an object
+* ```JSON``` object has two methods for manipulating JSON data, ```JSON.stringify()``` and ```JSON.parse()```
+
+### JSON.stringify(value[, replacer, space])
 * ```JSON.stringify()``` takes an object and returns a JSON formatted string
-#### JSON.stringify()
 ```
 // ex1
-// Convert object to string using custom toString() functio
+// Convert object to string using custom toString() function
 let user = {
   name: "Ray",
   age: 45,
@@ -2991,10 +3292,10 @@ let user = {
   hobbies: ["exercise", "reading", "web design", "travel"],
 };
 let json = JSON.stringify(user);
-console.log(json); // {"name":"Ray","age":45,"hobbies":["exercise","reading","web design","travel"]}
+json; // '{"name":"Ray","age":45,"hobbies":["exercise","reading","web design","travel"]}'
 
 ```
-* ```JSON.stringify()``` ignores function properties (methods), Symbol keys and values, Properties that store ```undefined```
+* ```JSON.stringify()``` ignores function properties (methods), Symbol keys and values, properties that store ```undefined```
 ```
 // ex 1
 let user = {
@@ -3007,9 +3308,30 @@ let user = {
 
 console.log( JSON.stringify(user) ); // {} (empty object
 ```
-#### JSON.parse()
+### JSON.parse(str [, reviver])
+* ```JSON.parse()``` takes a string of data in JSON format and returns an object
+```
+// ex 1
+json; // '{"name":"Ray","age":45,"hobbies":["exercise","reading","web design","travel"]}'
 
-#### Global Values
+let obj = JSON.parse(json);
+for (let prop in obj) {
+  console.log(prop, obj[prop]); 
+}
+name Ray, age 45, hobbies Array(4) [ "exercise", "reading", "web design", "travel" ]
+
+// ex 2
+// use reviver function to transform string data
+let str = '{"title":"Conference","date":"2017-11-30T12:00:00.000Z"}';
+
+let meetup = JSON.parse(str, function(key, value) {
+  if (key == 'date') return new Date(value);
+  return value;
+});
+
+meetup.date.toDateString(); // "Thu Nov 30 2017"
+```
+## Global Values
 * ```undefined```, ```Infinity``` and ```NaN``` are global values / properties of
 the global object
 ```
@@ -3022,29 +3344,23 @@ let u = undefined;
 typeof u;                // 'undefined'
 ```
 
-#### Global Object Methods
-* Several _**global methods**_ are automatically created at JavaScript run-time
-* Examples
-  * ```isNaN()```, ```parseInt()```, ```eval()```, ```encodeURI()```, ```eval()```
+## Global Object Methods -  ```isNaN()```, ```parseInt()```, ```eval()```, ```encodeURI()```
+* Global object methods are automatically created at JavaScript run-time
 ```
 // ex 1
 parseInt('50 something');          // 50
 window.parseInt('50 something');   // 50
 this.parseInt('50 something');     // 50
-```
-##### ```eval()```
-* ```eval()``` takes string contents and treats it as JavaScript code
-```
-// ex 1
+
+// ex 2
+// eval() takes string contents and treats it as JavaScript code
 eval("var x = 1000");
 console.log(x);     // 1000
 ```
+## Constructors - ```Date()```, ```RegExp()```
+* Several _Constructors_ are automatically created at JavaScript run-time
 
-### Constructors
-* Several _**Constructors**_ are automatically created at JavaScript run-time
-* Examples ```Date()```, ```RegExp()```
-
-### Date Object / Constructor 
+## Date Object / Constructor 
 * [Date and Time](https://javascript.info/date)
 * Date objects contain information about dates and times
 * Each object represents a single moment in time
@@ -3059,7 +3375,7 @@ today.toString();      // "Mon Apr 06 2020 13:02:26 GMT-0700 (Pacific Daylight T
 const christmas = (new Date(2020, 11, 25)).toDateString(); // "Fri Dec 25 2020"
 
 ```
-#### Digital Clock
+### Digital Clock
 * [Digital Clock](https://codepen.io/raynaldmo/pen/qBderMe)
 ```
 <!doctype html>
@@ -3096,12 +3412,12 @@ const christmas = (new Date(2020, 11, 25)).toDateString(); // "Fri Dec 25 2020"
 
 ```
 
-### RegExp Object / Constructor
+## RegExp Object / Constructor
 * A _**Regular Expression**_ (or _**RegExp**_) is a sequence of characters used to match
 text in user input, documents or other data source
 * RegExp consists of simple characters or a combination of simple and special characters
 
-#### Creating a Regular Expression
+### Creating a Regular Expression
 ```
 // ex 1
 // Literal notation
@@ -3124,8 +3440,7 @@ characters are used to perform the match
 // The RegExp below matches the string 'abc' or the string 'ac'
 const re = /ab*c/;
 ```
-
-#### RegExp Methods
+### RegExp Methods
 * ```test()```
   * Test if string matches the RegExp pattern. Returns true or false
 * ```split()```
@@ -3141,7 +3456,7 @@ const re = /ab*c/;
 * Use ```String.split(RegExp)``` to split a string into an array of strings
   * Returns array of sub-strings
 
-#### RegExp Properties
+### RegExp Properties
 * _**global**_ property makes the pattern return all matches
   * By default, the pattern only looks for the first occurrence of a match
   * Use ```g``` flag to set global property to true
@@ -3163,10 +3478,10 @@ re.global;      // true
 re.multiline;   // false
 ```
 
-#### Regular Expressions Syntax
+### Regular Expressions Syntax
 * [Regular Expressions Syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions/Cheatsheet) 
 
-#### RegExp Examples
+### RegExp Examples
 ```
 // test
 // Check if variable has valid characters
@@ -3200,320 +3515,7 @@ user_name.replace(/\W+/g, '')   // 'johnsmith'
 const re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
 re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jumps"]
 ```
-## Rest Parameters and Spread Syntax
-* Reference [Spread Syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
 
-
-## Strict Mode
-* ECMAScript 5 introduced a _**strict mode**_ that produces more exceptions and 
-warnings and prohibits the use of some deprecated features
-* Enable strict mode by adding the string ```'use strict';``` as the first line in a file
-or function
-* Strict mode can apply to entire script or to a function
-* Reference [Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
-* _**Rest Parameters**_ are used to create functions that accept any number of arguments
-* The _**Spread Syntax**_ is used to pass an array to functions that normally require a 
-list of many arguments
-
-### Invoke Strict Mode
-* The _**recommended way**_ to invoke strict mode is to place all your code 
-into an _**Immediately Invoked Function Expression**_ (IIFE)
-```
-// ex 1
-(function() {
-    'use strict';
-    // All your code goes here
-}());
-```
-* _**Note:**_ By default _Chrome_ and _Firefox_ JavaScript console launch in non-strict mode
-* Adding ```'use strict';``` statement _**doesn't work**_
-* In browser JS console, use _**IIFE**_ to run and/or test strict mode
-```
-(function() {
-    // code
-}());
-
-```
-* Invoke Strict Mode for entire file
-```
-// ex 1
-app.js :
-
-'use strict';
-....
-```
-
-* Invoke Strict Mode for a function
-```
-// ex 1
-function f1() {
-  'use strict';
-  ...
-  function nested() {
-    // Also in strict mode
-  }
-  ...
-}
-
-function f2() {
-  // Not in strict mode
-}
-```
-
-* Invoke Strict Mode in module or library
-```
-// ex 3 
-let param = 100;
-const app = (function(p) { // IIFE
-  'use strict';
-
-  function init() {
-    console.log('init -> ' + p);
-  }
-
-  function f1() {
-    //
-  }
-  ...
-
-  return {init : init, f1 : f1 };
-})(window.param);
-
-app.init(); // 'init -> 100'
-app.f1();
-```
-
-### Check for Strict Mode
-* Use _**IIFE**_
-* Inside a function declaration, ```this``` is ```undefined```
-* In browser, ```this``` is equal to ```window``` object
-* In node, ```this``` is equal to ```global``` object
-```
-(function() {
-  'use strict';
-   return this === undefined;
-}());     // true
-
-(function() {
-    return this === undefined;
-}());    // false
-
-```
-
-### Strict Mode Effects
-* Using strict mode prevents un-intentional creation of new global variables 
-if variable name is mistyped
-```
-// ex 1
-'use strict';
-let msg1 = "I am message 1";
-
-// meant to type msg1, but since in strict mode will generate reference error
-// if not in strict mode, msg11 global variable would have been created
-msg11 = "New message 1";
-```
-
-* ```let```, ```const``` or ```var``` keyword must be used in all variable declarations
-```
-// ex 1
-// non-strict mode
-(function() {
-  n = 100;
-  console.log(n);
-}());    // 100
-
-// strict mode
-(function() {
-  'use strict';
-  n = 100;
-  console.log(n);
-}());    // Uncaught ReferenceError: n is not defined
-
-// ex 2
-// Best practice is declare all variables with let or const
-(function() {
-  let n = 100;
-  const c = 'message';
-  console.log(n);
-}());   // 100
-```
-
-* Un-declared variables inside functions end up in global scope
-```
-// ex 1
-// non-strict mode
-(function() {
-  function f() {
-    msg2 = 'msg2';     // msg2 is un-declared
-  }
-  f();
-  console.log(msg2);   // msg2 is in 'global' scope
-}());       // 'msg2'
-
-// strict mode
-(function() {
- 'use strict'; 
- function f() {
-    var msg2 = 'msg2';  // msg2 is local to f()
- }
- f();
- console.log(msg2);    // ReferenceError: msg2 is not defined
-}());
-
-// ex 2
-// using let or const automatically makes msg2 local to function
-// specifying strict mode is un-necessary
-(function() { 
-  function f() {
-    let msg2 = 'msg2';  // msg2 is local to f()
-  }
-  f();
-  console.log(msg2);    // ReferenceError: msg2 is not defined
-}());
-```
-
-* ```this``` keyword coercion
-```
-// ex 1
-// In strict mode, this === undefined.
-(function() {
-  'use strict';
-  return this === undefined;
-}());     // true
-
-// In non-strict mode, this === window object
-(function() {
-    return this === window;
-}());    // true
-```
-
-* Deleting variable or function throws an error
-```
-// ex 1
-// non strict mode
-(function() {
-  let x = 100;
-  delete x;        // silently fails
-  console.log(x); 
-}());    // 100
-
-// strict mode
-(function() {
-  'use strict';
-  let x = 100;
-  delete x;     
-  console.log(x); 
-}());    // Uncaught SyntaxError: Delete of an unqualified identifier in strict mode
-
-```
-
-* Duplicate property names in objects are not allowed
-```
-'use strict';
-var obj { x : 100, x : 'string x' };  // throws error
-```
-
-* Function parameters must be unique
-```
-'use strict';
-function f(a, a, b) { // throws syntax error
-  //
-}
-```
-
-## Variable Scope (Part 2)
-* JavaScript supports global and starting with ES6, block level scope
-###  Ways to Create New Variable Scope
-
-* Curly braces with ```let``` or ```const``` keyword
-```
-// ex 1
-if (true) {
-    let a;
-}
-console.log(a); // ReferenceError: a is not defined
-
-while (true) {
-    const b;
-}
-console.log(b); // ReferenceError: b is not defined
-
-function foo() {
-    let c;
-}
-console.log(c); // ReferenceError: c is not defined
-                // This should be unsurprising, as 
-                // a var declaration would also throw an Error
-
-// standalone block
-{
-    const d;
-}
-console.log(d); // ReferenceError: d is not defined
-```
-
-* Use ```let``` or ```const``` in loops
-```
-// ex 2
-// using var makes variables global
-for (var i=0; i<3; i++) {
-  console.log(i);
-}
-console.log(i);   // 3
-
-for (let i=0; i<3; i++) {
-  console.log(i);
-}
-console.log(i);   // ReferenceError: i is not defined
-```
-
-* Use _**IIFE**_
-```
-// ex 1
-let fruit = 'grapes';
-(function() {
-  var fruit = 'banana';   // 'let' also works
-  console.log(fruit);     // 'banana';
-})();
-
-fruit;   // 'grapes'
-```
-* Create a Namespace
-```
-// ex 1
-const ns = (function() {
-  // ... bunch of variables, function declarations etc.
-  ...
-  function init () { console.log('init');}
-  return { init : init, x : 1000 , s : 'string', o : { z : 2 } };
-})();
-
-ns.init();    // 'init'
-ns.x          // 1000
-ns.s          // 'string'
-ns.o.z        // 2
-```
-
-* Catch Block
-_TBD_
-
-## Lexical Scoping
-* In JavaScript variables are _**lexically scoped**_ - i.e. _compile time scoping_
-* This means that the scope of variable is defined by its location within the
-source code
-```
-// ex 1
-function init() {
-  let name = 'Bugs Bunny';    // name is lexically scoped
-  function displayName() {    // displayName() is a closure
-    console.log(name);
-  }
-  displayName();
-}
-
-init();         // calls displayName(), 'Bugs Bunny';
-displayName();  // ReferenceError: displayName is not defined
-```
 ## DOM Scripting
 * The Document Object Model (_**DOM**_) is an API for representing and manipulating
 HTML document content
