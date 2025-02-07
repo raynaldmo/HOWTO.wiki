@@ -3527,7 +3527,6 @@ HTML document content
     * Adding and removing elements
     * Changing the order of elements
     * Changing element attributes and styles
-
 * HTML elements are represented as a _**tree of Node objects**_
 * There are three types of nodes
   * ```document```
