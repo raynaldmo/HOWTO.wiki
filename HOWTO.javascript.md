@@ -2687,7 +2687,7 @@ const obj1 = Object.assign({}, obj);
 obj1.o.fruit = 'oranges';
 obj1.o.fruit        // 'oranges'
 
-// Object.assign() doesn't work for nested reference variables (object, array) - Use ```structuredClone()```
+// Object.assign() doesn't work for nested reference variables (object, array) - Use structuredClone()
 obj.o.fruit         // 'oranges'
 ```
 * Use ```structuredClone()```
