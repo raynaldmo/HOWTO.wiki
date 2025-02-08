@@ -282,6 +282,7 @@ modified
 * [The Modern JavaScript Tutorial](https://javascript.info/)
 * [JavaScript Refresher for React Beginners – Key JS Concepts to Know](https://www.freecodecamp.org/news/javascript-refresher-for-react-beginners/)
 * [Can I use](https://caniuse.com/)
+* [You might not need jQuery](https://youmightnotneedjquery.com/)
 
 # Variables
 * Variables are used to store values and must be declared before they can be used
@@ -3645,38 +3646,58 @@ HTML document content
 * Use ```Array.from()``` or the spread syntax ```...``` to convert a NodeList to a real array
 * ```<head>``` and ```<body>``` elements
 ```
+// ex 1
 const head = document.head;
 const body = document.body;
 ```
-*  Select ```<div>```
+* Select elements by CSS selector - _most widely used to select elements_
+* Use ```querySelector()``` or ```querySelectorAll()``` methods
+```
+// Return first element with class "myclass"
+const el = document.querySelector(".myclass");
+
+// Return list of divs with class "note" or class "alert"
+const div = document.querySelectorAll("div.note, div.alert");
+```
+* Match element by CSS selector
+```
+<a href="http://example.com/file.zip">...</a>
+<a href="http://test.com">...</a>
+  
+// can be any collection instead of document.body.children
+for (let elem of document.body.children) {
+  if (elem.matches('a[href$="zip"]')) {
+    console.log(elem.href); //"http://example.com/file.zip"
+  }
+}
+```
+*  Select by id
 ```
 <div id="sect1">
 const sect1 = document.getElementById("sect1"); // sect1 is a Node object
 ```
-* Select ```<p>```
+* Select by tag name
 ```
+// ex 1
 const para = document.getElementsByTagName("p");  // para is a NodeList object
 const firstPara = para[0];  // NodeList objects are array like
-```
-* Select descendants of an element
-```
+
+// ex 2
 <p>Line 1<span>some text</span></p>
 const firstP = document.getElementsByTagName("p")[0];
 const firstSpan = firstP.getElementsByTagName('span')[0]
+
+// ex 3
+<img src="picture.jpg" width="100" height="100" alt="A Picture">
+const images = document.getElementsByTagName("img");
+for (let i = 0; i < images.length; i++)
+  images[i].style.display = "none"; // hide image
+}
 ```
 * Select element by name
 ```
 <input type="text" id="name1" name="name1">
 var names = document.getElementsByName("name1");  // names is a NodeList object
-```
-* Select all ```<img>``` elements and hide them
-```
-<img src="picture.jpg" width="100" height="100" alt="A Picture">
-
-const images = document.getElementsByTagName("img");
-for (let i = 0; i < images.length; i++)
-  images[i].style.display = "none";
-}
 ```
 * Select elements by class
 * ```getElementsByClassName()``` method was added by HTML5 spec and is available 
@@ -3692,15 +3713,7 @@ as a method on document or HTML element objects
 const log = document.getElementById("log");
 const fatalErr = log.getElementsByClassName("fatal error");
 ```
-* Select elements by CSS selector
-* Use ```querySelector()``` or ```querySelectorAll()``` methods
-```
-// Return first element with class "myclass"
-const el = document.querySelector(".myclass");
 
-// Return list of divs with class "note" or class "alert"
-const div = document.querySelectorAll("div.note, div.alert");
-```
 ## Traversing Elements
 * _**Node objects**_ (document, element, text) have a number of properties and 
 methods for navigating  around the document tree
