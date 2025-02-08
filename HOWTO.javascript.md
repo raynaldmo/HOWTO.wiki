@@ -3728,10 +3728,13 @@ const elem = document.childNodes[0].childNodes[1];  // <body>
 elem.nodeType;     // 1
 elem.nodeName;     // "BODY"
 
-// ex 2 - Iterate through nodes three different ways
-
+// ex 2 - Iterate through nodes four different ways
 for (let i = 0; i < document.body.childNodes.length; i++) {
-   console.log( document.body.childNodes[i].nodeName); 
+   console.log(document.body.childNodes[i].nodeName); 
+}
+
+for (let node of document.body.childNodes) {
+  console.log(node.nodeName);
 }
 
 let nodes = Array.from(document.body.childNodes);
