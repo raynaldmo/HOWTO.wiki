@@ -3520,6 +3520,7 @@ re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jum
 ```
 
 # DOM Scripting
+* [Live DOM Viewer](https://software.hixie.ch/utilities/js/live-dom-viewer/)
 * The Document Object Model (_**DOM**_) is an API for representing and manipulating
 HTML document content
   * It allows access to elements (HTML tags, content, attributes) of a web page
@@ -3528,10 +3529,11 @@ HTML document content
     * Changing the order of elements
     * Changing element attributes and styles
 * HTML elements are represented as a _**tree of Node objects**_
-* There are three types of nodes
-  * ```document```
-  * Element nodes
-  * Text nodes
+* There are in total 12 node types - in practive we only work with four of thme
+  * ```document``` - the “entry point” into DOM
+  * element nodes - HTML-tags, the tree building blocks
+  * text nodes - contain text
+  * comments - won’t be shown, but JS can read it from the DOM
 * Example web page (HTML document)
 ```
 // ex 1
