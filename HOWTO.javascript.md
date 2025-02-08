@@ -1415,8 +1415,8 @@ result[1];                // NaN
 ```
 
 ### ```Rest``` Parameters ```(...)```
+* Rest Parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters)
 * Introduced in ES6
-* Reference [Rest Parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters)
 * Use Rest parameters in function to accept any number of values
 ```
 // ex 1
@@ -1481,7 +1481,10 @@ discount(20);      // 18
 discount(20, 50);  // 10
 ```
 # Rest Parameters and Spread Syntax
-* [Spread Syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)
+* [Rest parameters and spread syntax](https://javascript.info/rest-parameters-spread)
+* _**Rest Parameters**_ are used to create functions that accept any number of arguments
+* The _**Spread Syntax**_ is used to pass an array to functions that normally require a 
+list of many arguments
 
 # Strict Mode
 * ECMAScript 5 introduced a _**strict mode**_ that produces more exceptions and 
@@ -1490,9 +1493,6 @@ warnings and prohibits the use of some deprecated features
 or function
 * Strict mode can apply to entire script or to a function
 * Reference [Strict Mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode)
-* _**Rest Parameters**_ are used to create functions that accept any number of arguments
-* The _**Spread Syntax**_ is used to pass an array to functions that normally require a 
-list of many arguments
 
 ## Invoke Strict Mode
 * The _**recommended way**_ to invoke strict mode is to place all your code 
