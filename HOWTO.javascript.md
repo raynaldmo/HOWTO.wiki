@@ -3632,6 +3632,11 @@ HTML document content
 
                              "This is a"     "simple"  "document"
 ```
+* The topmost tree nodes are available directly as ```document``` properties
+* ```<html> = document.documentElement```
+* The topmost document node is ```document.documentElement``` - DOM node of the ```<html>``` tag
+* ```<body> = document.body``` - another widely used DOM node is the ```<body>``` element – ```document.body```
+* ```<head> = document.head``` - the ```<head>``` tag is available as ```document.head```
 
 ## Selecting Elements
 * Use global ```document``` object to refer to Document object
