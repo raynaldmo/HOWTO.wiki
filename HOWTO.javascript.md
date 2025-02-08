@@ -1879,13 +1879,14 @@ arr[0] = 'one';
 arr;      // ['one', 2, 3, 4, 5]
 arr1;     // ['one', 2, 3, 4, 5]
 ```
-* To copy an array by value use ```arr.slice()`` or spread syntax ```[...]```
+* To copy an array by value use ```arr.slice()`` or _Spread syntax_ ```[...]```
 ```
 let arr = [1,2,3,4,5];
-arr;      // [1, 2, 3, 4, 5]
 
 let arr1 = arr.slice(0);
-// spread syntax works too !
+arr1: // [1,2,3,4,5]
+
+// Spread syntax works too !
 // let arr1 = [ ...arr ];
 arr1;     // [1, 2, 3, 4, 5]
 arr[0] = 'one';
@@ -2104,7 +2105,7 @@ let arr = [1,2,3,4,5];
 let arr1 = ...arr;      // Syntax error
 let arr1 = [ ...arr];
 ```
-* Use to concatenate arrays
+* Use to concatenate / merge arrays
 ```
 // ex 2
 let arr = [1, 2, 3];
@@ -2118,6 +2119,19 @@ const o1 = {a: 'a', b: 'b'};
 const o2 = {c: 'c', ...o1};
 o2;            // {a: 'a', b: 'b', c: 'c'}
 ```
+* Use in function call to expands an _Iterable_ into a list of arguments
+```
+// ex 1
+let arr = [3, 5, 1];
+Math.max(...arr) ); // 5 (spread turns array into a list of arguments)
+
+// ex 2
+let arr1 = [1, -2, 3, 4];
+let arr2 = [8, 3, -8, 1];
+
+Math.max(1, ...arr1, 2, ...arr2, 25); // 25
+```
+
 ## Iterables
 * ```Iterable``` objects are a generalization of arrays
 * Iterables allow us to make any object useable in a ```for..of``` loop
@@ -3558,7 +3572,7 @@ HTML document content
     * Adding and removing elements
     * Changing the order of elements
     * Changing element attributes and styles
-* HTML elements are represented as a _**tree of Node objects**_
+* HTML elements / tags are represented as a _**tree of Node objects**_
 * There are in total 12 node types - in practive we only work with four of thme
   * ```document``` - the “entry point” into DOM
   * element nodes - HTML-tags, the tree building blocks
@@ -3692,6 +3706,18 @@ document.childNodes[0];                           // <html>
 const elem = document.childNodes[0].childNodes[1];  // <body>
 elem.nodeType;     // 1
 elem.nodeName;     // "BODY"
+
+// ex 2 - Iterate through nodes three different ways
+
+for (let i = 0; i < document.body.childNodes.length; i++) {
+   console.log( document.body.childNodes[i].nodeName); 
+}
+
+let nodes = Array.from(document.body.childNodes);
+nodes.forEach((el) => console.log(el.nodeName));  
+
+let nodes1 = [...document.body.childNodes]; // Use spread operator
+nodes1.forEach((el) => console.log(el.nodeName))
 
 ```
 ### Node Object Properties (for Elements only)
