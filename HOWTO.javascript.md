@@ -882,7 +882,7 @@ string
 ```
 * In addition to its own set of properties, _**Objects**_ also inherit properties 
 of another object called it's _**Prototype**_
-  * This is known as _**Prototypal Inheritance**_ - See section on JavaScript OOP
+* This is known as _**Prototypal Inheritance**_ - See section on JavaScript OOP
 
 # Symbols
 * [Symbol Type](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol)
