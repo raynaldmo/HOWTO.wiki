@@ -2654,8 +2654,7 @@ user1 instanceof User;      // true
 ```
 
 ### Clone Object
-* Use ```Object.assign()``` or ```structuredClone()```
-* Can also use ```JSON.stringify()``` and ```JSON.parse()```
+* Use ```JSON.stringify()``` and ```JSON.parse()```
 ```
 // ex 1
 const obj = {
@@ -2673,7 +2672,37 @@ obj1.o.fruit        // 'oranges'
 obj.o.fruit         // 'apples', proves obj1 is a clone of obj
 
 obj.o.f()           // 'fruit is apples'
-obj1.o.f()          // throws reference error, technique above doesn't work for functions
+obj1.o.f()          // throws reference error, doesn't work for functions
+```
+* Use ```Object.assign()``` 
+```
+// ex 1
+const obj = {
+  n : 100,
+  s: 'string',
+  o : { x : 1, fruit : 'apples', f : function() { console.log('fruit is ' + this.fruit)} }
+};
+
+const obj1 = Object.assign({}, obj);
+obj1.o.fruit = 'oranges';
+obj1.o.fruit        // 'oranges'
+
+// Object.assign() doesn't work for nested reference variables (object, array) - Use ```structuredClone()```
+obj.o.fruit         // 'oranges'
+```
+* Use ```structuredClone()```
+```
+// ex 1
+const obj = {
+  n : 100,
+  s: 'string',
+  o : { x : 1, fruit : 'apples', } // functions can't be cloned
+};
+
+const obj1 = structuredClone(obj);
+obj1.o.fruit = 'oranges';
+obj1.o.fruit        // 'oranges'
+obj.o.fruit         // 'apples' - proves obj1 is a clone of obj
 ```
 
 ## Object ```prototype```
