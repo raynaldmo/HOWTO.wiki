@@ -3704,7 +3704,7 @@ document tree to find other nodes
 
 ### Node Object Properties
 * ```parentNode```
-* ```childNodes[]     // includes elements, text and comments ```
+* ```childNodes[]     // array-like , includes elements, text and comments ```
 * ```firstChild, lastChild```
 * ```nextSibling, previousSibling```
 * ```nodeType```
@@ -3745,9 +3745,10 @@ nodes1.forEach((el) => console.log(el.nodeName))
 
 ```
 ### Node Object Properties (for Elements only)
-* When interested in Element nodes only (ignore text and comment nodes),
+* When interested in element nodes only (ignore text and comment nodes),
 use the following properties
-  * ```children[]```
+  * ```parentElement```
+  * ```children[]```   // array-like
   * ```firstElementChild```
   * ```lastElementChild```
   * ```nextElementSibling```
@@ -3755,6 +3756,24 @@ use the following properties
   * ```childElementCount```
 ```
 // ex 1
+<html>
+<body>
+  <div>Begin</div>
+  <ul>
+    <li>Information</li>
+  </ul>
+  <div>End</div>
+
+  <script>
+    for (let elem of document.body.children) {
+      console.log(elem); // DIV, UL, DIV, SCRIPT
+    }
+  </script>
+  ...
+</body>
+</html>
+
+// ex 2
 <ul>
   <li>Item 1</li>
   <li>Item 2</li>
