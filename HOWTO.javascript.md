@@ -1864,7 +1864,7 @@ arr[1];          // undefined
 arr.length       // => 3: delete does not affect array length
 ```
 
-### Array Copy
+### Array Copy / Clone
 * By default arrays are copied by reference
 ```
 // ex1
@@ -2668,7 +2668,7 @@ user1 = new user.constructor();
 user1 instanceof User;      // true
 ```
 
-### Clone Object
+### Object Copy / Clone
 * Use ```JSON.stringify()``` and ```JSON.parse()```
 ```
 // ex 1
@@ -2704,6 +2704,23 @@ obj1.o.fruit        // 'oranges'
 
 // Object.assign() doesn't work for nested reference variables (object, array) - Use structuredClone()
 obj.o.fruit         // 'oranges'
+```
+* Use Spread Syntax
+```
+// ex 1
+const obj = {
+  n : 100,
+  s: 'string',
+  o : { x : 1, fruit : 'apples', f : function() { console.log('fruit is ' + this.fruit)} }
+};
+
+const obj1 = {...obj};
+obj1.o.fruit = 'oranges';
+obj1.o.fruit        // 'oranges'
+
+// doesn't work for nested reference variables (object, array)
+obj.o.fruit         // 'oranges'
+
 ```
 * Use ```structuredClone()```
 ```
