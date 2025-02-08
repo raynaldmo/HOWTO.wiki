@@ -1482,9 +1482,13 @@ discount(20, 50);  // 10
 ```
 # Rest Parameters and Spread Syntax
 * [Rest parameters and spread syntax](https://javascript.info/rest-parameters-spread)
-* _**Rest Parameters**_ are used to create functions that accept any number of arguments
-* The _**Spread Syntax**_ is used to pass an array to functions that normally require a 
+* _**Rest parameters**_ are used to create functions that accept any number of arguments
+* The _**Spread syntax**_ is used to pass an array to functions that normally require a 
 list of many arguments
+* When we see ```...``` in the code, it is either rest parameters or the spread syntax
+* When ```...``` is at the end of function parameters, it’s "rest parameters” and gathers the rest 
+of the list of arguments into an array
+* When ```...``` occurs in a function call or alike, it’s called a “spread syntax” and expands an array into a list
 
 # Strict Mode
 * ECMAScript 5 introduced a _**strict mode**_ that produces more exceptions and 
