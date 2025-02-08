@@ -2094,6 +2094,7 @@ Array.isArray({})     // false
 ```
 
 ### Spread Syntax ```...```
+* [Spread Syntax](https://javascript.info/rest-parameters-spread#spread-syntax)
 * Spread Syntax was introduced in ES6
 * When used with array, must be used inside array - otherwise syntax error
 * Use to copy an array by value
