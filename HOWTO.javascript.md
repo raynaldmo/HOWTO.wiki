@@ -3800,6 +3800,80 @@ as a method on document or HTML element objects
 const log = document.getElementById("log");
 const fatalErr = log.getElementsByClassName("fatal error");
 ```
+* Select elements in markup (Example)
+```
+<--! markup -->
+<form name="search">
+  <label>Search the site:
+    <input type="text" name="search">
+  </label>
+  <input type="submit" value="Search!">
+</form>
+<hr>
+<form name="search-person">
+  Search the visitors:
+  <table id="age-table">
+    <tbody>
+      <tr>
+        <td>Age:</td>
+        <td id="age-list">
+          <label>
+            <input type="radio" name="age" value="young">less than 18</label>
+          <label>
+            <input type="radio" name="age" value="mature">18-50</label>
+          <label>
+            <input type="radio" name="age" value="senior">more than 50</label>
+        </td>
+      </tr>
+      <tr>
+        <td>Additionally:</td>
+        <td>
+          <input type="text" name="info[0]">
+          <input type="text" name="info[1]">
+          <input type="text" name="info[2]">
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <input type="submit" value="Search!">
+</form>
+
+// JavaScript
+// Fine the following elements
+// 1. The table with id="age-table".
+// 2.  All label elements inside that table (there should be 3 of them).
+// 3  The first td in that table (with the word “Age”).
+// 4. The form with name="search".
+// 5. The first input in that form.
+// 6 The last input in that form.
+
+"use strict";
+// 1
+let table = document.querySelector("table#age-table");
+console.log(table);
+
+// 2
+let labels = table.getElementsByTagName("label");
+for (const label of labels) {
+  console.log(label.innerHTML.trim());
+}
+
+// 3.
+let tds = table.getElementsByTagName("td");
+for (const td of tds) {
+  if (td.innerText.includes("Age")) 
+    console.log(td);
+}
+
+// 4.
+let form = document.querySelector('form[name="search"]');
+console.log(form);
+
+// 5. 6.
+let inputs = form.querySelectorAll('input');
+console.log(inputs[0], inputs[inputs.length-1]);
+
+```
 
 
 ## Element Content
