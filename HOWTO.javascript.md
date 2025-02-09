@@ -3639,81 +3639,6 @@ HTML document content
 * ```<body> = document.body``` - another widely used DOM node is the ```<body>``` element – ```document.body```
 * ```<head> = document.head``` - the ```<head>``` tag is available as ```document.head```
 
-## Selecting Elements
-* Use global ```document``` object to refer to Document object
-* Document object element select methods return a ```Node``` or ```NodeList``` object
-* NodeList objects are "array like"
-* Use ```Array.from()``` or the spread syntax ```...``` to convert a NodeList to a real array
-* ```<head>``` and ```<body>``` elements
-```
-// ex 1
-const head = document.head;
-const body = document.body;
-```
-* Select elements by CSS selector - _most widely used to select elements_
-* Use ```querySelector()``` or ```querySelectorAll()``` methods
-```
-// Return first element with class "myclass"
-const el = document.querySelector(".myclass");
-
-// Return list of divs with class "note" or class "alert"
-const div = document.querySelectorAll("div.note, div.alert");
-```
-* Match element by CSS selector
-```
-<a href="http://example.com/file.zip">...</a>
-<a href="http://test.com">...</a>
-  
-// can be any collection instead of document.body.children
-for (let elem of document.body.children) {
-  if (elem.matches('a[href$="zip"]')) {
-    console.log(elem.href); //"http://example.com/file.zip"
-  }
-}
-```
-*  Select by id
-```
-<div id="sect1">
-const sect1 = document.getElementById("sect1"); // sect1 is a Node object
-```
-* Select by tag name
-```
-// ex 1
-const para = document.getElementsByTagName("p");  // para is a NodeList object
-const firstPara = para[0];  // NodeList objects are array like
-
-// ex 2
-<p>Line 1<span>some text</span></p>
-const firstP = document.getElementsByTagName("p")[0];
-const firstSpan = firstP.getElementsByTagName('span')[0]
-
-// ex 3
-<img src="picture.jpg" width="100" height="100" alt="A Picture">
-const images = document.getElementsByTagName("img");
-for (let i = 0; i < images.length; i++)
-  images[i].style.display = "none"; // hide image
-}
-```
-* Select element by name
-```
-<input type="text" id="name1" name="name1">
-var names = document.getElementsByName("name1");  // names is a NodeList object
-```
-* Select elements by class
-* ```getElementsByClassName()``` method was added by HTML5 spec and is available 
-as a method on document or HTML element objects
-```
-<div id="log">
-  <p class="fatal error">Fatal error</p>
-  // more content
-</div>
-
-// Find descendants of element with id = "log" that have classes "error" and
-"fatal"
-const log = document.getElementById("log");
-const fatalErr = log.getElementsByClassName("fatal error");
-```
-
 ## Traversing Elements
 * _**Node objects**_ (document, element, text) have a number of properties and 
 methods for navigating  around the document tree
@@ -3801,6 +3726,82 @@ use the following properties
 var ul = document.getElementsByTagName("ul");
 ul.children[0]);      // <li>Item 1</li>
 ```
+## Selecting Elements
+* Use global ```document``` object to refer to Document object
+* Document object element select methods return a ```Node``` or ```NodeList``` object
+* NodeList objects are "array like"
+* Use ```Array.from()``` or the spread syntax ```...``` to convert a NodeList to a real array
+* ```<head>``` and ```<body>``` elements
+```
+// ex 1
+const head = document.head;
+const body = document.body;
+```
+* Select elements by CSS selector - _most widely used to select elements_
+* Use ```querySelector()``` or ```querySelectorAll()``` methods
+```
+// Return first element with class "myclass"
+const el = document.querySelector(".myclass");
+
+// Return list of divs with class "note" or class "alert"
+const div = document.querySelectorAll("div.note, div.alert");
+```
+* Match element by CSS selector
+```
+<a href="http://example.com/file.zip">...</a>
+<a href="http://test.com">...</a>
+  
+// can be any collection instead of document.body.children
+for (let elem of document.body.children) {
+  if (elem.matches('a[href$="zip"]')) {
+    console.log(elem.href); //"http://example.com/file.zip"
+  }
+}
+```
+*  Select by id
+```
+<div id="sect1">
+const sect1 = document.getElementById("sect1"); // sect1 is a Node object
+```
+* Select by tag name
+```
+// ex 1
+const para = document.getElementsByTagName("p");  // para is a NodeList object
+const firstPara = para[0];  // NodeList objects are array like
+
+// ex 2
+<p>Line 1<span>some text</span></p>
+const firstP = document.getElementsByTagName("p")[0];
+const firstSpan = firstP.getElementsByTagName('span')[0]
+
+// ex 3
+<img src="picture.jpg" width="100" height="100" alt="A Picture">
+const images = document.getElementsByTagName("img");
+for (let i = 0; i < images.length; i++)
+  images[i].style.display = "none"; // hide image
+}
+```
+* Select element by name
+```
+<input type="text" id="name1" name="name1">
+var names = document.getElementsByName("name1");  // names is a NodeList object
+```
+* Select elements by class
+* ```getElementsByClassName()``` method was added by HTML5 spec and is available 
+as a method on document or HTML element objects
+```
+<div id="log">
+  <p class="fatal error">Fatal error</p>
+  // more content
+</div>
+
+// Find descendants of element with id = "log" that have classes "error" and
+"fatal"
+const log = document.getElementById("log");
+const fatalErr = log.getElementsByClassName("fatal error");
+```
+
+
 ## Element Content
 * To access an element's content use ```innerHTML``` or ```innerText``` property
 
