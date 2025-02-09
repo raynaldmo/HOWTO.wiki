@@ -332,7 +332,6 @@ arr[3] = 'four';
 arr;        // [1, "two", 3, "four"]
 arr1;       // [1, "two", 3, "four"]
 ```
-
 * Note that all variables (including primitive variables) can be treated as an object
 * This means _**both Primitive data types and Reference types (objects) have properties and methods**_
 
