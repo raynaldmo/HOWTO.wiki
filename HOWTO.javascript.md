@@ -3839,7 +3839,7 @@ const fatalErr = log.getElementsByClassName("fatal error");
 </form>
 
 // JavaScript
-// Fine the following elements
+// Find the following elements
 // 1. The table with id="age-table".
 // 2.  All label elements inside that table (there should be 3 of them).
 // 3  The first td in that table (with the word “Age”).
