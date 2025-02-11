@@ -4833,8 +4833,8 @@ function f() {
   f2(f1);
 }
 
-function f2(f1) {
-  f1();   // f1() is a closure, "remembers" str variable
+function f2(fx) {
+  fx();   // fx() is a closure, "remembers" str variable
 }
 
 f();   // "I am a string"
