@@ -1580,7 +1580,7 @@ into an _**Immediately Invoked Function Expression**_ (IIFE)
 (function() {
     'use strict';
     // All your code goes here
-}());
+})();
 ```
 * _**Note:**_ By default _Chrome_ and _Firefox_ JavaScript console launch in non-strict mode
 * Adding ```'use strict';``` statement _**doesn't work**_
@@ -1817,14 +1817,27 @@ console.log(i);   // ReferenceError: i is not defined
 ```
 * Use _**IIFE**_
 ```
-// ex 1
+// ex 1 - parentheses around the function
 let fruit = 'grapes';
 (function() {
   var fruit = 'banana';   // 'let' also works
   console.log(fruit);     // 'banana';
-})();
+})(); 
 
 fruit;   // 'grapes'
+
+// ex 2 - Other ways to create an IIFE
+(function() {
+  // Parentheses around the whole thing
+}());
+
+!function() {
+ // Bitwise NOT operator starts the expression
+}();
+
++function() {
+  Unary plus starts the expression
+}();
 ```
 * Create a Namespace
 ```
