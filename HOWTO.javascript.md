@@ -64,6 +64,9 @@
     + [```arguments``` variable](#---arguments----variable)
     + [```Rest``` Parameters ```(...)```](#---rest----parameters---------)
     + [Default Parameters](#default-parameters)
+  * [Callbacks (Part I)](#callbacks--part-i-)
+    + [Sorting Arrays with a Callback](#sorting-arrays-with-a-callback)
+    + [Array Iterators](#array-iterators)
 - [Rest Parameters and Spread Syntax](#rest-parameters-and-spread-syntax)
 - [Strict Mode](#strict-mode)
   * [Invoke Strict Mode](#invoke-strict-mode)
@@ -72,6 +75,8 @@
 - [Variable Scope (Part 2)](#variable-scope--part-2-)
   * [Ways to Create New Variable Scope](#ways-to-create-new-variable-scope)
   * [Lexical Scoping](#lexical-scoping)
+  * [Function Hoisting](#function-hoisting)
+  * [Variable Hoisting](#variable-hoisting)
 - [Data Types (Part 2)](#data-types--part-2-)
   * [Array Type](#array-type)
     + [Creating Arrays](#creating-arrays)
@@ -92,12 +97,6 @@
 - [Destructuring Assignment](#destructuring-assignment)
   * [Object Destructuring](#object-destructuring)
   * [Smart Function Parameters](#smart-function-parameters)
-- [Functions (Part 2)](#functions--part-2-)
-  * [Function Hoisting](#function-hoisting)
-  * [Variable Hoisting](#variable-hoisting)
-  * [Callbacks (Part I)](#callbacks--part-i-)
-  * [Sorting Arrays with a Callback](#sorting-arrays-with-a-callback)
-  * [Array Iterators](#array-iterators)
 - [Objects (Part 2)](#objects--part-2-)
   * [Object Creation (Part I)](#object-creation--part-i-)
     + [Object Literal](#object-literal)
@@ -1497,6 +1496,64 @@ discount(20);      // 18
 // 50% discount
 discount(20, 50);  // 10
 ```
+## Callbacks (Part I)
+* A function that is passed as an argument to another is known as a _callback_
+```
+// ex 1
+function checkUser(id, enablePremium, premium = false) {
+  // ...
+  if (typeof enablePremium === 'function') {
+    if (premium === true) {
+      enablePremium(id);
+    }
+  }
+}
+
+function enablePremium(id) {
+   console.log(`User ${id} is premium user`);
+}
+
+checkUser(1, enablePremium, true);  // 'User 1 is premium user'
+```
+
+### Sorting Arrays with a Callback
+* Use sort() method with callback to determine sort order
+```
+// ex1
+let arr = [1,3,12,5,23,18,7];
+arr.sort();              // 1,12,18,23,3,5,7
+arr.sort(function(a,b) {
+  return a - b
+});                      // 1,3,5,7,12,18,23         
+
+arr.sort(function(a,b) {
+  return b - a
+});                      // 23,18,12,7,5,3,1
+
+```
+
+### Array Iterators
+* Arrays have a number of methods that utilize _callbacks_ to make them more flexible
+* ```forEach()```
+```
+// Use Arrow function for callback
+colors.forEach( (color,index) =>
+    console.log(`Color at position ${index}  is ${color}`) );
+```
+* ```map()```
+```
+// ex 1
+let res = [1,2,3].map( x => 2 * x);
+res;  // [2,4,6]
+
+// ex 2
+let res = ['red','green','blue'].map( color => `<p> ${color.toUpperCase()}</p>` );
+res;    // ['<p>RED</p>', '<p>GREEN</p>', '<p>BLUE</p>']
+
+// ex 3
+let colors = ['red', 'green', 'blue'];
+colors.map((color, index, array) => `${index} is ${color}. ${array.length} items in total.`);
+```
 # Rest Parameters and Spread Syntax
 * [Rest parameters and spread syntax](https://javascript.info/rest-parameters-spread)
 * _**Rest parameters**_ are used to create functions that accept any number of arguments
@@ -1804,6 +1861,135 @@ function init() {
 init();         // calls displayName(), 'Bugs Bunny';
 displayName();  // ReferenceError: displayName is not defined
 ```
+## Function Hoisting
+* JavaScript source is actually compiled but no executable is generated
+* Compiler makes at least two passes through code
+* _**Hoisting**_ is the JavaScript interpreter’s action of moving all variable
+and function declarations to the top of the current scope, 
+regardless of where they are defined
+* _**Function declarations**_ are "hoisted" (moved) to top during compilation
+phase
+  * Means that functions don't have to declared / defined before being used
+* _**Function expressions**_ are **not** hoisted
+```
+// ex 1
+// ... more code
+console.log(sum(10,10));  // 20
+
+// ... more code
+function sum(num1, num2) {
+  return num1 + num2;
+}
+
+// ... more code
+
+// code after compilation
+// ... more code
+function sum(num1, num2) {  // function declaration is hoisted
+  return num1 + num2;
+}
+
+// ... more code
+console.log(sum(10,10));    // 20
+```
+```
+// ex 2
+// ... more code
+console.log(sum(10,10));
+
+// ... more code
+var sum = function (num1, num2) {  // function expression is not hoisted
+  return num1 + num2;
+};
+...
+
+// code after compilation
+// ... more code
+var sum;                          // variable is hoisted
+console.log(sum(10,10));          // throws ReferenceError, sum is undefined
+sum = function (num1, num2) {     // function expressions are not hoisted
+  return num1 + num2;
+};
+```
+
+## Variable Hoisting
+* Variables declared with ```var``` are hoisted to top during compile stage
+* Best practice is to use ```const``` and ```let``` to declare variables at the 
+beginning of a block - making hoisting unnecessary
+```
+// ex 1
+// ... more code
+function f() {
+  console.log(a);
+  console.log(b);
+  var a = b;
+  var b = 2;
+  console.log(b);
+  console.log(a);
+}
+// ... more code
+
+// code after compilation
+// ... more code
+function f() {
+  var a;            // variable declaration hoisted to top
+  var b;            // ditto
+  console.log(a);   // 'undefined'
+  console.log(b);   // 'undefined'
+  a = b;
+  b = 2;
+  console.log(b);   // 2
+  console.log(a);   // 'undefined'
+}
+// ... more code
+```
+
+* Function declarations are hoisted/moved to top first, then variables
+```
+// ex 1
+// ... more code
+var a = b();
+var c = d();
+
+// .. more code
+console.log(a);
+console.log(c);
+
+// .. more code
+function b() {  // function declaration
+  return 2;
+}
+
+var d = function() {  // function expression
+  return b();
+}
+// ... more code
+
+// code after compilation
+// ... more code
+function b() {
+  return 2;
+}
+
+// ... more code
+var a;
+var c;
+var d:
+a = b();
+c = d();            // throws ReferenceErr, d is undefined
+console.log(a);     // 2
+console.log(c);     // 'undefined'
+
+d = function() {
+  return b();
+}
+// ... more code
+```
+* Best practice to prevent problems due to hoisting
+  * Use function declarations - not function expressions
+  * Define function expressions (and function declarations) before invoking them
+
+
 # Data Types (Part 2)
 ## Array Type
 * An array is an ordered collection of values
@@ -2417,195 +2603,6 @@ function showMenu({title = "Untitled", width = 200, height = 100, items = []}) {
 }
 
 showMenu(options);
-```
-
-# Functions (Part 2)
-## Function Hoisting
-* JavaScript source is actually compiled but no executable is generated
-* Compiler makes at least two passes through code
-* _**Hoisting**_ is the JavaScript interpreter’s action of moving all variable
-and function declarations to the top of the current scope, 
-regardless of where they are defined
-* _**Function declarations**_ are "hoisted" (moved) to top during compilation
-phase
-  * Means that functions don't have to declared / defined before being used
-* _**Function expressions**_ are **not** hoisted
-```
-// ex 1
-// ... more code
-console.log(sum(10,10));  // 20
-
-// ... more code
-function sum(num1, num2) {
-  return num1 + num2;
-}
-
-// ... more code
-
-// code after compilation
-// ... more code
-function sum(num1, num2) {  // function declaration is hoisted
-  return num1 + num2;
-}
-
-// ... more code
-console.log(sum(10,10));    // 20
-```
-```
-// ex 2
-// ... more code
-console.log(sum(10,10));
-
-// ... more code
-var sum = function (num1, num2) {  // function expression is not hoisted
-  return num1 + num2;
-};
-...
-
-// code after compilation
-// ... more code
-var sum;                          // variable is hoisted
-console.log(sum(10,10));          // throws ReferenceError, sum is undefined
-sum = function (num1, num2) {     // function expressions are not hoisted
-  return num1 + num2;
-};
-```
-
-## Variable Hoisting
-* Variables declared with ```var``` are hoisted to top during compile stage
-* Best practice is to use ```const``` and ```let``` to declare variables at the 
-beginning of a block - making hoisting unnecessary
-```
-// ex 1
-// ... more code
-function f() {
-  console.log(a);
-  console.log(b);
-  var a = b;
-  var b = 2;
-  console.log(b);
-  console.log(a);
-}
-// ... more code
-
-// code after compilation
-// ... more code
-function f() {
-  var a;            // variable declaration hoisted to top
-  var b;            // ditto
-  console.log(a);   // 'undefined'
-  console.log(b);   // 'undefined'
-  a = b;
-  b = 2;
-  console.log(b);   // 2
-  console.log(a);   // 'undefined'
-}
-// ... more code
-```
-
-* Function declarations are hoisted/moved to top first, then variables
-```
-// ex 1
-// ... more code
-var a = b();
-var c = d();
-
-// .. more code
-console.log(a);
-console.log(c);
-
-// .. more code
-function b() {  // function declaration
-  return 2;
-}
-
-var d = function() {  // function expression
-  return b();
-}
-// ... more code
-
-// code after compilation
-// ... more code
-function b() {
-  return 2;
-}
-
-// ... more code
-var a;
-var c;
-var d:
-a = b();
-c = d();            // throws ReferenceErr, d is undefined
-console.log(a);     // 2
-console.log(c);     // 'undefined'
-
-d = function() {
-  return b();
-}
-// ... more code
-```
-* Best practice to prevent problems due to hoisting
-  * Use function declarations - not function expressions
-  * Define function expressions (and function declarations) before invoking them
-
-## Callbacks (Part I)
-* A function that is passed as an argument to another is known as a _**callback**_
-```
-// ex 1
-function checkUser(id, enablePremium, premium = false) {
-  // ...
-  if (typeof enablePremium === 'function') {
-    if (premium === true) {
-      enablePremium(id);
-    }
-  }
-}
-
-function enablePremium(id) {
-   console.log(`User ${id} is premium user`);
-}
-
-checkUser(1, enablePremium, true);  // 'User 1 is premium user'
-```
-
-## Sorting Arrays with a Callback
-* Use sort() method with callback to determine sort order
-```
-// ex1
-let arr = [1,3,12,5,23,18,7];
-arr.sort();              // 1,12,18,23,3,5,7
-arr.sort(function(a,b) {
-  return a - b
-});                      // 1,3,5,7,12,18,23         
-
-arr.sort(function(a,b) {
-  return b - a
-});                      // 23,18,12,7,5,3,1
-
-```
-
-## Array Iterators
-* Arrays have a number of methods that utilize _**callbacks**_ to make them more flexible
-* ```forEach()```
-```
-// Use Arrow function for callback
-colors.forEach( (color,index) =>
-    console.log(`Color at position ${index}  is ${color}`) );
-```
-
-* ```map()```
-```
-// ex 1
-let res = [1,2,3].map( x => 2 * x);
-res;  // [2,4,6]
-
-// ex 2
-let res = ['red','green','blue'].map( color => `<p> ${color.toUpperCase()}</p>` );
-res;    // ['<p>RED</p>', '<p>GREEN</p>', '<p>BLUE</p>']
-
-// ex 3
-let colors = ['red', 'green', 'blue'];
-colors.map((color, index, array) => `${index} is ${color}. ${array.length} items in total.`);
 ```
 
 # Objects (Part 2)
