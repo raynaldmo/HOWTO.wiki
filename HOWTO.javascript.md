@@ -377,8 +377,9 @@ console.log(x);               // 200
 ```
 ## ```let``` vs ```var``` keyword
 * Previous to JavaScript ES6, variables were declared using the keyword ```var```
-* Once a variable is declared using ```let``` it can't re-declare using ```let``` or ```var``` and
-vice-versa
+* Once a variable is declared using ```let``` it can't be re-declared using ```let``` or ```var```
+* Once a variable is declared using ```var``` it _can_ be re-declared using ```var``` but not using ```let```
+* With respect to the above ```const``` behaves that same as ```let```
 ```
 let x = 100;
 let x = 100;   // Uncaught SyntaxError: Identifier 'x' has already been declared
@@ -389,13 +390,14 @@ var z = 100;
 var z = 100; // ok
 let z = 100; // Uncaught SyntaxError: Identifier 'z' has already been declared
 ```
-* Variables declared using ```let``` (and ```const```) have _**block scope**_ 
-whereas variables declared using ```var``` (or no keyword) have global scope
+* Variables declared using ```let``` (and ```const```) have _block scope_ 
+* Variables declared using ```var``` (or no keyword) have no block scope, only global scope and function scope
+* If a code block is inside a function, then ```var``` becomes a function-level variable
 ```
 // ex 1
 let s = 'string 1';   // global variable s
 // global variable s1
-{ var s1 = 'string 2'; console.log(s1); }  // 'string 2'
+{ var s1 = 'string 2'; console.log(s1); }  // 'string 2', var declarations are "visible" through blocks
 
 // Access global variable s
 console.log(s);                            // 'string 1'
@@ -416,9 +418,24 @@ console.log(s1);                     // Uncaught ReferenceError: s1 is not defin
 for (var i = 0; i < 10; ++i) {}
 console.log(i); // 10      // i has global scope
 
+for (let i = 0; i < 20; ++i) {}
+console.log(i); // 10      // global i value is displayed, i in for loop has local scope
+
+// ex 4
 // j has local scope
 for (let j = 0; j < 10; ++j) {}
 console.log(j);            // ReferenceError: j is not defined
+
+// ex 5
+function sayHello() {
+  if (true) {
+    var phrase = "Hello"; // phrase is a function level variable
+  }
+  console.log(phrase); // "Hello"
+}
+
+sayHello();
+console.log(phrase); // ReferenceError: phrase is not defined
 ```
 # Data Types (Part 1)
 * In JavaScript all data types are objects or have an object representation
