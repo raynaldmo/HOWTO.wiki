@@ -1138,7 +1138,7 @@ true < null;  // converts to 1 < 0, false
 let a = 0 || "4";  // a ==  "4"
 let b = 0 && "4";  // b == 0
 ```
-# Functions (Part I)
+# Functions
 * A function is a block of code that is defined once but may be executed,
 or invoked, any number of times
 * In JavaScript functions are _first class objects_
