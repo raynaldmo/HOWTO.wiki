@@ -3679,6 +3679,11 @@ document tree to find other nodes
 * ```nodeType```
 * ```nodeValue```
 * ```nodeName```
+
+### DOM Collections
+* ```childNodes``` looks like an array, but rather a _collection_ – a special array-like iterable object
+* Use ```for..of``` to iterate over it and it has a length property
+* Use ```Array.from()``` or spread operator to create a “real” array from the collection
 ```
 // ex 1
 <html>
