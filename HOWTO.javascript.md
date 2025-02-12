@@ -3611,6 +3611,401 @@ user_name.replace(/\W+/g, '')   // 'johnsmith'
 const re = /quick\s(brown).+?(jumps)/gi       // notice 2 caputures
 re.exec("The quick brown fox jumps over")   // ["quick brown fox", "brown", "jumps"]
 ```
+# Functions (Part 2)
+* In JavaScript functions are _first class objects_
+  * This means _**you can set properties and methods on functions**_ - just like other objects
+
+## Function Properties
+* Functions can have properties
+* All functions have a length property that returns the number of parameters
+```
+// ex 1
+function F(p1, p2) {
+  if (isFinite(p1) && isFinite(p2)) {
+    return p1 * p2;
+  }
+  return 'error';
+}
+F.length;   // 2
+F.name;         // 'F'
+F.description = 'My F function';
+F.description;  // 'My F function'
+```
+## Function Methods
+* Two useful built-in function methods are ```call()``` and ```apply()```
+* These are two _powerful_ methods, as they allow generalized functions 
+to be written that are not tied to specific objects by being methods 
+of that object
+* This gives flexibility over how the functions can be used
+
+### ```call()``` method
+* The ```call()``` method can be used to set the value of ```this``` inside a function to 
+an object that is provided as the first argument
+```
+// ex 1
+function sayHello(greeting='Hello'){
+  return `${greeting}, my name is ${this.name}`;
+}
+
+const o = { name: 'Ray', x: 100, arr : [1,2,3] }
+// object o is "this" inside function sayHello()
+// Function parameters, if any, come after "this" argument
+sayHello.call(o, 'Howdy');   // "Howdy, my name is Ray"
+
+const o1 = {};
+sayHello.call(o1);  // "Hello, my name is undefined"
+```
+* Use ```null``` as first parameter in ```call()``` if function, does not reference ```this```
+```
+// ex1
+function square(x) {
+  return x*x;
+}
+
+square.call(null, 4);  // 16
+```
+### ```apply()``` method
+* The ```apply()``` method works in the same as ```call()```, except the arguments
+of the function are provided as an array, even if there is only one argument
+```
+// ex 1
+function F(a, b, c) {
+  this.arr = [a, b, c ];
+}
+
+const o = {};
+F.apply(o, [1, 2, 3]);
+
+o.arr;     // [1, 2, 3]
+Array.isArray(o.arr);  // true
+
+```
+## Memoization
+* Adding a custom property to a function provides a useful feature called
+_**Memoization**_
+* Cache example
+```
+// ex 1
+// Assume that square takes a long to compute
+function square(x){
+  square.cache = square.cache || {};
+  if (!square.cache[x]) {  // check if result is cached
+    square.cache[x] = x*x; // computation for new value
+  }
+  return square.cache[x];
+}
+square(3);     // 9
+square(-11);   // 121
+square.cache;  // {"3": 9, "-11": 121}
+```
+## Invoked Function Expression (IIFE)
+* An IIFE is an anonymous function that's invoked as soon as it’s defined
+* IIFE with no parameters
+```
+// ex 1
+(function() {
+  const name = 'Raynald';
+  console.log(`Name is ${name}`);
+})();
+
+// 'Name is Raynald'
+
+// ex 2
+// Same as above but using arrow function
+(() => {
+  const name = 'Raynald';
+  console.log(`Name is ${name}`);
+})();
+
+// 'Name is Raynald'
+
+```
+
+* IIFE with parameters
+```
+// ex 1
+let param = 100;
+let app = (function(p) {
+  function init() {
+    console.log('init -> ' + p);
+  }
+
+  function F() {
+    //
+  }
+  ...
+
+  return {init : init, F : F };
+})(window.param);
+
+app.init(); // 'init -> 100'
+app.F();
+
+```
+* Use IIFE to isolate code blocks
+```
+// ex 1
+(function() {
+  // block A
+  const name = 'Block A';
+  console.log(`Hello from ${name}`);
+}());
+
+// 'Hello from Block A'
+
+(function() {
+  // block B
+ const name = 'Block B';
+ console.log(`Hello from ${name}`);
+}());
+
+// 'Hello from Block B'
+```
+## Feature Detection
+* The following can be used to implement Feature Detection
+* After first chkFeatureX() invocation, when chkFeatureX() is called
+it will directly execute the appropriate code
+* _This is an example of the ability of a function to re-write itself !_
+```
+function chkFeatureX(){
+    if (window.featureX) { 
+        chkFeatureX = function(){
+          console.log('Feature X is supported');
+          // Implement code for featureX
+          // ...
+          return true;
+        }
+    } else {
+        chkFeatureX = function(){
+        console.log('Feature X is not supported');
+          // Implement alternate code
+          // ...
+          return false;
+        }
+    }
+    return chkFeatureX();
+}
+
+chkFeatureX();  // 'Feature X is not supported'
+
+```
+
+## Recursive Functions
+* TBD
+
+## Event-driven Asynchronous Programming
+* [Video | JavaScript Event Loop](https://www.youtube.com/watch?v=8aGhZQkoFbQ)
+* [Callbacks](https://javascript.info/async)
+* JavaScript runs in a single threaded environment
+* This means that blocking calls - operations that must wait for data or
+results - completely stop JavaScript program execution
+* Think of an API call that must wait to get data from a server
+* ```window.alert()``` is good example of a blocking call
+  * Until a user clicks "OK", JavaScript program execution completely stops
+* To mitigate all this, _**Event-driven Asynchronous Programming**_ techniques
+are used
+* This involves using _**Callback**_ functions
+* Callbacks execute asynchronously to program flow and get called when events occur
+
+### Callbacks
+* A callback is a function passed to another function as and argument
+* The callback can then be invoked inside the function it was passed into
+* The use of callbacks facilitate JavaScript _**Event-driven Asynchronous Programming**_
+* Async programming example
+```
+// ex 1
+function wait(message, cb, seconds) {
+  setTimeout(cb, seconds * 1000);  // timeout event will fire after x seconds
+  console.log(message);
+}
+
+function Cb() { console.log('Callback called.'); }
+
+wait('This is a callback example...', Cb, 0);
+console.log('1/ program executing...');
+console.log('2/ program executing...');
+console.log('3/ program executing...');
+
+// Results
+// Even with a timeout of 0, timeout event only fires after all
+// synchronous calls are completed
+This is a callback example...
+1/ program executing...
+2/ program executing...
+3/ program executing...
+Callback called.
+```
+* Heavy use of callbacks however can create what's called _Callback Hell_
+* Note that we use what's referred as _Error-first _callback style
+  * First argument is an error object
+  * Second argument is any data to be used by the callback
+```
+// ex 1
+// Callback Hell example
+function login(user, callback) {
+  // ...
+  // When some event fires (i.e. database request done), invoke callback
+  // error is returned by login code
+  callback(error, user);
+}
+
+function getPlayerInfo(id, callback) {
+  // ...
+  // When some event fires, invoke callback
+  callback(error, id);
+}
+
+function loadGame(info, callback) {
+  // ...
+  // When some event fires, invoke callback
+  callback(error, info);
+}
+
+login(userName, function(error,user) {
+    if(error){
+      throw error;
+    } else {  
+        getPlayerInfo(user.id, function(error,info){
+        if(error){
+          throw error;
+        } else {
+            loadGame(info, function(error,game) {
+              if(error){
+                throw error;
+              } else {
+                // code to run game
+              }
+            });
+        }
+        });
+    }
+});
+
+```
+### Promises
+* [Promises, async/await](https://javascript.info/async)
+* Using Promises is a way to mitigate _Callback Hell_
+```
+// ex 1
+// Above callback example using Promises
+login(userName)
+.then(user => getPlayerInfo(user.id))
+.then(info => loadGame(info))
+.catch( throw error);
+
+```
+### Async Functions
+* [Async/Await](https://javascript.info/async-await)
+
+## Closures
+* A _**Closure**_ is a function that remembers variables (and their values) that 
+were in scope when the function was defined
+* The function has access to these variables when the function is later
+called (even if called in a different scope)
+* Closures are a necessary mechanism for a language like JavaScript that
+supports "first-class" functions
+* Since functions are passed around as values, for this to be useful
+functions need to be able to access variables that were in scope when 
+the function is invoked
+* Event handlers are closures
+```
+// ex 1
+// clicks is remembered by event callback
+let clicks = 0;
+btn. document.querySelector(#btn);
+btn.addEventListener('click', function() {
+    console.log(++clicks);
+});
+```
+* Inner functions form closures
+```
+// ex 1
+function f() {
+  let str = "I am a string";
+  function f1() {
+    console.log(str); // str is in f1()'s lexical scope
+  }
+
+  f2(f1);
+}
+
+function f2(fx) {
+  fx();   // fx() is a closure, "remembers" str variable
+}
+
+f();   // "I am a string"
+
+// ex 2
+function f() {
+  let str = "I am a string";
+  return function() {
+    console.log(str);   // anonymous function is a closure, "captures" str;
+  }
+}
+
+function f1() {
+  f()();
+}
+
+f1();   // "I am a string"
+```
+* Closure with ```setTimeout()```
+```
+// ex 1
+function f() {
+  let str = "I am a string"
+  setTimeout(function() {
+    console.log(str)
+  }, 1000);
+}
+
+f();    // After 1 second, prints "I am a string"
+
+// ex 2 (loops)
+function f() {
+  for (let i = 1; i <= 5; i++) {
+    setTimeout(function() {
+      console.log(`i : ${i}`);
+    }, i * 1000);
+  }
+}
+
+f();  // prints 6 five times
+
+// Fix: Use IIFE to create scope
+
+function f() {
+  for (var i = 1; i <= 5; i++) {
+    (function(idx) {        // use IIFE to capture i
+      setTimeout(function() {
+        console.log("i : " + idx);
+      }, i * 1000);
+    })(i);
+  }
+}
+
+f();  // prints 1, 2, 3, 4, 5
+
+// ex 3
+let app = (function() {
+  let v = { str : "I am a string" };
+  return { k : v }; // return object with key = k, value = v
+})();
+
+console.dir(app);         // { k: { str: 'I am a string' } }
+console.dir(app.k);       // { str: 'I am a string' }
+console.dir(app.k.str);   // "I am a string"
+
+// Above is not a closure, since no function execution is involved
+```
+
+## Generators
+* [Generators](https://javascript.info/generators)
+* Generators are special functions used to produce iterators that maintain
+the state of a value
+
+## Functional Programming
+_TBD_
 
 # DOM Scripting
 * [Live DOM Viewer](https://software.hixie.ch/utilities/js/live-dom-viewer/)
@@ -4610,404 +5005,6 @@ clearTimeout(timerID);
 ## Error Handling
 * See [Error Handling](https://javascript.info/error-handling)
 
-## Function Type (Part II)
-* In JavaScript functions are _first class objects_
-  * This means _**you can set properties and methods on functions**_ - just like other objects
-
-### Function Properties
-* Functions can have properties
-* All functions have a length property that returns the number of parameters
-```
-// ex 1
-function F(p1, p2) {
-  if (isFinite(p1) && isFinite(p2)) {
-    return p1 * p2;
-  }
-  return 'error';
-}
-F.length;   // 2
-F.name;         // 'F'
-F.description = 'My F function';
-F.description;  // 'My F function'
-```
-### Function Methods
-* Two useful built-in function methods are ```call()``` and ```apply()```
-* These are two _powerful_ methods, as they allow generalized functions 
-to be written that are not tied to specific objects by being methods 
-of that object
-* This gives flexibility over how the functions can be used
-
-#### ```call()``` method
-* The ```call()``` method can be used to set the value of ```this``` inside a function to 
-an object that is provided as the first argument
-```
-// ex 1
-function sayHello(greeting='Hello'){
-  return `${greeting}, my name is ${this.name}`;
-}
-
-const o = { name: 'Ray', x: 100, arr : [1,2,3] }
-// object o is "this" inside function sayHello()
-// Function parameters, if any, come after "this" argument
-sayHello.call(o, 'Howdy');   // "Howdy, my name is Ray"
-
-const o1 = {};
-sayHello.call(o1);  // "Hello, my name is undefined"
-```
-* Use ```null``` as first parameter in ```call()``` if function, does not reference ```this```
-```
-// ex1
-function square(x) {
-  return x*x;
-}
-
-square.call(null, 4);  // 16
-```
-#### ```apply()``` method
-* The ```apply()``` method works in the same as ```call()```, except the arguments
-of the function are provided as an array, even if there is only one argument
-```
-// ex 1
-function F(a, b, c) {
-  this.arr = [a, b, c ];
-}
-
-const o = {};
-F.apply(o, [1, 2, 3]);
-
-o.arr;     // [1, 2, 3]
-Array.isArray(o.arr);  // true
-
-```
-### Memoization
-* Adding a custom property to a function provides a useful feature called
-_**Memoization**_
-* Cache example
-```
-// ex 1
-// Assume that square takes a long to compute
-function square(x){
-  square.cache = square.cache || {};
-  if (!square.cache[x]) {  // check if result is cached
-    square.cache[x] = x*x; // computation for new value
-  }
-  return square.cache[x];
-}
-square(3);     // 9
-square(-11);   // 121
-square.cache;  // {"3": 9, "-11": 121}
-```
-### Invoked Function Expression (IIFE)
-* An IIFE is an anonymous function that's invoked as soon as it’s defined
-* IIFE with no parameters
-```
-// ex 1
-(function() {
-  const name = 'Raynald';
-  console.log(`Name is ${name}`);
-})();
-
-// 'Name is Raynald'
-
-// ex 2
-// Same as above but using arrow function
-(() => {
-  const name = 'Raynald';
-  console.log(`Name is ${name}`);
-})();
-
-// 'Name is Raynald'
-
-```
-
-* IIFE with parameters
-```
-// ex 1
-let param = 100;
-let app = (function(p) {
-  function init() {
-    console.log('init -> ' + p);
-  }
-
-  function F() {
-    //
-  }
-  ...
-
-  return {init : init, F : F };
-})(window.param);
-
-app.init(); // 'init -> 100'
-app.F();
-
-```
-* Use IIFE to isolate code blocks
-```
-// ex 1
-(function() {
-  // block A
-  const name = 'Block A';
-  console.log(`Hello from ${name}`);
-}());
-
-// 'Hello from Block A'
-
-(function() {
-  // block B
- const name = 'Block B';
- console.log(`Hello from ${name}`);
-}());
-
-// 'Hello from Block B'
-```
-### Feature Detection
-* The following can be used to implement Feature Detection
-* After first chkFeatureX() invocation, when chkFeatureX() is called
-it will directly execute the appropriate code
-* _This is an example of the ability of a function to re-write itself !_
-```
-function chkFeatureX(){
-    if (window.featureX) { 
-        chkFeatureX = function(){
-          console.log('Feature X is supported');
-          // Implement code for featureX
-          // ...
-          return true;
-        }
-    } else {
-        chkFeatureX = function(){
-        console.log('Feature X is not supported');
-          // Implement alternate code
-          // ...
-          return false;
-        }
-    }
-    return chkFeatureX();
-}
-
-chkFeatureX();  // 'Feature X is not supported'
-
-```
-
-### Recursive Functions
-* TBD
-
-### Event-driven Asynchronous Programming
-* JavaScript runs in a single threaded environment
-* This means that blocking calls - operations that must wait for data or
-results - completely stop JavaScript program execution
-* Think of an API call that must wait to get data from a server
-* ```window.alert()``` is good example of a blocking call
-  * Until a user clicks "OK", JavaScript program execution completely stops
-* To mitigate all this, _**Event-driven Asynchronous Programming**_ techniques
-are used
-* This involves using _**Callback**_ functions
-* Callbacks execute asynchronously to program flow and get called when events occur
-
-#### Reference
-* [JavaScript Event Loop](https://www.youtube.com/watch?v=8aGhZQkoFbQ)
-* See [Callbacks](https://javascript.info/async)
-
-### Callbacks (Part II)
-* A callback is a function passed to another function as and argument
-* The callback can then be invoked inside the function it was passed into
-* The use of callbacks facilitate JavaScript _**Event-driven Asynchronous Programming**_
-* Async programming example
-```
-// ex 1
-function wait(message, cb, seconds) {
-  setTimeout(cb, seconds * 1000);  // timeout event will fire after x seconds
-  console.log(message);
-}
-
-function Cb() { console.log('Callback called.'); }
-
-wait('This is a callback example...', Cb, 0);
-console.log('1/ program executing...');
-console.log('2/ program executing...');
-console.log('3/ program executing...');
-
-// Results
-// Even with a timeout of 0, timeout event only fires after all
-// synchronous calls are completed
-This is a callback example...
-1/ program executing...
-2/ program executing...
-3/ program executing...
-Callback called.
-```
-
-* Heavy use of callbacks however can create what's called _Callback Hell_
-* Note that we use what's referred as _Error-first _callback style
-  * First argument is an error object
-  * Second argument is any data to be used by the callback
-```
-// ex 1
-// Callback Hell example
-function login(user, callback) {
-  // ...
-  // When some event fires (i.e. database request done), invoke callback
-  // error is returned by login code
-  callback(error, user);
-}
-
-function getPlayerInfo(id, callback) {
-  // ...
-  // When some event fires, invoke callback
-  callback(error, id);
-}
-
-function loadGame(info, callback) {
-  // ...
-  // When some event fires, invoke callback
-  callback(error, info);
-}
-
-login(userName, function(error,user) {
-    if(error){
-      throw error;
-    } else {  
-        getPlayerInfo(user.id, function(error,info){
-        if(error){
-          throw error;
-        } else {
-            loadGame(info, function(error,game) {
-              if(error){
-                throw error;
-              } else {
-                // code to run game
-              }
-            });
-        }
-        });
-    }
-});
-
-```
-### Promises
-* Using Promises is a way to mitigate _Callback Hell_
-* See [Promises, async/await](https://javascript.info/async)
-```
-// ex 1
-// Above callback example using Promises
-login(userName)
-.then(user => getPlayerInfo(user.id))
-.then(info => loadGame(info))
-.catch( throw error);
-
-```
-### Async Functions
-* See [Async/Await](https://javascript.info/async-await)
-
-## Closures
-* A _**Closure**_ is a function that remembers variables (and their values) that 
-were in scope when the function was defined
-* The function has access to these variables when the function is later
-called (even if called in a different scope)
-* Closures are a necessary mechanism for a language like JavaScript that
-supports "first-class" functions
-* Since functions are passed around as values, for this to be useful
-functions need to be able to access variables that were in scope when 
-the function is invoked
-* Event handlers are closures
-```
-// ex 1
-// clicks is remembered by event callback
-let clicks = 0;
-btn. document.querySelector(#btn);
-btn.addEventListener('click', function() {
-    console.log(++clicks);
-});
-```
-* Inner functions form closures
-```
-// ex 1
-function f() {
-  let str = "I am a string";
-  function f1() {
-    console.log(str); // str is in f1()'s lexical scope
-  }
-
-  f2(f1);
-}
-
-function f2(fx) {
-  fx();   // fx() is a closure, "remembers" str variable
-}
-
-f();   // "I am a string"
-
-// ex 2
-function f() {
-  let str = "I am a string";
-  return function() {
-    console.log(str);   // anonymous function is a closure, "captures" str;
-  }
-}
-
-function f1() {
-  f()();
-}
-
-f1();   // "I am a string"
-```
-* Closure with ```setTimeout()```
-```
-// ex 1
-function f() {
-  let str = "I am a string"
-  setTimeout(function() {
-    console.log(str)
-  }, 1000);
-}
-
-f();    // After 1 second, prints "I am a string"
-
-// ex 2 (loops)
-function f() {
-  for (let i = 1; i <= 5; i++) {
-    setTimeout(function() {
-      console.log(`i : ${i}`);
-    }, i * 1000);
-  }
-}
-
-f();  // prints 6 five times
-
-// Fix: Use IIFE to create scope
-
-function f() {
-  for (var i = 1; i <= 5; i++) {
-    (function(idx) {        // use IIFE to capture i
-      setTimeout(function() {
-        console.log("i : " + idx);
-      }, i * 1000);
-    })(i);
-  }
-}
-
-f();  // prints 1, 2, 3, 4, 5
-
-// ex 3
-let app = (function() {
-  let v = { str : "I am a string" };
-  return { k : v }; // return object with key = k, value = v
-})();
-
-console.dir(app);         // { k: { str: 'I am a string' } }
-console.dir(app.k);       // { str: 'I am a string' }
-console.dir(app.k.str);   // "I am a string"
-
-// Above is not a closure, since no function execution is involved
-```
-
-## Generators
-* Generators are special functions used to produce iterators that maintain
-the state of a value
-* See [Generators](https://javascript.info/generators)
-
-## Functional Programming
-_TBD_
 
 ## Object-Oriented Programming
 * The two most important principles in OOP are 
