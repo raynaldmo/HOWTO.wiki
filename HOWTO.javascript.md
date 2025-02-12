@@ -3324,6 +3324,7 @@ user.surname;    // 'Bunny'
 _**global object**_ and assigns properties to it
 * In a browser the global object is ```window``` or ```this```
 * In ```node.js``` global object is ```global``` or ```this```
+* _Recent addition_ - In all environments ```globalThis``` can be used for the global object
 * _**Properties and methods**_ of the global object are globally defined symbols available 
 to a JavaScript program
 
