@@ -3922,15 +3922,43 @@ let inputs = form.querySelectorAll('input');
 console.log(inputs[0], inputs[inputs.length-1]);
 
 ```
-
 ## Element Content
-* To access an element's content use ```innerHTML``` or ```innerText``` property
-
-### Get Content
+* [innerHTML: the contents](https://javascript.info/basic-dom-node-properties#innerhtml-the-contents)
+* [outerHTML: full HTML of the element](https://javascript.info/basic-dom-node-properties#outerhtml-full-html-of-the-element)
+* To access an element's content use 
+  * ```innerHTML```
+  * ```outerHTML``` 
+  * ```innerText```
+  * ```textContent``` properties
 ```
 // ex 1
-let html = element.innerHTML;   // get content as HTML markup (string)
+let inHTML = element.innerHTML;   // get content as HTML markup (string)
+let outHTML = element.outerHTML;   // get content HTML including element itself (string)
 let text = element.innerText;   // get content as text (string)
+
+// ex 2
+<body>
+  <div>Users:</div>
+  <ul>
+    <li>Ray</li>
+    <li>Darla</li>
+  </ul>
+  <input type="text" name="name">
+  <div id="elem">I love <b>apples</b></div>
+</body>
+...
+let div = document.querySelector('#elem');
+div.innerHTML; // "I love <b>apples</b>"
+div.outerHTML; // '<div id="elem">I love <b>apples</b></div>'
+div.innerText; // "I love apples"
+document.body.textContent; //
+"   Users:
+  
+    Ray
+    Darla
+  
+  
+  I love oranges
 ```
 
 ### Write Content
@@ -3953,6 +3981,22 @@ const ul = document.getElementById("list");
 ul.innerHTML    // "<li>Item 1</li><li>Item 2</li>"
 ul.innerText    // "Item1 Item 2"
 ```
+## Element ```hidden``` property
+* The ```hidden``` attribute and the DOM property specifies the visibility of an element
+```
+// ex 1 - Both divs below are hidden</div>
+<div hidden>With the attribute "hidden"</div>
+<div id="elem">JavaScript assigned the property "hidden"</div>
+...
+elem.hidden = true;  // hide second div
+
+// ex 2 - Blink an element
+<div id="elem">A blinking element</div>
+...
+setInterval(() => elem.hidden = !elem.hidden, 1000);
+
+```
+
 ## Create and Insert Element
 * Use Element methods
   * ```createElement()``` 
