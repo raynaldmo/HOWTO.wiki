@@ -3711,8 +3711,29 @@ nodes.forEach((el) => console.log(el.nodeName));
 
 let nodes1 = [...document.body.childNodes]; // Use spread operator
 nodes1.forEach((el) => console.log(el.nodeName))
-
 ```
+## Node Type / Node Name  / Tag Name
+* ```nodeType``` property gives the “type” of a DOM node
+* ```nodeName``` returns the node name
+* ```tagName``` returns the tag name
+```
+// ex 1
+elem.nodeType == 1 for element nodes,
+elem.nodeType == 3 for text nodes,
+elem.nodeType == 9 for the document object
+
+// ex 2 - can also use instanceof or constructor to get node tye
+...
+<input type="text" name="test">
+...
+let input = document.querySelector('input');
+input instanceof HTMLInputElement; // true
+input.constructor.name; // "HTMLInputElement"
+input.nodeType; // 1
+input.nodeName; // "INPUT"
+input.tagName; // "INPUT"
+```
+
 ### Node Object Properties (for Elements only)
 * When interested in element nodes only (ignore text and comment nodes),
 use the following properties
@@ -3752,6 +3773,7 @@ use the following properties
 var ul = document.getElementsByTagName("ul");
 ul.children[0]);      // <li>Item 1</li>
 ```
+
 ## Selecting Elements
 * Use global ```document``` object to refer to Document object
 * Document object element select methods return a ```Node``` or ```NodeList``` object
@@ -3900,7 +3922,6 @@ let inputs = form.querySelectorAll('input');
 console.log(inputs[0], inputs[inputs.length-1]);
 
 ```
-
 
 ## Element Content
 * To access an element's content use ```innerHTML``` or ```innerText``` property
