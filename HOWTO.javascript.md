@@ -3854,7 +3854,7 @@ chkFeatureX();  // 'Feature X is not supported'
 ## Recursive Functions
 * TBD
 
-## Event-driven Asynchronous Programming
+# Event-driven Asynchronous Programming
 * [Video | JavaScript Event Loop](https://www.youtube.com/watch?v=8aGhZQkoFbQ)
 * [Callbacks](https://javascript.info/async)
 * JavaScript runs in a single threaded environment
@@ -3868,7 +3868,7 @@ are used
 * This involves using _**Callback**_ functions
 * Callbacks execute asynchronously to program flow and get called when events occur
 
-### Callbacks
+## Callbacks (Part 2)
 * A callback is a function passed to another function as and argument
 * The callback can then be invoked inside the function it was passed into
 * The use of callbacks facilitate JavaScript _**Event-driven Asynchronous Programming**_
@@ -3943,7 +3943,7 @@ login(userName, function(error,user) {
 });
 
 ```
-### Promises
+## Promises
 * [Promises, async/await](https://javascript.info/async)
 * Using Promises is a way to mitigate _Callback Hell_
 ```
@@ -3955,7 +3955,7 @@ login(userName)
 .catch( throw error);
 
 ```
-### Async Functions
+## Async Functions
 * [Async/Await](https://javascript.info/async-await)
 
 ## Generators
@@ -3963,7 +3963,7 @@ login(userName)
 * Generators are special functions used to produce iterators that maintain
 the state of a value
 
-## Functional Programming
+# Functional Programming
 _TBD_
 
 # DOM Scripting
