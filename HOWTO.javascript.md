@@ -62,9 +62,9 @@
     + [Passing an argument by value](#passing-an-argument-by-value)
     + [Passing an argument by reference](#passing-an-argument-by-reference)
     + [```arguments``` variable](#---arguments----variable)
-    + [```Rest``` Parameters ```(...)```](#---rest----parameters---------)
     + [Default Parameters](#default-parameters)
-  * [Callbacks (Part I)](#callbacks--part-i-)
+  * [Closures](#closures)
+  * [Callbacks (Part 1)](#callbacks--part-1-)
     + [Sorting Arrays with a Callback](#sorting-arrays-with-a-callback)
     + [Array Iterators](#array-iterators)
 - [Rest Parameters and Spread Syntax](#rest-parameters-and-spread-syntax)
@@ -135,6 +135,9 @@
     + [JSON.parse(str [, reviver])](#jsonparse-str----reviver--)
   * [Global Values](#global-values)
   * [Global Object Methods -  ```isNaN()```, ```parseInt()```, ```eval()```, ```encodeURI()```](#global-object-methods-------isnan----------parseint----------eval----------encodeuri-----)
+  * [Timing Functions](#timing-functions)
+    + [One Shot Timer](#one-shot-timer)
+    + [Interval Timer](#interval-timer)
   * [Constructors - ```Date()```, ```RegExp()```](#constructors------date----------regexp-----)
   * [Date Object / Constructor](#date-object---constructor)
     + [Digital Clock](#digital-clock)
@@ -153,13 +156,12 @@
   * [Invoked Function Expression (IIFE)](#invoked-function-expression--iife-)
   * [Feature Detection](#feature-detection)
   * [Recursive Functions](#recursive-functions)
-  * [Event-driven Asynchronous Programming](#event-driven-asynchronous-programming)
-    + [Callbacks](#callbacks)
-    + [Promises](#promises)
-    + [Async Functions](#async-functions)
-  * [Closures](#closures)
+- [Event-driven Asynchronous Programming](#event-driven-asynchronous-programming)
+  * [Callbacks (Part 2)](#callbacks--part-2-)
+  * [Promises](#promises)
+  * [Async Functions](#async-functions)
   * [Generators](#generators)
-  * [Functional Programming](#functional-programming)
+- [Functional Programming](#functional-programming)
 - [DOM Scripting](#dom-scripting)
   * [Traversing Elements](#traversing-elements)
     + [Node Object Properties](#node-object-properties)
@@ -199,50 +201,47 @@
   * [Custom Events](#custom-events)
 - [Forms](#forms)
 - [BOM Scripting](#bom-scripting)
-    + [Browser Information](#browser-information)
-    + [URL Information](#url-information)
-    + [Browser History](#browser-history)
-    + [Controlling Windows](#controlling-windows)
-    + [Screen Information](#screen-information)
-    + [Window  Scrolling](#window--scrolling)
-  * [Cookies](#cookies)
-  * [Timing Functions](#timing-functions)
-    + [One Shot Timer](#one-shot-timer)
-    + [Interval Timer](#interval-timer)
-  * [Error Handling](#error-handling)
-  * [Object-Oriented Programming](#object-oriented-programming)
-    + [Encapsulation](#encapsulation)
-    + [Inheritance](#inheritance)
-    + [Prototypal Inheritance](#prototypal-inheritance)
-      - [Object ```__proto__``` property](#object------proto------property)
-      - [Constructor Prototype](#constructor-prototype)
-      - [Constructor Stealing](#constructor-stealing)
-      - [Combination Inheritance (version 1)](#combination-inheritance--version-1-)
-      - [Combination Inheritance (version 2)](#combination-inheritance--version-2-)
-    + [Object-Based Inheritance](#object-based-inheritance)
-    + [ES6 Classes](#es6-classes)
+  * [Browser Information](#browser-information)
+  * [URL Information](#url-information)
+  * [Browser History](#browser-history)
+  * [Controlling Windows](#controlling-windows)
+  * [Screen Information](#screen-information)
+  * [Window  Scrolling](#window--scrolling)
+- [Cookies](#cookies)
+- [Error Handling](#error-handling)
+- [Object-Oriented Programming](#object-oriented-programming)
+  * [Encapsulation](#encapsulation)
+  * [Inheritance](#inheritance)
+  * [Prototypal Inheritance](#prototypal-inheritance)
+    + [Object ```__proto__``` property](#object------proto------property)
+    + [Constructor Prototype](#constructor-prototype)
+    + [Constructor Stealing](#constructor-stealing)
+    + [Combination Inheritance (version 1)](#combination-inheritance--version-1-)
+    + [Combination Inheritance (version 2)](#combination-inheritance--version-2-)
+  * [Object-Based Inheritance](#object-based-inheritance)
+  * [ES6 Classes](#es6-classes)
     + [Static Methods](#static-methods)
     + [Prototypal Inheritance with Classes](#prototypal-inheritance-with-classes)
     + [Public and Private Methods](#public-and-private-methods)
     + [Inheritance Using Classes](#inheritance-using-classes)
-    + [Object Creation (Part II)](#object-creation--part-ii-)
-      - [One by One](#one-by-one)
-      - [Factory Pattern](#factory-pattern)
-      - [Constructor Pattern](#constructor-pattern)
-      - [Constructor - Prototype Pattern](#constructor---prototype-pattern)
+  * [Object Creation (Part II)](#object-creation--part-ii-)
+    + [One by One](#one-by-one)
+    + [Factory Pattern](#factory-pattern)
+    + [Constructor Pattern](#constructor-pattern)
+    + [Constructor - Prototype Pattern](#constructor---prototype-pattern)
     + [Polymorphism](#polymorphism)
-  * [AJAX](#ajax)
-    + [GET and POST methods](#get-and-post-methods)
-  * [Fetch API](#fetch-api)
-    + [FormData Interface](#formdata-interface)
-  * [HTML 5 APIs](#html-5-apis)
-    + [```data-*``` Attribute](#---data------attribute)
-    + [Web Storage API](#web-storage-api)
-    + [Geolocation API](#geolocation-api)
-    + [Web Workers](#web-workers)
-    + [Web Sockets](#web-sockets)
-    + [Notification API](#notification-api)
-    + [Shims and Polyfills](#shims-and-polyfills)
+- [AJAX](#ajax)
+  * [GET and POST methods](#get-and-post-methods)
+- [Fetch API](#fetch-api)
+- [FormData Interface](#formdata-interface)
+- [HTML 5 APIs](#html-5-apis)
+  * [```data-*``` Attribute](#---data------attribute)
+- [Web Storage API](#web-storage-api)
+- [Geolocation API](#geolocation-api)
+- [Web Workers](#web-workers)
+- [Web Sockets](#web-sockets)
+- [Notification API](#notification-api)
+- [Shims and Polyfills](#shims-and-polyfills)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -3537,6 +3536,27 @@ this.parseInt('50 something');     // 50
 eval("var x = 1000");
 console.log(x);     // 1000
 ```
+## Timing Functions
+### One Shot Timer
+* Use ```window.setTimeout()``` and ```window.clearTimeout(timerID)```
+```
+// ex 1
+// display alert to user after 3 seconds
+let time = 3;   // in seconds
+const timerID = setTimeout(function() {
+   alert(`${time} seconds expired`);
+}, time * 1000);
+
+// ex 2 - same as above using arrow function
+let time = 3;   // in seconds
+const timerID = setTimeout(() => alert(`${time} seconds expired`), time * 1000);
+
+// ex 3 - cancel previous timer
+clearTimeout(timerID);
+```
+### Interval Timer
+* Use ```window.setInterval()``` and ```window.clearInterval(timerID)```
+
 ## Constructors - ```Date()```, ```RegExp()```
 * Several _Constructors_ are automatically created at JavaScript run-time
 
@@ -4920,10 +4940,10 @@ elem.dispatchEvent(evnt); // Dispatch/trigger event
 that contain information about the browser and computer screen
 * The _**BOM**_ implements the ```window``` object and only applies in a browser environment
 
-### Browser Information
+## Browser Information
 * Use ```window.navigator``` object to get information about the browser being used
 
-### URL Information
+## URL Information
 * Use ```window.location``` object for information about the URL of the current page
 * Re-direct current page to example.com site
 ```
@@ -4936,7 +4956,7 @@ location.href = 'http://example.com';
 location.reload();
 ```
 
-### Browser History
+## Browser History
 * Use ```window.history``` object to access previously visited pages
 ```
 window.history.go(1); // goes forward one page
@@ -4947,10 +4967,10 @@ window.history.forward() // go forward one page
 window.history.back()    // go back one page 
 ```
 
-### Controlling Windows
+## Controlling Windows
 * Use ```window.open()```, ```window.close()```, ```window.moveTo()```, ```window.resizeTo()```
 
-### Screen Information
+## Screen Information
 * Use window.screen object for information about the screen the browser is
 displayed on
   * ```window.screen.height```
@@ -4962,49 +4982,27 @@ displayed on
   * ```window.innerHeight```
   * ```window.innerWidth```
 
-### Window  Scrolling
+## Window  Scrolling
 * Use ```window.pageXOffset``` and ```window.pageYOffset``` to get scroll bar position
 * Set Scroll Bar Position
   * ```window.scrollBy(x,y)```
   * ```window.scrollTo(x,y)```
 
 * Scroll an element into view
-  * ```elem.scrollIntoView(alignWithTop)```
+* Use ```elem.scrollIntoView(alignWithTop)```
 
-## Cookies
+# Cookies
 * Use ```document.cookie``` or use library like [Cookies.js](https://github.com/ScottHamper/Cookies)
 
-## Timing Functions
-### One Shot Timer
-* Use ```window.setTimeout()``` and ```window.clearTimeout(timerID)```
-```
-// ex 1
-// display alert to user after 3 seconds
-let time = 3;   // in seconds
-const timerID = setTimeout(function() {
-   alert(`${time} seconds expired`);
-}, time * 1000);
-
-// ex 2 - same as above using arrow function
-let time = 3;   // in seconds
-const timerID = setTimeout(() => alert(`${time} seconds expired`), time * 1000);
-
-// ex 3 - cancel previous timer
-clearTimeout(timerID);
-```
-### Interval Timer
-* Use ```window.setInterval()``` and ```window.clearInterval(timerID)```
-
-## Error Handling
+# Error Handling
 * See [Error Handling](https://javascript.info/error-handling)
 
-
-## Object-Oriented Programming
+# Object-Oriented Programming
 * The two most important principles in OOP are 
   * _**Encapsulation**_
   * _**Inheritance**_
 
-### Encapsulation
+## Encapsulation
 * Reference [Different ways to achieve encapsulation in JavaScript(ES6)](https://itnext.io/different-ways-to-achieve-encapsulation-in-javascript-es6-7cb938e83f2)
 * Encapsulation basically involves enclosing all the functionality of
 an object within the object itself
@@ -5013,17 +5011,17 @@ an object within the object itself
   * Factory Functions with Closures
   * ES6 Classes
 
-### Inheritance
+## Inheritance
 * Inheritance promotes code re-use and can be achieved serveral
 different ways including
   * Prototypal Inheritance (without using ES6 classes)
   * ES6 Classes using ```extends``` - See ES6 Classes below
 
-### Prototypal Inheritance
+## Prototypal Inheritance
 * Reference [Prototypes and Inheritance](https://javascript.info/prototypes)
 * JavaScript uses a _**Prototypal Inheritance**_ model
 
-#### Object ```__proto__``` property
+### Object ```__proto__``` property
 * Every object has a special property called ```__proto__```
 * Basic inheritance can be accomplished using an object's __proto__
 ```
@@ -5056,7 +5054,7 @@ let admin = {
 admin.login();  // 'login ADMIN user admin'
 ```
 
-#### Constructor Prototype
+### Constructor Prototype
 * Objects can be created using a Constructor function
 ```
 // ex 1
@@ -5091,7 +5089,6 @@ function SubType(str) {
   this.str = str;
 }
 ```
-
 * Inherit from SuperType by setting  _Subtype_ ```prototype``` property
 * This is called _**Prototype Chaining**_
 ```
@@ -5119,7 +5116,7 @@ sub.print.call(sup);          // 'I am super'
 sub.constructor === SubType;  // true
 ```
 
-#### Constructor Stealing
+### Constructor Stealing
 * A drawback with Prototype Chaining is that changes in inherited reference 
 values (array and object) propagates to all instances
 
@@ -5133,12 +5130,9 @@ let sub1 = new SubType();
 // Array change propogates to sub1
 sub1.colors;    // ["red", "blue", "green", "black"]
 ```
-
 * Solution to above is to use the concept of _Constructor Stealing_
-
 * _Constructor Stealing_ ensures that class instances have their own copy of
 reference (arrays, and objects) variables defined in constructor
-
 * Inheritance using Constructor Stealing
 ```
 // ex 1
@@ -5175,7 +5169,7 @@ sub1.print();       // 'I am sub1'
 sub1.colors;        // ["red", "blue", "green"]
 ```
 
-#### Combination Inheritance (version 1)
+### Combination Inheritance (version 1)
 * If used without _Prototype Chaining_, _Constructor Stealing_ leads to duplicate
 function methods in each instance
 * The solution is to use _Combination Inheritance_
@@ -5217,7 +5211,7 @@ sub.print_pattern();    // 'striped'
 sub.colors;             // ["red", "blue", "green"]
 ```
 
-#### Combination Inheritance (version 2)
+### Combination Inheritance (version 2)
 * Best practice pattern for implementing inheritance w/o ES6 Classes
 ```
 // ex 1
@@ -5251,7 +5245,7 @@ function SubType(name, age) {
 inheritPrototype(SubType, SuperType);
 ```
 
-### Object-Based Inheritance
+## Object-Based Inheritance
 * Use ```Object.create()``` to create objects based on another object
 * This provides an alternative way of implementing Inheritance
 ```
@@ -5277,7 +5271,7 @@ sub.print();   // 'I am sub'
 SuperType.isPrototypeOf(sub);   // true
 ```
 
-### ES6 Classes
+## ES6 Classes
 * Reference [ES6 Classes](https://javascript.info/classes)
 * Before ES6, using constructor functions were the only way of 
 achieving class-like behavior in JavaScript
@@ -5464,7 +5458,7 @@ list.delete(1);  // [2]
 list;            // [1,3]
 ```
 
-### Object Creation (Part II)
+## Object Creation (Part II)
 * There are various ways to create objects
   * One by One
   * Factory Pattern
@@ -5472,7 +5466,7 @@ list;            // [1,3]
   * Constructor - Prototype Pattern
   * ES6 Classes
 
-#### One by One
+### One by One
 * Use ```Object()``` constructor or Object literal ```{}```
 ```
 // ex 1
@@ -5500,7 +5494,7 @@ let p2 = {
   * Tedious to write and lots of code duplication
   * Provides no encapsulation - object properties are directly accessible
 
-#### Factory Pattern
+### Factory Pattern
 ```
 // ex 1
 function createPerson(name, age, job) {
@@ -5520,7 +5514,7 @@ typeof p1;      // "object"
   * Provides no encapsulation
   * Doesn't support object identification , all objects are ```Object``` type
 
-#### Constructor Pattern
+### Constructor Pattern
 ```
 // ex 1
 function Person(name, age, job) {
@@ -5551,7 +5545,7 @@ p2 instanceof Person      // true
 * Supports object identification using ```instanceof``` operator but
 doesn't provide encapsulation
 
-#### Constructor - Prototype Pattern
+### Constructor - Prototype Pattern
 * Use Object prototype to add properties and methods
 ```
 // ex 1
@@ -5579,12 +5573,11 @@ p2.friends // "Mike, Juke"
 * Similar to Constructor Pattern in that it supports object identification
 using but still doesn't provide encapsulation
 
-
 ### Polymorphism
 * Polymorphism means that different objects can have the same method, 
 but implement it in different ways
 
-## AJAX
+# AJAX
 * AJAX is an acronym for _**Asynchronous JavaScript and XML**_
 * Traditionally web page updates require the server to reconstruct the
 entire page (HTML,CSS and JavaScript) and send to client (browser)
@@ -5601,7 +5594,7 @@ idependent of CORS
 <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
 ....
 ```
-### GET and POST methods
+## GET and POST methods
 * Use GET method for "non-destructive" operations - read data
 * GET requests send all data in URL query string
 ```
@@ -5611,7 +5604,7 @@ http://example.com/search.php?firstname=LeBron&lastname=James
 * Use POST method to store data on server (in database)
 * Data is sent separately in body of HTTP request as POST data
 
-## Fetch API
+# Fetch API
 * References
   * [Network Requests](https://javascript.info/network)
   * [Can I use Fetch](https://caniuse.com/#search=fetch)
@@ -5695,18 +5688,18 @@ go.addEventListener('click', () => {
     .catch( error => console.log('There was an error:', error))
 },false);
 ```
-### FormData Interface
+# FormData Interface
 * References
   * [Easier Ajax With the HTML5 FormData Interface](https://www.sitepoint.com/easier-ajax-html5-formdata-interface/)
   * [FormData Interface](https://developer.mozilla.org/en-US/docs/Web/API/FormData)
 * The Fetch API can be used with the ```FormData``` interface
 * Use ```FormData``` to simplify the process of submitting form data using Ajax
 
-## HTML 5 APIs
-### ```data-*``` Attribute
+# HTML 5 APIs
+## ```data-*``` Attribute
 * Data attributes provide a convenient way of adding data directly into the HTML markup
 
-### Web Storage API
+# Web Storage API
 * References
   * [An Overview of the Web Storage API](https://www.sitepoint.com/an-overview-of-the-web-storage-api/)
 * Web Storage API provides a key-value store on the client’s computer
@@ -5717,12 +5710,12 @@ go.addEventListener('click', () => {
 * Suitable for storing user and / or application-specific information 
 that can then be used during future sessions
 
-### Geolocation API
+# Geolocation API
 * References
   * [Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API)
 * The Geolocation API is used to obtain the geographical position of a device
 
-### Web Workers
+# Web Workers
 * JavaScript is a single-threaded language - this that only one process 
 can run at one time
 * Web Workers allow processes to be run in the background
@@ -5730,17 +5723,17 @@ can run at one time
 * Web Workers are useful when time consuming operations need to be performed - 
 these operations can be done in a separate thread
 
-### Web Sockets
+# Web Sockets
 * References
   * [An Introduction to WebSockets](https://blog.teamtreehouse.com/an-introduction-to-websockets)
 * WebSockets provide a persistent connection between a client and server
 * Both client and server can start sending data at any time
 
-### Notification API
+# Notification API
 * The Notification API allows you to show messages using the system's notifications
 * References
   * [Notification API](https://developer.mozilla.org/en-US/docs/Web/API/notification)
   * [Displaying Dynamic Messages Using the Web Notification API](https://www.sitepoint.com/browser-notification-api/)
 
-### Shims and Polyfills
+# Shims and Polyfills
 * Use [Modernizr](https://modernizr.com/)
