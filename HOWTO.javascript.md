@@ -1142,8 +1142,8 @@ let b = 0 && "4";  // b == 0
 # Functions (Part 1)
 * A function is a block of code that is defined once but may be executed,
 or invoked, any number of times
-* In JavaScript functions are _first class objects_
-  * This means _**you can set properties and methods on functions**_ - just like other objects
+* In JavaScript functions are objects
+* This means _you can set properties and methods on functions_ - just like other objects
 * JavaScript functions can be 
   * Treated as values
   * Assigned to variables
@@ -1202,7 +1202,8 @@ hypotenuse(3,4) // 5
 
 ## Function Expression
 * Function is assigned to a variable
-* Function can be _**anonymous function or named function**_
+* Function can be _Anonymous Function or Named Function (NFE)_
+* Also see [Named Function Expression](https://javascript.info/function-object#named-function-expression)
 ```
 // ex 1
 // Anonymous function 
@@ -1217,7 +1218,6 @@ square(5);  // 25
 let square1 = function sq(x) {
   return x * x;
 }
-
 sq(5);       // Uncaught ReferenceError: sq is not defined
 square1(5);  // 25
 
