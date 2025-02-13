@@ -3714,6 +3714,17 @@ F.length;   // 2
 F.name;         // 'F'
 F.description = 'My F function';
 F.description;  // 'My F function'
+
+// ex 2 - add custom property to function
+function hello() {
+  alert("Hello");
+  // let's count how many times we run
+  hello.counter++;
+}
+hello.counter = 0; // initial value
+hello(); // Hello
+helo(); // Hello
+hello.counter; // 2
 ```
 ## Function Methods
 * Two useful built-in function methods are ```call()``` and ```apply()```
