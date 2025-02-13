@@ -1431,48 +1431,6 @@ result[0];                // 'hello'
 result[1];                // NaN
 ```
 
-### ```Rest``` Parameters ```(...)```
-* Rest Parameters](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/rest_parameters)
-* Introduced in ES6
-* Use Rest parameters in function to accept any number of values
-```
-// ex 1
-function mean(...values) {
-  let total = 0;
-
-  // parameters are converted to an array
-  for(const val of values) {
-    total += val;
-  }
-  return total/values.length;
-}
-
-// compute mean
-let res = mean(2,8,13,11,4,2);
-res;    // 6.666666666667
-```
-* Use ```Rest``` parameters to convert function arguments into real array
-```
-// ex 2
-function F(...args) {   // Rest operator is three dots
-    return args;
-}
-
-let result = F('hello', NaN);
-Array.isArray(result);    // true
-typeof result;            // 'object'
-JSON.stringify(result);   // "["hello",null]"
-result[0];                // "hello"
-result[1];                // NaN
-
-// Use for-of loop to dump array values
-for (const val of result) { 
-   console.log(val);
-}
-hello
-NaN
-```
-
 ### Default Parameters
 * ES6 introduced a clean way to specify default parameters for a function
 ```
@@ -1497,7 +1455,109 @@ discount(20);      // 18
 // 50% discount
 discount(20, 50);  // 10
 ```
-## Callbacks (Part I)
+## Closures
+* A _**Closure**_ is a function that remembers variables (and their values) that 
+were in scope when the function was defined
+* The function has access to these variables when the function is later
+called (even if called in a different scope)
+* Closures are a necessary mechanism for a language like JavaScript that
+supports "first-class" functions
+* Since functions are passed around as values, for this to be useful
+functions need to be able to access variables that were in scope when 
+the function is invoked
+* Event handlers are closures
+```
+// ex 1
+// clicks is remembered by event callback
+let clicks = 0;
+btn. document.querySelector(#btn);
+btn.addEventListener('click', function() {
+    console.log(++clicks);
+});
+```
+* Inner functions form closures
+```
+// ex 1
+function f() {
+  let str = "I am a string";
+  function f1() {
+    console.log(str); // str is in f1()'s lexical scope
+  }
+
+  f2(f1);
+}
+
+function f2(fx) {
+  fx();   // fx() is a closure, "remembers" str variable
+}
+
+f();   // "I am a string"
+
+// ex 2
+function f() {
+  let str = "I am a string";
+  return function() {
+    console.log(str);   // anonymous function is a closure, "captures" str;
+  }
+}
+
+function f1() {
+  f()();
+}
+
+f1();   // "I am a string"
+```
+* Closure with ```setTimeout()```
+```
+// ex 1
+function f() {
+  let str = "I am a string"
+  setTimeout(function() {
+    console.log(str)
+  }, 1000);
+}
+
+f();    // After 1 second, prints "I am a string"
+
+// ex 2 (loops)
+function f() {
+  for (let i = 1; i <= 5; i++) {
+    setTimeout(function() {
+      console.log(`i : ${i}`);
+    }, i * 1000);
+  }
+}
+
+f();  // prints 6 five times
+
+// Fix: Use IIFE to create scope
+
+function f() {
+  for (var i = 1; i <= 5; i++) {
+    (function(idx) {        // use IIFE to capture i
+      setTimeout(function() {
+        console.log("i : " + idx);
+      }, i * 1000);
+    })(i);
+  }
+}
+
+f();  // prints 1, 2, 3, 4, 5
+
+// ex 3
+let app = (function() {
+  let v = { str : "I am a string" };
+  return { k : v }; // return object with key = k, value = v
+})();
+
+console.dir(app);         // { k: { str: 'I am a string' } }
+console.dir(app.k);       // { str: 'I am a string' }
+console.dir(app.k.str);   // "I am a string"
+
+// Above is not a closure, since no function execution is involved
+```
+
+## Callbacks (Part 1)
 * A function that is passed as an argument to another is known as a _callback_
 ```
 // ex 1
@@ -3897,108 +3957,6 @@ login(userName)
 ```
 ### Async Functions
 * [Async/Await](https://javascript.info/async-await)
-
-## Closures
-* A _**Closure**_ is a function that remembers variables (and their values) that 
-were in scope when the function was defined
-* The function has access to these variables when the function is later
-called (even if called in a different scope)
-* Closures are a necessary mechanism for a language like JavaScript that
-supports "first-class" functions
-* Since functions are passed around as values, for this to be useful
-functions need to be able to access variables that were in scope when 
-the function is invoked
-* Event handlers are closures
-```
-// ex 1
-// clicks is remembered by event callback
-let clicks = 0;
-btn. document.querySelector(#btn);
-btn.addEventListener('click', function() {
-    console.log(++clicks);
-});
-```
-* Inner functions form closures
-```
-// ex 1
-function f() {
-  let str = "I am a string";
-  function f1() {
-    console.log(str); // str is in f1()'s lexical scope
-  }
-
-  f2(f1);
-}
-
-function f2(fx) {
-  fx();   // fx() is a closure, "remembers" str variable
-}
-
-f();   // "I am a string"
-
-// ex 2
-function f() {
-  let str = "I am a string";
-  return function() {
-    console.log(str);   // anonymous function is a closure, "captures" str;
-  }
-}
-
-function f1() {
-  f()();
-}
-
-f1();   // "I am a string"
-```
-* Closure with ```setTimeout()```
-```
-// ex 1
-function f() {
-  let str = "I am a string"
-  setTimeout(function() {
-    console.log(str)
-  }, 1000);
-}
-
-f();    // After 1 second, prints "I am a string"
-
-// ex 2 (loops)
-function f() {
-  for (let i = 1; i <= 5; i++) {
-    setTimeout(function() {
-      console.log(`i : ${i}`);
-    }, i * 1000);
-  }
-}
-
-f();  // prints 6 five times
-
-// Fix: Use IIFE to create scope
-
-function f() {
-  for (var i = 1; i <= 5; i++) {
-    (function(idx) {        // use IIFE to capture i
-      setTimeout(function() {
-        console.log("i : " + idx);
-      }, i * 1000);
-    })(i);
-  }
-}
-
-f();  // prints 1, 2, 3, 4, 5
-
-// ex 3
-let app = (function() {
-  let v = { str : "I am a string" };
-  return { k : v }; // return object with key = k, value = v
-})();
-
-console.dir(app);         // { k: { str: 'I am a string' } }
-console.dir(app.k);       // { str: 'I am a string' }
-console.dir(app.k.str);   // "I am a string"
-
-// Above is not a closure, since no function execution is involved
-```
 
 ## Generators
 * [Generators](https://javascript.info/generators)
