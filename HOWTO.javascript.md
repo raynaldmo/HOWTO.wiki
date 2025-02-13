@@ -1624,6 +1624,29 @@ list of many arguments
 * When ```...``` is at the end of function parameters, it’s "rest parameters” and gathers the rest 
 of the list of arguments into an array
 * When ```...``` occurs in a function call or alike, it’s called a “spread syntax” and expands an array into a list
+```
+// ex 1 - rest parameters in a function
+function sumAll(...nums) { // nums is the name for the array
+  let sum = 0;
+  for (let num of nums) sum += arg;
+  return sum;
+}
+
+sumAll(1); // 1
+sumAll(1, 2); // 3
+sumAll(1, 2, 3); // 6
+
+// ex 2 - spread syntax
+let arr = [3, 5, 1];
+Math.max(...arr); // 5 (spread turns array into a list of arguments)
+
+let str = "Hello";
+[...str]; // H,e,l,l,o
+
+let obj = { a: 1, b: 2, c: 3 };
+let obj1 = { ...obj }; // spread the object into a list of parameters
+                       // then return the result in a new object
+```
 
 # Strict Mode
 * ECMAScript 5 introduced a _**strict mode**_ that produces more exceptions and 
