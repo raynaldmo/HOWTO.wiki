@@ -4492,12 +4492,12 @@ var replaceNode = parentNode.replaceChild(new, old);
 ## Element Attributes
 * HTML elements consists of a tag name and attributes (set of name/value pairs)
 * Some global attributes are : ```class, id, title, style, data-*```
-* Attribute values of HTML elements are properties of the HTML object
+* Attributes of an HTML elements become properties of the HTML object
 ```
 // ex 1
 <img src="http://xxx.png" id="my-image" class="oval" alt="This is my image">
 
-const img = document.getElementById("myimage");
+const img = document.getElementById("my-image");
 img.src;              // "http://xxx.png"
 img.className;        // "oval"
 img.id;               // "my-image"
@@ -4506,7 +4506,7 @@ img.id;               // "new-id"
 
 ```
 * Can also use element methods 
-  *  ```getAttribute()```
+  * ```getAttribute()```
   * ```setAttribute()```, 
   * ```hasAttribute()``` 
   * ```removeAttribute()``` 
@@ -4522,6 +4522,9 @@ let align = div1.getAttribute("align");
 div1.setAttribute("align", "center");
 
 ```
+## Custom Attributes
+* [[Non-standard attributes, data-* and dataset](https://javascript.info/dom-attributes-and-properties#non-standard-attributes-dataset))](https://javascript.info/dom-attributes-and-properties#non-standard-attributes-dataset)
+
 ## Style Attribute / Property
 * CSS is used to style elements and can be scripted by JavaScript
 ```
