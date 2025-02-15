@@ -1344,33 +1344,6 @@ let obj = F('Sam', 'Smith');
 obj1.name;   Uncaught TypeError: Cannot read property 'name' of undefined
 ```
 
-### Indirectly through ```call()``` or ```apply()``` method
-```
-// ex 1
-let obj1 = { x : 100, f1 : function (x) { console.log(x * this.x); } };
-let obj2 = { x : 200 };
-
-obj1.f1(2);              // 200
-obj2.f1(2);              // type error, obj2.f1 is not a function
-obj1.f1.call(obj2, 2);   // 400
-
-// ex 2
-// arguments variable is not true array but use forEach function
-// on it using call method
-function f(arr) {
-  Array.prototype.forEach.call(arguments,function(elem,idx) {
-      console.log(idx, elem);
-  });
-}
-
-f(1,2,'three');
-
-Output:
-0 1
-1 2
-2 "three"
-```
-
 ## Argument Passing
 * In JavaScript _**all function arguments are passed by value**_
 * If an argument is an object (reference variable), the effect is the same as 
@@ -3758,6 +3731,14 @@ of that object
 an object that is provided as the first argument
 ```
 // ex 1
+let obj1 = { x : 100, f1 : function (x) { console.log(x * this.x); } };
+let obj2 = { x : 200 };
+
+obj1.f1(2);              // 200
+obj2.f1(2);              // type error, obj2.f1 is not a function
+obj1.f1.call(obj2, 2);   // 400, x is taken from obj2 not obj1
+
+// ex 2
 function sayHello(greeting='Hello'){
   return `${greeting}, my name is ${this.name}`;
 }
@@ -3769,6 +3750,23 @@ sayHello.call(o, 'Howdy');   // "Howdy, my name is Ray"
 
 const o1 = {};
 sayHello.call(o1);  // "Hello, my name is undefined"
+
+// ex 3
+// arguments variable is not true array but use forEach function
+// on it using call method
+function f(arr) {
+  Array.prototype.forEach.call(arguments,function(elem,idx) {
+      console.log(idx, elem);
+  });
+}
+
+f(1,2,'three');
+
+Output:
+0 1
+1 2
+2 "three"
+
 ```
 * Use ```null``` as first parameter in ```call()``` if function, does not reference ```this```
 ```
@@ -3778,10 +3776,11 @@ function square(x) {
 }
 
 square.call(null, 4);  // 16
+
 ```
 ### ```apply()``` method
 * The ```apply()``` method works in the same as ```call()```, except the arguments
-of the function are provided as an array, even if there is only one argument
+of the function are provided as an array or array-like / iterable object, even if there is only one argument
 ```
 // ex 1
 function F(a, b, c) {
