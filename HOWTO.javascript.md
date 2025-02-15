@@ -4522,7 +4522,17 @@ div1.setAttribute("align", "center");
 
 ```
 ## Custom Attributes
-* [[Non-standard attributes, data-* and dataset](https://javascript.info/dom-attributes-and-properties#non-standard-attributes-dataset))](https://javascript.info/dom-attributes-and-properties#non-standard-attributes-dataset)
+* [Non-standard attributes, dataset](https://javascript.info/dom-attributes-and-properties#non-standard-attributes-dataset)
+* All attributes starting with ```data-``` are reserved for use in HTML elements
+* They are available in the ```dataset``` property
+* For example, if a HTML element has an attribute named ```data-about```, it’s available as ```elem.dataset.about```
+```
+// ex 1
+<div data-about="contact">
+let contactDiv = document.querySelector('[data-about]'); // using attribute selector
+contactDiv.dataset.about; // 'contact'
+contactDiv.getAttribute('[data-about]'); // 'contact'
+```
 
 ## Style Attribute / Property
 * CSS is used to style elements and can be scripted by JavaScript
