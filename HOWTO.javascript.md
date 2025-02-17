@@ -4223,6 +4223,12 @@ for (let elem of document.body.children) {
 ```
 <div id="sect1">
 const sect1 = document.getElementById("sect1"); // sect1 is a Node object
+sect1.id; "sect1"
+
+// can also reference element by its id
+<div id="sect2">
+sect2.id; // "sect2"
+
 ```
 * Select by tag name
 ```
@@ -4411,7 +4417,8 @@ setInterval(() => elem.hidden = !elem.hidden, 1000);
 ```
 
 ## Create and Insert Element
-* [Modifying the Document](https://javascript.info/modifying-document)
+* See [Modifying the Document](https://javascript.info/modifying-document) for newer methods for
+  inserting elements and text
 * Use Element methods
   * ```createElement()``` 
   * ```createTextNode()```
@@ -4463,7 +4470,33 @@ function createElement (tag,text="") {
 }
 
 ```
+### ```elem.body.insertAdjacentHTML```
+* Using ```elem.body.insertAdjacentHTML``` makes it easy to inserting markup
+```
+// ex 1 - add a status message in status area
+<style>
+.alert {
+  padding: 15px;
+  border: 1px solid #d6e9c6;
+  border-radius: 4px;
+  color: #3c763d;
+  background-color: #dff0d8;
+}
+</style>
+
+<div class="status"></div>
+....
+<script>
+  let statusDiv= document.querySelector('.status');
+  statusDiv.insertAdjacentHTML("afterbegin", `<div class="alert">
+    <strong>Hi there!</strong> You've read an important message.
+  </div>`);
+</script>
+
+```
 ## Delete Element
+* See [Modifying the Document](https://javascript.info/modifying-document) for newer methods for
+  removing elements
 * Use ```removeChild()``` method
 ```
 // ex 1
@@ -4487,6 +4520,17 @@ ul;        // <ul><li>Two</li></ul>
 ```
 // ex 1
 var replaceNode = parentNode.replaceChild(new, old);
+```
+## Clone Element
+* Use ```cloneNode``` method
+```
+// ex 1
+<div class="alert">This is an alert!</div>
+
+div = document.querySelector('div');
+div2 = div.cloneNode(true);  // "deep" clone of div
+div.after(div2); // add div2 element after div
+
 ```
 
 ## Element Attributes
