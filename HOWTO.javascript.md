@@ -4411,6 +4411,7 @@ setInterval(() => elem.hidden = !elem.hidden, 1000);
 ```
 
 ## Create and Insert Element
+* [Modifying the Document](https://javascript.info/modifying-document)
 * Use Element methods
   * ```createElement()``` 
   * ```createTextNode()```
