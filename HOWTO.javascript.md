@@ -4471,7 +4471,7 @@ function createElement (tag,text="") {
 
 ```
 ### ```elem.body.insertAdjacentHTML```
-* Using ```elem.body.insertAdjacentHTML``` makes it easy to inserting markup
+* Using ```elem.body.insertAdjacentHTML``` makes it easy to insert markup
 ```
 // ex 1 - add a status message in status area
 <style>
