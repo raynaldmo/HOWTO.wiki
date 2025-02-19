@@ -1231,6 +1231,7 @@ const square = Function('x', 'return x * x');
 ```
 
 ## Arrow Function (```=>```)
+* 
 * Introduced in ES6
 * Basic syntax
 ```
@@ -1250,7 +1251,7 @@ let func = function(arg1, arg2, ..., argN) {
 you must assign them to a variable
 * Arrow functions are _mostly used for short, anonymous functions_
 * Though they provide succinct syntax, Arrow functions have these limitations
-  * Do not have their "own" ```this```
+  * Do not have their "own" ```this``` ([Arrow Functions](https://javascript.info/arrow-functions))
     * If ```this``` is referenced, it's taken from outside context / function
   * Do not have ```arguments```
   * Can’t be called with ```new```
