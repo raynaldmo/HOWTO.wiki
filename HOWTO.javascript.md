@@ -4191,6 +4191,36 @@ ul.children[0]);      // <li>Item 1</li>
 ### Tables
 * The ```<table>``` element supports additional (useful) properties
 * See [Table Navigation](https://javascript.info/dom-navigation#dom-navigation-tables)
+```
+// ex 1 - Sort table by  "name" column
+// HTML
+<table>
+<thead>
+  <tr>
+    <th>Name</th><th>Surname</th><th>Age</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>John</td><td>Smith</td><td>10</td>
+  </tr>
+  <tr>
+    <td>Pete</td><td>Brown</td><td>15</td>
+  </tr>
+  <tr>
+    <td>Ann</td><td>Lee</td><td>5</td>
+  </tr>
+</tbody>
+</table>
+
+// Javascript
+let table = document.getElementsByTagName('table')[0];
+let sortedRows = Array.from(table.tBodies[0].rows);
+  .sort((rowA, rowB) => rowA.cells[0].innerHTML.localeCompare(rowB.cells[0].innerHTML));
+
+table.tBodies[0].append(...sortedRows); 
+
+```
 
 ## Selecting Elements
 * Use global ```document``` object to refer to Document object
