@@ -1596,7 +1596,6 @@ list of many arguments
 * When we see ```...``` in the code, it is either rest parameters or the spread syntax
 * When ```...``` is at the end of function parameters, it’s "rest parameters” and gathers the rest 
 of the list of arguments into an array
-* When ```...``` occurs in a function call or alike, it’s called a “spread syntax” and expands an array into a list
 ```
 // ex 1 - rest parameters in a function
 function sumAll(...nums) { // nums is the name for the array
@@ -1609,7 +1608,10 @@ sumAll(1); // 1
 sumAll(1, 2); // 3
 sumAll(1, 2, 3); // 6
 
-// ex 2 - spread syntax
+```
+* When ```...``` occurs in a function call or alike, it’s called a “spread syntax” and expands an array into a list
+```
+// ex 1 - spread syntax
 let arr = [3, 5, 1];
 Math.max(...arr); // 5 (spread turns array into a list of arguments)
 
