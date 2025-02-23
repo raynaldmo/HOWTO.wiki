@@ -4617,6 +4617,7 @@ contactDiv.getAttribute('[data-about]'); // 'contact'
 ```
 
 ## Style Attribute / Property
+* [Styles and Classes](https://javascript.info/styles-and-classes)
 * CSS is used to style elements and can be scripted by JavaScript
 ```
 // Basic CSS
