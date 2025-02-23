@@ -4126,6 +4126,7 @@ nodes.forEach((el) => console.log(el.nodeName));
 let nodes1 = [...document.body.childNodes]; // Use spread operator
 nodes1.forEach((el) => console.log(el.nodeName))
 ```
+
 ## Node Type / Node Name  / Tag Name
 * ```nodeType``` property gives the “type” of a DOM node
 * ```nodeName``` returns the node name
@@ -4187,6 +4188,9 @@ use the following properties
 var ul = document.getElementsByTagName("ul");
 ul.children[0]);      // <li>Item 1</li>
 ```
+### Tables
+* The ```<table>``` element supports additional (useful) properties
+* See [Table Navigation](https://javascript.info/dom-navigation#dom-navigation-tables)
 
 ## Selecting Elements
 * Use global ```document``` object to refer to Document object
