@@ -1231,7 +1231,6 @@ const square = Function('x', 'return x * x');
 ```
 
 ## Arrow Function (```=>```)
-* 
 * Introduced in ES6
 * Basic syntax
 ```
