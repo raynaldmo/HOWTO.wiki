@@ -3340,14 +3340,19 @@ Ray : three
   * ```enumerable``` – if true, then listed in loops, otherwise not listed
   * ```configurable``` – if true, the property can be deleted and these attributes
     can be modified, otherwise not
-
 * Use ```Object.getOwnPropertyDescriptor()``` or ``` Object.getOwnPropertyDescriptors()```
 to get object property flags
-
-* Use ```Object.defineProperty()``` or ```Object.defineProperties()```  
-to create a properties and / or set property flags
-
+* Use ```Object.defineProperty()``` or ```Object.defineProperties()```  to create a properties and / or set property flags
+* Clone object using Object.defineProperties()
+```
+// ex 1
+let obj = { 
+  x:1, s:'this is a string', a: [1,2,`three`], f(s) {console.log(s, this.a);}
+} 
+let obj1 = Object.defineProperties({}, Object.getOwnPropertyDescriptors(obj));
+```
 ## Property Getters and Setters
+* [Property Getters and Setters](https://javascript.info/property-accessors)
 * _Accessor_ properties are represented by “getter” and “setter” methods
 * In an object literal they are denoted by the ```get``` and ```set``` keywords
 ```
@@ -3355,11 +3360,9 @@ to create a properties and / or set property flags
 let user = {
   name: "Porky",
   surname: "Pig",
-
   get fullName() {
     return `${this.name} ${this.surname}`;
   },
-
   set fullName(value) {
     [this.name, this.surname] = value.split(" ");
   }
