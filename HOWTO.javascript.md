@@ -2932,7 +2932,7 @@ obj.toString() !== undefined    // true
 ```
 
 ## Object Iteration
-* Use ```for-in``` loop
+* Use ```for..in``` loop. Object property must be _enumerable_ for it to show in ```for..in``` loop
 ```
 // ex 1
 const obj = { x : 1, y : 2, z : 3 };
