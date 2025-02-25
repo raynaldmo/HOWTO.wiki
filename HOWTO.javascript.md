@@ -57,7 +57,6 @@
     + [As a Function](#as-a-function)
     + [As a Method](#as-a-method)
     + [As a Constructor using ```new```](#as-a-constructor-using----new---)
-    + [Indirectly through ```call()``` or ```apply()``` method](#indirectly-through----call------or----apply------method)
   * [Argument Passing](#argument-passing)
     + [Passing an argument by value](#passing-an-argument-by-value)
     + [Passing an argument by reference](#passing-an-argument-by-reference)
@@ -85,7 +84,7 @@
     + [Searching in an Array](#searching-in-an-array)
     + [Transforming Arrays](#transforming-arrays)
     + [Common Array Methods](#common-array-methods)
-    + [Iterating Arrays](#iterating-arrays)
+    + [Array Iteration](#array-iteration)
     + [Test For Array](#test-for-array)
     + [Spread Syntax ```...```](#spread-syntax-------)
   * [Iterables](#iterables)
@@ -168,14 +167,18 @@
     + [DOM Collections](#dom-collections)
   * [Node Type / Node Name  / Tag Name](#node-type---node-name----tag-name)
     + [Node Object Properties (for Elements only)](#node-object-properties--for-elements-only-)
+    + [Tables](#tables)
   * [Selecting Elements](#selecting-elements)
   * [Element Content](#element-content)
     + [Write Content](#write-content)
   * [Element ```hidden``` property](#element----hidden----property)
   * [Create and Insert Element](#create-and-insert-element)
+    + [```elem.body.insertAdjacentHTML```](#---elembodyinsertadjacenthtml---)
   * [Delete Element](#delete-element)
   * [Replace Element](#replace-element)
+  * [Clone Element](#clone-element)
   * [Element Attributes](#element-attributes)
+  * [Custom Attributes](#custom-attributes)
   * [Style Attribute / Property](#style-attribute---property)
   * [Check Style Properties](#check-style-properties)
     + [```classList``` property](#---classlist----property)
@@ -244,6 +247,7 @@
 - [Shims and Polyfills](#shims-and-polyfills)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 # JavaScript Overview
 A complete JavaScript implementation is made up of  
