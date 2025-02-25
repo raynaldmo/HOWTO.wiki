@@ -842,7 +842,6 @@ typeof null;  // 'object';
   * ```null```
   * ```undefined```
 
-
 # Objects (Part 1)
 * An _**object**_ is an un-ordered collection of property / key values
 * An object is _**not**_ an ordered list like an ```Array```, ```Set``` or ```Map```
@@ -2316,7 +2315,7 @@ function f() {
 f(1, 2, 3);  // [ 1, 2, 3 ]
 ```
 
-### Iterating Arrays
+### Array Iteration
 * Use standard ```for``` loop
 ```
 let arr = [1,2,3,4,5];
