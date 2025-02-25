@@ -2853,7 +2853,6 @@ u1 instanceof User;                // true
 own property or is inherited from the prototype
 * Prototype properties are shared by every instance of a class, while  and object's
 own property isn't
-
 * The ```prototype``` object is _Live_
   * If a new property or method is added to the prototype, any instances of 
     its class will inherit the new properties and methods automatically even if 
@@ -2863,7 +2862,6 @@ own property isn't
 * Use dot notation or brackets to access object properties
   * ```obj.property```     // property used as identifier
   * ```obj["property"]```  // property used as string
-
 ```
 // ex 1
 // query property
