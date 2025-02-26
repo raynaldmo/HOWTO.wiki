@@ -4791,6 +4791,24 @@ addEventListener('click', () => alert('You clicked on the page'));
 ```removeEventListener()```
 * IE8 and below uses ```attachEvent()``` and ```detachEvent()```
 
+### Object handlers - ```handleEvent()```
+* An object with a ```handleEvent()``` method can be assgined as an event handler using ```addEventListener()```
+```
+// ex 1
+<button id="elem">Click me</button>
+
+<script>
+  let obj = {
+    handleEvent(event) {
+      console.log(event.type + " at " + event.currentTarget);
+    }
+  };
+
+  elem.addEventListener('click', obj);
+</script>
+
+```
+
 ## Event Object
 * Whenever an Event Handler is triggered by an event, the event callback function is
 passed an Event Object
