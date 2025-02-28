@@ -3913,6 +3913,586 @@ chkFeatureX();  // 'Feature X is not supported'
 ## Recursive Functions
 * TBD
 
+# Object-Oriented Programming
+* The two most important principles in OOP are 
+  * _**Encapsulation**_
+  * _**Inheritance**_
+
+## Encapsulation
+* Reference [Different ways to achieve encapsulation in JavaScript(ES6)](https://itnext.io/different-ways-to-achieve-encapsulation-in-javascript-es6-7cb938e83f2)
+* Encapsulation basically involves enclosing all the functionality of
+an object within the object itself
+  * Direct access to properties / data is dis-allowed
+* Encapsulation can be achieved using 
+  * Factory Functions with Closures
+  * ES6 Classes
+
+## Inheritance
+* Inheritance promotes code re-use and can be achieved serveral
+different ways including
+  * Prototypal Inheritance (without using ES6 classes)
+  * ES6 Classes using ```extends``` - See ES6 Classes below
+
+## Prototypal Inheritance
+* Reference [Prototypes and Inheritance](https://javascript.info/prototypes)
+* JavaScript uses a _**Prototypal Inheritance**_ model
+
+### Object ```__proto__``` property
+* Every object has a special property called ```__proto__```
+* Basic inheritance can be accomplished using an object's __proto__
+```
+// ex 1
+let user = {
+  name: "",
+  status: false,
+  login() {
+    console.log(`login user ${this.name}`);
+  }
+}
+
+// Define admin object that inherits from user
+let admin = {
+  isAdmin: true,
+  __proto__ : user
+}
+
+admin.name = "admin"
+admin.login();  // 'login user admin'
+```
+* Object method over-ride is also supported
+```
+// ex 1
+let admin = {
+  isAdmin: true,
+  login: function() { console.log(`login ADMIN user ${this.name}`); },
+  __proto__ : user
+}
+admin.login();  // 'login ADMIN user admin'
+```
+
+### Constructor Prototype
+* Objects can be created using a Constructor function
+```
+// ex 1
+let o = Object({x: 1, s: 'string', f: function() {return this.s} });
+
+// ex 2
+function User(name) {
+  this.name = name;
+  this.status = false;
+  login = () => console.log(`login user ${this.name}`);
+}
+let u1 = new User('Ray');
+```
+
+* Every Constructor has a ```prototype``` property
+* Basic inheritance can be accomplished using a constructor's ```protytype``` property
+```
+// ex 1a
+function SuperType(str) {
+  this.str = str;
+  this.colors = ["red", "blue", "green"];
+  this.superPrint = () => console.log(this.str);
+}
+
+// Properties / methods can be added this way too
+SuperType.prototype.print = function() {
+  console.log(this.str);
+};
+
+// Create SubType object
+function SubType(str) {
+  this.str = str;
+}
+```
+* Inherit from SuperType by setting  _Subtype_ ```prototype``` property
+* This is called _**Prototype Chaining**_
+```
+// ex 1b
+SubType.prototype = new SuperType();
+
+// Add methods for all SubType objects
+SubType.prototype.subPrint = function() {
+  console.log(this.str);
+};
+
+SubType.prototype.print = function () {
+  console.log(this.str);
+};
+
+let sup = new SuperType('I am super');
+sup.superPrint();              // 'I am super'
+sup.print();                   // 'I am super'
+sup.constructor === SuperType; // true
+
+let sub = new SubType('I am sub');
+sub.subPrint();               // 'I am sub'
+sub.print();                  // 'I am sub'
+sub.print.call(sup);          // 'I am super'
+sub.constructor === SubType;  // true
+```
+
+### Constructor Stealing
+* A drawback with Prototype Chaining is that changes in inherited reference 
+values (array and object) propagates to all instances
+
+```
+// ex 1
+sub.colors;     // ["red", "blue", "green"]
+sub.colors.push("black");
+sub.colors;     // ["red", "blue", "green", "black"]
+
+let sub1 = new SubType();
+// Array change propogates to sub1
+sub1.colors;    // ["red", "blue", "green", "black"]
+```
+* Solution to above is to use the concept of _Constructor Stealing_
+* _Constructor Stealing_ ensures that class instances have their own copy of
+reference (arrays, and objects) variables defined in constructor
+* Inheritance using Constructor Stealing
+```
+// ex 1
+function SuperType(str) {
+  this.str = str;
+  this.colors = ["red", "blue", "green"];
+  this.print = function() {
+    console.log(this.str);
+  };
+}
+
+// Instead of Prototype Chaining, define constructor for SubType objects
+using "constructor stealing"
+function SubType(str) {
+  // inherit from SuperType
+  // this will adds colors and print() to instantiated SubType object
+  SuperType.call(this, str); // __this__ is instantiated SubType object
+}
+
+let sup = new SuperType('I am super');
+sup.print();          // 'I am super'
+
+let sub = new SubType('I am sub');
+sub.print();         // 'I am sub'
+sub.colors;          // ["red", "blue", "green"]
+
+sub.colors.push("black");
+sub.colors;         // ["red", "blue", "green", "black"]
+
+let sub1 = new SubType('I am sub1');
+sub1.print();       // 'I am sub1'
+
+// Array change does not propagate to sub1
+sub1.colors;        // ["red", "blue", "green"]
+```
+
+### Combination Inheritance (version 1)
+* If used without _Prototype Chaining_, _Constructor Stealing_ leads to duplicate
+function methods in each instance
+* The solution is to use _Combination Inheritance_
+* Inheritance using Constructor Stealing and Prototype Chaining
+```
+// ex 1
+function SuperType(str) {
+  this.name = str;
+  this.colors = ["red", "blue", "green"];
+}
+
+// Add method(s) for all SuperType objects using prototype chaining
+// Prevents duplication of methods in objects that inherit from SuperType
+
+SuperType.prototype.print = function() {
+  console.log(this.str);
+};
+
+// Create constructor for SubType objects
+// Use constructor stealing to inherit variables
+function SubType(str, pattern) {
+  SuperType.call(this, str); // <=== Constructor Stealing
+  this.pattern = pattern;
+}
+
+// Inherit methods from SuperType object using prototype chaining
+SubType.prototype = new SuperType();
+
+SubType.prototype.print_pattern = function() {
+  console.log(this.pattern);
+};
+
+let sup = new SuperType('I am super');
+sup.print();          // 'I am super'
+
+let sub = new SubType('I am sub', 'striped');
+sub.print();            // 'I am sub'
+sub.print_pattern();    // 'striped'
+sub.colors;             // ["red", "blue", "green"]
+```
+
+### Combination Inheritance (version 2)
+* Best practice pattern for implementing inheritance w/o ES6 Classes
+```
+// ex 1
+function object(o) {
+  function F(){}
+  F.prototype = o;
+  return new F();
+}
+
+function inheritPrototype(subType, superType) {
+  var prototype = object(superType.prototype);
+  prototype.constructor = subType;
+  subType.prototype = prototype;
+}
+
+
+function SuperType(name) {
+  this.name = name;
+  this.colors = ["red", "blue", "green" ];
+}
+
+SuperType.prototype.sayName = function() {
+  alert(this.name);
+};
+
+function SubType(name, age) {
+  SuperType.call(this, name);
+  this.age = age;
+}
+
+inheritPrototype(SubType, SuperType);
+```
+
+## Object-Based Inheritance
+* Use ```Object.create()``` to create objects based on another object
+* This provides an alternative way of implementing Inheritance
+```
+const SuperType = {
+  str:  "",
+  colors: [],
+  print() {
+    console.log(this.str);
+  }
+}
+
+SuperType.init = function(str, colors) {
+  this.str = str;
+  this.colors = colors;
+}
+
+let sub = Object.create(SuperType);
+sub.init('I am sub', ['red', 'blue', 'yellow']);
+
+sub.colors;    // ['red', 'blue', 'yellow']
+sub.print();   // 'I am sub'
+
+SuperType.isPrototypeOf(sub);   // true
+```
+
+## ES6 Classes
+* Reference [ES6 Classes](https://javascript.info/classes)
+* Before ES6, using constructor functions were the only way of 
+achieving class-like behavior in JavaScript
+* ES6 introduced the new ```class``` declaration syntax that does exactly 
+the same thing as a constructor function
+* Using ES6 classes makes JavaScript classes look much the same as other class-based 
+languages
+* _**In reality a class is under the hood basically a function**_
+```
+// ex 1
+class C { }
+typeof C;   // 'function'
+```
+```
+// ex 2
+class Dice {
+  constructor(sides=6) {
+    this.sides = sides;
+  }
+  roll() {
+    return Math.floor(this.sides * Math.random() + 1);
+  }
+}
+let dice = new Dice();
+dice instanceof Dice;   // true
+dice.sides;             // 6
+dice.roll();            // 4
+
+typeof Dice;      // 'function'
+typeof dice;      // 'object'
+
+// Construtor version
+function Dice(sides=6) {
+  this.sides = sides;
+  this.roll = () =>  Math.floor(this.sides * Math.random() + 1);
+}
+
+let dice = new Dice();
+dice instanceof Dice;   // true
+dice.sides;             // 6
+dice.roll();            // 4
+```
+
+### Static Methods
+* Use ```static``` keyword in class declarations to create a static method
+```
+class C {
+  constructor(x=1) {
+    this.x = x;
+  }
+  method1() { }
+  method1() { }
+  static description = () => { return 'This is a static method'; }
+}
+
+let str = C.description();
+str;    // 'This is a static method'
+```
+### Prototypal Inheritance with Classes
+* Every _**class**_ has a ```prototype``` property that is shared by every 
+instance of the class
+* Any properties or methods of a class’s prototype can be accessed by 
+every object instantiated by that class
+* Properties and methods can be added to a class via the class ```prototype``` property
+```
+// ex 1
+class User {
+  active = false;
+  constructor(name='', email='') {
+    this.name = name;
+    this.email = email;
+  }
+  printName = () => { return `User name is ${this.name}`; }
+}
+
+const u1 = new User('test', 'test@example.com');
+u1.name;    // 'test'
+u1.email;   // 'test@example.com'
+let name = u1.printName();
+name;       // 'User name is test'
+u1.active;  // false
+u1.active = true;
+u1.active;  // true
+
+// Prototype property is an object
+User.prototype;   // Object
+
+// Add new method via prototype property
+User.prototype.printEmail = function() { return `User email is ${this.email}` };
+u1.printEmail();   // 'User email is test@example.com'
+
+// Add new property
+User.prototype.description = 'User info';
+
+// Using an arrow function here doesn't seem to work
+User.prototype.printEmail = () => { return `User email is ${this.email}` };
+
+```
+* Use object ```constructor``` property , ```Object.getPrototypeOf()```  or 
+```__proto__``` to get object prototype
+* This works the same as if User was a _Constructor_ instead of a _Class_
+```
+// ex 1
+typeof u1.constructor;               // 'function'
+typeof u1.constructor.prototype;     // 'object'
+u1.constructor.prototype;            // { description, printEmail }
+Object.getPrototypeOf(u1);           // { description, printEmail }
+u1.__proto__;                        // { description, printEmail }
+```
+* Use ```isPrototypeOf()``` to check class instance
+```
+// ex 1
+User.prototype.isPrototypeOf(u1);  // true
+```
+
+### Public and Private Methods
+Encapsulation
+* By default, an object’s methods and properties are public
+* Methods and properties are said to be public because they can be queried
+directly and changed by assignment
+* Use variable scope to keep properties methods private inside of a class declaration
+* Use let to locally define properties that should be kept private
+* Reference [Public and Private Properties and Methods](https://javascript.info/private-protected-properties-methods)
+```
+// ex 1
+class User {
+  constructor(name='', email='') {
+    let _name = name;
+    let _email = email;
+    this.getName = () => _name;
+    this.setName = (name) => { _name = name };
+    this.getEmail = () => _email;
+    this.setEmail = (email) => { _email = email };
+  }
+  printName = () => { return `User name is ${_name}`; }
+}
+
+let u1 = new User('test', 'test@example.com');
+u1.name;      // undefined
+u1.email;     // undefined
+
+// Can't directly change private property
+u1.name = 'tester';
+u1.getName();      // "test"
+
+u1.getEmail();     // "test@example.com"
+u1.setEmail('u1@example.com');
+u1.getEmail();     // "u1@example.com"
+
+```
+### Inheritance Using Classes
+* A class can inherit from another class using the ```extends``` keyword in a 
+class declaration
+* Reference [Class Inheritance](https://javascript.info/class-inheritance)
+```
+// ex 1
+class AdminUser extends User {
+   setPriviledge(priv) {
+     this.priv = priv;
+   }
+   getPriviledge() {
+     return this.priv;
+   }
+}
+let a1 = new AdminUser('admin', 'admin@example.com');
+a1.getName();          // "admin"
+a1.getEmail();         // "admin@example.com"
+a1.setPriviledge('ADMIN');
+a1.getPriviledge();    // "ADMIN"
+```
+* Extend ```Array``` "class"
+```
+// Use rest parameters to accept any number of variables
+class myArray extends Array {
+    constructor(...args){
+        super(...args);
+    }
+    delete(i) {
+        return this.splice(i,1);
+    }
+}
+const list = new myArray(1, 2, 3);
+list.delete(1);  // [2]
+list;            // [1,3]
+```
+
+## Object Creation (Part II)
+* There are various ways to create objects
+  * One by One
+  * Factory Pattern
+  * Constructor Pattern - using ```new``` keyword
+  * Constructor - Prototype Pattern
+  * ES6 Classes
+
+### One by One
+* Use ```Object()``` constructor or Object literal ```{}```
+```
+// ex 1
+// Use Object constructor
+let p1 = new Object();
+p1.name = "Ray";
+p1.age = 53;
+p1.job = "Web Developer";
+p1.sayName = function() {
+  console.log(this.name);
+};
+p1.sayName();   // 'Ray'
+
+// Use Object Literal 
+let p2 = {
+  name: "William",
+  age: 53,
+  job: "Consultant",
+  sayName : function() {
+    alert(this.name);
+  }
+};
+```
+* Drawbacks
+  * Tedious to write and lots of code duplication
+  * Provides no encapsulation - object properties are directly accessible
+
+### Factory Pattern
+```
+// ex 1
+function createPerson(name, age, job) {
+  let o = new Object();
+  o.name = name;
+  o.age = age;
+  o.job = job;
+  o.sayName = () => console.log (this.name);
+  return o;
+}
+
+let p1 = createPerson("Ray", 53, "Web Developer");
+p1.sayName();   // 'Ray'
+typeof p1;      // "object"
+```
+* Drawbacks
+  * Provides no encapsulation
+  * Doesn't support object identification , all objects are ```Object``` type
+
+### Constructor Pattern
+```
+// ex 1
+function Person(name, age, job) {
+  // this = {} (implicitly)
+  this.name = name;
+  this.age = age;
+  this.job = job;
+
+  // drawback to this pattern is that each instance has
+  // its own separate copy of methods (functions)
+  // all instances will have a separate copy of method
+  // sayName()
+  // this is wasteful code duplication
+
+  this.sayName = () => console.log(this.name);
+  // return this; (implicitly)
+}
+
+let p1 = new Person("Ray", 53, "Web Developer");
+let p2 = new Person("Cassie", 36, "Project Manager");
+
+p1.constructor == Person  // true
+p1 instanceof Person      // true
+
+p2.constructor == Person  // true
+p2 instanceof Person      // true
+```
+* Supports object identification using ```instanceof``` operator but
+doesn't provide encapsulation
+
+### Constructor - Prototype Pattern
+* Use Object prototype to add properties and methods
+```
+// ex 1
+// create constructor
+function Person(name, age, job) {
+  this.name = name;
+  this.age = age;
+  this.job = job;
+  this.friends = ["Mike", "Juke"];
+}
+
+// add method that all instances of Person() will inherit
+Person.prototype.sayName = () => console.log(this.name);
+
+// create instances
+let p1 = new Person("Ray", 53, "Web Developer");
+let p2 = new Person("Cassie", 36, "Project Manager");
+
+// All instance reference properties (e.g. friends) are separate
+
+p1.friends.push("Smokey");
+p1.friends // "Mike, Juke, Smokey"
+p2.friends // "Mike, Juke"
+```
+* Similar to Constructor Pattern in that it supports object identification
+using but still doesn't provide encapsulation
+
+### Polymorphism
+* Polymorphism means that different objects can have the same method, 
+but implement it in different ways
+
 # Event-driven Asynchronous Programming
 * [Video | JavaScript Event Loop](https://www.youtube.com/watch?v=8aGhZQkoFbQ)
 * [Callbacks](https://javascript.info/async)
@@ -5112,586 +5692,6 @@ displayed on
 
 # Error Handling
 * See [Error Handling](https://javascript.info/error-handling)
-
-# Object-Oriented Programming
-* The two most important principles in OOP are 
-  * _**Encapsulation**_
-  * _**Inheritance**_
-
-## Encapsulation
-* Reference [Different ways to achieve encapsulation in JavaScript(ES6)](https://itnext.io/different-ways-to-achieve-encapsulation-in-javascript-es6-7cb938e83f2)
-* Encapsulation basically involves enclosing all the functionality of
-an object within the object itself
-  * Direct access to properties / data is dis-allowed
-* Encapsulation can be achieved using 
-  * Factory Functions with Closures
-  * ES6 Classes
-
-## Inheritance
-* Inheritance promotes code re-use and can be achieved serveral
-different ways including
-  * Prototypal Inheritance (without using ES6 classes)
-  * ES6 Classes using ```extends``` - See ES6 Classes below
-
-## Prototypal Inheritance
-* Reference [Prototypes and Inheritance](https://javascript.info/prototypes)
-* JavaScript uses a _**Prototypal Inheritance**_ model
-
-### Object ```__proto__``` property
-* Every object has a special property called ```__proto__```
-* Basic inheritance can be accomplished using an object's __proto__
-```
-// ex 1
-let user = {
-  name: "",
-  status: false,
-  login() {
-    console.log(`login user ${this.name}`);
-  }
-}
-
-// Define admin object that inherits from user
-let admin = {
-  isAdmin: true,
-  __proto__ : user
-}
-
-admin.name = "admin"
-admin.login();  // 'login user admin'
-```
-* Object method over-ride is also supported
-```
-// ex 1
-let admin = {
-  isAdmin: true,
-  login: function() { console.log(`login ADMIN user ${this.name}`); },
-  __proto__ : user
-}
-admin.login();  // 'login ADMIN user admin'
-```
-
-### Constructor Prototype
-* Objects can be created using a Constructor function
-```
-// ex 1
-let o = Object({x: 1, s: 'string', f: function() {return this.s} });
-
-// ex 2
-function User(name) {
-  this.name = name;
-  this.status = false;
-  login = () => console.log(`login user ${this.name}`);
-}
-let u1 = new User('Ray');
-```
-
-* Every Constructor has a ```prototype``` property
-* Basic inheritance can be accomplished using a constructor's ```protytype``` property
-```
-// ex 1a
-function SuperType(str) {
-  this.str = str;
-  this.colors = ["red", "blue", "green"];
-  this.superPrint = () => console.log(this.str);
-}
-
-// Properties / methods can be added this way too
-SuperType.prototype.print = function() {
-  console.log(this.str);
-};
-
-// Create SubType object
-function SubType(str) {
-  this.str = str;
-}
-```
-* Inherit from SuperType by setting  _Subtype_ ```prototype``` property
-* This is called _**Prototype Chaining**_
-```
-// ex 1b
-SubType.prototype = new SuperType();
-
-// Add methods for all SubType objects
-SubType.prototype.subPrint = function() {
-  console.log(this.str);
-};
-
-SubType.prototype.print = function () {
-  console.log(this.str);
-};
-
-let sup = new SuperType('I am super');
-sup.superPrint();              // 'I am super'
-sup.print();                   // 'I am super'
-sup.constructor === SuperType; // true
-
-let sub = new SubType('I am sub');
-sub.subPrint();               // 'I am sub'
-sub.print();                  // 'I am sub'
-sub.print.call(sup);          // 'I am super'
-sub.constructor === SubType;  // true
-```
-
-### Constructor Stealing
-* A drawback with Prototype Chaining is that changes in inherited reference 
-values (array and object) propagates to all instances
-
-```
-// ex 1
-sub.colors;     // ["red", "blue", "green"]
-sub.colors.push("black");
-sub.colors;     // ["red", "blue", "green", "black"]
-
-let sub1 = new SubType();
-// Array change propogates to sub1
-sub1.colors;    // ["red", "blue", "green", "black"]
-```
-* Solution to above is to use the concept of _Constructor Stealing_
-* _Constructor Stealing_ ensures that class instances have their own copy of
-reference (arrays, and objects) variables defined in constructor
-* Inheritance using Constructor Stealing
-```
-// ex 1
-function SuperType(str) {
-  this.str = str;
-  this.colors = ["red", "blue", "green"];
-  this.print = function() {
-    console.log(this.str);
-  };
-}
-
-// Instead of Prototype Chaining, define constructor for SubType objects
-using "constructor stealing"
-function SubType(str) {
-  // inherit from SuperType
-  // this will adds colors and print() to instantiated SubType object
-  SuperType.call(this, str); // __this__ is instantiated SubType object
-}
-
-let sup = new SuperType('I am super');
-sup.print();          // 'I am super'
-
-let sub = new SubType('I am sub');
-sub.print();         // 'I am sub'
-sub.colors;          // ["red", "blue", "green"]
-
-sub.colors.push("black");
-sub.colors;         // ["red", "blue", "green", "black"]
-
-let sub1 = new SubType('I am sub1');
-sub1.print();       // 'I am sub1'
-
-// Array change does not propagate to sub1
-sub1.colors;        // ["red", "blue", "green"]
-```
-
-### Combination Inheritance (version 1)
-* If used without _Prototype Chaining_, _Constructor Stealing_ leads to duplicate
-function methods in each instance
-* The solution is to use _Combination Inheritance_
-* Inheritance using Constructor Stealing and Prototype Chaining
-```
-// ex 1
-function SuperType(str) {
-  this.name = str;
-  this.colors = ["red", "blue", "green"];
-}
-
-// Add method(s) for all SuperType objects using prototype chaining
-// Prevents duplication of methods in objects that inherit from SuperType
-
-SuperType.prototype.print = function() {
-  console.log(this.str);
-};
-
-// Create constructor for SubType objects
-// Use constructor stealing to inherit variables
-function SubType(str, pattern) {
-  SuperType.call(this, str); // <=== Constructor Stealing
-  this.pattern = pattern;
-}
-
-// Inherit methods from SuperType object using prototype chaining
-SubType.prototype = new SuperType();
-
-SubType.prototype.print_pattern = function() {
-  console.log(this.pattern);
-};
-
-let sup = new SuperType('I am super');
-sup.print();          // 'I am super'
-
-let sub = new SubType('I am sub', 'striped');
-sub.print();            // 'I am sub'
-sub.print_pattern();    // 'striped'
-sub.colors;             // ["red", "blue", "green"]
-```
-
-### Combination Inheritance (version 2)
-* Best practice pattern for implementing inheritance w/o ES6 Classes
-```
-// ex 1
-function object(o) {
-  function F(){}
-  F.prototype = o;
-  return new F();
-}
-
-function inheritPrototype(subType, superType) {
-  var prototype = object(superType.prototype);
-  prototype.constructor = subType;
-  subType.prototype = prototype;
-}
-
-
-function SuperType(name) {
-  this.name = name;
-  this.colors = ["red", "blue", "green" ];
-}
-
-SuperType.prototype.sayName = function() {
-  alert(this.name);
-};
-
-function SubType(name, age) {
-  SuperType.call(this, name);
-  this.age = age;
-}
-
-inheritPrototype(SubType, SuperType);
-```
-
-## Object-Based Inheritance
-* Use ```Object.create()``` to create objects based on another object
-* This provides an alternative way of implementing Inheritance
-```
-const SuperType = {
-  str:  "",
-  colors: [],
-  print() {
-    console.log(this.str);
-  }
-}
-
-SuperType.init = function(str, colors) {
-  this.str = str;
-  this.colors = colors;
-}
-
-let sub = Object.create(SuperType);
-sub.init('I am sub', ['red', 'blue', 'yellow']);
-
-sub.colors;    // ['red', 'blue', 'yellow']
-sub.print();   // 'I am sub'
-
-SuperType.isPrototypeOf(sub);   // true
-```
-
-## ES6 Classes
-* Reference [ES6 Classes](https://javascript.info/classes)
-* Before ES6, using constructor functions were the only way of 
-achieving class-like behavior in JavaScript
-* ES6 introduced the new ```class``` declaration syntax that does exactly 
-the same thing as a constructor function
-* Using ES6 classes makes JavaScript classes look much the same as other class-based 
-languages
-* _**In reality a class is under the hood basically a function**_
-```
-// ex 1
-class C { }
-typeof C;   // 'function'
-```
-```
-// ex 2
-class Dice {
-  constructor(sides=6) {
-    this.sides = sides;
-  }
-  roll() {
-    return Math.floor(this.sides * Math.random() + 1);
-  }
-}
-let dice = new Dice();
-dice instanceof Dice;   // true
-dice.sides;             // 6
-dice.roll();            // 4
-
-typeof Dice;      // 'function'
-typeof dice;      // 'object'
-
-// Construtor version
-function Dice(sides=6) {
-  this.sides = sides;
-  this.roll = () =>  Math.floor(this.sides * Math.random() + 1);
-}
-
-let dice = new Dice();
-dice instanceof Dice;   // true
-dice.sides;             // 6
-dice.roll();            // 4
-```
-
-### Static Methods
-* Use ```static``` keyword in class declarations to create a static method
-```
-class C {
-  constructor(x=1) {
-    this.x = x;
-  }
-  method1() { }
-  method1() { }
-  static description = () => { return 'This is a static method'; }
-}
-
-let str = C.description();
-str;    // 'This is a static method'
-```
-### Prototypal Inheritance with Classes
-* Every _**class**_ has a ```prototype``` property that is shared by every 
-instance of the class
-* Any properties or methods of a class’s prototype can be accessed by 
-every object instantiated by that class
-* Properties and methods can be added to a class via the class ```prototype``` property
-```
-// ex 1
-class User {
-  active = false;
-  constructor(name='', email='') {
-    this.name = name;
-    this.email = email;
-  }
-  printName = () => { return `User name is ${this.name}`; }
-}
-
-const u1 = new User('test', 'test@example.com');
-u1.name;    // 'test'
-u1.email;   // 'test@example.com'
-let name = u1.printName();
-name;       // 'User name is test'
-u1.active;  // false
-u1.active = true;
-u1.active;  // true
-
-// Prototype property is an object
-User.prototype;   // Object
-
-// Add new method via prototype property
-User.prototype.printEmail = function() { return `User email is ${this.email}` };
-u1.printEmail();   // 'User email is test@example.com'
-
-// Add new property
-User.prototype.description = 'User info';
-
-// Using an arrow function here doesn't seem to work
-User.prototype.printEmail = () => { return `User email is ${this.email}` };
-
-```
-* Use object ```constructor``` property , ```Object.getPrototypeOf()```  or 
-```__proto__``` to get object prototype
-* This works the same as if User was a _Constructor_ instead of a _Class_
-```
-// ex 1
-typeof u1.constructor;               // 'function'
-typeof u1.constructor.prototype;     // 'object'
-u1.constructor.prototype;            // { description, printEmail }
-Object.getPrototypeOf(u1);           // { description, printEmail }
-u1.__proto__;                        // { description, printEmail }
-```
-* Use ```isPrototypeOf()``` to check class instance
-```
-// ex 1
-User.prototype.isPrototypeOf(u1);  // true
-```
-
-### Public and Private Methods
-Encapsulation
-* By default, an object’s methods and properties are public
-* Methods and properties are said to be public because they can be queried
-directly and changed by assignment
-* Use variable scope to keep properties methods private inside of a class declaration
-* Use let to locally define properties that should be kept private
-* Reference [Public and Private Properties and Methods](https://javascript.info/private-protected-properties-methods)
-```
-// ex 1
-class User {
-  constructor(name='', email='') {
-    let _name = name;
-    let _email = email;
-    this.getName = () => _name;
-    this.setName = (name) => { _name = name };
-    this.getEmail = () => _email;
-    this.setEmail = (email) => { _email = email };
-  }
-  printName = () => { return `User name is ${_name}`; }
-}
-
-let u1 = new User('test', 'test@example.com');
-u1.name;      // undefined
-u1.email;     // undefined
-
-// Can't directly change private property
-u1.name = 'tester';
-u1.getName();      // "test"
-
-u1.getEmail();     // "test@example.com"
-u1.setEmail('u1@example.com');
-u1.getEmail();     // "u1@example.com"
-
-```
-### Inheritance Using Classes
-* A class can inherit from another class using the ```extends``` keyword in a 
-class declaration
-* Reference [Class Inheritance](https://javascript.info/class-inheritance)
-```
-// ex 1
-class AdminUser extends User {
-   setPriviledge(priv) {
-     this.priv = priv;
-   }
-   getPriviledge() {
-     return this.priv;
-   }
-}
-let a1 = new AdminUser('admin', 'admin@example.com');
-a1.getName();          // "admin"
-a1.getEmail();         // "admin@example.com"
-a1.setPriviledge('ADMIN');
-a1.getPriviledge();    // "ADMIN"
-```
-* Extend ```Array``` "class"
-```
-// Use rest parameters to accept any number of variables
-class myArray extends Array {
-    constructor(...args){
-        super(...args);
-    }
-    delete(i) {
-        return this.splice(i,1);
-    }
-}
-const list = new myArray(1, 2, 3);
-list.delete(1);  // [2]
-list;            // [1,3]
-```
-
-## Object Creation (Part II)
-* There are various ways to create objects
-  * One by One
-  * Factory Pattern
-  * Constructor Pattern - using ```new``` keyword
-  * Constructor - Prototype Pattern
-  * ES6 Classes
-
-### One by One
-* Use ```Object()``` constructor or Object literal ```{}```
-```
-// ex 1
-// Use Object constructor
-let p1 = new Object();
-p1.name = "Ray";
-p1.age = 53;
-p1.job = "Web Developer";
-p1.sayName = function() {
-  console.log(this.name);
-};
-p1.sayName();   // 'Ray'
-
-// Use Object Literal 
-let p2 = {
-  name: "William",
-  age: 53,
-  job: "Consultant",
-  sayName : function() {
-    alert(this.name);
-  }
-};
-```
-* Drawbacks
-  * Tedious to write and lots of code duplication
-  * Provides no encapsulation - object properties are directly accessible
-
-### Factory Pattern
-```
-// ex 1
-function createPerson(name, age, job) {
-  let o = new Object();
-  o.name = name;
-  o.age = age;
-  o.job = job;
-  o.sayName = () => console.log (this.name);
-  return o;
-}
-
-let p1 = createPerson("Ray", 53, "Web Developer");
-p1.sayName();   // 'Ray'
-typeof p1;      // "object"
-```
-* Drawbacks
-  * Provides no encapsulation
-  * Doesn't support object identification , all objects are ```Object``` type
-
-### Constructor Pattern
-```
-// ex 1
-function Person(name, age, job) {
-  // this = {} (implicitly)
-  this.name = name;
-  this.age = age;
-  this.job = job;
-
-  // drawback to this pattern is that each instance has
-  // its own separate copy of methods (functions)
-  // all instances will have a separate copy of method
-  // sayName()
-  // this is wasteful code duplication
-
-  this.sayName = () => console.log(this.name);
-  // return this; (implicitly)
-}
-
-let p1 = new Person("Ray", 53, "Web Developer");
-let p2 = new Person("Cassie", 36, "Project Manager");
-
-p1.constructor == Person  // true
-p1 instanceof Person      // true
-
-p2.constructor == Person  // true
-p2 instanceof Person      // true
-```
-* Supports object identification using ```instanceof``` operator but
-doesn't provide encapsulation
-
-### Constructor - Prototype Pattern
-* Use Object prototype to add properties and methods
-```
-// ex 1
-// create constructor
-function Person(name, age, job) {
-  this.name = name;
-  this.age = age;
-  this.job = job;
-  this.friends = ["Mike", "Juke"];
-}
-
-// add method that all instances of Person() will inherit
-Person.prototype.sayName = () => console.log(this.name);
-
-// create instances
-let p1 = new Person("Ray", 53, "Web Developer");
-let p2 = new Person("Cassie", 36, "Project Manager");
-
-// All instance reference properties (e.g. friends) are separate
-
-p1.friends.push("Smokey");
-p1.friends // "Mike, Juke, Smokey"
-p2.friends // "Mike, Juke"
-```
-* Similar to Constructor Pattern in that it supports object identification
-using but still doesn't provide encapsulation
-
-### Polymorphism
-* Polymorphism means that different objects can have the same method, 
-but implement it in different ways
 
 # AJAX
 * AJAX is an acronym for _**Asynchronous JavaScript and XML**_
