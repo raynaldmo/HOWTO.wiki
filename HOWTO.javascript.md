@@ -3985,11 +3985,15 @@ let user = {
     console.log(`login user ${this.name}`);
   }
 }
+console.log(user.constructor == Object); // true
 
 function adminUser(){ this.isAdmin = true; };
 adminUser.prototype = user;
 
 let admin = new adminUser();
+console.log(admin.constructor == Object); // true
+console.log(admin.constructor == adminUser); // false
+
 admin.name = 'admin';
 console.log(admin.isAdmin); // true
 admin.login(); // "login user admin"
