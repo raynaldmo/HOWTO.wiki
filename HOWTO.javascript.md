@@ -3973,65 +3973,87 @@ admin.login();  // 'login ADMIN user admin'
 ```
 
 ### Constructor Prototype
-* Objects can be created using a Constructor function
+* Every Constructor has a ```prototype``` property
+* Basic inheritance can be accomplished using a constructor's ```protytype``` property - ```F.prototype```
 ```
 // ex 1
-let o = Object({x: 1, s: 'string', f: function() {return this.s} });
+let user = {
+  name: "",
+  status: false,
+  login() {
+    console.log(`login user ${this.name}`);
+  }
+}
 
-// ex 2
+function adminUser(){ this.isAdmin = true; };
+adminUser.prototype = user;
+
+let admin = new adminUser();
+admin.name = 'admin';
+console.log(admin.isAdmin); // true
+admin.login(); // "login user admin"
+```
+### Prototype Chaining
+```
+// ex 1
 function User(name) {
   this.name = name;
   this.status = false;
-  login = () => console.log(`login user ${this.name}`);
+  this.login = () => console.log(`login user ${this.name}`);
 }
 let u1 = new User('Ray');
-```
+u1.login(); // 'login user Ray'
 
-* Every Constructor has a ```prototype``` property
-* Basic inheritance can be accomplished using a constructor's ```protytype``` property
-```
-// ex 1a
+function adminUser(){ this.isAdmin = true; };
+// Inherit from User by setting adminUser prototype property
+// This is called Prototype Chaining
+adminUser.prototype = new User('admin');
+
+let u2 = new adminUser('admin');
+u2.login(); // 'login user admin'
+console.log(u2.isAdmin); // true
+
+// ex 2
 function SuperType(str) {
   this.str = str;
   this.colors = ["red", "blue", "green"];
   this.superPrint = () => console.log(this.str);
 }
 
-// Properties / methods can be added this way too
-SuperType.prototype.print = function() {
-  console.log(this.str);
-};
+let sup = new SuperType('I am super');
+sup.constructor === SuperType; // true
+sup.superPrint();              // 'I am super'
+
+// Properties / methods can be added via prototype object
+SuperType.prototype.print = function() { console.log(this.str);};
+sup.print();  // 'I am super'
 
 // Create SubType object
 function SubType(str) {
   this.str = str;
 }
-```
-* Inherit from SuperType by setting  _Subtype_ ```prototype``` property
-* This is called _**Prototype Chaining**_
-```
-// ex 1b
-SubType.prototype = new SuperType();
+
+// Inherit from SuperType by setting  Subtype prototype property
+// This is called Prototype Chaining
+SubType.prototype = new SuperType(); // SubType.prototype = SuperType - won't work
+let sub = new SubType('I am sub');
+sub.constructor === SubType;  // true
+
+sub.print();  // 'I am sub'
 
 // Add methods for all SubType objects
 SubType.prototype.subPrint = function() {
   console.log(this.str);
 };
 
+sub.subPrint();               // 'I am sub'
 SubType.prototype.print = function () {
-  console.log(this.str);
+  console.log('Subtype: ', this.str);
 };
 
-let sup = new SuperType('I am super');
-sup.superPrint();              // 'I am super'
-sup.print();                   // 'I am super'
-sup.constructor === SuperType; // true
+sub.print();  // 'Subtype: I am sub'
+sub.print.call(sup);  // 'Subtype: I am super'
 
-let sub = new SubType('I am sub');
-sub.subPrint();               // 'I am sub'
-sub.print();                  // 'I am sub'
-sub.print.call(sup);          // 'I am super'
-sub.constructor === SubType;  // true
 ```
 
 ### Constructor Stealing
