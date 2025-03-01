@@ -4002,16 +4002,23 @@ function User(name) {
   this.login = () => console.log(`login user ${this.name}`);
 }
 let u1 = new User('Ray');
+console.log(u1.constructor === User); // true
 u1.login(); // 'login user Ray'
 
 function adminUser(){ this.isAdmin = true; };
+
 // Inherit from User by setting adminUser prototype property
 // This is called Prototype Chaining
 adminUser.prototype = new User('admin');
 
 let u2 = new adminUser('admin');
+console.log(u2.constructor === adminUser); // false
+console.log(u2.constructor === User); // true
 u2.login(); // 'login user admin'
 console.log(u2.isAdmin); // true
+
+let u3 = new u1.constructor('Cree');
+u3.login(); // 'login user Cree'
 
 // ex 2
 function SuperType(str) {
