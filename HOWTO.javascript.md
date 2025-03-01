@@ -2721,7 +2721,17 @@ corresponding prototype object
   * o inherits properties and methods from ```Object.prototype```
   * a inherits properties and methods from ```Array.prototype``` and ```Object.prototype```
   * d inherits properties and methods from ```Date.prototype``` and ```Object.prototype```
+* Custom Object
+```
+function User(name) {
+  this.name = name;
+  this.isAdmin = false;
+}
 
+let user = new User("Ray");
+console.log(user.name); // "Ray"
+console.log(user.isAdmin); // false
+```
 ### Use ```Object.create()```
 ```
 // ex 1
