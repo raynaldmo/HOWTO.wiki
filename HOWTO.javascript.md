@@ -3974,6 +3974,7 @@ admin.login();  // 'login ADMIN user admin'
 
 ### Constructor Prototype
 * Every Constructor has a ```prototype``` property
+* Also recall that every object has a ```constructor``` property that points to the constructor (function) that created it
 * Basic inheritance can be accomplished using a constructor's ```protytype``` property - ```F.prototype```
 ```
 // ex 1
