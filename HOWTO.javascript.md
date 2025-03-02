@@ -1337,7 +1337,9 @@ obj.f();    // 200
 ### As a Constructor using ```new```
 ```
 function F(first_name, last_name) {
+  // "this" object is implicitly created with "new"
   this.name = `${first_name} ${last_name}`;
+  // return "this" object (implicitly)
 }
 
 let obj = new F('Sam', 'Smith');
