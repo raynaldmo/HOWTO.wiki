@@ -2860,6 +2860,12 @@ u1.constructor.prototype             // { constructor: ƒ User(name), __proto__:
 Object.getPrototypeOf(u1);           // ""
 u1.__proto__;                        // ""
 ```
+* Copy Object with ```Object.create()```
+```
+// ex 1
+let u2 = Object.create(Object.getPrototypeOf(u1), Object.getOwnPropertyDescriptors(u1));
+
+```
 * Use ```isPrototypeOf()``` or ```instanceof``` to check object instance
 ```
 // ex 1
