@@ -3997,18 +3997,28 @@ let user = {
     console.log(`login user ${this.name}`);
   }
 }
-console.log(user.constructor == Object); // true
+console.log(user.constructor); //  function Object() {[native code] }
+console.log(typeof user.constructor); // "function"
+console.log(user.constructor === Object); // true
 
 function adminUser(){ this.isAdmin = true; };
+
+console.log(adminUser.prototype); // "[object Object]" - empty {} 
+console.log(typeof adminUser.prototype); // "object"
+
 adminUser.prototype = user;
+console.log(adminUser.prototype); // "[object Object]" - user object
 
 let admin = new adminUser();
-console.log(admin.constructor == Object); // true
-console.log(admin.constructor == adminUser); // false
+console.log(admin.constructor);     // function Object() {[native code] }
+console.log(typeof admin.constructor);  // "function"
+console.log(admin.constructor == Object); // true, because of adminUser.prototype = user
+
+console.log(admin.constructor == adminUser); // false, because of adminUser.prototype = user
 
 admin.name = 'admin';
-console.log(admin.isAdmin); // true
-admin.login(); // "login user admin"
+console.log(admin.isAdmin);
+admin.login();
 ```
 ### Prototype Chaining
 ```
