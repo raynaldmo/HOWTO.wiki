@@ -254,6 +254,12 @@
 ```
 * _**Margins**_ create extra space _**around**_ an element
 * _**Padding**_ creates extra space _**within**_ an element
+## Unicode Characters in HTML
+* Unicode characters can be used to display various symbols and icons directly within HTML, offering a 
+lightweight alternative to image-based icons or icon fonts
+* See [HTML UTF-8 Symbols](https://www.w3schools.com/charsets/ref_utf_symbols_intro.asp)
+* On Mac CTL-CMD-Space will bring up the Symbol popover - from there you can select the symbol  
+instead of manually typing the Unicode hex code
 
 ## HTML Element Attributes
 * HTML elememt attributes provide additional information about HTML elements
