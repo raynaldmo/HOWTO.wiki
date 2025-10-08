@@ -16,7 +16,7 @@
 ## Developer Roadmap
 * Learn Shopify Liquid
   * Start with [Shopify Liquid](https://shopify.github.io/liquid/)
-  * Then use [Liquid Reference](https://shopify.dev/docs.api/liquid)
+  * Then use [Liquid Reference](https://shopify.dev/docs/api/liquid)
 
 
 ## Development Store
