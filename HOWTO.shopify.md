@@ -13,6 +13,12 @@
 ## Liquid
 ``{{unless}}`` - ask yourself if the expression is _**false**_
 
+## Developer Roadmap
+* Learn Shopify Liquid
+  * [Shopify Liquid](https://shopify.github.io/liquid/)
+  * [Liquid Reference](https://shopify.dev/docs.api/liquid)
+
+
 ## Development Store
 
 * [Simple Sample Data](https://apps.shopify.com/simple-sample-data?st_source=autocomplete&surface_detail=autocomplete_apps)
