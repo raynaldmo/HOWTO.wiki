@@ -11,7 +11,7 @@
 ## Code Resources
 * [Code That Converts](https://www.codethatconverts.com/)
 ## Liquid
-``{{unless}}`` - ask yourself if the expression is _**false**_
+``{{unless}}`` - Is the expression _**false**_, if so code block will be executed
 
 ## Developer Roadmap
 * Learn Shopify Liquid
