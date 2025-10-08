@@ -12,3 +12,7 @@
 * [Code That Converts](https://www.codethatconverts.com/)
 ## Liquid
 ``{{unless}}`` - ask yourself if the expression is _**false**_
+
+## Development Store
+
+* [Simple Sample Data](https://apps.shopify.com/simple-sample-data?st_source=autocomplete&surface_detail=autocomplete_apps)
