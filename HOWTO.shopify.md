@@ -11,7 +11,9 @@
 ## Code Resources
 * [Code That Converts](https://www.codethatconverts.com/)
 ## Liquid
-``{{unless}}`` - Is the expression _**false**_, if so code block will be executed
+```{% unless %}```
+  * Opposite of ```{% if %}```
+  * Is the expression _**false**_, if so code block will be executed
 
 ## Developer Roadmap
 * Learn Shopify Liquid
