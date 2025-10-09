@@ -16,7 +16,7 @@
   * Opposite of ```{% if %}```
   * Is the expression _**false**_, if so code block will be executed
 
-## Theme Development Roadmap
+## Theme Development
 * Learn Shopify Liquid
   * Start with [Shopify Liquid](https://shopify.github.io/liquid/)
   * Use [Liquid Reference](https://shopify.dev/docs/api/liquid) as a reference
