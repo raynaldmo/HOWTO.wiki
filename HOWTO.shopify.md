@@ -32,7 +32,7 @@
   * Run ```shopify theme push --unpublished``` - Uploads theme to target store / site as an unpublished theme
   * Make local changes to theme
   * Run ```shopify theme push``` to upload changes to target store
- 
+  * Go to store admin - Check that theme was uploaded
  
 * [Customize a Theme](https://shopify.dev/docs/storefronts/themes/getting-started/customize) 
 
