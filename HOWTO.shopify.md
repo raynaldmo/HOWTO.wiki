@@ -15,10 +15,16 @@
   * Opposite of ```{% if %}```
   * Is the expression _**false**_, if so code block will be executed
 
-## Developer Roadmap
+## Theme Development Roadmap
 * Learn Shopify Liquid
   * Start with [Shopify Liquid](https://shopify.github.io/liquid/)
   * Use [Liquid Reference](https://shopify.dev/docs/api/liquid) as a reference
+* [Build a New Theme](https://shopify.dev/docs/storefronts/themes/getting-started/create)
+  * Create Development store
+    * Note: 10-9-25 - Workflow for creating development store has changed. Development stores are now
+      created in Dev Dashboard. By default, Horizon theme is installed.
+  
+* [Customize a Theme](https://shopify.dev/docs/storefronts/themes/getting-started/customize) 
 
 
 ## Development Store
