@@ -27,7 +27,7 @@
   * run ```shopify theme init``` - Creates skeleton / starter theme files
   * Create ```shopify.theme.toml``` file - sets environment variables for target store and other information
   * Run ```shopify theme dev``` - Sets up local development site (http://127.0.0.1:9292)
-    Need to specify target store (usually development store)
+    * Need to specify target store (usually development store)
   * ```shopify theme info``` - Displays information about theme environment
   * Run ```shopify theme push --unpublished``` - Uploads theme to target store / site as an unpublished theme
   * Make local changes to theme
