@@ -24,7 +24,8 @@
   * Create Development store
     * Note: 10-9-25 - Workflow for creating development store has changed. Development stores are now
       created in Dev Dashboard. By default, Horizon theme is installed.
-  * run ```shopify theme init``` - Creates skeleton / starter theme files
+  * run ```shopify theme init``` - Installs [Shopify Skeleton theme](https://github.com/Shopify/skeleton-theme) 
+    * TODO: Try [Taillour](https://taillourtheme.com/)
   * Create ```shopify.theme.toml``` file - sets environment variables for target store and other information
   * Run ```shopify theme dev``` - Sets up local development site (http://127.0.0.1:9292)
     * Need to specify target store (usually development store)
