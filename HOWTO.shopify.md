@@ -21,9 +21,10 @@
   * Start with [Shopify Liquid](https://shopify.github.io/liquid/)
   * Use [Liquid Reference](https://shopify.dev/docs/api/liquid) as a reference
 * [Build a New Theme](https://shopify.dev/docs/storefronts/themes/getting-started/create)
-  * Create Development store
+  * Create Development store (use partners account)
     * Note: 10-9-25 - Workflow for creating development store has changed. Development stores are now
       created in Dev Dashboard. By default, Horizon theme is installed.
+  * Use [Simple Sample Data](https://apps.shopify.com/simple-sample-data?st_source=autocomplete&surface_detail=autocomplete_apps) to generate sample products and collections
   * run ```shopify theme init``` - Installs [Shopify Skeleton theme](https://github.com/Shopify/skeleton-theme) 
     * TODO: Try [Taillour](https://taillourtheme.com/)
   * Create ```shopify.theme.toml``` file - sets environment variables for target store and other information
@@ -36,8 +37,3 @@
   * Go to store admin - Check that theme was uploaded
  
 * [Customize a Theme](https://shopify.dev/docs/storefronts/themes/getting-started/customize) 
-
-
-## Development Store
-
-* [Simple Sample Data](https://apps.shopify.com/simple-sample-data?st_source=autocomplete&surface_detail=autocomplete_apps)
