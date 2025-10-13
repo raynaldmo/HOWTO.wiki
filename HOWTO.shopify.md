@@ -24,7 +24,7 @@
   * Create Development store (use partners account)
     * Note: 10-9-25 - Workflow for creating development store has changed. Development stores are now
       created in Dev Dashboard. By default, Horizon theme is installed.
-  * Use [Simple Sample Data](https://apps.shopify.com/simple-sample-data?st_source=autocomplete&surface_detail=autocomplete_apps) to generate sample products and collections
+    * Use [Simple Sample Data](https://apps.shopify.com/simple-sample-data?st_source=autocomplete&surface_detail=autocomplete_apps) to generate sample products and collections
   * run ```shopify theme init``` - Installs [Shopify Skeleton theme](https://github.com/Shopify/skeleton-theme) 
     * TODO: Try [Taillour](https://taillourtheme.com/)
   * Create ```shopify.theme.toml``` file - sets environment variables for target store and other information
