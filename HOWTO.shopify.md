@@ -2,8 +2,6 @@
 * [Shopify Partners](https://partners.shopify.com/)
 * [Shopify Academy](https://academy.shopify.com)
 * [Shopify Developer Documentation](https://shopify.dev)
-* [Shopify Liquid](https://shopify.github.io/liquid/)
-* [Shopify Liquid Cheat Sheet](https://www.shopify.com/partners/shopify-cheat-sheet)
 * [Shopify CLI](https://shopify.dev/docs/api/shopify-cli)
 * [Setting Up A Local Environment For Shopify Theme Development](https://dev.to/quratulaiinn/setting-up-a-local-environment-for-shopify-theme-development-2ema)
 * [Video | How to use JSON Templates with Shopify Themes](https://youtu.be/bbd8zLhtONA?si=qps8C9NKNRyFUrAp)
@@ -19,7 +17,7 @@
 ## Theme Development
 * Learn Shopify Liquid
   * Start with [Shopify Liquid](https://shopify.github.io/liquid/)
-  * Use [Liquid Reference](https://shopify.dev/docs/api/liquid) as a reference
+  * Then use [Liquid Reference](https://shopify.dev/docs/api/liquid) and [Shopify Liquid Cheat Sheet](https://www.shopify.com/partners/shopify-cheat-sheet)
 * [Build a New Theme](https://shopify.dev/docs/storefronts/themes/getting-started/create)
   * Create Development store (use partners account)
     * Note: 10-9-25 - Workflow for creating development store has changed. Development stores are now
