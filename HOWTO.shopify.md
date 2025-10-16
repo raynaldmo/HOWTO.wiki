@@ -10,8 +10,8 @@
 ## Code Resources
 * [Code That Converts](https://www.codethatconverts.com/)
 ## Liquid
-* [How to test for empty variables in Liquid](https://www.ditig.com/how-to-test-for-empty-variables-in-liquid#:~:text=The%20blank%20operator%20checks%20whether%20a%20variable,useful%20for%20handling%20strings%2C%20arrays%2C%20and%20objects.)
-```{% unless %}```
+* [How to test for empty variables in Liquid](https://www.ditig.com/how-to-test-for-empty-variables-in-liquid#:~:text=The%20blank%20operator%20checks%20whether%20a%20variable,useful%20for%20handling%20strings%2C%20arrays%2C%20and%20objects.)  
+* ```{% unless %}```
   * Opposite of ```{% if %}```
   * Is the expression _**false**_, if so code block will be executed
 
