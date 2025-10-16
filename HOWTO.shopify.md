@@ -42,6 +42,19 @@ this emptiness depends on the specific context and the expected type of value.
 {% if page == empty %}
   <!-- The page object is empty -->
 {% endif %}
+
+{% if var == empty %}    
+  var is empty
+{% else  %}
+  var is not empty  // suprisingly 'var is not empty' is printed even though var is not defined
+{% endif %}
+
+{% assign var = "" | split: "," %} // create empty array
+{% if var == empty %}
+  var is empty     // prints 'var is empty'
+{% else  %}
+  var is not empty
+{% endif %}
 ```
 * Combining conditions for robustness:
   For the most robust check, especially when dealing with potentially varied inputs, you can combine these conditions.
@@ -52,6 +65,7 @@ this emptiness depends on the specific context and the expected type of value.
   <!-- my_variable is empty, nil, or undefined -->
 {% endif %}
 ```
+* Exa
 * In summary:
   * Use blank for a general check across various data types
   * Use nil to specifically check for undefined or unassigned variables
