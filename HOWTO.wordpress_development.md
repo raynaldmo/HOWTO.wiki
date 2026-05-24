@@ -53,19 +53,11 @@
 
 # Resources
 * [The Tao of WordPress](https://wp-tao.com/)
-* [WordPress Developer Resources ](https://developer.wordpress.org/)
 * [How not to be depressed when working with WordPress](https://devops-life.com/blog/2019/04/10/state-of-wordpress-in-2019/)
 * [Tools for modern WordPress development](https://roots.io/)
-* [Timber - Twig for WordPress](https://wordpress.org/plugins/timber-library/#description)
-* [WPShout - WordPress Development](https://wpshout.com/)
-* [How to Use Git for WordPress Development](https://premium.wpmudev.org/blog/git-for-wordpress-development/)
-* [Keeping WordPress Under Version Control with Git](https://stevegrunwell.com/blog/keeping-wordpress-under-version-control-with-git/)
 * [No More Cowboy Coding: Improving Your WordPress Workflow](https://premium.wpmudev.org/blog/improve-wordpress-development-workflow-local-server/#)
 * [CodeKit - Dozens of modern web development tools in one easy-to-use app.](https://codekitapp.com/)
-* [WordPress Stack Exchange](https://wordpress.stackexchange.com/)
-* [WordPress Codex](https://codex.wordpress.org/)
 * [WordPress Local Development Without the Uploads Directory](https://markjaquith.com/2020/05/wordpress-local-dev-without-uploads/)
-* [The Ultimate Guide to Migrating from Drupal to WordPress](https://toolset.com/documentation/programmer-reference/guide-drupal-developers-switching-wordpress/#chapter-12-costs-of-using-drupal-vs-wordpress)
 
 # WordPress vs Drupal
 * [Cross-Pollination between Drupal and WordPress](https://www.lullabot.com/articles/cross-pollination-between-drupal-and-wordpress)
@@ -102,19 +94,24 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 # WordPress Development
 ## Resources
 * [Make WordPress](https://make.wordpress.org/)
+* [WPShout - WordPress Development](https://wpshout.com/)
 * [Codex - Developer Documentation](https://codex.wordpress.org/Developer_Documentation)
-* [Codex - WordPress APIs](https://codex.wordpress.org/WordPress_API%27s)
 * [Developer Resources](https://developer.wordpress.org/)
 * [https://wordpress.stackexchange.com/questions/71406/is-there-a-flowchart-for-wordpress-loading-sequence](https://wordpress.stackexchange.com/questions/71406/is-there-a-flowchart-for-wordpress-loading-sequence)
 * [WordPress Internals: Loading Sequence](https://www.mikeinmonospace.com/wordpress-internals-loading-sequence/)
 * [GenerateWP - Code Generation](https://generatewp.com/)
 * [WordPress Query Cheatsheet](https://gist.github.com/arafatjamil01/647fd9d7fa77c1f34259c4c19c109c25)
 
+## GIT
+* [How to Use Git for WordPress Development](https://premium.wpmudev.org/blog/git-for-wordpress-development/)
+* [Keeping WordPress Under Version Control with Git](https://stevegrunwell.com/blog/keeping-wordpress-under-version-control-with-git/)
+
 # WordPress Theme Development
 ## Resources
 * [Theme Handbook](https://developer.wordpress.org/themes/)
 * [VISUALIZE THE WORDPRESS TEMPLATE HIERARCHY](https://wphierarchy.com/)
 * [underscores - Starter Theme](https://underscores.me/)
+* [Timber - Twig for WordPress](https://wordpress.org/plugins/timber-library/#description)
 * [What Template Am I Using - Plugin](https://wordpress.org/plugins/what-template-am-i-using/)
 * [Designing Themes for Public Release](https://codex.wordpress.org/Designing_Themes_for_Public_Release)
 
