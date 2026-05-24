@@ -127,7 +127,7 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [https://wordpress.stackexchange.com/questions/71406/is-there-a-flowchart-for-wordpress-loading-sequence](https://wordpress.stackexchange.com/questions/71406/is-there-a-flowchart-for-wordpress-loading-sequence)
 * [WordPress Internals: Loading Sequence](https://www.mikeinmonospace.com/wordpress-internals-loading-sequence/)
 * [GenerateWP - Code Generation](https://generatewp.com/)
-* [[WordPress Query Cheatsheet](https://gist.github.com/arafatjamil01/647fd9d7fa77c1f34259c4c19c109c25)
+* [WordPress Query Cheatsheet](https://gist.github.com/arafatjamil01/647fd9d7fa77c1f34259c4c19c109c25)
 
 # WordPress Theme Development
 ## Resources
