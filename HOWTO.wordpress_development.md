@@ -1,5 +1,3 @@
- 
-   * [Jobs](#jobs)  
    * [Resources](#resources)  
    * [WordPress Development Course List](#wordpress-development-course-list)  
    * [WordPress vs Drupal](#wordpress-vs-drupal)  
@@ -53,8 +51,6 @@
       * [Plugin Internationalization](#plugin-internationalization)  
       * [Plugin Development Outline](#plugin-development-outline)  
 
-# Jobs
-* [Remote Leads](https://remoteleads.io/)
 # Resources
 * [The Tao of WordPress](https://wp-tao.com/)
 * [WordPress Developer Resources ](https://developer.wordpress.org/)
@@ -70,16 +66,6 @@
 * [WordPress Codex](https://codex.wordpress.org/)
 * [WordPress Local Development Without the Uploads Directory](https://markjaquith.com/2020/05/wordpress-local-dev-without-uploads/)
 * [The Ultimate Guide to Migrating from Drupal to WordPress](https://toolset.com/documentation/programmer-reference/guide-drupal-developers-switching-wordpress/#chapter-12-costs-of-using-drupal-vs-wordpress)
-
-# WordPress Development Course List
-* [OSTraining WordPress Theme Courses](https://www.ostraining.com/wordpress-classes/themes/)
-* [OSTraining WordPress Development Classes](https://www.ostraining.com/wordpress-classes/plugin-development/)
-* [Become a WordPress Advanced Developer](https://www.lynda.com/learning-paths/Web/become-an-advanced-wordpress-developer)
-* [WordPress Development Quick Start Guide](https://www.packtpub.com/application-development/wordpress-development-quick-start-guide)
-* [WordPress Web Application Development](https://www.packtpub.com/application-development/wordpress-web-application-development-third-edition)
-* [Lynda.com - WordPress Building Themes from Scratch Using Underscores](https://www.lynda.com/WordPress-tutorials/Welcome/491704/582699-4.html)  
-* [JavaScript for WordPress](https://frontendmasters.com/courses/javascript-wordpress/)
-* [WordPress 5 Theme Development](https://subscription.packtpub.com/video/web_development/9781839217203/p1/video1_1/introduction)
 
 # WordPress vs Drupal
 * [Cross-Pollination between Drupal and WordPress](https://www.lullabot.com/articles/cross-pollination-between-drupal-and-wordpress)
