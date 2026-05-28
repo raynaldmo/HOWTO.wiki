@@ -23,8 +23,12 @@ source ~/.bash_profile
 * Install latest version of Node
 ```bash
 nvm install node
-node -v
-npm -v
+node --version
+```
+* Install latest version of npm
+```bash
+npm install -g npm@latest
+npm --version
 ```
 ## Gulp
 * [Gulp 4 tutorial for beginners (Sass and JS workflow)](https://coder-coder.com/gulp-4-walk-through/)
