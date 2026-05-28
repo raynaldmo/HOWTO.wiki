@@ -102,6 +102,7 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 * [GenerateWP - Code Generation](https://generatewp.com/)
 * [WordPress Query Cheatsheet](https://gist.github.com/arafatjamil01/647fd9d7fa77c1f34259c4c19c109c25)
 * [ACF | Advanced Custom Fields](https://www.advancedcustomfields.com/resources/)
+* [wp-scripts](https://developer.wordpress.org/block-editor/getting-started/devenv/get-started-with-wp-scripts/)
 
 ## GIT
 * [How to Use Git for WordPress Development](https://premium.wpmudev.org/blog/git-for-wordpress-development/)
