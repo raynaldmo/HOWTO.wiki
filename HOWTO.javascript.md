@@ -5524,7 +5524,8 @@ function highlight(event){
 
 ### Keyboard Events
 * Three events that occur when a user presses a key are -
-* ```keydown``` , ```keypress``` and ```keyup``` 
+* ```keydown``` and ```keyup``` 
+* ```keypress``` _**is now deprecated**_
 
 ### Touch Events
 * ```touchstart```, ```touchend```, ```touchmove```, ```touchcenter```, ```touchleave```
