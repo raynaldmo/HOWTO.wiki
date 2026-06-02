@@ -632,7 +632,7 @@ While they always will be in WordPress (for backward compatibility), blocks or w
 ## HTTP API
 
 ## REST API
-
+* [REST API Handbook](https://developer.wordpress.org/rest-api/)
 ## WP-Cron
 
 ## Plugin Internationalization
