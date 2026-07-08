@@ -348,6 +348,15 @@ get_footer();
 
 # WordPress JavaScript
 * [Streamlining WordPress Development with wp-scripts](https://dev.to/muhammadmedhat/streamlining-wordpress-development-with-wp-scripts-d1d)
+* ```@wordpress/scripts``` is the official WordPress development toolkit for building JavaScript-based 
+WordPress projects. It provides a preconfigured build system so you don't have to manually set up  
+tools like Webpack, Babel, ESLint, Jest, or PostCSS  
+It is most commonly used when developing:
+* Gutenberg blocks
+* Block plugins
+* Block themes
+* JavaScript-heavy WordPress plugins
+
 # WordPress Plugin Development
 ## Resources
 * [Lynda.com - WordPress Plugin Development](https://www.lynda.com/WordPress-tutorials/WordPress-Plugin-Development/618731-2.html)
