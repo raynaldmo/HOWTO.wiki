@@ -157,7 +157,7 @@ for a particular page
 ### Template Tags
 * [Template Tags](https://developer.wordpress.org/themes/basics/template-tags/)
 * [List of Template Tags](https://developer.wordpress.org/themes/references/list-of-template-tags/)
-* Template tags are PHP functions and used within themes to retrieve content from the site  
+* Template tags are _**PHP functions**_ and used within themes to retrieve content from the site  
 database
 * Template tags files are in the ```wp-includes``` directory and have suffix ```-template.php```
 * Themes can also create an unlimited number of custom template tags/functions
@@ -346,6 +346,8 @@ get_footer();
 * [Handling Form Submissions in WordPress](https://wpmudev.com/blog/handling-form-submissions/)
 * [WPForms Developer Documentation ](https://wpforms.com/developers)
 
+# WordPress JavaScript
+* [Streamlining WordPress Development with wp-scripts](https://dev.to/muhammadmedhat/streamlining-wordpress-development-with-wp-scripts-d1d)
 # WordPress Plugin Development
 ## Resources
 * [Lynda.com - WordPress Plugin Development](https://www.lynda.com/WordPress-tutorials/WordPress-Plugin-Development/618731-2.html)
