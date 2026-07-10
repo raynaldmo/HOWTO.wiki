@@ -665,6 +665,11 @@ While they always will be in WordPress (for backward compatibility), blocks or w
 * Posts - ```wp-json/wp/v2/posts```
 * Pages - ```wp-json/wp/v2/pages```
 * Custom event post type - ```wp-json/wp/v2/event```
+### Types of HTTP Requests
+* GET (read / retrieve)
+* POST (send / update)
+* DELETE
+
 
 ## WP-Cron
 
