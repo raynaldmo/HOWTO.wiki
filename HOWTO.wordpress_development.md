@@ -285,7 +285,6 @@ get_header();
 get_footer();
 
 ```
-
 ## WordPress Post Types
 * [Post Types](https://developer.wordpress.org/themes/basics/post-types/)
 * [Custom Post Types](https://developer.wordpress.org/plugins/post-types/)
@@ -298,6 +297,24 @@ get_footer();
   * Revision ```(Post Type: ‘revision’)```
   * Navigation menu ```(Post Type: ‘nav_menu_item’)```
 * Use ```register_post_type()``` to create custom post types
+
+## WP_Query
+* ```WP_Query()``` is the primary class WordPress uses to retrieve posts from the database
+```
+// Example: Retrieve event post content
+$query = new WP_Query([
+    'post_type' => 'event',
+]);
+
+if ($query->have_posts()) {
+    while ($query->have_posts()) {
+        $query->the_post();
+        the_title(); // automatically refers to the current post type - no post id needed
+        the_content(); // ditto
+    }
+}
+wp_reset_postdata(); // reset global $post variable to main query
+```
 
 ### Custom Post Type Plugins
 * [Custom Post Type UI](https://wordpress.org/plugins/custom-post-type-ui/)
