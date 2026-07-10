@@ -661,6 +661,11 @@ While they always will be in WordPress (for backward compatibility), blocks or w
 
 ## REST API
 * [REST API Handbook](https://developer.wordpress.org/rest-api/)
+* Top level endpoint / route  - ```wp-json/wp/v2/```
+* Posts - ```wp-json/wp/v2/posts```
+* Pages - ```wp-json/wp/v2/pages```
+* Custom event post type - ```wp-json/wp/v2/event```
+
 ## WP-Cron
 
 ## Plugin Internationalization
