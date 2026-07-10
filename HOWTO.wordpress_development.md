@@ -285,6 +285,21 @@ get_header();
 get_footer();
 
 ```
+## Adding JavaScript and CSS
+* Use the following functions to add JavaScript and CSS
+  * ```wp_enqueue_script()``` - Add JavaScript file(s)
+  * ```wp_add_inline_script()``` - Add inline JavaScript
+  * ```wp_enqueue_style()``` - Add CSS file(s)
+  * ```wp_add_inline_style()``` - Add inline CSS
+
+* Action Hooks
+  * ```wp_enqueue_scripts``` - Enqueue JavaScript and CSS on public facing pages
+  * ```admin_enqueue_scripts``` - Enqueue JavaScript and CSS on admin pages
+  * ```login_enqueue_scripts``` - - Enqueue JavaScript and CSS on login page
+* Also can use
+  * ```wp_register_script()```
+  * ```wp_register_style()```
+
 ## WordPress Post Types
 * [Post Types](https://developer.wordpress.org/themes/basics/post-types/)
 * [Custom Post Types](https://developer.wordpress.org/plugins/post-types/)
@@ -298,7 +313,7 @@ get_footer();
   * Navigation menu ```(Post Type: ‘nav_menu_item’)```
 * Use ```register_post_type()``` to create custom post types
 
-## WP_Query
+## WP_Query()
 * ```WP_Query()``` is the primary class WordPress uses to retrieve posts from the database
 ```
 // Example: Retrieve event post content
@@ -625,21 +640,6 @@ While they always will be in WordPress (for backward compatibility), blocks or w
 
 ## Managing Users and Roles
 * [Users](https://developer.wordpress.org/plugins/users/)
-
-## Working with JavaScript and CSS
-* Use the following functions to add JavaScript and CSS from plugins
-  * ```wp_enqueue_script()``` - Add JavaScript file(s)
-  * ```wp_add_inline_script()``` - Add inline JavaScript
-  * ```wp_enqueue_style()``` - Add CSS file(s)
-  * ```wp_add_inline_style()``` - Add inline CSS
-
-* Action Hooks
-  * ```wp_enqueue_scripts``` - Enqueue JavaScript and CSS on public facing pages
-  * ```admin_enqueue_scripts``` - Enqueue JavaScript and CSS on admin pages
-  * ```login_enqueue_scripts``` - - Enqueue JavaScript and CSS on login page
-* Also can use
-  * ```wp_register_script()```
-  * ```wp_register_style()```
 
 ## Options API
 * [Options API](https://codex.wordpress.org/Options_API)
