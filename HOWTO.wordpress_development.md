@@ -697,12 +697,23 @@ While they always will be in WordPress (for backward compatibility), blocks or w
 
 ## HTTP API
 
-## REST API
+## WordPress REST API
 * [REST API Handbook](https://developer.wordpress.org/rest-api/)
+* The way to access posts from a JavaScript application (internal or external to WP site) is through the 
+ WordPress REST API. It supports standard posts, pages, and custom post types
 * Top level endpoint / route  - ```wp-json/wp/v2/```
 * Posts - ```wp-json/wp/v2/posts```
 * Pages - ```wp-json/wp/v2/pages```
 * Custom event post type - ```wp-json/wp/v2/event```
+```
+// Example 1
+fetch('/wp-json/wp/v2/posts')
+  .then(response => response.json())
+  .then(posts => {
+    console.log(posts);
+  });
+```
+
 ### Types of HTTP Requests
 * GET (read / retrieve)
 * POST (send / update)
