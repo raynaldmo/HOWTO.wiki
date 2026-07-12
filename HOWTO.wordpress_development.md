@@ -98,6 +98,10 @@
 * [5 things a WordPress developer should know about Drupal](https://www.fuseinteractive.ca/blog/5-things-wordpress-developer-should-know-about-drupal)
 * [The Ultimate Guide to Migrating from Drupal to WordPress](https://toolset.com/documentation/programmer-reference/guide-drupal-developers-switching-wordpress/)
 
+# WordPress Site Building
+## Roles & Capabilities
+[Roles and Capabilities](https://wordpress.org/documentation/article/roles-and-capabilities/)
+
 # Development Environment & Tools
 ## Local By Flywheel
 ###  Database
