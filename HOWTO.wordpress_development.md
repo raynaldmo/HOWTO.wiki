@@ -504,6 +504,8 @@ wp_unschedule_event( $timestamp, 'sfs_cron_cache' );
 
 ## Action and Filter Hooks
 * [Hooks](https://developer.wordpress.org/plugins/hooks/)
+* [Action Reference](https://developer.wordpress.org/apis/hooks/action-reference/)
+* [Filter Reference](https://developer.wordpress.org/apis/hooks/filter-reference/)
 * [Code Reference - Hooks](https://developer.wordpress.org/reference/hooks/)
 * [A Quick (and in-Depth) Guide to WordPress Hooks](https://wpmudev.com/blog/wordpress-hooks/)
 * [Where Should You Put WordPress Hooks?](https://torquemag.io/2017/06/put-wordpress-hooks-question-finally-answered/)
