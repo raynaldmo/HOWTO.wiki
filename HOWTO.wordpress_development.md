@@ -431,7 +431,6 @@ It is most commonly used when developing:
 ## Resources
 * [Plugin Handbook](https://developer.wordpress.org/plugins/)
 * [WordPress Core Code Reference](https://developer.wordpress.org/reference/)
-* [Plugin Best Practices](https://developer.wordpress.org/plugins/plugin-basics/best-practices/)
 
 ## Plugin Overview
 * Plugins extend the core functionality of WordPress
