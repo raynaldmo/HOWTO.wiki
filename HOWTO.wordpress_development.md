@@ -429,12 +429,9 @@ It is most commonly used when developing:
 
 # WordPress Plugin Development
 ## Resources
-* [Lynda.com - WordPress Plugin Development](https://www.lynda.com/WordPress-tutorials/WordPress-Plugin-Development/618731-2.html)
 * [Plugin Handbook](https://developer.wordpress.org/plugins/)
 * [WordPress Core Code Reference](https://developer.wordpress.org/reference/)
 * [Plugin Best Practices](https://developer.wordpress.org/plugins/plugin-basics/best-practices/)
-* [An Introduction to WordPress Plugin Development](https://www.sitepoint.com/an-introduction-to-wordpress-plugin-development/)
-* [Object Orientated Development with WordPress](https://www.sitepoint.com/object-orientated-development-with-wordpress/)
 
 ## Plugin Overview
 * Plugins extend the core functionality of WordPress
