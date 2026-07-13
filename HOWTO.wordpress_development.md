@@ -504,12 +504,10 @@ wp_unschedule_event( $timestamp, 'sfs_cron_cache' );
 
 ## Action and Filter Hooks
 * [Hooks](https://developer.wordpress.org/plugins/hooks/)
-* [Demystifying the WordPress Hook System](https://www.sitepoint.com/wordpress-hook-system/)
+* [Code Reference - Hooks](https://developer.wordpress.org/reference/hooks/)
+* [A Quick (and in-Depth) Guide to WordPress Hooks](https://wpmudev.com/blog/wordpress-hooks/)
 * [Where Should You Put WordPress Hooks?](https://torquemag.io/2017/06/put-wordpress-hooks-question-finally-answered/)
 * [Actions Run During a Typical Request](https://codex.wordpress.org/Plugin_API/Action_Reference)
-* [Code Reference - Hooks](https://developer.wordpress.org/reference/hooks/)
-* [Codex - Plugin API/Action Reference](https://codex.wordpress.org/Plugin_API/Action_Reference)
-* [Codex - Plugin API/Filter Reference](https://codex.wordpress.org/Plugin_API/Filter_Reference)
 * _**Hooks**_ are the primary feature of the WordPress Plugin API 
 * They enable plugin developers to “hook” into the WordPress flow and alter how it works 
 without modifying the core code
