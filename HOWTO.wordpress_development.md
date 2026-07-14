@@ -675,6 +675,9 @@ While they always will be in WordPress (for backward compatibility), blocks or w
 ## Managing Users and Roles
 * [Users](https://developer.wordpress.org/plugins/users/)
 
+## Settings API
+* [Settings API](https://developer.wordpress.org/apis/settings/)
+
 ## Options API
 * [Options API](https://codex.wordpress.org/Options_API)
 * Options API offers a simple and standardized way of storing data in the database
