@@ -2107,13 +2107,16 @@ TBD
   </aside>
 </section>
 ```
-* Flex containers have 6 defined properties
+* Flex _**containers**_ have the following properties
   * ```flex-direction - defines in which direction (row or column) the container wants to stack the flex items```
   * ```flex-wrap - specifies whether the flex items should wrap or not```
   * ```flex-flow - shorthand property for setting both the flex-direction and flex-wrap```
   * ```justify-content - defines flex item position along main axis)```
   * ```align-items - defines flex item position along cross axis```
   * ```align-content - used to align flex items```
+  * ```row-gap - Adds space vertically between rows```
+  * ```column-gap - Adds space horizontal between columns```
+  * ```gap - shorthand for row-gap column-gap```
 
 ```css
 .container {
@@ -2127,7 +2130,7 @@ TBD
 }
 ```
 #### Flex Item
-* Flex items also have six defined properties
+* Flex _**items**_ have the following properties
   * ```flex-grow - specifies how much a flex item will grow relative to rest of flex items```
   * ```flex-shrink - specifies how much a flex item will shrink relative to rest of flex items ```
   * ```flex-basis - specifies the initial length (px, auto, %) of a flex item```
