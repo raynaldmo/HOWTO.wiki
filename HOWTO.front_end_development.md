@@ -2212,13 +2212,19 @@ display: // grid, inline-grid
 grid-template-columns: px, %, repeat(), fr
 grid-template-rows
 grid-template-areas
+grid-template
+
 grid-column-gap
 grid-row-gap
 grid-gap
+
 justify-content
 justify-items
 align-content
 align-items
+
+grid-auto-rows
+grid-auto-columns
 grid-auto-flow
 ```
 ### Basic Grid
@@ -2292,10 +2298,13 @@ grid-auto-flow
 grid-column
 grid-column-start
 grid-column-end
+
 grid-row
 grid-row-start
 grid-row-end
+
 grid-area
+
 justify-self
 align-self
 ```
