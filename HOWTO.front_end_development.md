@@ -2261,6 +2261,7 @@ grid-auto-flow
 ### Defining Columns and Rows
 * Use  ```grid-template-columns``` property to set the number of columns in grid container
 * Use ```grid-template-rows``` property to explicity define rows and row height
+* ```fr``` is a new unit - It's a unit of measurement based on a fraction of the unused space in the grid container
 ```
 /* 4 columns evenly spaced, one row */
 .grid-container {
