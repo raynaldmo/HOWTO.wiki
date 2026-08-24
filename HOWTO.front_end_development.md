@@ -2182,10 +2182,9 @@ TBD
 to help create a consistent flow and symmetrical layouts
 * Grids are broken down into equal width and evenly spaced columns
 * Rows are added as a guide, to line up components horizontally as well
-* Gutters, the space between the rows or columns, are usually added to allow for consistent
+* _**Gutters**_, the space between the rows or columns, are usually added to allow for consistent
 spacing between columns
 * Page components (HTML markup) are placed into the grid columns
-* Bootstrap uses a _**Grid System**_
 
 ### Flexbox vs CSS Grid
 * Flexbox was designed for one dimensional layouts, either row or column
@@ -2214,8 +2213,8 @@ grid-template-rows
 grid-template-areas
 grid-template
 
-grid-column-gap
-grid-row-gap
+grid-column-gap or column-gap
+grid-row-gap or row-gap
 grid-gap
 
 justify-content
