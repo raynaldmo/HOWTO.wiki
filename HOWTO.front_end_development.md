@@ -2287,6 +2287,12 @@ grid-auto-flow
   grid-template-rows: 5rem 2.5rem;
 }
 ```
+### Explicit rows / columns vs Implicit rows / columns
+* _Explicit_ = you told Grid to create it - You used ```grid-template-rows``` and / or  ```grid-template-columns```
+* _Implicit_ = Grid had to create it for you - Extra content forced Grid to create extra row(s) and / or column(s)
+* Use ```grid-auto-rows```  to define the size of _**implicit**_ rows
+* Use ```grid-auto-columns```  to define the size of _**implicit**_ columns
+* Use grid-auto-flow to specify if implicit rows or columns should be created to hold extra content - default row
 
 ### Grid Items
 * A _**Grid Container**_ contains _**Grid Items**_
