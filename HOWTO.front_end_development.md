@@ -2549,7 +2549,7 @@ footer {
   * Use ```span x``` to span a grid item over multiple columns or rows
   * Use line numbers, line names or named areas (```grid-template-areas```)
 * Aligning Grid Items / Elements
-  * Align grid itmes via ```justify-items``` (x-axis) and ```align-items``` (Y-axis)
+  * Align grid items via ```justify-items``` (x-axis) and ```align-items``` (Y-axis)
   * Align the entire grid content via ```justify-content``` (x-axis) and ```align-content``` (y-axis)
 
 ## CSS Navigation
