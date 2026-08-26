@@ -2208,8 +2208,8 @@ spacing between columns
 ### Grid Container Properties
 ```
 display: // grid, inline-grid
-grid-template-columns: px, %, repeat(), fr
-grid-template-rows
+grid-template-columns: auto, px, %, repeat(), fr, max-content, min-content
+grid-template-rows: auto, px, %, repeat(), fr, max-content, min-content
 grid-template-areas
 grid-template
 
@@ -2226,6 +2226,19 @@ grid-auto-rows
 grid-auto-columns
 grid-auto-flow
 ```
+### Grid Units
+
+| Value | What it means | Example | Typical result / use |
+|---|---|---|---|
+| `px` | Fixed size | `200px` | Column or row is 200px |
+| `%` | Percentage of the grid container | `50%` | Track is 50% of the container |
+| `fr` | Fraction of the remaining available space | `1fr` | Takes one share of the remaining space |
+| `auto` | Size based on content and available space | `auto` | Content influences size; can grow |
+| `min-content` | Smallest size the content can reasonably take | `min-content` | Makes the track as small as the content allows |
+| `max-content` | Natural maximum content size | `max-content` | Gives content its preferred natural size |
+| `repeat()` | Repeats a track definition | `repeat(3, 1fr)` | Creates three `1fr` tracks |
+| `minmax()` | Sets a minimum and maximum track size | `minmax(200px, 1fr)` | At least 200px; can grow up to `1fr` |
+
 ### Basic Grid
 * By default all grid items will be in a single column
 ```
