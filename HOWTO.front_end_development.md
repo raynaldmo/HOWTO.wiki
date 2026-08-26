@@ -2217,10 +2217,10 @@ grid-column-gap or column-gap
 grid-row-gap or row-gap
 grid-gap
 
-justify-content
-justify-items
-align-content
-align-items
+justify-content -  all content within a grid container in horizontal direction
+justify-items - item within a grid cell in horizontal direction
+align-content - all content within a grid container in vertical direction
+align-items - item within a grid cell in vertical direction
 
 grid-auto-rows
 grid-auto-columns
@@ -2259,8 +2259,8 @@ grid-auto-flow
 
 ### Defining Columns and Rows
 * Use  ```grid-template-columns``` property to set the number of columns in grid container
-* Use ```grid-template-rows``` property to explicity define rows and row height
-* ```fr``` is a new unit - It's a unit of measurement based on a fraction of the unused space in the grid container
+* Use ```grid-template-rows``` property to _**explicity**_ define rows and row height
+* ```fr``` is a new unit - It's a unit of measurement based on a fraction of the _**unused space**_ in the grid container
 ```
 /* 4 columns evenly spaced, one row */
 .grid-container {
@@ -2292,7 +2292,8 @@ grid-auto-flow
 * _Implicit_ = Grid had to create it for you - Extra content forced Grid to create extra row(s) and / or column(s)
 * Use ```grid-auto-rows```  to define the size of _**implicit**_ rows
 * Use ```grid-auto-columns```  to define the size of _**implicit**_ columns
-* Use grid-auto-flow to specify if implicit rows or columns should be created to hold extra content - default row
+* Use ```grid-auto-flow``` to specify if implicit rows or columns should be created to hold extra content - default ```row```
+  * Use ```grid-auto-flow: row dense``` to eliminate potential item 'holes' in grid
 
 ### Grid Items
 * A _**Grid Container**_ contains _**Grid Items**_
