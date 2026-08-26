@@ -2238,6 +2238,8 @@ grid-auto-flow
 | `max-content` | Natural maximum content size | `max-content` | Gives content its preferred natural size |
 | `repeat()` | Repeats a track definition | `repeat(3, 1fr)` | Creates three `1fr` tracks |
 | `minmax()` | Sets a minimum and maximum track size | `minmax(200px, 1fr)` | At least 200px; can grow up to `1fr` |
+| `auto-fill` | Fills the grid with as many tracks as can fit | `repeat(auto-fill, minmax(250px, 1fr))` | Creates as many columns as possible, even if some are empty |
+| `auto-fit` | Fits as many tracks as can fit, then collapses empty tracks | `repeat(auto-fit, minmax(250px, 1fr))` | Empty tracks collapse, allowing existing items to expand |
 
 ### Basic Grid
 * By default all grid items will be in a single column
