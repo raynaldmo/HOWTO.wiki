@@ -112,6 +112,25 @@ mysql -h 192.168.95.100 -P 4006 -u root -p
 ```
 ### SSH
 
+## WPIDE
+### Security Analysis: WPIDE WordPress Plugin
+
+* The primary security risk of using the **WPIDE – File Manager & Code Editor** plugin is its architectural nature: 
+it grants direct, high-level filesystem access and arbitrary code execution capabilities 
+directly through the WordPress admin dashboard. 
+* To mitigate the footprint of this plugin, implement the following best practices immediately:
+  * Enforce Dashboard Restrictions:
+  * Add these directives to your `wp-config.php` file to disable native file editing capabilities 
+    and block remote script uploads via the dashboard:
+```php
+// Disable the built-in theme and plugin file editor
+define( 'DISALLOW_FILE_EDIT', true );
+
+// Disable all plugin and theme installations/updates through the UI
+define( 'DISALLOW_FILE_MODS', true );
+```
+  * Follow the "Delete on Completion" Rule:
+    **Do not leave WPIDE active:** Keep the plugin entirely uninstalled and deleted on live production environments
 ## WP-CLI
 * [WP-CLI.org](https://wp-cli.org/)
 * [WP-CLI Handbook](https://make.wordpress.org/cli/handbook/)
