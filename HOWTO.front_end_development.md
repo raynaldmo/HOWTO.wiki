@@ -2242,7 +2242,8 @@ grid-auto-flow
 | `auto-fit` | Fits as many tracks as can fit, then collapses empty tracks | `repeat(auto-fit, minmax(250px, 1fr))` | Empty tracks collapse, allowing existing items to expand |
 
 ### Basic Grid
-* By default all grid items will be in a single column
+* By default all grid items will be in a single column.
+* In the example below each div will occupy a seperate row but will be arranged in a single column
 ```
 <div class="grid-container">
   <div class="el1">Element 1</div>
