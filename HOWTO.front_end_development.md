@@ -2241,6 +2241,8 @@ grid-auto-flow
 | `auto-fill` | Fills the grid with as many tracks as can fit | `repeat(auto-fill, minmax(250px, 1fr))` | Creates as many columns as possible, even if some are empty |
 | `auto-fit` | Fits as many tracks as can fit, then collapses empty tracks | `repeat(auto-fit, minmax(250px, 1fr))` | Empty tracks collapse, allowing existing items to expand |
 
+* **TIP:** Use ```minmax(min-content, px/rem/em)``` for responsive columns 
+
 ### Grid Alignment Properties
 Property | Aligns What? | Direction | What It Does | Common Values
 -- | -- | -- | -- | --
