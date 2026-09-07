@@ -2241,6 +2241,15 @@ grid-auto-flow
 | `auto-fill` | Fills the grid with as many tracks as can fit | `repeat(auto-fill, minmax(250px, 1fr))` | Creates as many columns as possible, even if some are empty |
 | `auto-fit` | Fits as many tracks as can fit, then collapses empty tracks | `repeat(auto-fit, minmax(250px, 1fr))` | Empty tracks collapse, allowing existing items to expand |
 
+### Grid Alignment Properties
+Property | Aligns What? | Direction | What It Does | Common Values
+-- | -- | -- | -- | --
+justify-content | Entire grid | Horizontal (inline axis) | Positions the entire grid inside the grid container when there is extra horizontal space | start, end, center, stretch, space-between, space-around, space-evenly
+justify-items | Grid items | Horizontal (inline axis) | Controls how each grid item is positioned within its own grid area | start, end, center, stretch
+align-content | Entire grid | Vertical (block axis) | Positions the entire grid inside the grid container when there is extra vertical space | start, end, center, stretch, space-between, space-around, space-evenly
+align-items | Grid items | Vertical (block axis) | Controls how each grid item is positioned within its own grid area | start, end, center, stretch
+
+
 ### Basic Grid
 * By default all grid items will be in a single column.
 * In the example below each div will occupy a seperate row but will be arranged in a single column
