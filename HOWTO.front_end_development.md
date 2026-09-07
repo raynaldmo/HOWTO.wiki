@@ -2257,6 +2257,13 @@ justify-items | Move items horizontally within their cells | Center each item in
 align-content | Move the whole grid vertically | Move all rows to the bottom of the container
 align-items | Move items vertically within their cells | Center each item inside its grid area
 
+| Property | Default Value | Practical Grid Behavior |
+|---|---|---|
+| `justify-content` | `normal` | Grid is positioned normally within the container |
+| `justify-items` | `normal` | Grid items generally stretch horizontally |
+| `align-content` | `normal` | Grid tracks generally stretch vertically |
+| `align-items` | `normal` | Grid items generally stretch vertically |
+
 ### Basic Grid
 * By default all grid items will be in a single column.
 * In the example below each div will occupy a seperate row but will be arranged in a single column
