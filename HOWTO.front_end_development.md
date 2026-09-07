@@ -2249,16 +2249,23 @@ justify-items | Grid items | Horizontal (inline axis) | Controls how each grid i
 align-content | Entire grid | Vertical (block axis) | Positions the entire grid inside the grid container when there is extra vertical space | start, end, center, stretch, space-between, space-around, space-evenly
 align-items | Grid items | Vertical (block axis) | Controls how each grid item is positioned within its own grid area | start, end, center, stretch
 
+#### Grid Alignment Properties Summary
+Property | Think of it as... | Example
+-- | -- | --
+justify-content | Move the whole grid horizontally | Move all columns to the center of the container
+justify-items | Move items horizontally within their cells | Center each item inside its grid area
+align-content | Move the whole grid vertically | Move all rows to the bottom of the container
+align-items | Move items vertically within their cells | Center each item inside its grid area
 
 ### Basic Grid
 * By default all grid items will be in a single column.
 * In the example below each div will occupy a seperate row but will be arranged in a single column
 ```
 <div class="grid-container">
-  <div class="el1">Element 1</div>
-  <div class="el2">Element 2</div>
-  <div class="el3">Element 3</div>
-  <div class="el4">Element 4</div>
+  <div class="el1">Element 1</div>   - grid item
+  <div class="el2">Element 2</div>   - grid item
+  <div class="el3">Element 3</div>   - grid item
+  <div class="el4">Element 4</div>   - grid item
 </div>
 
 .grid-container {
@@ -2337,8 +2344,8 @@ grid-row-end
 
 grid-area
 
-justify-self
-align-self
+justify-self - Overides justify-item for selected grid item
+align-self - Overides align-content for selected grid item
 ```
 ### Grid Item Positioning
 * Use ```grid-column``` property to define on which column(s) to place an item
