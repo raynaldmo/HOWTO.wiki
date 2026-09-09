@@ -2257,8 +2257,8 @@ grid-auto-flow
 #### Grid Units Tips / Best Pratices
 * ```minmax()``` is very useful for responsive columns
 * Set grid rows to ```auto``` as default / starting poing
-````
-/* Example 1 - Three column, two rows
+```
+/* Example 1 - Three columns, two rows
 .container {
     display: grid;
     grid-template-columns: repeat(3, minmax(250px, 1fr));
