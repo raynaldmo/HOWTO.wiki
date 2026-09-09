@@ -2242,6 +2242,7 @@ grid-auto-flow
 
 #### Grid Unit Default Values
 * With no specified value, column and row unit defaults to ```auto```
+
 | CSS | Default / Result | Explanation |
 |---|---|---|
 | `display: grid` | `grid-template-columns: none` | No explicit columns are defined |
