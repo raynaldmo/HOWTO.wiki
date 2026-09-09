@@ -2255,8 +2255,16 @@ grid-auto-flow
 | `grid-auto-rows: 150px` | Implicit rows are 150px | Automatically created rows are 150px tall |
 
 #### Grid Units Tips / Best Pratices
-*  Use ```minmax(min-content, px/rem/em)``` for responsive columns 
-
+* ```minmax(min-content, px/rem/em)``` is very useful for responsive columns 
+* Example 1
+  * Create as many columns as will fit, but don't let a column become smaller than 250px. 
+    Otherwise, let the columns share the available space
+```
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+```
 ### Grid Alignment Properties
 Property | Aligns What? | Direction | What It Does | Common Values
 -- | -- | -- | -- | --
