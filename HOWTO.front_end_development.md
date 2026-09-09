@@ -2257,6 +2257,7 @@ grid-auto-flow
 #### Grid Units Tips / Best Pratices
 * ```minmax()``` is very useful for responsive columns
 * Set grid rows to ```auto``` as default / starting point
+* Can also use media queries to adjust grid units
 ```
 /* Example 1 - Three columns, two rows
 .container {
