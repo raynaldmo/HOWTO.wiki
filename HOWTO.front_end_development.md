@@ -2240,6 +2240,19 @@ grid-auto-flow
 | `auto-fill` | Fills the grid with as many tracks as can fit | `repeat(auto-fill, minmax(250px, 1fr))` | Creates as many columns as possible, even if some are empty |
 | `auto-fit` | Fits as many tracks as can fit, then collapses empty tracks | `repeat(auto-fit, minmax(250px, 1fr))` | Empty tracks collapse, allowing existing items to expand |
 
+#### Grid Unit Default Values
+* With no specified value, column and row unit defaults to ```auto```
+| CSS | Default / Result | Explanation |
+|---|---|---|
+| `display: grid` | `grid-template-columns: none` | No explicit columns are defined |
+| `display: grid` | `grid-template-rows: none` | No explicit rows are defined |
+| `display: grid` | `grid-auto-columns: auto` | Automatically created columns use `auto` sizing |
+| `display: grid` | `grid-auto-rows: auto` | Automatically created rows use `auto` sizing |
+| `grid-template-columns: 200px 300px` | Two explicit columns | Creates columns with widths of 200px and 300px |
+| `grid-template-rows: 100px 200px` | Two explicit rows | Creates rows with heights of 100px and 200px |
+| `grid-auto-columns: 200px` | Implicit columns are 200px | Automatically created columns are 200px wide |
+| `grid-auto-rows: 150px` | Implicit rows are 150px | Automatically created rows are 150px tall |
+
 #### Grid Units Tips / Best Pratices
 *  Use ```minmax(min-content, px/rem/em)``` for responsive columns 
 
@@ -2259,6 +2272,7 @@ justify-items | Move items horizontally within their cells | Center each item in
 align-content | Move the whole grid vertically | Move all rows to the bottom of the container
 align-items | Move items vertically within their cells | Center each item inside its grid area
 
+#### Grid Alignment Properties Default Values
 | Property | Default Value | Practical Grid Behavior |
 |---|---|---|
 | `justify-content` | `normal` | Grid is positioned normally within the container |
@@ -2267,7 +2281,7 @@ align-items | Move items vertically within their cells | Center each item inside
 | `align-items` | `normal` | Grid items generally stretch vertically |
 
 ### Basic Grid
-* By default all grid items will be in a single column.
+* By default all grid items will be in a _**single column**_.
 * In the example below each div will occupy a seperate row but will be arranged in a single column
 ```
 <div class="grid-container">
