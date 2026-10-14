@@ -142,8 +142,7 @@ to remotely connect to website files
   * Go to System Settings - > Privacy & Security.
   * Click on Full Disk Access.
   * Make sure FileZilla is turned on in the list.
-* Use https://whatismyipaddress.com/ to find your public IP address
-  * Whitelist this address for Server level SFTP
+* Use https://whatismyipaddress.com/ to find your public IP address - Whitelist this address for Server level SFTP
 
 ## WPIDE
 ### Security Analysis: WPIDE WordPress Plugin
