@@ -110,7 +110,40 @@
 mysql -h <remote host> -P <remote port> -u root -p
 mysql -h 192.168.95.100 -P 4006 -u root -p
 ```
-### SSH
+## Child Theme Development
+* [Astra Child Theme Installation](https://wpastra.com/docs/install-astra-child-theme/)
+* [WP Child Theme Generator – WordPress plugin](https://wordpress.org/plugins/wp-child-theme-generator/)
+* NOTE: Customizer -> Additional CSS is theme specific. Any CSS in the parent theme will not be present in the child theme !
+
+### SFTP
+* Use [SFTP - Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=Natizyskunk.sftp) 
+to remotely connect to website files
+* Initial Setup
+  * Create stfp.json file
+  * Run SFTP Config
+  * Run SFTP List
+  * Run SFTP Download Project
+    * NOTE: If SFTP connection fails, Run SFTP Cancel
+    * Rename sftp.json to sftp.json.saved
+    * Close VsCode
+    * Re-open VsCode
+   * Rename sftp.json.saved to sftp.json
+  * Run SFTP Config
+  * DO NOT Run SFTP List of SFTP Download Project as this will overwrite any local changes !
+
+### FileZilla
+* To allow Local file access (on Mac):
+  * Open FileZilla
+  * Click Edit in the top menu bar
+  * Select Directory access permissions
+  * Add the local folders or drives you want to access
+  * Click OK
+* Also check that FileZilla has Full Disk Access
+  * Go to System Settings - > Privacy & Security.
+  * Click on Full Disk Access.
+  * Make sure FileZilla is turned on in the list.
+* Use https://whatismyipaddress.com/ to find your public IP address
+  * Whitelist this address for Server level SFTP
 
 ## WPIDE
 ### Security Analysis: WPIDE WordPress Plugin
@@ -131,6 +164,7 @@ define( 'DISALLOW_FILE_MODS', true );
 ```
   * Follow the "Delete on Completion" Rule:
     **Do not leave WPIDE active:** Keep the plugin entirely uninstalled and deleted on live production environments
+
 ## WP-CLI
 * [WP-CLI.org](https://wp-cli.org/)
 * [WP-CLI Handbook](https://make.wordpress.org/cli/handbook/)
