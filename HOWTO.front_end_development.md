@@ -2989,12 +2989,16 @@ sass --watch sass/ sass/components/ --output css/ --source-map true --source-map
 * Use Whats My Font Chrome extension to identify fonts
 * Use FireShot Chrome extension for screenshots
 
+## Clip Path
+* [Clip Path Maker](https://bennettfeely.com/clippy/)
+
 # Device Screen Resolution
 * [Screen Resolutions Cheatsheet](https://devhints.io/resolutions)
 
 # Emmet
 * [Emmet Documentation](https://docs.emmet.io/)
 * [Emmet Cheatsheet](https://docs.emmet.io/cheat-sheet/)
+
 # Workflow (in Progress)
 ***
 * **General Notes**
