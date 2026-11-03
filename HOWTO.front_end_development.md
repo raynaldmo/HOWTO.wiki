@@ -1136,6 +1136,15 @@ width: calc(100% - 80px);
 line-height: 1.7;
 ...
 ```
+## CSS Value Processing
+* Each property has an intial value. This value is used if none is declared (and there is no inherited value)
+* Browsers specify a **root font-size** for each page (usually 16px)
+* Percentages and relative values are always converted to pixels
+* Percentages are measured relative to their parent's **width** or height, if used to specify length (padding, margin)
+* ```css em``` is measured relative to their **parent** font-size if used to specify font-size
+* ```css em``` is measured relative to **current** font-size if used to specify length
+* ```css rem``` is always measured relative to the **document root** font-size
+* ```css vh and vw``` are percentage measurements of the viewport's height and width
 
 ## Box Model 
 ***
