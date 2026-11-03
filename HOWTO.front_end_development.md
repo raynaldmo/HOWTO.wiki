@@ -884,7 +884,8 @@ h1#meadow {color: red;}	    /* 0, 1, 0, 1 */
 <!-- Meadow color will be green -->
 <h1 id="meadow" style="color: green;">Meadow</h1>   <!-- 1, 0, 0, 0 -->
 ```
-```
+
+```css
 /* Example 5 */
 .button {                  /* 0,0,1,0 */
   font-size: 20px;
