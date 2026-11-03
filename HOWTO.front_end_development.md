@@ -884,9 +884,29 @@ h1#meadow {color: red;}	    /* 0, 1, 0, 1 */
 <!-- Meadow color will be green -->
 <h1 id="meadow" style="color: green;">Meadow</h1>   <!-- 1, 0, 0, 0 -->
 ```
+```
+/* Example 5 */
+.button {                  /* 0,0,1,0 */
+  font-size: 20px;
+  color: white;
+  background-color: blue;
+}
+
+nav#nav div.pull-right .button  {  /* 0,1,2,2  (winner) */
+   background-color: green;
+}
+
+a {                            /* 0,0,0,1 */
+  background-color: purple; 
+}
+
+#nav a.button:hover {          /* 0,1,2,1 */
+  background-color: yellow;
+}
+```
 
 ```css
-/* Example 5 */
+/* Example 6 */
 /* Using !important to force a style */
 p.dark {
   color: #333 !important; 
