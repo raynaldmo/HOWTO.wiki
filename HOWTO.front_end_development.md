@@ -1021,13 +1021,11 @@ a:active {
 * Rule #1
   * If element has ```position: fixed```, containing block is viewport
   * Percentage value is based on viewport width/height
-
 * Rule #2 
   * If element has ```position: absolute```, containing block is an ancestor element
   * Ancestor element is any element that has ```position: relative, fixed, sticky```
   * If no such ancestor element exist, containing block is viewport
   * Percentage value is based on ancestor content width/height _**+ padding**_
-
 * Rule #3 
   * If element has ```position: relative or position: static```, containing block is an ancestor element
   * Ancestor element is closest block level element
