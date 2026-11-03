@@ -771,14 +771,13 @@ p, div, .box {
 ## Inheritance, Cascade, Selector Specificity
 ***
 ### Key Concepts
-  * Parent styles are generally inherited
-  * Multiple rules can apply to one element
-  * _**Specificity**_ resolves "multiple rules" conflict
-  * Inheritance defaults can be changed - use ```inherit``` keyword for value
+* Parent styles are generally inherited
+* Multiple rules can apply to one element
+* _**Specificity**_ resolves "multiple rules" conflict
 
 ### Inheritance
 * _Inheritance_ is mechanism by which some property values are passed on from an element to its descendants
-* Styles are applied to element and descendants
+* Inheritance of a property value only applies if there is no declared value for that property
 
 ```
 /* Example */
@@ -789,9 +788,11 @@ p, div, .box {
 h1 { color:red; }
 <h1> This is a <em> heading </em> </h1>
 ```			
-* ```color, font, font-size``` are inheritable properties		
+* Properties related to text are inherited ```font-family, font-size, color etc.``` are inheritable properties		
 * Most of the box-model properties including margins, padding, backgrounds, and borders 
 are **not** inherited
+* Inheritance defaults can be changed - use ```css inherit``` keyword for value
+* The ```css initial``` keyword restes a property to its initial value
 * Inherited values have no specificity, universal selector (with zero specificity) can override them
 				
 ### Cascade
